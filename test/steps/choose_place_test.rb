@@ -42,4 +42,33 @@ class ChoosePlaceTest < ActiveSupport::TestCase
     story = create_story(place_name: "Ross", within: "Kerry", within_found: false)
     assert_equal "ambiguous", ChoosePlace.call(lookup_with(story, logainm(1, "Ross"), logainm(2, "Ross", county: "Meath"))).rule
   end
+
+  test "drops a street named after the place, unless the story is about a street" do
+    places = [ logainm(1, "Dunsoghly", county: "Dublin", lat: 53.429, lng: -6.318),
+               logainm(2, "Dunsoghly", category: "street", county: "Dublin", lat: 53.6, lng: -6.2) ]
+
+    castle = ChoosePlace.call(lookup_with(create_story(place_name: "Dunsoghly", place_type: "castle"), *places))
+    assert_equal [ 1, "not_street" ], [ castle.logainm_id, castle.rule ]
+
+    street = ChoosePlace.call(lookup_with(create_story(place_name: "Dunsoghly", place_type: "street or building"), *places))
+    assert_equal [ 2, "type" ], [ street.logainm_id, street.rule ]
+  end
+
+  test "chooses the settlement among one place's units" do
+    story = create_story(place_name: "Finglas", place_type: "other")
+    choice = ChoosePlace.call(lookup_with(story, logainm(1, "Finglas", category: "civil parish", county: "Dublin", lat: 53.419, lng: -6.313),
+                                          logainm(2, "Finglas", category: "population centre", county: "Dublin", lat: 53.389, lng: -6.301),
+                                          logainm(3, "Finglas", county: "Dublin", lat: 53.392, lng: -6.305)))
+
+    assert_equal [ 2, "same_place" ], [ choice.logainm_id, choice.rule ]
+    assert_equal "same_place", choice.considered.find { |entry| entry["logainm_id"] == 1 }["dropped_by"]
+  end
+
+  test "keeps namesakes apart: the same name in two parts of a county is ambiguous" do
+    story = create_story(place_name: "Jamestown")
+    choice = ChoosePlace.call(lookup_with(story, logainm(1, "Jamestown", category: "civil parish", county: "Dublin", lat: 53.486, lng: -6.226),
+                                          logainm(2, "Jamestown", county: "Dublin", lat: 53.252, lng: -6.313)))
+
+    assert_equal "ambiguous", choice.rule
+  end
 end

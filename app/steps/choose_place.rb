@@ -8,10 +8,16 @@
 #              book has counties and no candidate is in them, choose none.
 #   type       keep those whose Logainm category is the kind of place the book
 #              says it is (a castle, a lake), if any are.
+#   not street drop streets, which mostly bear the name of the place they were
+#              named after, unless the story is about a street.
+#   same place if what is left is one place in several units (Castleknock is a
+#              barony, a parish, a townland and a village, all within 5 km),
+#              keep its settlement, else its parish, else its townland.
 #
-# One candidate left is chosen. More than one is ambiguous, and none is chosen.
+# One candidate left is chosen. More than one is ambiguous, and none is chosen:
+# namesakes in different parts of a county (four Jamestowns in Dublin) stay so.
 class ChoosePlace
-  VERSION = "choose-v1"
+  VERSION = "choose-v2"
 
   TYPE_CATEGORIES = {
     "town or village" => [ "town", "village", "city", "population centre", "locality" ],
@@ -32,6 +38,10 @@ class ChoosePlace
     "valley or pass" => [ "valley", "pass" ],
     "street or building" => [ "street", "road", "bridge", "man-made feature", "quay, pier, wharf" ]
   }.freeze
+
+  STREETS = [ "street", "road" ].freeze
+  UNITS = [ [ "population centre", "town", "village", "city", "locality" ], [ "civil parish" ], [ "townland", "sub-townland" ] ].freeze
+  SAME_PLACE_KM = 5
 
   NOTHING_TO_CHOOSE = {
     "no_name" => "The story names no place.",
@@ -78,6 +88,16 @@ class ChoosePlace
       places, rules = narrow(places, typed, rules, "type", "not a #{@story.place_type}") if typed.any?
     end
 
+    if places.size > 1 && @story.place_type != "street or building"
+      others = places.reject { |place| STREETS.include?(place.category) }
+      places, rules = narrow(places, others, rules, "not_street", "a street named after the place") if others.any?
+    end
+
+    if places.size > 1 && one_place?(places)
+      unit = UNITS.lazy.map { |categories| places.select { |place| categories.include?(place.category) } }.find(&:one?)
+      places, rules = narrow(places, unit, rules, "same_place", "another unit of the same place as #{describe(unit.first)}") if unit
+    end
+
     return none("ambiguous", "#{places.size} candidates remain: #{places.map { |place| describe(place) }.join('; ')}.") unless places.one?
 
     chosen = places.first
@@ -96,6 +116,27 @@ class ChoosePlace
   # Logainm puts the place inside one whose name the book's words contain.
   def inside?(place, words)
     [ place.county, *place.containers.map { |container| container["name"] } ].compact.any? { |name| TextMatch.words_in?(name, words) }
+  end
+
+  # Units of one place: all in one county, each within SAME_PLACE_KM of the
+  # others, or, if it has no point, containing one of them.
+  def one_place?(places)
+    located = places.select(&:located?)
+    return false if located.empty? || places.map(&:county).uniq.size > 1
+
+    places.all? do |place|
+      if place.located?
+        located.all? { |other| kilometres(place, other) <= SAME_PLACE_KM }
+      else
+        located.any? { |other| other.containers.include?({ "name" => place.name, "category" => place.category }) }
+      end
+    end
+  end
+
+  def kilometres(one, other)
+    north = (one.latitude - other.latitude).to_f
+    east = (one.longitude - other.longitude).to_f * Math.cos((one.latitude + other.latitude).to_f / 2 * Math::PI / 180)
+    Math.sqrt(north**2 + east**2) * 111.2
   end
 
   def describe(place) = [ place.name, place.category, place.county ].compact.join(", ")

@@ -3,9 +3,10 @@
 # against the book, and each story keeps the result: a model can tidy a quote
 # or supply a place name from its own knowledge, and neither is evidence.
 # A passage already read is not read again, so a stopped run resumes without
-# paying twice.
+# paying twice. After a change to the checks alone, recheck applies them to the
+# saved answers without asking the model again.
 class ExtractStories
-  VERSION = "extract-v1"
+  VERSION = "extract-v2"
 
   PLACE_TYPES = [
     "town or village", "townland", "parish", "barony", "county", "castle", "church or abbey",
@@ -55,7 +56,11 @@ class ExtractStories
       or the book's title puts the story in, spelled as the book spells it. null if none is given.
   PROMPT
 
+  class Error < StandardError; end
+
   def self.call(passage, client: OpenRouter.new(purpose: "extract")) = new(passage, client).call
+
+  def self.recheck(extraction) = new(extraction.passage, nil).recheck(extraction)
 
   def initialize(passage, client)
     @passage = passage
@@ -73,6 +78,22 @@ class ExtractStories
     raise unless error.llm_call # no call was made: no key, or the budget is spent
 
     Extraction.create!(passage: @passage, llm_call: error.llm_call, status: "failed", error: error.message, extract_version: VERSION)
+  end
+
+  # Checks the stories of a read passage again, keeping them (and their ids). The
+  # model's answer stands only if it was given to today's prompt and format.
+  def recheck(extraction)
+    request = extraction.llm_call.request
+    asked = [ request.dig("messages", 0, "content"), request.dig("messages", 1, "content"), request.dig("response_format", "json_schema", "schema") ]
+    unless asked == [ SYSTEM, prompt, SCHEMA.deep_stringify_keys ]
+      raise Error, "#{@passage.label} was read with another prompt or format: read it again to use #{VERSION}"
+    end
+
+    Extraction.transaction do
+      extraction.stories.each { |story| story.update!(checked(story.attributes.symbolize_keys)) }
+      extraction.update!(extract_version: VERSION)
+    end
+    extraction
   end
 
   def prompt

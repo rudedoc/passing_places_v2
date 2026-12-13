@@ -2,11 +2,12 @@
 module TextMatch
   module_function
 
-  # A quote must run unbroken in the text, letter for letter and with the same
-  # capitals. Only punctuation, spacing and italic marks may differ.
+  # A quote must run unbroken in the text, letter for letter. Only capitals,
+  # punctuation, spacing and italic marks may differ: a model often starts its
+  # quote in lowercase ("he was a street-preacher" for "He was ...").
   def quote_in?(quote, text)
-    needle = letters(quote)
-    needle.length >= 10 && letters(text).include?(needle)
+    needle = letters(quote).downcase
+    needle.length >= 10 && letters(text).downcase.include?(needle)
   end
 
   # Names and words for where must appear as whole words, in any capitals.

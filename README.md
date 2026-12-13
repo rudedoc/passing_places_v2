@@ -62,6 +62,8 @@ bin/rails pipeline:measure          # step 2: the gate
 bin/rails pipeline:split            # step 3
 bin/rails pipeline:price            # what step 4 would cost for cleared books; calls nothing
 SPEND=yes bin/rails "pipeline:extract[killarney]"   # step 4: calls the model, costs money
+SPEND=yes PASSAGES=20 bin/rails "pipeline:extract[killarney]"   # a sample of 20 passages
+bin/rails pipeline:recheck          # step 4's checks again, on the saved answers; calls nothing
 bin/rails pipeline:lookup           # steps 5–7 (pipeline:choose re-runs 6–7, pipeline:pin 7)
 bin/dev                             # http://localhost:3000
 ```
@@ -91,7 +93,8 @@ MeasureBook also reads Logainm's Administrative Names (68,362 names,
 3. **Load scans properly.** Done 13 December: `LoadScan`. Three of the eight scans now
    pass (see FINDINGS.md).
 4. **Choose the Dublin and Meath books** from the measurements.
-5. **Read three small books** (about $0.40) and look at every page before spending more.
+5. **Read a sample** and look at every page before spending more. Done 13 December: 20
+   passages from each of three Dublin books, $0.22 (see FINDINGS.md).
 6. **Read the rest** of the chosen books (`pipeline:price` says what it costs).
 7. **Hand-check 100–150 stories**: is it a story, and which Logainm place, if any, is
    right. Only a person's answers count.

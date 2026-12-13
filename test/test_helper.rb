@@ -14,7 +14,9 @@ module ActiveSupport
         answer = @answers.shift
         raise answer if answer.is_a?(Exception)
 
-        LlmCall.create!(purpose: "extract", model: "fake", subject:, request: { messages: [ { role: "user", content: prompt } ] },
+        request = { messages: [ { role: "system", content: system }, { role: "user", content: prompt } ],
+                    response_format: { type: "json_schema", json_schema: { name: "response", strict: true, schema: } } }
+        LlmCall.create!(purpose: "extract", model: "fake", subject:, request:,
                         response: { "choices" => [ { "message" => { "content" => answer.to_json } } ] })
       end
     end

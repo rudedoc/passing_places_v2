@@ -1,10 +1,10 @@
 require "test_helper"
 
 class TextMatchTest < ActiveSupport::TestCase
-  test "a quote may differ only in punctuation and spacing" do
+  test "a quote may differ only in capitals, punctuation and spacing" do
     text = "The yew--so the friars said--was never to be cut."
     assert TextMatch.quote_in?("The yew, so the friars said, was never", text)
-    assert_not TextMatch.quote_in?("the yew, so the friars said, was never", text), "capitals must match"
+    assert TextMatch.quote_in?("the yew, so the friars said, was never", text), "a model often starts in lowercase"
     assert_not TextMatch.quote_in?("The yew which the friars said", text)
   end
 

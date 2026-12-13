@@ -32,4 +32,19 @@ class ExtractStoriesTest < ActiveSupport::TestCase
   test "stops when no call could be made" do
     assert_raises(OpenRouter::Error) { ExtractStories.call(create_passage, client: FakeModel.new(OpenRouter::Error.new("no key"))) }
   end
+
+  test "checks saved stories again without the model, unless the prompt has changed" do
+    extraction = ExtractStories.call(create_passage, client: FakeModel.new({ "stories" => [ STORY ] }))
+    story = extraction.stories.first
+    story.update!(quote_found: false)
+    extraction.update!(extract_version: "extract-v1")
+
+    ExtractStories.recheck(extraction.reload)
+    assert story.reload.quote_found
+    assert_equal [ story.id ], extraction.stories.reload.map(&:id), "the same stories, checked again"
+    assert_equal ExtractStories::VERSION, extraction.reload.extract_version
+
+    extraction.llm_call.update!(request: extraction.llm_call.request.merge("messages" => [ { "role" => "system", "content" => "an older prompt" } ]))
+    assert_raises(ExtractStories::Error) { ExtractStories.recheck(extraction.reload) }
+  end
 end

@@ -5,13 +5,23 @@
 # later steps made from it. The lookup, choose and pin tasks therefore run the
 # steps after them too. Load and split refuse to delete stories without FORCE=1.
 # Extraction reads only books that MeasureBook's gate cleared: they passed, or
-# config/books.yml records why they are read anyway (read_despite_gate).
+# config/books.yml records why they are read anyway (read_despite_gate). With
+# PASSAGES=20 it reads a sample of 20 passages from each book.
 namespace :pipeline do
   def books_for(args)
     args[:slug] ? Book.where(slug: args[:slug]).presence || abort("no book #{args[:slug]}") : Book.order(:id)
   end
 
   def force? = ENV["FORCE"] == "1"
+
+  # The prose passages step 4 would read: all of them, or with PASSAGES=n, n of
+  # them spread evenly through the book (the same n each time), less any read.
+  def passages_to_read(book)
+    passages = book.passages.prose.includes(:extraction).to_a
+    count = ENV["PASSAGES"].to_i
+    passages = (0...count).map { |index| passages[((index + 0.5) * passages.size / count).floor] } if count.positive? && passages.size > count
+    passages.reject { |passage| passage.extraction&.read? }
+  end
 
   def place_stories(stories, from:)
     stories.includes(:lookup).each do |story|
@@ -57,9 +67,12 @@ namespace :pipeline do
         next
       end
 
-      unread = book.passages.prose.left_joins(:extraction).where("extractions.id IS NULL OR extractions.status = 'failed'")
+      unread = passages_to_read(book)
       input = unread.sum { |passage| (ExtractStories::SYSTEM.length + passage.text.length + 300) / 4.3 }
-      low, high = [ 2_500, 4_500 ].map { |output| (input * OpenRouter::PRICES[:input] + unread.size * output * OpenRouter::PRICES[:output]) / 1_000_000 * 1.1 }
+      # Output per passage, reasoning included: 1,666 tokens on average over 60 passages
+      # of three Dublin books (13 December), 1,544 to 1,768 by book; 10% of passages
+      # took over 3,757.
+      low, high = [ 1_500, 2_500 ].map { |output| (input * OpenRouter::PRICES[:input] + unread.size * output * OpenRouter::PRICES[:output]) / 1_000_000 * 1.1 }
       total = [ total[0] + low, total[1] + high ]
       puts format("%-32s %4d passages to read  $%.2f to $%.2f", book.slug, unread.size, low, high)
     end
@@ -68,7 +81,7 @@ namespace :pipeline do
 
   desc "Step 4: read each passage for stories (spends money: needs SPEND=yes)"
   task :extract, [ :slug ] => :environment do |_, args|
-    abort "Step 3 calls #{OpenRouter::MODEL} and costs money. Check bin/rails pipeline:price, then run with SPEND=yes." unless ENV["SPEND"] == "yes"
+    abort "Step 4 calls #{OpenRouter::MODEL} and costs money. Check bin/rails pipeline:price, then run with SPEND=yes." unless ENV["SPEND"] == "yes"
 
     books_for(args).each do |book|
       unless book.cleared?
@@ -76,14 +89,21 @@ namespace :pipeline do
         next
       end
 
-      book.passages.prose.includes(:extraction).each do |passage|
-        next if passage.extraction&.read?
-
+      passages_to_read(book).each do |passage|
         extraction = ExtractStories.call(passage)
         puts "#{book.slug} #{passage.label}: #{extraction.read? ? "#{extraction.stories.size} stories" : "FAILED #{extraction.error}"}"
       end
     end
     puts "spent today: $#{LlmCall.spent_today_usd.round(2)}"
+  end
+
+  desc "Step 4 again, without the model: check every story against the book, from the saved answers"
+  task :recheck, [ :slug ] => :environment do |_, args|
+    books_for(args).each do |book|
+      extractions = book.extractions.where(status: "read").includes(:llm_call, :stories, passage: :book)
+      extractions.each { |extraction| ExtractStories.recheck(extraction) }
+      puts "#{book.slug}: #{extractions.size} passages checked again, #{book.stories.where(quote_found: false).count} quotes not found"
+    end
   end
 
   desc "Steps 5–7: look up, choose and pin every story"
