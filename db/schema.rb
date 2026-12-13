@@ -1,0 +1,194 @@
+# This file is auto-generated from the current state of the database. Instead
+# of editing this file, please use the migrations feature of Active Record to
+# incrementally modify your database, and then regenerate this schema definition.
+#
+# This file is the source Rails uses to define your schema when running `bin/rails
+# db:schema:load`. When creating a new database, `bin/rails db:schema:load` tends to
+# be faster and is potentially less error prone than running all of your
+# migrations from scratch. Old migrations may fail to apply correctly if those
+# migrations use external dependencies or application code.
+#
+# It's strongly recommended that you check this file into your version control system.
+
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_000003) do
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_catalog.plpgsql"
+
+  create_table "books", force: :cascade do |t|
+    t.string "provider", null: false
+    t.string "provider_id", null: false
+    t.string "slug", null: false
+    t.string "title", null: false
+    t.string "author"
+    t.integer "published_year"
+    t.string "source_url"
+    t.string "rights_status", null: false
+    t.string "counties", default: [], null: false, array: true
+    t.text "original_text", null: false
+    t.string "original_sha256", null: false
+    t.text "text"
+    t.string "load_version"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.jsonb "load_report", default: {}, null: false
+    t.index ["provider", "provider_id"], name: "index_books_on_provider_and_provider_id", unique: true
+    t.index ["slug"], name: "index_books_on_slug", unique: true
+    t.check_constraint "rights_status::text = ANY (ARRAY['public_release'::character varying, 'internal_research'::character varying, 'blocked'::character varying]::text[])", name: "books_rights_status"
+  end
+
+  create_table "choices", force: :cascade do |t|
+    t.bigint "lookup_id", null: false
+    t.integer "logainm_id"
+    t.string "rule", null: false
+    t.text "reason", null: false
+    t.jsonb "considered", default: [], null: false
+    t.string "choose_version", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["lookup_id"], name: "index_choices_on_lookup_id", unique: true
+  end
+
+  create_table "extractions", force: :cascade do |t|
+    t.bigint "passage_id", null: false
+    t.bigint "llm_call_id"
+    t.string "status", null: false
+    t.text "error"
+    t.string "extract_version", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["llm_call_id"], name: "index_extractions_on_llm_call_id"
+    t.index ["passage_id"], name: "index_extractions_on_passage_id", unique: true
+    t.check_constraint "status::text = ANY (ARRAY['read'::character varying, 'failed'::character varying]::text[])", name: "extractions_status"
+  end
+
+  create_table "llm_calls", force: :cascade do |t|
+    t.string "purpose", null: false
+    t.string "model", null: false
+    t.string "provider"
+    t.string "subject_type"
+    t.bigint "subject_id"
+    t.jsonb "request", null: false
+    t.jsonb "response"
+    t.text "error"
+    t.integer "input_tokens", default: 0, null: false
+    t.integer "output_tokens", default: 0, null: false
+    t.integer "cost_micros", default: 0, null: false
+    t.float "seconds"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["subject_type", "subject_id"], name: "index_llm_calls_on_subject"
+  end
+
+  create_table "lookups", force: :cascade do |t|
+    t.bigint "story_id", null: false
+    t.string "status", null: false
+    t.jsonb "queries", default: [], null: false
+    t.integer "logainm_ids", default: [], null: false, array: true
+    t.string "lookup_version", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["story_id"], name: "index_lookups_on_story_id", unique: true
+    t.check_constraint "status::text = ANY (ARRAY['found'::character varying, 'not_found'::character varying, 'no_name'::character varying, 'name_not_in_text'::character varying]::text[])", name: "lookups_status"
+  end
+
+  create_table "measurements", force: :cascade do |t|
+    t.bigint "book_id", null: false
+    t.string "text_sha256", null: false
+    t.jsonb "metrics", default: {}, null: false
+    t.jsonb "evidence", default: {}, null: false
+    t.boolean "passed", null: false
+    t.string "failures", default: [], null: false, array: true
+    t.string "measure_version", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["book_id"], name: "index_measurements_on_book_id", unique: true
+  end
+
+  create_table "passages", force: :cascade do |t|
+    t.bigint "book_id", null: false
+    t.integer "position", null: false
+    t.string "chapter"
+    t.string "kind", null: false
+    t.text "text", null: false
+    t.integer "start_offset", null: false
+    t.integer "end_offset", null: false
+    t.string "split_version", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["book_id", "position"], name: "index_passages_on_book_id_and_position", unique: true
+    t.index ["book_id"], name: "index_passages_on_book_id"
+    t.check_constraint "kind::text = ANY (ARRAY['prose'::character varying, 'list'::character varying]::text[])", name: "passages_kind"
+  end
+
+  create_table "pins", force: :cascade do |t|
+    t.bigint "choice_id", null: false
+    t.string "precision", null: false
+    t.decimal "latitude", precision: 9, scale: 6
+    t.decimal "longitude", precision: 9, scale: 6
+    t.boolean "approximate", default: false, null: false
+    t.text "reason", null: false
+    t.string "pin_version", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["choice_id"], name: "index_pins_on_choice_id", unique: true
+  end
+
+  create_table "place_searches", force: :cascade do |t|
+    t.string "query", null: false
+    t.integer "logainm_ids", default: [], null: false, array: true
+    t.integer "total_count", null: false
+    t.datetime "retrieved_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["query"], name: "index_place_searches_on_query", unique: true
+  end
+
+  create_table "places", force: :cascade do |t|
+    t.integer "logainm_id", null: false
+    t.string "name_en"
+    t.string "name_ga"
+    t.string "category", null: false
+    t.string "county"
+    t.decimal "latitude", precision: 9, scale: 6
+    t.decimal "longitude", precision: 9, scale: 6
+    t.boolean "accurate"
+    t.jsonb "raw", default: {}, null: false
+    t.datetime "retrieved_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["logainm_id"], name: "index_places_on_logainm_id", unique: true
+  end
+
+  create_table "stories", force: :cascade do |t|
+    t.bigint "extraction_id", null: false
+    t.bigint "book_id", null: false
+    t.integer "position", null: false
+    t.string "title", null: false
+    t.text "summary"
+    t.text "quote", null: false
+    t.boolean "quote_found", null: false
+    t.string "place_name"
+    t.boolean "place_name_found", default: false, null: false
+    t.text "place_words"
+    t.boolean "place_words_found", default: false, null: false
+    t.string "place_type"
+    t.string "within"
+    t.boolean "within_found", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["book_id"], name: "index_stories_on_book_id"
+    t.index ["extraction_id", "position"], name: "index_stories_on_extraction_id_and_position", unique: true
+    t.index ["extraction_id"], name: "index_stories_on_extraction_id"
+  end
+
+  add_foreign_key "choices", "lookups", on_delete: :cascade
+  add_foreign_key "choices", "places", column: "logainm_id", primary_key: "logainm_id"
+  add_foreign_key "extractions", "llm_calls"
+  add_foreign_key "extractions", "passages", on_delete: :cascade
+  add_foreign_key "lookups", "stories", on_delete: :cascade
+  add_foreign_key "measurements", "books", on_delete: :cascade
+  add_foreign_key "passages", "books", on_delete: :cascade
+  add_foreign_key "pins", "choices", on_delete: :cascade
+  add_foreign_key "stories", "books", on_delete: :cascade
+  add_foreign_key "stories", "extractions", on_delete: :cascade
+end

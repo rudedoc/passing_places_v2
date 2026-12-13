@@ -1,0 +1,35 @@
+<%= render "header", book: @book, step: :stories %>
+<%
+  flags = {
+    "quote not in book" => ->(s) { !s.quote_found },
+    "name not in book" => ->(s) { s.place_name.present? && !s.place_name_found },
+    "no place name" => ->(s) { s.place_name.blank? },
+    "within not in book" => ->(s) { s.within.present? && !s.within_found }
+  }
+  show = flags[@flag] || ->(_) { true }
+  read = @passages.count { |passage| passage.extraction&.read? }
+  failed = @passages.count { |passage| passage.extraction && !passage.extraction.read? }
+%>
+
+<p class="text-sm text-stone-600 mb-2 max-w-3xl">
+  <b>ExtractStories</b> (<code>app/steps/extract_stories.rb</code>) asks the model for the stories in each passage,
+  then checks the words it gave against the book. <%= read %> of <%= @passages.size %> passages read<%= ", #{failed} failed" if failed.positive? %>.
+</p>
+<%= filter_links(flags.transform_values { |test| @stories.count(&test) }.reject { |_, count| count.zero? }, :flag, @flag) %>
+
+<% @passages.each do |passage| %>
+  <% extraction = passage.extraction %>
+  <% next unless extraction %>
+  <% stories = extraction.stories.select(&show) %>
+  <% next if @flag && stories.empty? %>
+  <section class="mb-4">
+    <h2 class="text-sm text-stone-500 border-b border-stone-200 mb-2">
+      <%= link_to "Passage #{passage.position}", passages_book_path(@book, anchor: "p#{passage.position}"), class: "text-sky-700" %> · <%= passage.chapter %>
+      · <%= extraction.read? ? "#{extraction.stories.size} #{'story'.pluralize(extraction.stories.size)}" : tag.span("failed: #{extraction.error}", class: "text-red-600") %>
+      <% if extraction.llm_call %>· <%= link_to "model call #{usd(extraction.llm_call.cost_usd)}", llm_call_path(extraction.llm_call), class: "text-sky-700" %><% end %>
+    </h2>
+    <% stories.each do |story| %>
+      <%= render "stories/story", story: %>
+    <% end %>
+  </section>
+<% end %>

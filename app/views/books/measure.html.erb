@@ -1,0 +1,43 @@
+<%= render "header", book: @book, step: :measure %>
+
+<p class="text-sm text-stone-600 mb-4 max-w-3xl">
+  <b>MeasureBook</b> (<code>app/steps/measure_book.rb</code>) measures the loaded text before anything is spent on it.
+  <i>Gates</i> decide whether the text is fit to read: a book over any limit is not read for stories unless forced.
+  <i>Signals</i> say whether it is worth reading, and block nothing.
+  <%= link_to "All books side by side", measurements_path, class: "text-sky-700" %>.
+</p>
+
+<% if @measurement.nil? %>
+  <p class="text-stone-500">Not measured yet: <code>bin/rails "pipeline:measure[<%= @book.slug %>]"</code></p>
+<% else %>
+  <p class="mb-4 px-3 py-2 border <%= @book.cleared? ? 'border-emerald-300 bg-emerald-50' : 'border-red-300 bg-red-50' %>">
+    <b><%= @book.cleared? ? "Cleared for reading." : "Not cleared." %></b> <%= @book.gate unless @book.cleared? %>
+    <span class="text-xs text-stone-500">(<%= @measurement.measure_version %>, <%= @measurement.updated_at.to_fs(:short) %>)</span>
+  </p>
+
+  <table class="w-full text-sm bg-white border border-stone-200 mb-6">
+    <thead class="bg-stone-100 text-left">
+      <tr><th class="p-2">Metric</th><th class="p-2 text-right">Value</th><th class="p-2">Limit</th><th class="p-2">What it counts</th><th class="p-2">Commonest</th></tr>
+    </thead>
+    <tbody>
+      <% MeasureBook::METRICS.each do |name, metric| %>
+        <% value = @measurement.metrics[name] %>
+        <% over = metric[:gate] && value > metric[:gate] %>
+        <tr class="border-t border-stone-200 align-top">
+          <td class="p-2 font-medium"><%= name.humanize %></td>
+          <td class="p-2 text-right whitespace-nowrap <%= over ? 'text-red-700 font-semibold' : '' %>"><%= value %> <span class="text-xs text-stone-500"><%= metric[:unit] %></span></td>
+          <td class="p-2 whitespace-nowrap"><%= metric[:gate] ? "#{over ? '✗' : '✓'} ≤ #{metric[:gate]}" : tag.span("signal", class: "text-stone-500") %></td>
+          <td class="p-2 text-xs text-stone-600 max-w-xs"><%= metric[:about] %></td>
+          <td class="p-2 text-xs">
+            <% evidence = @measurement.evidence[name].to_a %>
+            <% if evidence.any? %>
+              <details><summary class="cursor-pointer"><%= evidence.first(4).map { |item, count| "#{item.inspect[1..-2]} #{count}" }.join(", ") %></summary>
+                <div class="mt-1"><%= evidence.map { |item, count| "#{item.inspect[1..-2]} #{count}" }.join(" · ") %></div>
+              </details>
+            <% else %>—<% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

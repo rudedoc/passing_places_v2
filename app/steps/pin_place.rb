@@ -1,0 +1,51 @@
+# Step 7 of 7. Puts a story on the map at its chosen place, and no more
+# precisely than that place is: a castle is a site, a townland a townland, a
+# town a settlement. A county or a river gets no point, because one point would
+# claim more than is known. Neither does a place Logainm holds no point for.
+class PinPlace
+  VERSION = "pin-v1"
+
+  PRECISION = {
+    "site" => [ "castle", "monument", "ecclesiastical site", "house", "bridge", "well", "tomb", "cairn", "enclosure",
+                "graveyard, cemetery, burial ground", "cave(s), souterrain(s)", "ford", "crossroads", "quay, pier, wharf",
+                "landing-place", "waterfall", "man-made feature", "minor feature", "rock or rocks", "harbour", "field" ],
+    "townland" => [ "townland", "sub-townland" ],
+    "settlement" => [ "town", "village", "city", "population centre", "locality", "street", "road" ],
+    "parish" => [ "civil parish", "electoral division" ],
+    "barony" => [ "barony", "municipal district" ],
+    "county" => [ "county", "administrative county", "province", "diocese" ],
+    "line" => [ "river", "canal" ]
+  }.freeze
+  NOT_PINNED = %w[county line].freeze
+
+  def self.call(choice) = new(choice).call
+
+  # Natural features (lakes, mountains, islands, bays) and anything unlisted.
+  def self.precision_of(category) = PRECISION.find { |_, categories| categories.include?(category) }&.first || "feature"
+
+  def initialize(choice)
+    @choice = choice
+  end
+
+  def call
+    Pin.where(choice: @choice).delete_all
+    Pin.create!(choice: @choice, pin_version: VERSION, **decide)
+  end
+
+  private
+
+  def decide
+    place = @choice.place
+    return { precision: "none", reason: "No place was chosen (#{@choice.rule})." } unless place
+
+    precision = self.class.precision_of(place.category)
+    if NOT_PINNED.include?(precision)
+      return { precision:, reason: "#{place.name} is a #{place.category}: one point would claim more than is known." }
+    end
+    return { precision:, reason: "Logainm holds no point in Ireland for #{place.name}." } unless place.located?
+
+    approximate = place.accurate == false
+    { precision:, latitude: place.latitude, longitude: place.longitude, approximate:,
+      reason: "At #{place.name} (#{place.category}), as a #{precision}#{'; Logainm marks its point as approximate' if approximate}." }
+  end
+end

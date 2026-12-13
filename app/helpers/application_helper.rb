@@ -1,0 +1,76 @@
+module ApplicationHelper
+  # The pipeline's steps, in order: key, tab name, page, class.
+  STEPS = [
+    [ :text, "Text", :book_path, "LoadBook or LoadScan" ], [ :measure, "Measure", :measure_book_path, "MeasureBook" ],
+    [ :passages, "Passages", :passages_book_path, "SplitBook" ], [ :stories, "Stories", :stories_book_path, "ExtractStories" ],
+    [ :lookups, "Lookups", :lookups_book_path, "LookUpPlace" ], [ :choices, "Choices", :choices_book_path, "ChoosePlace" ],
+    [ :map, "Map", :map_book_path, "PinPlace" ]
+  ].freeze
+
+  PRECISION_COLOURS = {
+    "site" => "#b91c1c", "townland" => "#ea580c", "settlement" => "#2563eb",
+    "feature" => "#059669", "parish" => "#7c3aed", "barony" => "#64748b"
+  }.freeze
+
+  def step_name(key) = STEPS.find { |step| step.first == key }[1]
+
+  def step_tabs(book, current)
+    tag.nav(class: "flex flex-wrap gap-1 border-b border-stone-300 mb-6") do
+      safe_join(STEPS.each_with_index.map do |(key, name, path, step), index|
+        active = key == current
+        link_to "#{index + 1} #{name}", public_send(path, book), title: step,
+                class: "px-3 py-2 text-sm rounded-t #{active ? 'bg-white border border-b-white border-stone-300 -mb-px font-semibold' : 'text-stone-600 hover:text-stone-900'}"
+      end)
+    end
+  end
+
+  # ✓ when the model's words are in the book; a warning when they are not.
+  def check(found, blank: false)
+    return tag.span("—", class: "text-stone-400") if blank
+    found ? tag.span("✓", class: "text-emerald-600", title: "found in the book") : tag.span("✗ not in the book", class: "text-red-600 text-xs font-semibold")
+  end
+
+  # Filter links over counts: {"found" => 12, ...}.
+  def filter_links(counts, param, current)
+    links = [ link_to("all (#{counts.values.sum})", url_for(param => nil), class: current.blank? ? "font-semibold" : "text-sky-700") ]
+    links += counts.sort_by { |_, count| -count }.map do |value, count|
+      link_to "#{value} (#{count})", url_for(param => value), class: current == value ? "font-semibold" : "text-sky-700"
+    end
+    tag.p(safe_join(links, " · "), class: "text-sm mb-4")
+  end
+
+  # The passage with the story's quote marked in amber and its place name in blue.
+  def highlight_passage(text, quote: nil, name: nil)
+    html = ERB::Util.html_escape(text).to_str
+    escaped_quote = ERB::Util.html_escape(quote.to_s).to_str
+    html = html.sub(escaped_quote) { "<mark class=\"bg-amber-200\">#{escaped_quote}</mark>" } if quote.present?
+    if name.present?
+      pattern = /(?<!\p{L})#{Regexp.escape(ERB::Util.html_escape(name).to_str)}(?!\p{L})/i
+      html = html.gsub(pattern) { "<mark class=\"bg-sky-200\">#{Regexp.last_match[0]}</mark>" }
+    end
+    html.html_safe
+  end
+
+  def precision_colour(precision) = PRECISION_COLOURS.fetch(precision, "#94a3b8")
+
+  # One marker per point, however many stories share it: a stack shows as a bigger circle.
+  def pin_points(pins)
+    pins.select(&:pinned?).group_by { |pin| [ pin.latitude, pin.longitude ] }.map do |(lat, lng), stack|
+      place = stack.first.choice.place
+      items = stack.map { |pin| story = pin.choice.lookup.story; "<li>#{link_to story.title, story_path(story)}</li>" }
+      { lat: lat.to_f, lng: lng.to_f, colour: precision_colour(stack.first.precision), radius: 5 + 2 * Math.sqrt(stack.size),
+        html: "<b>#{h place.name}</b> (#{h place.category}, #{stack.first.precision}) — #{stack.size} #{'story'.pluralize(stack.size)}<ul>#{items.join}</ul>" }
+    end
+  end
+
+  # Every candidate for one story; the chosen one stands out.
+  def candidate_points(candidates, chosen_id)
+    candidates.select(&:located?).map do |place|
+      chosen = place.logainm_id == chosen_id
+      { lat: place.latitude.to_f, lng: place.longitude.to_f, colour: chosen ? "#b91c1c" : "#64748b", radius: chosen ? 9 : 6,
+        html: "#{link_to place.name, place_path(place.logainm_id)} — #{h place.category}, #{h place.county}#{' <b>(chosen)</b>' if chosen}" }
+    end
+  end
+
+  def usd(amount) = format("$%.4f", amount)
+end

@@ -1,0 +1,106 @@
+# Passing Places
+
+Books about Irish places, read into stories, each put on the map no more precisely than
+the book's own words allow. This is a fresh start after `../dark_drive` (the first app) and
+`../passing_places` (an unfinished rewrite of its pipeline). Both grew complicated fast, and
+in both it was hard to tell why a story landed in the wrong place. This app is built so
+that question can always be answered.
+
+## The seven steps
+
+Each step is one small class in `app/steps`, saves its output in its own table, and has
+its own page. Every output row points at the row it was made from.
+
+| # | Class | Reads | Writes | Page |
+|---|---|---|---|---|
+| 1 | `LoadBook`, or `LoadScan` for a scan | the original text | `books.text`: header and licence cut, lines joined; for a scan, page numbers and running heads dropped, broken paragraphs and words joined (`books.load_report` counts each change) | Text |
+| 2 | `MeasureBook` | `books.text` | `measurements`: how clean the text is, how many places it names, and the gate's verdict | Measure |
+| 3 | `SplitBook` | `books.text` | `passages`: whole paragraphs, about 4,000 characters, never across a heading | Passages |
+| 4 | `ExtractStories` | a passage | `extractions`, `stories`: quote, place name, words for where, kind of place, larger place, each checked against the book | Stories |
+| 5 | `LookUpPlace` | a story's place name | `lookups`: every name asked of Logainm and every place answered | Lookups |
+| 6 | `ChoosePlace` | a lookup | `choices`: one place or none, the rule that decided, why each candidate was dropped | Choices |
+| 7 | `PinPlace` | a choice | `pins`: a point and its precision, or why there is none | Map |
+
+## The gate
+
+`MeasureBook` measures each loaded text before money is spent on it. Its **gates** say
+whether the text is fit to read: unknown words, garbled OCR, words split at line ends,
+page furniture (page numbers, running heads), and broken paragraphs (ones that start in
+lowercase). A book over any limit is not read for
+stories unless forced. Its **signals** say whether a book is worth reading: place names
+per 1,000 words, how many have namesakes in other counties, and how many are in Dublin or
+Meath. They block nothing. `/measurements` sets every book side by side.
+
+The limits sit above every proofread Gutenberg book. They are provisional: once stories
+are checked by hand, the findings must show whether the metrics predict wrong pins.
+
+Each story also has a trace page (`/stories/:id`) that shows the steps side by side,
+with the passage, the quote and place name highlighted, and every candidate on a map.
+
+Logainm answers are cached in `places` and `place_searches`, so a name is asked once.
+Every model call is kept in `llm_calls` with its prompt, answer and cost (`/llm_calls/:id`).
+
+## Where a wrong pin can come from
+
+Because Lookup and Choose are separate steps, every wrong pin has one cause:
+
+1. **Extraction** took the wrong words for where, or none (Stories page, ✗ marks).
+2. **Lookup**: the right place was not among Logainm's candidates (old spellings, names Logainm lacks).
+3. **Choice**: the right place was among the candidates and another was chosen (namesakes).
+4. **Pin**: the right place was chosen, but its point is coarser than the story (a town's centre).
+
+## Running it
+
+```sh
+bin/setup --skip-server
+bin/rails books:import              # config/books.yml → books
+bin/rails places:import_previous    # once: the Logainm cache from ../passing_places
+bin/rails pipeline:load             # step 1, every book (or pipeline:load[killarney])
+bin/rails pipeline:measure          # step 2: the gate
+bin/rails pipeline:split            # step 3
+bin/rails pipeline:price            # what step 4 would cost for cleared books; calls nothing
+SPEND=yes bin/rails "pipeline:extract[killarney]"   # step 4: calls the model, costs money
+bin/rails pipeline:lookup           # steps 5–7 (pipeline:choose re-runs 6–7, pipeline:pin 7)
+bin/dev                             # http://localhost:3000
+```
+
+Step 4 needs an OpenRouter key and step 5 a Gaois (Logainm) key, from `OPENROUTER_API_KEY`
+and `GAOIS_API_KEY` or from credentials `openrouter.api_key` and `gaois.api_key`
+(`bin/rails credentials:edit`). Model calls stop at `LLM_DAILY_BUDGET_USD` (default $10).
+
+Running a step again deletes what the later steps made from its output. Load and split
+refuse to delete stories unless given `FORCE=1`, and extraction skips books the gate has
+not cleared unless given `FORCE=1`.
+
+MeasureBook reads two lists, and LoadScan the first: the system dictionary (`/usr/share/dict/words`) and Logainm's
+Administrative Names (68,362 names, `storage/logainm/administrative_names.tsv`, not in Git;
+Digital Repository of Ireland, DOI 10.7486/DRI.j673fb23q, CC BY-SA 4.0: attribute
+Logainm.ie and DCU Gaois).
+
+## The plan
+
+1. **Pipeline, simply, end to end.** Done 13 December: the steps, their pages, the first
+   14 books loaded and split.
+2. **Measure the books, and gate extraction on it.** Done 13 December: `MeasureBook`, 31
+   books measured. All 23 Gutenberg books pass.
+3. **Load scans properly.** Done 13 December: `LoadScan`. Three of the eight scans now
+   pass (see FINDINGS.md).
+4. **Choose the Dublin and Meath books** from the measurements.
+5. **Read three small books** (about $0.40) and look at every page before spending more.
+6. **Read the rest** of the chosen books (`pipeline:price` says what it costs).
+7. **Hand-check 100–150 stories**: is it a story, and which Logainm place, if any, is
+   right. Only a person's answers count.
+8. **Score each step** against those answers, sort every wrong pin into the four causes
+   above, check whether the measurements predicted them, and write it in FINDINGS.md.
+9. **Improve only the worst step**, under a new version, and score again.
+
+Not in scope until the findings ask for it: OSM, SMR, NIAH and other gazetteers, the
+encounter engine, narration, mobile.
+
+## Books
+
+`config/books.yml` lists the candidates: 23 proofread Gutenberg texts and 8 Internet Archive
+scans. 17 of them are about Dublin and Meath. The 14 others, from the first set, cover kinds
+and areas across Ireland and are kept as a baseline of proofread text. Texts are kept in
+`storage/books` (not in Git) and checked against the SHA-256 in the list. A book whose
+author or editor has no known death year is `internal_research` until checked.

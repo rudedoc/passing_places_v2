@@ -1,0 +1,41 @@
+# A place in Logainm (logainm.ie), by its stable Logainm id: a cached API answer.
+class Place < ApplicationRecord
+  # Logainm gives some places 0,0 and one a point in Brittany. Such a place is
+  # kept, so it is not asked for again, but with no point.
+  IRELAND_LAT = 51.3..55.5
+  IRELAND_LNG = -10.7..-5.3
+
+  validates :logainm_id, presence: true, uniqueness: true
+
+  # Writes a place from a Logainm place hash (a search result or a /{id} answer).
+  def self.record!(data, retrieved_at: Time.current)
+    place = find_or_initialize_by(logainm_id: data.fetch("id"))
+    place.update!(attributes_from(data).merge(retrieved_at:))
+    place
+  end
+
+  def self.attributes_from(data)
+    names = Array(data["placenames"])
+    point = data.dig("geography", "coordinates", 0)
+    in_ireland = point && IRELAND_LAT.cover?(point["latitude"].to_f) && IRELAND_LNG.cover?(point["longitude"].to_f)
+    {
+      name_en: names.find { |name| name["language"] == "en" && name["main"] }&.dig("wording"),
+      name_ga: names.find { |name| name["language"] == "ga" && name["main"] }&.dig("wording"),
+      category: data.dig("categories", 0, "nameEN") || "unknown",
+      county: Array(data["includedIn"]).find { |parent| parent.dig("category", "id") == "CON" }&.dig("nameEN"),
+      accurate: data.dig("geography", "accurate"),
+      latitude: (point["latitude"] if in_ireland),
+      longitude: (point["longitude"] if in_ireland),
+      raw: data
+    }
+  end
+
+  def name = name_en || name_ga
+
+  # The places Logainm says this one lies in: county, barony, parish, townland.
+  def containers = Array(raw["includedIn"]).map { |parent| { "name" => parent["nameEN"], "category" => parent.dig("category", "nameEN") } }
+
+  def located? = latitude.present?
+
+  def url = "https://www.logainm.ie/#{logainm_id}.aspx"
+end

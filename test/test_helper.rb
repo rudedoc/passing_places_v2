@@ -1,0 +1,63 @@
+ENV["RAILS_ENV"] ||= "test"
+require_relative "../config/environment"
+require "rails/test_help"
+
+module ActiveSupport
+  class TestCase
+    parallelize(workers: :number_of_processors)
+
+    # Tests never call the model or Logainm: these stand in for them.
+    class FakeModel
+      def initialize(*answers) = @answers = answers
+
+      def complete(system:, prompt:, schema:, subject: nil)
+        answer = @answers.shift
+        raise answer if answer.is_a?(Exception)
+
+        LlmCall.create!(purpose: "extract", model: "fake", subject:, request: { messages: [ { role: "user", content: prompt } ] },
+                        response: { "choices" => [ { "message" => { "content" => answer.to_json } } ] })
+      end
+    end
+
+    class FakeLogainm
+      attr_reader :asked
+
+      def initialize(answers) = (@answers = answers) && (@asked = [])
+
+      def search(query)
+        @asked << query
+        results = @answers.fetch(query, [])
+        { "totalCount" => results.size, "results" => results }
+      end
+    end
+
+    def create_book(text: "First paragraph.", counties: [], **attributes)
+      Book.create!(provider: "gutenberg", provider_id: SecureRandom.hex(4), slug: "book-#{SecureRandom.hex(4)}", title: "A Book",
+                   rights_status: "public_release", counties:, original_text: text, original_sha256: "x" * 64, text:, **attributes)
+    end
+
+    def create_passage(book: create_book, text: "Long ago at Muckross the friars kept a yew tree that no one dared to cut.", chapter: "MUCKROSS")
+      Passage.create!(book:, position: book.passages.count + 1, chapter:, kind: "prose", text:, start_offset: 0, end_offset: text.length, split_version: "test")
+    end
+
+    def create_story(passage: create_passage, **attributes)
+      extraction = passage.extraction || Extraction.create!(passage:, status: "read", extract_version: "test")
+      extraction.stories.create!(book: passage.book, position: extraction.stories.count + 1, title: "A tale", quote: "x" * 12,
+                                 quote_found: true, place_type: "other", **attributes)
+    end
+
+    # A Logainm place hash, shaped as the API answers it.
+    def logainm(id, name, category: "townland", county: "Kerry", within: [], lat: 52.0, lng: -9.5, accurate: true)
+      containers = [ { "nameEN" => county, "category" => { "id" => "CON", "nameEN" => "county" } } ] +
+                   within.map { |container| { "nameEN" => container, "category" => { "id" => "PAR", "nameEN" => "civil parish" } } }
+      { "id" => id, "placenames" => [ { "language" => "en", "main" => true, "wording" => name } ],
+        "categories" => [ { "nameEN" => category } ], "includedIn" => containers,
+        "geography" => { "accurate" => accurate, "coordinates" => [ { "latitude" => lat, "longitude" => lng } ] } }
+    end
+
+    def lookup_with(story, *places)
+      places.each { |data| Place.record!(data) }
+      Lookup.create!(story:, status: "found", queries: [], logainm_ids: places.map { |data| data["id"] }, lookup_version: "test")
+    end
+  end
+end
