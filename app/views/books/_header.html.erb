@@ -5,6 +5,10 @@
   <%= book.author %><%= ", #{book.published_year}" if book.published_year %> ·
   <%= link_to "#{book.provider == "gutenberg" ? "Gutenberg" : "Internet Archive"} #{book.provider_id}", book.source_url, class: "text-sky-700" %> ·
   <%= book.counties.any? ? book.counties.join(", ") : "all Ireland" %> ·
-  <%= link_to (book.cleared? ? "cleared for reading" : "not cleared: #{book.gate}"), measure_book_path(book), class: book.cleared? ? "text-emerald-700" : "text-red-700" %>
+  <% if book.read_by_decision? %>
+    <%= link_to "read despite the gate: #{book.read_despite_gate}", measure_book_path(book), class: "text-amber-700" %>
+  <% else %>
+    <%= link_to (book.cleared? ? "cleared for reading" : "not cleared: #{book.gate}"), measure_book_path(book), class: book.cleared? ? "text-emerald-700" : "text-red-700" %>
+  <% end %>
 </p>
 <%= step_tabs(book, step) %>

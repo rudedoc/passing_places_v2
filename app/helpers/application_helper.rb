@@ -12,6 +12,17 @@ module ApplicationHelper
     "feature" => "#059669", "parish" => "#7c3aed", "barony" => "#64748b"
   }.freeze
 
+  # The gate's verdict in a word, linked to the book's Measure page.
+  def gate_link(book)
+    word, colour = if book.read_by_decision? then [ "read by decision", "text-amber-700" ]
+    elsif book.cleared? then [ "passed", "text-emerald-700" ]
+    elsif book.measurement.nil? then [ "not measured", "text-stone-500" ]
+    elsif !book.measurement.current? then [ "measure again", "text-red-700" ]
+    else [ "failed", "text-red-700" ]
+    end
+    link_to word, measure_book_path(book), class: colour
+  end
+
   def step_name(key) = STEPS.find { |step| step.first == key }[1]
 
   def step_tabs(book, current)

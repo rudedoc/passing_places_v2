@@ -10,8 +10,14 @@
 <% if @measurement.nil? %>
   <p class="text-stone-500">Not measured yet: <code>bin/rails "pipeline:measure[<%= @book.slug %>]"</code></p>
 <% else %>
-  <p class="mb-4 px-3 py-2 border <%= @book.cleared? ? 'border-emerald-300 bg-emerald-50' : 'border-red-300 bg-red-50' %>">
-    <b><%= @book.cleared? ? "Cleared for reading." : "Not cleared." %></b> <%= @book.gate unless @book.cleared? %>
+  <% if @book.read_by_decision? %>
+    <p class="mb-4 px-3 py-2 border border-amber-300 bg-amber-50">
+      <b>Read despite the gate.</b> <%= @book.gate %>.<br>
+      <span class="text-sm">Why, as recorded in <code>config/books.yml</code>: <%= @book.read_despite_gate %></span>
+  <% else %>
+    <p class="mb-4 px-3 py-2 border <%= @book.cleared? ? 'border-emerald-300 bg-emerald-50' : 'border-red-300 bg-red-50' %>">
+      <b><%= @book.cleared? ? "Cleared for reading." : "Not cleared." %></b> <%= @book.gate unless @book.cleared? %>
+  <% end %>
     <span class="text-xs text-stone-500">(<%= @measurement.measure_version %>, <%= @measurement.updated_at.to_fs(:short) %>)</span>
   </p>
 

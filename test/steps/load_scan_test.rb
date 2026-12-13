@@ -58,7 +58,7 @@ class LoadScanTest < ActiveSupport::TestCase
                    "The next year the parliament met.",
                    "A new paragraph begins here.",
                    "Another begins with a do^ren marks." ], book.text.split("\n\n")
-    assert_equal "scan-v1", book.load_version
+    assert_equal LoadScan::VERSION, book.load_version
   end
 
   test "reports each change with examples" do

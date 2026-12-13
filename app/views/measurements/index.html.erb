@@ -26,7 +26,7 @@
       <tr class="border-t border-stone-200">
         <td class="p-2"><%= link_to book.title.truncate(55), measure_book_path(book), class: "text-sky-800 hover:underline" %></td>
         <td class="p-2 text-xs"><%= book.provider == "gutenberg" ? "Gutenberg" : "scan" %></td>
-        <td class="p-2 text-xs <%= book.cleared? ? 'text-emerald-700' : 'text-red-700' %>"><%= book.cleared? ? "passed" : "failed" %></td>
+        <td class="p-2 text-xs"><%= gate_link(book) %></td>
         <% MeasureBook::METRICS.each do |name, metric| %>
           <% value = m.metrics[name] %>
           <td class="p-2 text-right <%= 'text-red-700 font-semibold' if metric[:gate] && value > metric[:gate] %>"><%= value %></td>

@@ -4,7 +4,8 @@
 # A step's output hangs off its input, so running a step again deletes what the
 # later steps made from it. The lookup, choose and pin tasks therefore run the
 # steps after them too. Load and split refuse to delete stories without FORCE=1.
-# Extraction reads only books that passed MeasureBook's gate, unless FORCE=1.
+# Extraction reads only books that MeasureBook's gate cleared: they passed, or
+# config/books.yml records why they are read anyway (read_despite_gate).
 namespace :pipeline do
   def books_for(args)
     args[:slug] ? Book.where(slug: args[:slug]).presence || abort("no book #{args[:slug]}") : Book.order(:id)
@@ -51,7 +52,7 @@ namespace :pipeline do
   task :price, [ :slug ] => :environment do |_, args|
     total = [ 0, 0 ]
     books_for(args).each do |book|
-      unless book.cleared? || force?
+      unless book.cleared?
         puts format("%-32s not cleared: %s", book.slug, book.gate)
         next
       end
@@ -70,8 +71,8 @@ namespace :pipeline do
     abort "Step 3 calls #{OpenRouter::MODEL} and costs money. Check bin/rails pipeline:price, then run with SPEND=yes." unless ENV["SPEND"] == "yes"
 
     books_for(args).each do |book|
-      unless book.cleared? || force?
-        puts "#{book.slug}: skipped, #{book.gate}"
+      unless book.cleared?
+        puts "#{book.slug}: skipped, #{book.gate}. To read it anyway, record why under read_despite_gate in config/books.yml."
         next
       end
 

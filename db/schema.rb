@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_000003) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_000004) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -31,6 +31,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_000003) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.jsonb "load_report", default: {}, null: false
+    t.text "read_despite_gate"
     t.index ["provider", "provider_id"], name: "index_books_on_provider_and_provider_id", unique: true
     t.index ["slug"], name: "index_books_on_slug", unique: true
     t.check_constraint "rights_status::text = ANY (ARRAY['public_release'::character varying, 'internal_research'::character varying, 'blocked'::character varying]::text[])", name: "books_rights_status"

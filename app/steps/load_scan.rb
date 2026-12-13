@@ -13,7 +13,7 @@
 # Misread words ("tlie", "b\- Edward") are left as they are: MeasureBook counts them.
 # Each count, with examples, is kept in books.load_report for the Text page.
 class LoadScan
-  VERSION = "scan-v1"
+  VERSION = "scan-v2"
   PROVIDER = "internet_archive"
 
   GOOGLE_NOTICE = %r{\A\s*This is a digital copy of a book.*?books\s*\.\s*google\s*\.\s*com/?[^\n]*}m

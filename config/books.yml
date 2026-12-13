@@ -12,7 +12,8 @@
 # for a book about all of Ireland.
 #
 # Which candidates are read for stories is decided by MeasureBook's gate and by
-# choice: see /measurements.
+# choice: see /measurements. A book that fails the gate is read only if
+# read_despite_gate says why: a judgement, shown on the book's pages.
 
 # --- Dublin and Meath candidates, 13 December 2026 ---------------------------
 
@@ -165,6 +166,9 @@
   author: F. Elrington Ball
   published_year: 1902
   counties: [Dublin]
+  read_despite_gate: >-
+    Fails only on broken paragraphs (4.5%). In a 20-passage sample (13 December) 96% of
+    quotes and every place name were found in the book, as for a proofread book.
   text_url: https://archive.org/download/historyofcountyd06ball/historyofcountyd06ball_djvu.txt
   sha256: eed3d0e159adb9bcc04c2d7c419c3c9915033c2516280798cae3a01ae3dee7e7
 
@@ -175,6 +179,9 @@
   author: Weston St. John Joyce
   published_year: 1921
   counties: [Dublin]
+  read_despite_gate: >-
+    Fails on marks inside words (garbled 4.6) and broken paragraphs (5.6%). In a 20-passage
+    sample (13 December) every quote and place name was found in the book.
   text_url: https://archive.org/download/neighborhoodofdu00joyc/neighborhoodofdu00joyc_djvu.txt
   sha256: d72df3c544647f3b0775cd12939fe6f572fe03c37c2729d3872015b3a243d763
 

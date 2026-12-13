@@ -1,18 +1,18 @@
 # Step 2 of 7. Measures a book's loaded text before any money is spent on it.
 #
 # Gates say whether the text is fit to read. A book over any limit fails, and
-# pipeline:extract will not read it unless forced. The limits sit above every
-# proofread Gutenberg book in the first set, so a failure means OCR damage or a
-# loader that left page furniture behind.
+# pipeline:extract will not read it unless forced. The limits sit above all 23
+# proofread Gutenberg books, so a failure means OCR damage, a loader that left
+# the page's furniture behind, or (for unknown words) much Latin or old spelling.
 #
 # Signals say whether the book is worth reading for this project. They are shown
 # and used to choose books, and block nothing.
 class MeasureBook
-  VERSION = "measure-v2"
+  VERSION = "measure-v3"
   FOCUS = %w[Dublin Meath].freeze
 
   METRICS = {
-    "unknown_words" => { gate: 5.0, unit: "%", about: "ordinary lowercase words not in the dictionary: misreads, and also Latin and old spellings" },
+    "unknown_words" => { gate: 3.0, unit: "%", about: "ordinary lowercase words in neither the dictionary nor the proofread books' vocabulary: misreads, and also Latin, dialect and old spellings" },
     "garbled" => { gate: 3.0, unit: "per 1,000 words", about: "OCR misreadings such as “tlie” and “wliich”, and stray marks such as ^ \\ ■ „" },
     "split_words" => { gate: 1.0, unit: "per 1,000 words", about: "words broken at a line end and never joined: “an- cient”" },
     "page_furniture" => { gate: 30.0, unit: "per 100,000 characters", about: "page numbers and running heads left among the paragraphs" },

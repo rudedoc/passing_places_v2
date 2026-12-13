@@ -29,7 +29,7 @@
           <div class="text-xs text-stone-500"><%= book.author %><%= ", #{book.published_year}" if book.published_year %> · <%= book.provider == "gutenberg" ? "Gutenberg" : "scan" %></div>
         </td>
         <td class="p-2 text-xs text-stone-600"><%= book.counties.any? ? book.counties.join(", ") : "all Ireland" %></td>
-        <td class="p-2 text-xs"><%= link_to (book.cleared? ? "passed" : (book.measurement ? "failed" : "—")), measure_book_path(book), class: book.cleared? ? "text-emerald-700" : "text-red-700" %></td>
+        <td class="p-2 text-xs"><%= gate_link(book) %></td>
         <td class="p-2 text-right"><%= link_to @counts[:passages][book.id].to_i, passages_book_path(book) %></td>
         <td class="p-2 text-right">
           <%= link_to @counts[:read][book.id].to_i, stories_book_path(book) %>

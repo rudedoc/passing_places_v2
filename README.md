@@ -32,7 +32,9 @@ per 1,000 words, how many have namesakes in other counties, and how many are in 
 Meath. They block nothing. `/measurements` sets every book side by side.
 
 The limits sit above every proofread Gutenberg book. They are provisional: once stories
-are checked by hand, the findings must show whether the metrics predict wrong pins.
+are checked by hand, the findings must show whether the metrics predict wrong pins. Until
+then a narrow failure is a judgement, not a no: a book that fails is read only if
+`config/books.yml` records why under `read_despite_gate`, and its pages show the reason.
 
 Each story also has a trace page (`/stories/:id`) that shows the steps side by side,
 with the passage, the quote and place name highlighted, and every candidate on a map.
@@ -69,13 +71,16 @@ and `GAOIS_API_KEY` or from credentials `openrouter.api_key` and `gaois.api_key`
 (`bin/rails credentials:edit`). Model calls stop at `LLM_DAILY_BUDGET_USD` (default $10).
 
 Running a step again deletes what the later steps made from its output. Load and split
-refuse to delete stories unless given `FORCE=1`, and extraction skips books the gate has
-not cleared unless given `FORCE=1`.
+refuse to delete stories unless given `FORCE=1`. Extraction skips books the gate has not
+cleared, and there is no flag to force it: record the reason in `config/books.yml`.
 
-MeasureBook reads two lists, and LoadScan the first: the system dictionary (`/usr/share/dict/words`) and Logainm's
-Administrative Names (68,362 names, `storage/logainm/administrative_names.tsv`, not in Git;
-Digital Repository of Ireland, DOI 10.7486/DRI.j673fb23q, CC BY-SA 4.0: attribute
-Logainm.ie and DCU Gaois).
+MeasureBook and LoadScan judge words against a dictionary: the system's word list
+(`/usr/share/dict/words`) and `config/vocabulary.txt`, every lowercase word that at least
+two of the proofread Gutenberg books use, which adds the inflections and British spellings
+the system list lacks. `bin/rails books:vocabulary` writes it again; measure again after.
+MeasureBook also reads Logainm's Administrative Names (68,362 names,
+`storage/logainm/administrative_names.tsv`, not in Git; Digital Repository of Ireland, DOI
+10.7486/DRI.j673fb23q, CC BY-SA 4.0: attribute Logainm.ie and DCU Gaois).
 
 ## The plan
 

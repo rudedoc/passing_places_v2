@@ -56,4 +56,17 @@ class MeasureBookTest < ActiveSupport::TestCase
     assert_match(/measure again/, book.gate)
     assert_not book.cleared?
   end
+
+  test "a book that failed is read only when config/books.yml records why, and only on the measured text" do
+    book = create_book(text: "Tlie castle ^ stood above tlie river ■ wliich was fair.")
+    MeasureBook.call(book, dictionary: DICTIONARY, place_names: PLACES)
+    assert_not book.reload.cleared?
+
+    book.update!(read_despite_gate: "a 20-passage sample read as well as a proofread book")
+    assert book.cleared?
+    assert book.read_by_decision?
+
+    book.update!(text: "The castle fell.")
+    assert_not book.cleared?, "the reason was given for the text that was measured"
+  end
 end
