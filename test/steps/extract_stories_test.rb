@@ -3,7 +3,7 @@ require "test_helper"
 class ExtractStoriesTest < ActiveSupport::TestCase
   STORY = { "title" => "The yew of Muckross", "summary" => "No one dares cut the yew.", "place_type" => "church or abbey",
             "quote" => "the friars kept a yew tree that no one dared to cut", "place_name" => "Muckross",
-            "place_words" => "at Muckross", "within" => nil }.freeze
+            "place_words" => "at Muckross", "within" => nil, "happened" => "the friars kept a yew", "other_names" => [] }.freeze
 
   test "saves each story with checks against the book" do
     passage = create_passage
@@ -17,6 +17,15 @@ class ExtractStoriesTest < ActiveSupport::TestCase
     assert_not second.place_name_found, "a name the book does not use is not the book's"
     assert_not second.within_found
     assert_equal passage, extraction.llm_call.subject
+  end
+
+  test "keeps only the other names the book has" do
+    passage = create_passage(text: "The friars of Muckross, or Irrelagh, kept a yew tree that no one dared to cut.")
+    story = STORY.merge("quote" => "kept a yew tree that no one dared to cut", "other_names" => [ "Irrelagh", "Oirbhealach", "Irrelagh" ])
+    saved = ExtractStories.call(passage, client: FakeModel.new({ "stories" => [ story ] })).stories.first
+
+    assert_equal [ "Irrelagh" ], saved.other_names, "a name the book does not contain is not kept"
+    assert_equal "the friars kept a yew", saved.happened
   end
 
   test "does not read a passage twice, and retries a failed one" do

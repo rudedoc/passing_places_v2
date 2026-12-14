@@ -14,6 +14,14 @@ class LookUpPlaceTest < ActiveSupport::TestCase
     assert_equal [ "muckross abbey", "muckross" ], client.asked, "each name is asked of Logainm once"
   end
 
+  test "tries the other names the book gives the place, after the place name" do
+    story = create_story(place_name: "Monkstown", place_name_found: true, other_names: [ "Carrickbrennan" ])
+    lookup = LookUpPlace.call(story, client: FakeLogainm.new("carrickbrennan" => [ logainm(3, "Carrickbrennan") ]))
+
+    assert_equal [ 3 ], lookup.logainm_ids
+    assert_equal %w[Monkstown Carrickbrennan], lookup.queries.map { |query| query["query"] }
+  end
+
   test "does not look up a name the book does not contain" do
     story = create_story(place_name: "Muckross Abbey", place_name_found: false)
     assert_equal "name_not_in_text", LookUpPlace.call(story, client: FakeLogainm.new({})).status
@@ -22,5 +30,7 @@ class LookUpPlaceTest < ActiveSupport::TestCase
   test "variants" do
     assert_equal [ "The Castle of Trim", "Castle of Trim", "Trim" ], LookUpPlace.variants("The  Castle of Trim")
     assert_equal [ "Lough Leane" ], LookUpPlace.variants("Lough Leane")
+    assert_equal [ "St. Patrick's Island", "Saint Patrick's Island", "St. Patrick's", "Saint Patrick's" ], LookUpPlace.variants("St. Patrick's Island")
+    assert_equal [ "Donnybrook Fair", "Donnybrook" ], LookUpPlace.variants("Donnybrook Fair")
   end
 end

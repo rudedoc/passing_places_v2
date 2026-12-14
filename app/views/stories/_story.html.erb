@@ -5,9 +5,10 @@
       <%= link_to (story.check ? "checked" : "not checked"), story_path(story, anchor: "check"), class: story.check ? "ml-2 text-emerald-700" : "ml-2 text-stone-400" %></span>
   </div>
   <p class="text-stone-600"><%= story.summary %></p>
+  <% if story.happened %><p class="text-xs text-stone-500 mt-1">what happened: <%= story.happened %></p><% end %>
   <p class="mt-1 italic">“<%= story.quote %>” <%= check(story.quote_found) %></p>
   <dl class="grid grid-cols-[8rem_1fr] gap-x-2 mt-1 text-xs">
-    <dt class="text-stone-500">place name</dt><dd><%= story.place_name || "—" %> <%= check(story.place_name_found, blank: story.place_name.blank?) %></dd>
+    <dt class="text-stone-500">place name</dt><dd><%= story.place_name || "—" %> <%= check(story.place_name_found, blank: story.place_name.blank?) %><%= " · also #{story.other_names.join(', ')}" if story.other_names.any? %></dd>
     <dt class="text-stone-500">words for where</dt><dd><%= story.place_words || "—" %> <%= check(story.place_words_found, blank: story.place_words.blank?) %></dd>
     <dt class="text-stone-500">within</dt><dd><%= story.within || "—" %> <%= check(story.within_found, blank: story.within.blank?) %></dd>
   </dl>

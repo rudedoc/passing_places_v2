@@ -42,11 +42,12 @@ what LoadScan changed.
   for "dozen". They are misread letters, and only better OCR would mend them.
 - **Butler's *Trim* and Gilbert's *City of Dublin* fail mostly on quoted documents.**
   Butler's 9.0% unknown words are mostly Latin from the charters it quotes ("apud",
-  "predictum"); Gilbert's 11.2% are Latin and 17th-century English ("deposeth", "sworne",
-  "foote") with real misreads among them ("liis", "wliich"). Both are also just over the
-  garble limit (3.6 and 3.8).
-- **The *Statistical Survey of Meath* is damaged past what a loader can mend:** 30%
-  unknown words and 59 garbled per 1,000.
+  "predictum"), and its garble mostly a stray "^"; it is read by decision. Gilbert's 11.2%
+  are Latin and 17th-century English ("deposeth", "sworne", "foote") with real misreads
+  among them ("liis", "wliich"); it was dropped on 14 December.
+- **The *Statistical Survey of Meath* reads the long s as "f"** ("fome", "moft", "thofe"):
+  30% unknown words, 59 garbled per 1,000, and few place names (4.7 per 1,000 words). It
+  was dropped on 14 December.
 - **The garble metric first counted transcribers' marks.** `=` for bold, and `|` `+` `×` for
   tables, put *Through Connemara* at 11.8 and *South Isles of Aran* at 3.1. They are no
   longer counted, and both pass.
@@ -101,6 +102,93 @@ the gate, forced through it for this test). 60 calls to GLM 5.2, $0.22 in all.
 - **Cost:** $0.0035 a passage on average (median $0.0026), 1,666 output tokens with
   reasoning, 16 seconds. The first call, at 6,394 tokens, was an outlier. `pipeline:price`
   now assumes 1,500–2,500 output tokens a passage, down from 2,500–4,500.
+
+## The sample checked by hand (extract-v2, lookup-v1, choose-v2, pin-v1, 14 December)
+
+All 114 stories of the first sample were answered at `/checks`: 108 by Claude at the user's
+request, 6 by the user (28 of Claude's, marked unsure, were not yet reviewed). Measured
+against the choices then made:
+
+| verdict | stories |
+|---|---|
+| right | 42 |
+| near or coarse (within 3 km, or a larger place holding it) | 5 |
+| missed (Logainm has the place; none was chosen) | 22 |
+| rightly none (abroad 10, or a place Logainm lacks) | 19 |
+| wrong, or too precise | 3 |
+| not a story | 21 |
+| unsure | 2 |
+
+- **Few pins were wrong; many places were missed.** Of 64 pins, 3 were wrong or too precise:
+  Gibraltar pinned at a Dublin townland of that name, Luttrell's burial at the castle he
+  lived in, and the pillage "around Finglas" at the village rather than the parish.
+- **Of the 25 missed, wrong or too precise, 13 began with the name asked of Logainm:**
+  spellings ("Pigeonhouse" for Logainm's "Pigeon House", "Poulaphuca" for "Pollaphuca",
+  "Fine-Gall" for "Fingal"), "St." for "Saint", extra words ("Donnybrook Fair",
+  "Donnycarney lands", "Portobello barrack", "Monkstown or Carrickbrennan Churchyard") and
+  an old name (Kingstown ×3 for Dún Laoghaire). 6 were extraction naming the wrong place
+  (where someone lived, not where the event was) or none; 3 were Joyce's and Ball's area set
+  to Dublin only (Clongowes, Beaulieu, Wexford); 3 were ChoosePlace.
+- **Extraction found 21 non-stories** (11 of Ball's 56): leases, wills, inscriptions, ruins
+  described, a family's record in parliament. Its prompt had asked for "a custom kept there"
+  and "a piece of local history". Its kind of place was unreliable: "other" 59 times,
+  Finglas a "valley or pass" 7 times, Clongowes a "mountain or hill".
+- **What changed:** extract-v3 asks what happened (no event, no story), the place of the
+  event, the name as a gazetteer would list it and any other names the passage gives, and
+  the kind of place only as the passage calls it; lookup-v2 tries "Saint" for "St.", drops
+  "lands", "fair", "barrack" and "churchyard", then the other names. The data was cleared
+  to read again with them.
+- **Caveat:** most answers are Claude's, judged against a pipeline that also uses a model,
+  and "is it a story" was judged more strictly than the extract-v2 prompt asked.
+
+## The development set read again (extract-v3, lookup-v2, choose-v2, pin-v1, 14 December)
+
+178 passages of 9 books (20 a book, 18 of *Dublin in Irish Legend*), on GLM 5.2 via
+DeepInfra: $0.77. 2 failed, the model's reasoning reaching the 16,000-token limit.
+
+| book | stories | found in Logainm | pinned |
+|---|---|---|---|
+| Police Magistrate | 29 | 14 | 7 |
+| Ball, County Dublin vi | 39 | 35 | 32 |
+| Joyce, Neighbourhood of Dublin | 13 | 11 | 5 |
+| Mellifont Abbey | 30 | 20 | 14 |
+| The Sinn Fein Rebellion | 55 | 17 | 12 |
+| Butler, Trim | 20 | 13 | 2 |
+| The Beauties of the Boyne | 29 | 16 | 11 |
+| Diocese of Meath i | 24 | 17 | 7 |
+| Dublin in Irish Legend | 31 | 14 | 11 |
+| **all** | **270** | **157** | **101** |
+
+- **Extraction is stricter.** On the 60 passages read before, v2 gave 114 stories and v3
+  81 (Police 32 → 29, Ball 56 → 39, Joyce 26 → 13). Joyce's dropped stories are mostly
+  those the hand-check called non-stories (the Marches ×4, Woodtown built, Fercualann as
+  a fastness), but include events: the 1807 shipwreck burials at Monkstown, Donnybrook
+  Fair, the church moved from St. Patrick's Island. A new kind of non-story came in:
+  bare annal entries ("Malchus died at Mellifont"), about 11 of Mellifont's 30.
+- **The checks hold:** every quote was found, and 247 of 252 place names (the other 5 are
+  the book's "the Castle" given as "Dublin Castle", and a heading not in the passage).
+- **Other names** were given for 43 stories and found 7 places Logainm holds: Cnucha →
+  Castleknock, Fearta-fear-Feig → Slane and Howth Park → Howth were pinned. "Saint" for
+  "St." found 10 (Saint Stephen's Green ×4). Of v2's misses, Donnycarney ×3, Monkstown,
+  Donnybrook and Portobello are now pinned.
+- **The kind of place is "other" for 198 of 270** (v2: 59 of 114): asked to take it only
+  from the passage, the model mostly declines to give one.
+- **Why the other 169 have no pin:** Logainm has no place by the name, 90; every
+  candidate outside the book's counties, 30; more than one candidate left, 24; no place
+  named, 18; name not in the book, 5.
+  - *Not found:* Dublin buildings of 1916 (G.P.O., Liberty Hall, Jacob's, the Royal
+    Hibernian Hotel: 23) and Sackville Street ×5, now O'Connell Street; places abroad, 15;
+    old and legendary names (Ben Edar, Dubh-Linn, Gavra); spellings Logainm does not share
+    ("Glennasmole" ×5 for Glenasmole, "Lower Mount Street" for Mount Street Lower); scan
+    damage ("Saint Tateick's").
+  - *More than one left:* Trim ×9. Logainm's Trim town, parish and townland lie within
+    3 km, but its Trim municipal district's point is 8 km off, so the same-place rule
+    fails. Kingstown ×5: three Dublin townlands; the port, Dún Laoghaire, is never named.
+  - *Outside the book's counties:* mostly right (Kilkenny, Newry, Dunbrody, Clongowes,
+    Dublin in a Meath book), but Pigeonhouse ×3 found only Offaly's Pigeonhouse; Logainm
+    calls Dublin's "Pigeon House".
+- **Pins on streets say "settlement"** (Grafton Street, Nassau Street): PinPlace's
+  precision for a street is wrong.
 
 ## Step by step
 

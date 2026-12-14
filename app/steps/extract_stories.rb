@@ -1,12 +1,13 @@
-# Step 4 of 7. Asks the model for the stories in one passage, each with a quote
-# and the book's own words for where it happens. The words are then checked
-# against the book, and each story keeps the result: a model can tidy a quote
-# or supply a place name from its own knowledge, and neither is evidence.
+# Step 4 of 7. Asks the model for the stories in one passage, each with what
+# happened, a quote and the book's own words for where it happens. The words are
+# then checked against the book, and each story keeps the result: a model can
+# tidy a quote or supply a place name from its own knowledge, and neither is
+# evidence. Other names for the place are kept only if the book has them.
 # A passage already read is not read again, so a stopped run resumes without
 # paying twice. After a change to the checks alone, recheck applies them to the
 # saved answers without asking the model again.
 class ExtractStories
-  VERSION = "extract-v2"
+  VERSION = "extract-v3"
 
   PLACE_TYPES = [
     "town or village", "townland", "parish", "barony", "county", "castle", "church or abbey",
@@ -22,10 +23,10 @@ class ExtractStories
         type: "array",
         items: {
           type: "object", additionalProperties: false,
-          required: %w[title summary quote place_name place_words place_type within],
+          required: %w[title happened summary quote place_name other_names place_words place_type within],
           properties: {
-            title: { type: "string" }, summary: { type: "string" }, quote: { type: "string" },
-            place_name: NULLABLE_STRING, place_words: NULLABLE_STRING,
+            title: { type: "string" }, happened: { type: "string" }, summary: { type: "string" }, quote: { type: "string" },
+            place_name: NULLABLE_STRING, other_names: { type: "array", items: { type: "string" } }, place_words: NULLABLE_STRING,
             place_type: { type: "string", enum: PLACE_TYPES }, within: NULLABLE_STRING
           }
         }
@@ -37,21 +38,36 @@ class ExtractStories
     You read one passage from a book about Ireland and list the stories in it that happen at a place.
 
     A story is something that happened, or is told as having happened, at a place: an event, a legend,
-    a custom kept there, a battle, a crime, a haunting, a miracle, a piece of local history. Scenery,
-    directions, notices of hotels or shops, and mentions of a tale told elsewhere in the book are not
-    stories. Many passages hold no story; then return an empty list.
+    a battle, a crime, a haunting, a miracle, or a gathering held there, such as a fair or a pattern.
+    For each story you must be able to say what happened: who did what, at the place. If you cannot,
+    it is not a story. These are not stories: scenery or ruins described; who owned, leased or lived in
+    a place; the terms of a lease, grant or will; an inscription or monument described; the history of
+    a family or a district summed up; verses that only mention a place; directions; notices of hotels or
+    shops; a tale the passage says is told elsewhere in the book. Many passages hold no story; then
+    return an empty list.
 
     For each story give:
     - title: a short title, in your words.
+    - happened: one clause, in your words, saying who did what at the place, such as "a press-gang
+      seized twenty-seven haymakers waiting for a ship".
     - summary: one sentence, in your words.
     - quote: 15 to 40 words copied exactly from the passage, character for character, that tell the
       heart of the story. Do not tidy spelling or punctuation, and do not join sentences with an ellipsis.
-    - place_name: the most specific name of where the story happens, spelled exactly as the passage or
-      its chapter heading spells it. null if neither names the place. Never supply a name from your own
-      knowledge.
-    - place_words: the passage's own words that say where it happens, copied exactly, such as
-      "near the gate leading to Athboy". null if there are none.
-    - place_type: what kind of place place_name is, as the passage describes it; "other" if unclear.
+    - place_name: the name of the place where the event happened, not where someone in the story lived,
+      came from or was buried, unless that is the event. Give the most specific name the passage gives,
+      as a map or gazetteer would list it: leave out a leading "the", and a last word that only says
+      what the place is or what was held there (lands, fair, barrack, churchyard, demesne) when the
+      rest is a name on its own: "the lands of Cruiserath" gives "Cruiserath", "Donnybrook Fair" gives
+      "Donnybrook". Keep words that belong to the name: "Dublin Castle", "Lucan Road", "St. Patrick's
+      Island". Spell it exactly as the passage or its chapter heading spells it. null if neither names
+      the place. Never supply a name from your own knowledge.
+    - other_names: any other names the passage itself gives the same place, spelled as it spells them,
+      such as the second name in "Monkstown or Carrickbrennan" or "Fercualann, now Powerscourt". An
+      empty list if there are none.
+    - place_words: the passage's own words that say where it happens, copied exactly, with any finer
+      spot it gives, such as "at the wall of Woodlands demesne". null if there are none.
+    - place_type: what kind of place place_name is, only as the passage itself calls it (a castle,
+      a church, a village); "other" if the passage does not say. Never from your own knowledge.
     - within: a larger place (town, parish, barony or county) that the passage, its chapter heading
       or the book's title puts the story in, spelled as the book spells it. null if none is given.
   PROMPT
@@ -122,7 +138,8 @@ class ExtractStories
 
   def checked(story)
     text, chapter, title = @passage.text, @passage.chapter, @book.title
-    story.slice(:title, :summary, :quote, :place_name, :place_words, :place_type, :within).merge(
+    story.slice(:title, :happened, :summary, :quote, :place_name, :place_words, :place_type, :within).merge(
+      other_names: Array(story[:other_names]).select { |name| TextMatch.words_in?(name, text, chapter) }.uniq,
       quote_found: TextMatch.quote_in?(story[:quote], text),
       place_name_found: TextMatch.words_in?(story[:place_name], text, chapter),
       place_words_found: TextMatch.words_in?(story[:place_words], text),

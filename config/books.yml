@@ -16,6 +16,10 @@
 # read_despite_gate says why: a judgement, shown on the book's pages.
 
 # --- Dublin and Meath candidates, 13 December 2026 ---------------------------
+# Dropped 14 December, failing the gate: Gilbert's History of the City of Dublin
+# vol. 1 (archive.org historyofcityofd01gilb: Latin, old depositions and "li" read
+# for "h") and the Statistical Survey of Meath (statisticalsurv00thomgoog: the long
+# s read as "f", few place names).
 
 - provider: gutenberg
   provider_id: "43470"
@@ -117,6 +121,10 @@
   counties: [Meath]
   text_url: https://archive.org/download/somenoticesofcas00butl/somenoticesofcas00butl_djvu.txt
   sha256: 1195661946089353b71c0b645bba9c255440319357aac9d33631a2d2f32a3eba
+  read_despite_gate: >-
+    Fails on unknown words (9.0%) and garbled text (3.6). The unknown words are Latin from the
+    charters it quotes (apud, predictum, domini) and old spellings, and the garble is mostly a
+    stray "^"; the English text reads clean (14 December).
 
 - provider: internet_archive
   provider_id: beautiesofboyne00wild
@@ -137,16 +145,6 @@
   counties: [Meath, Westmeath, Offaly]
   text_url: https://archive.org/download/historyofdiocese01healiala/historyofdiocese01healiala_djvu.txt
   sha256: 9739977d9eaaf702b0c2cc99bc806bbad09f8cade58efb5f764e765b0f0a1a62
-
-- provider: internet_archive
-  provider_id: statisticalsurv00thomgoog
-  slug: statistical-survey-meath
-  title: Statistical Survey of the County of Meath
-  author: Robert Thompson
-  published_year: 1802
-  counties: [Meath]
-  text_url: https://archive.org/download/statisticalsurv00thomgoog/statisticalsurv00thomgoog_djvu.txt
-  sha256: 069502b0b36c837bc81af56238b6581689035b53176070e93c0cb37ec4137d6d
 
 - provider: internet_archive
   provider_id: dublininirishleg00flooiala
@@ -184,16 +182,6 @@
     sample (13 December) every quote and place name was found in the book.
   text_url: https://archive.org/download/neighborhoodofdu00joyc/neighborhoodofdu00joyc_djvu.txt
   sha256: d72df3c544647f3b0775cd12939fe6f572fe03c37c2729d3872015b3a243d763
-
-- provider: internet_archive
-  provider_id: historyofcityofd01gilb
-  slug: city-of-dublin-1
-  title: A History of the City of Dublin, vol. 1
-  author: J. T. Gilbert
-  published_year: 1861
-  counties: [Dublin]
-  text_url: https://archive.org/download/historyofcityofd01gilb/historyofcityofd01gilb_djvu.txt
-  sha256: b13ab29780a00b51d7a0ada6c42f1f6d7851e27b48afb4c8b59b7dcfd7ecc974
 
 # --- The first set, 13 December 2026: kinds and areas across Ireland ----------
 # Kept as a baseline of proofread texts for MeasureBook.

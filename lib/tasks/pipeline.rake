@@ -1,5 +1,6 @@
 # The seven steps, run in order. Each task takes an optional book slug, and runs
-# every book without one: bin/rails "pipeline:split[killarney]".
+# every book without one: bin/rails "pipeline:split[killarney]". The slug
+# "development" names the books the steps are developed on.
 #
 # A step's output hangs off its input, so running a step again deletes what the
 # later steps made from it. The lookup, choose and pin tasks therefore run the
@@ -8,8 +9,19 @@
 # config/books.yml records why they are read anyway (read_despite_gate). With
 # PASSAGES=20 it reads a sample of 20 passages from each book.
 namespace :pipeline do
+  # Dublin and Meath books of different kinds: proofread memoir, fact-dense parish
+  # history (Ball, the Diocese), topography (Joyce, the Boyne), legend, single
+  # sites quoting Latin charters (Mellifont, Butler's Trim), and a city in 1916.
+  DEVELOPMENT = %w[police-magistrate county-dublin-6 neighbourhood-of-dublin dublin-in-irish-legend
+                   beauties-of-the-boyne diocese-of-meath-1 mellifont-abbey sinn-fein-rebellion butler-trim].freeze
+
   def books_for(args)
-    args[:slug] ? Book.where(slug: args[:slug]).presence || abort("no book #{args[:slug]}") : Book.order(:id)
+    slugs = args[:slug] == "development" ? DEVELOPMENT : args[:slug]
+    return Book.order(:id) unless slugs
+
+    books = Book.where(slug: slugs).order(:id)
+    missing = Array(slugs) - books.map(&:slug)
+    missing.empty? ? books : abort("no book #{missing.join(', ')}")
   end
 
   def force? = ENV["FORCE"] == "1"
@@ -95,6 +107,16 @@ namespace :pipeline do
       end
     end
     puts "spent today: $#{LlmCall.spent_today_usd.round(2)}"
+  end
+
+  desc "Delete what step 4 and the steps after it made, hand-check answers too, so step 4 reads again (FORCE=1)"
+  task :clear, [ :slug ] => :environment do |_, args|
+    abort "This deletes stories, their places and the hand-check answers on them. Run with FORCE=1." unless force?
+
+    books_for(args).each do |book|
+      count = Extraction.joins(:passage).where(passages: { book_id: book.id }).delete_all
+      puts "#{book.slug}: the stories of #{count} passages deleted" if count.positive?
+    end
   end
 
   desc "Step 4 again, without the model: check every story against the book, from the saved answers"

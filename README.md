@@ -79,7 +79,9 @@ bin/rails pipeline:split            # step 3
 bin/rails pipeline:price            # what step 4 would cost for cleared books; calls nothing
 SPEND=yes bin/rails "pipeline:extract[killarney]"   # step 4: calls the model, costs money
 SPEND=yes PASSAGES=20 bin/rails "pipeline:extract[killarney]"   # a sample of 20 passages
+PASSAGES=20 bin/rails "pipeline:price[development]"  # the 9 books the steps are developed on
 bin/rails pipeline:recheck          # step 4's checks again, on the saved answers; calls nothing
+FORCE=1 bin/rails pipeline:clear    # delete step 4's output and all after it, to read afresh
 bin/rails pipeline:lookup           # steps 5–7 (pipeline:choose re-runs 6–7, pipeline:pin 7)
 bin/dev                             # http://localhost:3000
 ```

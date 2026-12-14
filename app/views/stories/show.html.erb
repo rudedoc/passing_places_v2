@@ -55,7 +55,9 @@
       <h2 class="font-semibold">Extraction <span class="text-xs font-normal text-stone-500">ExtractStories</span></h2>
       <dl class="grid grid-cols-[8rem_1fr] gap-x-2 gap-y-1 text-sm">
         <dt class="text-stone-500">quote</dt><dd class="italic">“<%= @story.quote %>” <%= check(@story.quote_found) %></dd>
+        <dt class="text-stone-500">what happened</dt><dd><%= @story.happened || "—" %></dd>
         <dt class="text-stone-500">place name</dt><dd><%= @story.place_name || "—" %> <%= check(@story.place_name_found, blank: @story.place_name.blank?) %></dd>
+        <dt class="text-stone-500">other names</dt><dd><%= @story.other_names.any? ? @story.other_names.join(", ") : "—" %></dd>
         <dt class="text-stone-500">words for where</dt><dd><%= @story.place_words || "—" %> <%= check(@story.place_words_found, blank: @story.place_words.blank?) %></dd>
         <dt class="text-stone-500">kind of place</dt><dd><%= @story.place_type %></dd>
         <dt class="text-stone-500">within</dt><dd><%= @story.within || "—" %> <%= check(@story.within_found, blank: @story.within.blank?) %></dd>
