@@ -31,6 +31,8 @@ module ActiveSupport
         results = @answers.fetch(query, [])
         { "totalCount" => results.size, "results" => results }
       end
+
+      def place(id) = @answers.fetch(id.to_i) { raise Logainm::Error, "Logainm GET /#{id} → 404" }
     end
 
     def create_book(text: "First paragraph.", counties: [], **attributes)

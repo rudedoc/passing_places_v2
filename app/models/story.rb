@@ -5,6 +5,7 @@ class Story < ApplicationRecord
   belongs_to :book
   has_one :passage, through: :extraction
   has_one :lookup, dependent: :delete
+  has_one :check, dependent: :delete
   has_one :choice, through: :lookup
   has_one :pin, through: :choice
 end

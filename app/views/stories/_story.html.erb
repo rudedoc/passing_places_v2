@@ -1,7 +1,8 @@
 <div class="bg-white border border-stone-200 p-3 mb-2 text-sm">
   <div class="flex justify-between gap-4">
     <%= link_to story.title, story_path(story), class: "font-semibold text-sky-800 hover:underline" %>
-    <span class="text-xs text-stone-500"><%= story.place_type %></span>
+    <span class="text-xs text-stone-500"><%= story.place_type %>
+      <%= link_to (story.check ? "checked" : "not checked"), story_path(story, anchor: "check"), class: story.check ? "ml-2 text-emerald-700" : "ml-2 text-stone-400" %></span>
   </div>
   <p class="text-stone-600"><%= story.summary %></p>
   <p class="mt-1 italic">“<%= story.quote %>” <%= check(story.quote_found) %></p>

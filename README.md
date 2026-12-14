@@ -27,7 +27,7 @@ its own page. Every output row points at the row it was made from.
 whether the text is fit to read: unknown words, garbled OCR, words split at line ends,
 page furniture (page numbers, running heads), and broken paragraphs (ones that start in
 lowercase). A book over any limit is not read for
-stories unless forced. Its **signals** say whether a book is worth reading: place names
+stories unless a reason is recorded (below). Its **signals** say whether a book is worth reading: place names
 per 1,000 words, how many have namesakes in other counties, and how many are in Dublin or
 Meath. They block nothing. `/measurements` sets every book side by side.
 
@@ -38,6 +38,22 @@ then a narrow failure is a judgement, not a no: a book that fails is read only i
 
 Each story also has a trace page (`/stories/:id`) that shows the steps side by side,
 with the passage, the quote and place name highlighted, and every candidate on a map.
+
+## The hand-check
+
+Only a person's answers count when the steps are scored. Each story's page opens with a
+form: is it a story, where does it happen (one of Logainm's candidates, another Logainm
+place by its id or link, an Irish place Logainm lacks, a place abroad, nowhere in
+particular, or unsure), and
+how precisely the book places it (a spot, street, townland, town, parish, barony or county). The
+answer is kept in `checks` by Logainm id, so it outlasts re-choosing. Saving goes to the
+next unchecked story. Claude answers when asked; its answers are marked "by Claude" until
+a person saves them, and those it was unsure of begin their note with "Unsure:".
+`/checks?show=unsure` lists those; when no story is left unchecked, saving opens the next.
+`/checks` lists every answer beside the current choice, with a verdict: right, coarse (the
+steps chose a larger place that holds the answer), too precise (one inside it), near
+(another place within 3 km), wrong, missed (the steps chose nothing), rightly none, unsure,
+or not a story.
 
 Logainm answers are cached in `places` and `place_searches`, so a name is asked once.
 Every model call is kept in `llm_calls` with its prompt, answer and cost (`/llm_calls/:id`).
@@ -95,15 +111,29 @@ MeasureBook also reads Logainm's Administrative Names (68,362 names,
 4. **Choose the Dublin and Meath books** from the measurements.
 5. **Read a sample** and look at every page before spending more. Done 13 December: 20
    passages from each of three Dublin books, $0.22 (see FINDINGS.md).
-6. **Read the rest** of the chosen books (`pipeline:price` says what it costs).
-7. **Hand-check 100–150 stories**: is it a story, and which Logainm place, if any, is
-   right. Only a person's answers count.
-8. **Score each step** against those answers, sort every wrong pin into the four causes
+6. **Hand-check the sample's 114 stories** at `/checks`: is it a story, which place, if
+   any, is right, and how precisely the book places it. Answered 13 December, 110 of them
+   by Claude at the user's request. Next: a person reviews the 30 marked unsure and 15 at
+   random, which measures how far Claude's answers can be trusted.
+7. **Score each step** against those answers, sort every wrong pin into the four causes
    above, check whether the measurements predicted them, and write it in FINDINGS.md.
-9. **Improve only the worst step**, under a new version, and score again.
+8. **Improve only the worst step**, under a new version, and score again.
+9. **Read the rest** of the chosen books (`pipeline:price` says what it costs).
 
-Not in scope until the findings ask for it: OSM, SMR, NIAH and other gazetteers, the
-encounter engine, narration, mobile.
+**Parked, 13 December: places beyond Logainm.** In the first sample, 39 of 114 stories had
+no Logainm place (Dublin streets and buildings, places abroad), and all 17 pinned stories
+about a castle, church, house or well were pinned at a settlement, townland or parish.
+Candidates: Wikidata (links to Logainm and the buildings inventory; CC0), OpenStreetMap
+(streets, sites, townland boundaries; ODbL, share-alike), the Sites and Monuments Record
+(castles, churches, wells by townland), the National Inventory of Architectural Heritage.
+If taken up: Logainm stays the anchor, and each other source is one small step after
+ChoosePlace with one job (refine a place within the chosen one, or fill a name Logainm
+lacks inside the book's area), with its own page; every pin says which source gave its
+point. First compare Wikidata and OpenStreetMap on the 39 missing names and 17 site
+stories, judged by hand, and build only the source that wins. Resumes once the earlier
+steps' open items are settled.
+
+Not in scope until the findings ask for it: the encounter engine, narration, mobile.
 
 ## Books
 

@@ -33,6 +33,16 @@ class Place < ApplicationRecord
   def name = name_en || name_ga
 
   # The places Logainm says this one lies in: county, barony, parish, townland.
+  # Kilometres to another located place (equirectangular: fine at these distances).
+  def kilometres_to(other)
+    mean = (latitude + other.latitude).to_f / 2 * Math::PI / 180
+    dx = (longitude - other.longitude).to_f * Math.cos(mean)
+    Math.hypot(dx, (latitude - other.latitude).to_f) * 111.2
+  end
+
+  # Whether Logainm lists the place with this id among those that hold this one.
+  def contained_in?(id) = Array(raw["includedIn"]).any? { |parent| parent["id"] == id }
+
   def containers = Array(raw["includedIn"]).map { |parent| { "name" => parent["nameEN"], "category" => parent.dig("category", "nameEN") } }
 
   def located? = latitude.present?
