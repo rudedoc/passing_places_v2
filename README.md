@@ -50,6 +50,11 @@ answer is kept in `checks` by Logainm id, so it outlasts re-choosing. Saving goe
 next unchecked story. Claude answers when asked; its answers are marked "by Claude" until
 a person saves them, and those it was unsure of begin their note with "Unsure:".
 `/checks?show=unsure` lists those; when no story is left unchecked, saving opens the next.
+
+A story is what ExtractStories asks for: something that happened, or is told as having
+happened, at a place, where one can say who did what there. A bare record of an event
+counts ("Malchus died at Mellifont", decided 14 December, for now); scenery, ownership,
+leases, inscriptions and a family's or district's history summed up do not.
 `/checks` lists every answer beside the current choice, with a verdict: right, coarse (the
 steps chose a larger place that holds the answer), too precise (one inside it), near
 (another place within 3 km), wrong, missed (the steps chose nothing), rightly none, unsure,
@@ -113,10 +118,12 @@ MeasureBook also reads Logainm's Administrative Names (68,362 names,
 4. **Choose the Dublin and Meath books** from the measurements.
 5. **Read a sample** and look at every page before spending more. Done 13 December: 20
    passages from each of three Dublin books, $0.22 (see FINDINGS.md).
-6. **Hand-check the sample's 114 stories** at `/checks`: is it a story, which place, if
-   any, is right, and how precisely the book places it. Answered 13 December, 110 of them
-   by Claude at the user's request. Next: a person reviews the 30 marked unsure and 15 at
-   random, which measures how far Claude's answers can be trusted.
+6. **Hand-check the stories** at `/checks`: is it a story, which place, if any, is right,
+   and how precisely the book places it. The first sample's 114 were answered 13–14
+   December, mostly by Claude, and showed extraction and LookUpPlace worst (FINDINGS.md);
+   extract-v3 and lookup-v2 followed, and those answers were cleared with the stories.
+   Next: the 270 stories of the development set's 178 passages (9 books, up to 20 of each),
+   read 14 December with extract-v3.
 7. **Score each step** against those answers, sort every wrong pin into the four causes
    above, check whether the measurements predicted them, and write it in FINDINGS.md.
 8. **Improve only the worst step**, under a new version, and score again.
