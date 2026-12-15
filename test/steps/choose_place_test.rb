@@ -64,6 +64,17 @@ class ChoosePlaceTest < ActiveSupport::TestCase
     assert_equal "same_place", choice.considered.find { |entry| entry["logainm_id"] == 1 }["dropped_by"]
   end
 
+  test "drops a modern administrative area before deciding a place's units are one place" do
+    story = create_story(place_name: "Trim", place_type: "other")
+    choice = ChoosePlace.call(lookup_with(story, logainm(1, "Trim", category: "town", county: "Meath", lat: 53.556, lng: -6.782),
+                                          logainm(2, "Trim", category: "civil parish", county: "Meath", lat: 53.552, lng: -6.832),
+                                          logainm(3, "Trim", county: "Meath", lat: 53.557, lng: -6.793),
+                                          logainm(4, "Trim", category: "municipal district", county: "Meath", lat: 53.500, lng: -6.857)))
+
+    assert_equal [ 1, "not_modern+same_place" ], [ choice.logainm_id, choice.rule ]
+    assert_equal "not_modern", choice.considered.find { |entry| entry["logainm_id"] == 4 }["dropped_by"]
+  end
+
   test "keeps namesakes apart: the same name in two parts of a county is ambiguous" do
     story = create_story(place_name: "Jamestown")
     choice = ChoosePlace.call(lookup_with(story, logainm(1, "Jamestown", category: "civil parish", county: "Dublin", lat: 53.486, lng: -6.226),

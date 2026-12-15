@@ -12,6 +12,10 @@ class PinPlaceTest < ActiveSupport::TestCase
     assert_equal [ "townland", 52.01 ], [ pin.precision, pin.latitude.to_f ]
   end
 
+  test "pins a street as a street, not a settlement" do
+    assert_equal "street", pin_for(logainm(6, "Grafton Street", category: "street", lat: 53.34, lng: -6.26)).precision
+  end
+
   test "gives a county or a river no point" do
     assert_not pin_for(logainm(3, "Kerry", category: "county")).pinned?
     assert_not pin_for(logainm(4, "Flesk", category: "river")).pinned?

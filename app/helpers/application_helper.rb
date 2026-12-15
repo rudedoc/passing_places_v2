@@ -8,7 +8,7 @@ module ApplicationHelper
   ].freeze
 
   PRECISION_COLOURS = {
-    "site" => "#b91c1c", "townland" => "#ea580c", "settlement" => "#2563eb",
+    "site" => "#b91c1c", "street" => "#db2777", "townland" => "#ea580c", "settlement" => "#2563eb",
     "feature" => "#059669", "parish" => "#7c3aed", "barony" => "#64748b"
   }.freeze
 

@@ -187,8 +187,11 @@ DeepInfra: $0.77. 2 failed, the model's reasoning reaching the 16,000-token limi
   - *Outside the book's counties:* mostly right (Kilkenny, Newry, Dunbrody, Clongowes,
     Dublin in a Meath book), but Pigeonhouse ×3 found only Offaly's Pigeonhouse; Logainm
     calls Dublin's "Pigeon House".
-- **Pins on streets say "settlement"** (Grafton Street, Nassau Street): PinPlace's
-  precision for a street is wrong.
+- **Pins on streets said "settlement"** (Grafton Street, Nassau Street).
+- **Fixed, choosing and pinning again (no calls):** choose-v3 drops modern administrative
+  areas (electoral divisions, municipal districts) before deciding one place's units, and
+  pin-v2 pins a street as a street. Trim ×8 are now pinned at the town: 110 of 270 pinned,
+  15 ambiguous (was 101 and 24), 15 at a street.
 
 ## Step by step
 

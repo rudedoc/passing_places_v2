@@ -10,6 +10,9 @@
 #              says it is (a castle, a lake), if any are.
 #   not street drop streets, which mostly bear the name of the place they were
 #              named after, unless the story is about a street.
+#   not modern drop modern administrative areas (an electoral division, a
+#              municipal district), named after a town but no place a story
+#              in a book happened: their point can lie far from the town's.
 #   same place if what is left is one place in several units (Castleknock is a
 #              barony, a parish, a townland and a village, all within 5 km),
 #              keep its settlement, else its parish, else its townland.
@@ -17,7 +20,7 @@
 # One candidate left is chosen. More than one is ambiguous, and none is chosen:
 # namesakes in different parts of a county (four Jamestowns in Dublin) stay so.
 class ChoosePlace
-  VERSION = "choose-v2"
+  VERSION = "choose-v3"
 
   TYPE_CATEGORIES = {
     "town or village" => [ "town", "village", "city", "population centre", "locality" ],
@@ -40,6 +43,7 @@ class ChoosePlace
   }.freeze
 
   STREETS = [ "street", "road" ].freeze
+  MODERN_AREAS = [ "electoral division", "municipal district", "borough district" ].freeze
   UNITS = [ [ "population centre", "town", "village", "city", "locality" ], [ "civil parish" ], [ "townland", "sub-townland" ] ].freeze
   SAME_PLACE_KM = 5
 
@@ -91,6 +95,11 @@ class ChoosePlace
     if places.size > 1 && @story.place_type != "street or building"
       others = places.reject { |place| STREETS.include?(place.category) }
       places, rules = narrow(places, others, rules, "not_street", "a street named after the place") if others.any?
+    end
+
+    if places.size > 1
+      historic = places.reject { |place| MODERN_AREAS.include?(place.category) }
+      places, rules = narrow(places, historic, rules, "not_modern", "a modern administrative area") if historic.any?
     end
 
     if places.size > 1 && one_place?(places)
