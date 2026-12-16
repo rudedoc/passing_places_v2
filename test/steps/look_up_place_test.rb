@@ -22,6 +22,15 @@ class LookUpPlaceTest < ActiveSupport::TestCase
     assert_equal %w[Monkstown Carrickbrennan], lookup.queries.map { |query| query["query"] }
   end
 
+  test "tries a longer form of the place name the book gives before the place name" do
+    story = create_story(place_name: "Dominick Street", place_name_found: true, other_names: [ "Lower Dominick Street" ])
+    client = FakeLogainm.new("dominick street" => [ logainm(1, "Dominick Street") ], "dominick street lower" => [ logainm(2, "Dominick Street Lower") ])
+    lookup = LookUpPlace.call(story, client:)
+
+    assert_equal [ 2 ], lookup.logainm_ids
+    assert_equal [ "Lower Dominick Street", "Dominick Street Lower" ], lookup.queries.map { |query| query["query"] }
+  end
+
   test "does not look up a name the book does not contain" do
     story = create_story(place_name: "Muckross Abbey", place_name_found: false)
     assert_equal "name_not_in_text", LookUpPlace.call(story, client: FakeLogainm.new({})).status
@@ -32,5 +41,6 @@ class LookUpPlaceTest < ActiveSupport::TestCase
     assert_equal [ "Lough Leane" ], LookUpPlace.variants("Lough Leane")
     assert_equal [ "St. Patrick's Island", "Saint Patrick's Island", "St. Patrick's", "Saint Patrick's" ], LookUpPlace.variants("St. Patrick's Island")
     assert_equal [ "Donnybrook Fair", "Donnybrook" ], LookUpPlace.variants("Donnybrook Fair")
+    assert_equal [ "Lower Dominick Street", "Dominick Street Lower" ], LookUpPlace.variants("Lower Dominick Street")
   end
 end

@@ -165,8 +165,10 @@ DeepInfra: $0.77. 2 failed, the model's reasoning reaching the 16,000-token limi
   a fastness), but include events: the 1807 shipwreck burials at Monkstown, Donnybrook
   Fair, the church moved from St. Patrick's Island. A new kind of non-story came in:
   bare annal entries ("Malchus died at Mellifont"), about 11 of Mellifont's 30.
-- **The checks hold:** every quote was found, and 247 of 252 place names (the other 5 are
-  the book's "the Castle" given as "Dublin Castle", and a heading not in the passage).
+- **The checks hold:** 264 of 270 quotes were found in the book (of the other 6, one is
+  empty and one a paraphrase: "Thomas Plunkett is seen completing the purchase"), and 247
+  of 252 place names (the other 5 are the book's "the Castle" given as "Dublin Castle", and
+  a heading not in the passage).
 - **Other names** were given for 43 stories and found 7 places Logainm holds: Cnucha →
   Castleknock, Fearta-fear-Feig → Slane and Howth Park → Howth were pinned. "Saint" for
   "St." found 10 (Saint Stephen's Green ×4). Of v2's misses, Donnycarney ×3, Monkstown,
@@ -192,6 +194,57 @@ DeepInfra: $0.77. 2 failed, the model's reasoning reaching the 16,000-token limi
   areas (electoral divisions, municipal districts) before deciding one place's units, and
   pin-v2 pins a street as a street. Trim ×8 are now pinned at the town: 110 of 270 pinned,
   15 ambiguous (was 101 and 24), 15 at a street.
+
+## The development set checked by hand (extract-v3, lookup-v2, choose-v3, pin-v2, 15 December)
+
+All 270 stories answered at `/checks` by Claude at the user's request (five helpers, then
+spot-checked; 66 marked unsure, none yet reviewed by a person). Bare records of events
+count as stories (decided 14 December).
+
+| verdict | stories |
+|---|---|
+| right | 53 |
+| near (another record within 3 km) or coarse | 25 |
+| a site Logainm lacks, pinned at the place holding it (scored "wrong") | 21 |
+| wrong | 5 |
+| missed (Logainm has the place; none chosen) | 65 |
+| rightly none (abroad 20; a site Logainm lacks, 64) | 84 |
+| unsure | 7 |
+| not a story | 10 |
+
+- **Extraction's judgement of a story is much better:** 10 of 270 are not stories (v2: 21
+  of 114).
+- **Pins are mostly right; most stories have none.** Of 110 pins, 5 are wrong, and 3 of
+  those are the book-area rule choosing a namesake inside the book's counties over the
+  real place outside them: Baldoyle (Dublin) pinned at a Meath townland, Knockmaroon
+  (Phoenix Park) at a Meath street, Naas at a Dublin street. Dominick Street went to Dún
+  Laoghaire's, and Clonmacnoise to the parish, not the monastery.
+- **"Near" is mostly a monument Logainm holds apart:** Mellifont Abbey ×11 (the search
+  for "Mellifont" returns its townlands, not the abbey), Trim Castle ×3, Tara and Howth
+  hills.
+- **Missed, 65, by what stopped it:** no Logainm place by the book's name, 28 (Sackville
+  Street ×5, Glennasmole ×4, Ben Edar ×3, The Coombe, Tristernagh, Dunmoe, Inny); every
+  candidate outside the book's counties, 19 (Dublin ×3 and Dundalk in Meath books,
+  Kilkenny ×2, Pigeon House ×3, whose search found only Offaly's); ambiguous, 11
+  (Kingstown ×5, Donore ×2); no place named, 7.
+- **By step:** LookUpPlace's names and ChoosePlace's book-area rule now cost about the
+  same (about 30 stories each); extraction's place-naming about 10.
+- **The verdict is unfair to sites Logainm lacks:** a story at Finglas abbey or Dublin
+  Castle pinned at Finglas or Dublin scores "wrong". v2's answers gave such stories the
+  holding place's id instead, so Ball's v2 and v3 tallies are not comparable.
+- **Fixed, looking up again (16 December, lookup-v3, no model calls):** Dominick Street
+  went to Dún Laoghaire's because Logainm has no plain Dominick Street in the city, only
+  "Dominick Street Lower" and "Upper", and the lookup stopped at the plain name before
+  trying the book's "Lower Dominick Street". lookup-v3 tries "Lower X" as "X Lower", and
+  tries an other name that is the place name made longer before the place name. Three
+  stories changed: Dominick Street and Upper Mount Street now right (were wrong and
+  missed); Lower Mount Street, a school Logainm lacks, now pinned at its street (scored
+  "wrong", by the unfair verdict above). 112 pinned.
+- **Tried and dropped: choosing the city of Dublin over the county.** A rule keeping
+  places Logainm puts in Dublin city, over those only in County Dublin, fixed nothing
+  lookup-v3 had not, and broke two: Logainm puts only modern units (streets, electoral
+  divisions) in the city, not parishes, villages or townlands, so Chapelizod went to its
+  electoral division and Lucan Road to a modern street. choose-v3 stays.
 
 ## Step by step
 

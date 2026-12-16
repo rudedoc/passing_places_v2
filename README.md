@@ -122,8 +122,10 @@ MeasureBook also reads Logainm's Administrative Names (68,362 names,
    and how precisely the book places it. The first sample's 114 were answered 13–14
    December, mostly by Claude, and showed extraction and LookUpPlace worst (FINDINGS.md);
    extract-v3 and lookup-v2 followed, and those answers were cleared with the stories.
-   Next: the 270 stories of the development set's 178 passages (9 books, up to 20 of each),
-   read 14 December with extract-v3.
+   The development set's 270 stories (178 passages, 9 books, extract-v3) were answered
+   15 December by Claude; lookup-v3 (16 December) fixed two of them. Next: a person
+   reviews the 66 marked unsure and 15 at random, which measures how far Claude's answers
+   can be trusted.
 7. **Score each step** against those answers, sort every wrong pin into the four causes
    above, check whether the measurements predicted them, and write it in FINDINGS.md.
 8. **Improve only the worst step**, under a new version, and score again.
