@@ -33,7 +33,7 @@ class BooksController < ApplicationController
 
   # Step 4: the stories found in each passage.
   def stories
-    @passages = @book.passages.prose.includes(extraction: [ :llm_call, { stories: :check } ])
+    @passages = @book.passages.prose.includes(extraction: [ :llm_call, :stories ])
     @stories = @book.stories
     @flag = params[:flag]
   end

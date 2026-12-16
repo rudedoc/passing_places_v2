@@ -458,6 +458,10 @@ Castle yard is held by Dublin city. Kennedy's Lane goes back to Dublin city.
   and Simnel crowned at Christ Church, and Mellifont's history reaches Graiguenamanagh
   and Holy Cross, and the rule drops every candidate outside the book's counties.
 
+These were the hand-check's last answers. It was removed the same day: the steps keep only
+what they are sure of, and nothing is checked by hand. The 286 answers are exported to
+`tmp/checks-2026-12-16.json` (not in Git); the verdicts above are the record.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

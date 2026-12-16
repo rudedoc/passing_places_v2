@@ -32,36 +32,24 @@ stories unless a reason is recorded (below). Its **signals** say whether a book 
 per 1,000 words, how many have namesakes in other counties, and how many are in Dublin or
 Meath. They block nothing. `/measurements` sets every book side by side.
 
-The limits sit above every proofread Gutenberg book. They are provisional: once stories
-are checked by hand, the findings must show whether the metrics predict wrong pins. Until
-then a narrow failure is a judgement, not a no: a book that fails is read only if
-`config/books.yml` records why under `read_despite_gate`, and its pages show the reason.
+The limits sit above every proofread Gutenberg book, and are provisional: a narrow failure
+is a judgement, not a no. A book that fails is read only if `config/books.yml` records why
+under `read_despite_gate`, and its pages show the reason.
 
 Each story also has a trace page (`/stories/:id`) that shows the steps side by side,
 with the passage, the quote and place name highlighted, and every candidate on a map.
 
-## The hand-check
+## Only what the steps are sure of
 
-Only a person's answers count when the steps are scored. Each story's page opens with a
-form: is it a story, where does it happen (one of Logainm's candidates, another Logainm
-place by its id or link, an Irish place Logainm lacks, a place abroad, nowhere in
-particular, or unsure), and
-how precisely the book places it (a spot, street, townland, town, parish, barony or county). The
-answer is kept in `checks` by Logainm id, so it outlasts re-choosing. Saving goes to the
-next unchecked story. Claude answers when asked; its answers are marked "by Claude" until
-a person saves them, and those it was unsure of begin their note with "Unsure:".
-`/checks?show=unsure` lists those; when no story is left unchecked, saving opens the next.
+Nothing is checked by hand (the hand-check was removed 16 December). A story is placed only
+when the steps are sure: the place name is in the book, Logainm has it, and ChoosePlace's
+rules leave exactly one place. Anything less is saved as none, with its reason, and shown
+on the step's page; a none is never guessed into a pin.
 
 A story is what ExtractStories asks for: something that happened, or is told as having
 happened, at a place, where one can say who did what there. A bare record of an event
 counts ("Malchus died at Mellifont", decided 14 December, for now); scenery, ownership,
 leases, inscriptions and a family's or district's history summed up do not.
-`/checks` lists every answer beside the current choice, with a verdict: right, coarse (the
-steps chose a larger place that holds the answer), too precise (one inside it), near
-(another place within 3 km), wrong, missed (the steps chose nothing), rightly none, unsure,
-or not a story. A place Logainm lacks (a hotel, an abbey) is answered with the Logainm
-place that holds it, its street or town, and scored against that; so rightly none is left
-for stories abroad or set nowhere in particular.
 
 Logainm answers are cached in `places` and `place_searches`, so a name is asked once.
 Every model call is kept in `llm_calls` with its prompt, answer and cost (`/llm_calls/:id`).
@@ -122,20 +110,14 @@ MeasureBook also reads Logainm's Administrative Names (68,362 names,
 4. **Choose the Dublin and Meath books** from the measurements.
 5. **Read a sample** and look at every page before spending more. Done 13 December: 20
    passages from each of three Dublin books, $0.22 (see FINDINGS.md).
-6. **Hand-check the stories** at `/checks`: is it a story, which place, if any, is right,
-   and how precisely the book places it. The first sample's 114 were answered 13–14
-   December, mostly by Claude, and showed extraction and LookUpPlace worst (FINDINGS.md);
-   extract-v3 and lookup-v2 followed, and those answers were cleared with the stories.
-   The development set's 270 stories (178 passages, 9 books, extract-v3) were answered
-   15 December by Claude; lookup-v3 (16 December) fixed two of them, and lookup-v4 and
-   choose-v4 placed 15 missed stories at their county or town. On 16 December Claude
-   answered the 16 stories of the two passages read again, and decided the 66 it had marked
-   unsure against the book's text, so all 286 have an answer and none is unsure. Next: a
-   person checks 20 of Claude's answers at random, which measures how far they can be trusted.
-7. **Score each step** against those answers, sort every wrong pin into the four causes
-   above, check whether the measurements predicted them, and write it in FINDINGS.md.
-8. **Improve only the worst step**, under a new version, and score again.
-9. **Read the rest** of the chosen books (`pipeline:price` says what it costs).
+6. **Hand-check the stories.** Done, then dropped, 16 December. 286 stories were answered,
+   mostly by Claude, and the steps measured against them (FINDINGS.md: 85 placed right, 6
+   wrong, 91 left unplaced). Then the hand-check was removed: the steps keep only what they
+   are sure of, and nothing is checked by hand.
+7. **Improve only the worst step**, judged by its own outcomes and pages, under a new
+   version. The last measure: ChoosePlace's book-area rule left the most stories unplaced
+   (34 of 91), dropping places the books name outside their counties.
+8. **Read the rest** of the chosen books (`pipeline:price` says what it costs).
 
 **Parked, 13 December: places beyond Logainm.** In the first sample, 39 of 114 stories had
 no Logainm place (Dublin streets and buildings, places abroad), and all 17 pinned stories
@@ -147,7 +129,7 @@ If taken up: Logainm stays the anchor, and each other source is one small step a
 ChoosePlace with one job (refine a place within the chosen one, or fill a name Logainm
 lacks inside the book's area), with its own page; every pin says which source gave its
 point. First compare Wikidata and OpenStreetMap on the 39 missing names and 17 site
-stories, judged by hand, and build only the source that wins. Resumes once the earlier
+stories, and build only the source that wins. Resumes once the earlier
 steps' open items are settled.
 
 **Taken up, 16 December: Wikidata, for context.** Measured against the hand-check

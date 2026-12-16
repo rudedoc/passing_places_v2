@@ -15,10 +15,7 @@ Rails.application.routes.draw do
     end
   end
   resources :measurements, only: :index
-  resources :stories, only: :show do
-    resource :check, only: :update
-  end
-  resources :checks, only: :index
+  resources :stories, only: :show
   resource :map, only: :show
   resources :llm_calls, only: :show
   resources :places, only: :show, param: :logainm_id

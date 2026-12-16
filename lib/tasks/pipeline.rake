@@ -109,9 +109,9 @@ namespace :pipeline do
     puts "spent today: $#{LlmCall.spent_today_usd.round(2)}"
   end
 
-  desc "Delete what step 4 and the steps after it made, hand-check answers too, so step 4 reads again (FORCE=1)"
+  desc "Delete what step 4 and the steps after it made, so step 4 reads again (FORCE=1)"
   task :clear, [ :slug ] => :environment do |_, args|
-    abort "This deletes stories, their places and the hand-check answers on them. Run with FORCE=1." unless force?
+    abort "This deletes stories and their places. Run with FORCE=1." unless force?
 
     books_for(args).each do |book|
       count = Extraction.joins(:passage).where(passages: { book_id: book.id }).delete_all
