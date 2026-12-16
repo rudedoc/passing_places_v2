@@ -321,7 +321,57 @@ hand-check answers of the stories GLM found (130). The answers were given by Cla
 
 On the hand-check, Opus would not place more stories correctly; GLM stays the reader. Still
 to fix: the two passages GLM could not finish. Worth measuring next: lookup trying the
-larger place the book gives when the name itself is not found.
+larger place the book gives when the name itself is not found. (Both done below.)
+
+## The two failed passages read again, and the larger place looked up (lookup-v4, choose-v4, 16 December)
+
+**The two passages GLM 5.2 could not finish** were read again with room for 32,000 tokens
+of output: $0.05, 16 stories (9 and 7). Neither needed the room (14,268 and 9,990 tokens),
+so the failures were partly chance; the higher cap stays. With lookup-v3 they added 9 pins
+(112 to 121). Their 16 stories have no hand-check answers yet.
+
+**lookup-v4: if no name is found, look up the larger place the book gives** (`within`, and
+only if the book contains it), marked as such. 53 of the 90 not-found stories have one;
+"Dublin" for 32. A first try that only skipped the within and type rules for such a lookup
+made things worse: "Dublin" became the city (same_place prefers the settlement), so
+Glenasmole ×4, Ben Edar and the Malahide estuary went to the city centre and "County
+Dublin" became the city, more precise than the book; "Gibraltar" found a Dublin townland.
+**choose-v4**, for the larger place:
+
+- keeps only a town, parish, barony or county (what the prompt asks `within` to be), so
+  Gibraltar finds nothing;
+- chooses a county by that name over its namesakes: the book does not say whether "Dublin"
+  is the city or the county, and the county holds both. A county gets no pin.
+
+Two faults turned up on the way, fixed in choose-v4 for every story: a county failed the
+book-area rule, because Logainm gives a county no county (a county now lies in itself);
+and a county's point is its middle, so it now counts as a unit of its namesake town by
+containing it, not by distance (keeping "Dublin" the city for the story set there).
+
+| Verdict on the hand-check (270) | lookup-v3, choose-v3 | lookup-v4, choose-v4 |
+|---|---|---|
+| right | 55 | 56 |
+| near | 23 | 23 |
+| coarse | 2 | 16 |
+| missed | 64 | 49 |
+| rightly none | 83 | 55 |
+| wrong | 26 | 54 |
+| not a story, unsure | 17 | 17 |
+
+- **No story changed except through the larger place.** 50 lookups used it: a county 42
+  (Dublin, Meath, Westmeath), a town 3 (Trim, Slane, Tara), outside the book's counties 3,
+  nothing 2: Gibraltar (a Dublin townland) and Dawson Street (a street; the first try had
+  rightly put the Royal Hibernian Hotel there).
+- **15 missed stories are placed**, 14 coarsely: Sackville Street ×3, the Coombe and Rock
+  Road at County Dublin, Glenasmole ×4, Ben Edar and Inver Domnain likewise, Dunmow and
+  Scurlaggeston at Meath. East Meath at Meath is scored right.
+- **The 28 new "wrong" are all the verdict flaw:** sites Logainm lacks (the G.P.O., City
+  Hall, Liberty Hall, Jacob's, the Royal Hibernian Hotel, Delville, Granges), each placed in
+  the county or town that holds it. With the 22 found before, 50 "wrong" are correct
+  coarse placements that `Check#verdict` cannot see, because a `not_in_logainm` answer
+  records no place to compare with.
+- **Pins: 121 to 124**, the three sites at their towns. County Dublin, Meath and Westmeath
+  are chosen but not pinned, so the map hardly changes; the stories now record their county.
 
 ## Step by step
 

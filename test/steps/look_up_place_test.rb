@@ -31,6 +31,23 @@ class LookUpPlaceTest < ActiveSupport::TestCase
     assert_equal [ "Lower Dominick Street", "Dominick Street Lower" ], lookup.queries.map { |query| query["query"] }
   end
 
+  test "tries the larger place the book gives when the name itself is not found, and marks it" do
+    story = create_story(place_name: "Sackville Street", place_name_found: true, within: "City of Dublin", within_found: true)
+    lookup = LookUpPlace.call(story, client: FakeLogainm.new("dublin" => [ logainm(4, "Dublin", category: "city", county: "Dublin") ]))
+
+    assert_equal [ "found", [ 4 ] ], [ lookup.status, lookup.logainm_ids ]
+    assert_equal [ "Sackville Street", "City of Dublin", "Dublin" ], lookup.queries.map { |query| query["query"] }
+    assert_equal [ nil, true, true ], lookup.queries.map { |query| query["larger"] }
+    assert lookup.larger_place?
+  end
+
+  test "does not try a larger place the book does not contain" do
+    story = create_story(place_name: "Sackville Street", place_name_found: true, within: "Dublin", within_found: false)
+    lookup = LookUpPlace.call(story, client: FakeLogainm.new("dublin" => [ logainm(4, "Dublin") ]))
+    assert_equal "not_found", lookup.status
+    assert_not lookup.larger_place?
+  end
+
   test "does not look up a name the book does not contain" do
     story = create_story(place_name: "Muckross Abbey", place_name_found: false)
     assert_equal "name_not_in_text", LookUpPlace.call(story, client: FakeLogainm.new({})).status
@@ -42,5 +59,7 @@ class LookUpPlaceTest < ActiveSupport::TestCase
     assert_equal [ "St. Patrick's Island", "Saint Patrick's Island", "St. Patrick's", "Saint Patrick's" ], LookUpPlace.variants("St. Patrick's Island")
     assert_equal [ "Donnybrook Fair", "Donnybrook" ], LookUpPlace.variants("Donnybrook Fair")
     assert_equal [ "Lower Dominick Street", "Dominick Street Lower" ], LookUpPlace.variants("Lower Dominick Street")
+    assert_equal [ "Co. Louth", "Louth" ], LookUpPlace.variants("Co. Louth")
+    assert_equal [ "County of Meath", "Meath" ], LookUpPlace.variants("County of Meath")
   end
 end

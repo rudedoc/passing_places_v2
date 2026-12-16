@@ -49,7 +49,7 @@
       <h2 class="font-semibold">Lookup <span class="text-xs font-normal text-stone-500">LookUpPlace</span></h2>
       <% if @lookup %>
         <p class="text-sm"><b><%= @lookup.status %></b></p>
-        <% @lookup.queries.each do |query| %><p class="text-xs">Asked Logainm for “<%= query["query"] %>”: <%= query["count"] %> <%= "place".pluralize(query["count"]) %></p><% end %>
+        <% @lookup.queries.each do |query| %><p class="text-xs">Asked Logainm for “<%= query["query"] %>”<%= " (the larger place the book gives)" if query["larger"] %>: <%= query["count"] %> <%= "place".pluralize(query["count"]) %></p><% end %>
         <% if @candidates.any? %>
           <div data-controller="map" data-map-points-value="<%= candidate_points(@candidates, @choice&.logainm_id).to_json %>" class="h-72 border border-stone-300 mt-2"></div>
           <p class="text-xs text-stone-500 mt-1">Every candidate with a point; the chosen one in red.</p>

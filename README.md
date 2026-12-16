@@ -17,7 +17,7 @@ its own page. Every output row points at the row it was made from.
 | 2 | `MeasureBook` | `books.text` | `measurements`: how clean the text is, how many places it names, and the gate's verdict | Measure |
 | 3 | `SplitBook` | `books.text` | `passages`: whole paragraphs, about 4,000 characters, never across a heading | Passages |
 | 4 | `ExtractStories` | a passage | `extractions`, `stories`: quote, place name, words for where, kind of place, larger place, each checked against the book | Stories |
-| 5 | `LookUpPlace` | a story's place name | `lookups`: every name asked of Logainm and every place answered | Lookups |
+| 5 | `LookUpPlace` | a story's place name | `lookups`: every name asked of Logainm (if none is found, the larger place the book gives, marked so) and every place answered | Lookups |
 | 6 | `ChoosePlace` | a lookup | `choices`: one place or none, the rule that decided, why each candidate was dropped | Choices |
 | 7 | `PinPlace` | a choice | `pins`: a point and its precision, or why there is none | Map |
 | 8 | `DescribePlace` | a chosen place | `wikidata_entries`: the Wikidata entry giving its Logainm id (description, kinds, Irish name, picture, Wikipedia article), or why there is none. Context for telling a story, never evidence of where | Wikidata |
@@ -125,9 +125,10 @@ MeasureBook also reads Logainm's Administrative Names (68,362 names,
    December, mostly by Claude, and showed extraction and LookUpPlace worst (FINDINGS.md);
    extract-v3 and lookup-v2 followed, and those answers were cleared with the stories.
    The development set's 270 stories (178 passages, 9 books, extract-v3) were answered
-   15 December by Claude; lookup-v3 (16 December) fixed two of them. Next: a person
-   reviews the 66 marked unsure and 15 at random, which measures how far Claude's answers
-   can be trusted.
+   15 December by Claude; lookup-v3 (16 December) fixed two of them, and lookup-v4 and
+   choose-v4 placed 15 missed stories at their county or town. The 16 stories of the two
+   passages read again on 16 December have no answers yet. Next: a person reviews the 66
+   marked unsure and 15 at random, which measures how far Claude's answers can be trusted.
 7. **Score each step** against those answers, sort every wrong pin into the four causes
    above, check whether the measurements predicted them, and write it in FINDINGS.md.
 8. **Improve only the worst step**, under a new version, and score again.

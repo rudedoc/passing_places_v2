@@ -43,6 +43,28 @@ class ChoosePlaceTest < ActiveSupport::TestCase
     assert_equal "ambiguous", ChoosePlace.call(lookup_with(story, logainm(1, "Ross"), logainm(2, "Ross", county: "Meath"))).rule
   end
 
+  test "for the larger place, keeps towns, parishes, baronies and counties, prefers the county, and says so" do
+    story = create_story(passage: create_passage(book: create_book(counties: [ "Dublin" ])),
+                         place_name: "Glennasmole", place_type: "valley or pass", within: "Dublin", within_found: true)
+    places = [ logainm(1, "Dublin", category: "city", county: "Dublin", lat: 53.35, lng: -6.26),
+               { **logainm(2, "Dublin", category: "county", lat: 53.4, lng: -6.3), "includedIn" => [] },
+               logainm(3, "Dublin Street", category: "street", county: "Dublin", lat: 53.3, lng: -6.2),
+               logainm(6, "Dublin", category: "townland", county: "Kerry") ]
+    choice = ChoosePlace.call(larger_lookup(story, "Dublin", places))
+    assert_equal [ 2, "book_area+type+county" ], [ choice.logainm_id, choice.rule ], "the county lies in itself, so in the book's area"
+    assert_match "the larger place the book gives, “Dublin”", choice.reason
+
+    town = ChoosePlace.call(larger_lookup(create_story(place_name: "St. Tateick's", within: "Trim", within_found: true), "Trim",
+                                          [ logainm(4, "Trim", category: "town", county: "Dublin") ]))
+    assert_equal 4, town.logainm_id
+  end
+
+  test "chooses none when the larger place is no town, parish, barony or county" do
+    story = create_story(place_name: "Protestant Church", within: "Gibraltar", within_found: true)
+    choice = ChoosePlace.call(larger_lookup(story, "Gibraltar", [ logainm(5, "Gibraltar", category: "townland", county: "Dublin") ]))
+    assert_equal [ nil, "not_found" ], [ choice.logainm_id, choice.rule ]
+  end
+
   test "drops a street named after the place, unless the story is about a street" do
     places = [ logainm(1, "Dunsoghly", county: "Dublin", lat: 53.429, lng: -6.318),
                logainm(2, "Dunsoghly", category: "street", county: "Dublin", lat: 53.6, lng: -6.2) ]
@@ -64,6 +86,14 @@ class ChoosePlaceTest < ActiveSupport::TestCase
     assert_equal "same_place", choice.considered.find { |entry| entry["logainm_id"] == 1 }["dropped_by"]
   end
 
+  test "counts a county among its namesake town's units by containing it, as its point is its middle" do
+    story = create_story(passage: create_passage(book: create_book(counties: [ "Dublin" ])), place_name: "Dublin")
+    choice = ChoosePlace.call(lookup_with(story, logainm(1, "Dublin", category: "city", county: "Dublin", lat: 53.35, lng: -6.26),
+                                          logainm(2, "Dublin", category: "barony", county: "Dublin", lat: 53.36, lng: -6.27),
+                                          { **logainm(3, "Dublin", category: "county", lat: 53.42, lng: -6.24), "includedIn" => [] }))
+    assert_equal [ 1, "same_place" ], [ choice.logainm_id, choice.rule ]
+  end
+
   test "drops a modern administrative area before deciding a place's units are one place" do
     story = create_story(place_name: "Trim", place_type: "other")
     choice = ChoosePlace.call(lookup_with(story, logainm(1, "Trim", category: "town", county: "Meath", lat: 53.556, lng: -6.782),
@@ -81,5 +111,13 @@ class ChoosePlaceTest < ActiveSupport::TestCase
                                           logainm(2, "Jamestown", county: "Dublin", lat: 53.252, lng: -6.313)))
 
     assert_equal "ambiguous", choice.rule
+  end
+
+  private
+
+  def larger_lookup(story, name, places)
+    places.each { |data| Place.record!(data) }
+    Lookup.create!(story:, status: "found", logainm_ids: places.map { |data| data["id"] }, lookup_version: "test",
+                   queries: [ { "query" => story.place_name, "count" => 0 }, { "query" => name, "count" => places.size, "larger" => true } ])
   end
 end

@@ -5,4 +5,7 @@ class Lookup < ApplicationRecord
   has_one :choice, dependent: :delete
 
   def candidates = Place.where(logainm_id: logainm_ids).in_order_of(:logainm_id, logainm_ids)
+
+  # Found only by the larger place the book puts the story in, not by its name.
+  def larger_place? = status == "found" && queries.last&.dig("larger") == true
 end

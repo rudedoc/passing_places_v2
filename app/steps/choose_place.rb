@@ -19,8 +19,11 @@
 #
 # One candidate left is chosen. More than one is ambiguous, and none is chosen:
 # namesakes in different parts of a county (four Jamestowns in Dublin) stay so.
+# For the larger place (Logainm has none by the story's own name), within is
+# skipped, type keeps a town, parish, barony or county, and a county beats its
+# namesakes: "Dublin" may be the city or the county, and the county holds both.
 class ChoosePlace
-  VERSION = "choose-v3"
+  VERSION = "choose-v4"
 
   TYPE_CATEGORIES = {
     "town or village" => [ "town", "village", "city", "population centre", "locality" ],
@@ -42,6 +45,7 @@ class ChoosePlace
     "street or building" => [ "street", "road", "bridge", "man-made feature", "quay, pier, wharf" ]
   }.freeze
 
+  LARGER_CATEGORIES = [ *TYPE_CATEGORIES["town or village"], "civil parish", "barony", "county", "administrative county" ].freeze
   STREETS = [ "street", "road" ].freeze
   MODERN_AREAS = [ "electoral division", "municipal district", "borough district" ].freeze
   UNITS = [ [ "population centre", "town", "village", "city", "locality" ], [ "civil parish" ], [ "townland", "sub-townland" ] ].freeze
@@ -72,24 +76,31 @@ class ChoosePlace
     return none(@lookup.status, NOTHING_TO_CHOOSE.fetch(@lookup.status)) unless @lookup.status == "found"
 
     places = @lookup.candidates.to_a
+    larger = @lookup.larger_place?
     @considered = places.map { |place| { "logainm_id" => place.logainm_id, "name" => place.name, "category" => place.category, "county" => place.county } }
     rules = []
 
-    if @story.within.present? && @story.within_found
+    if !larger && @story.within_found
       inside = places.select { |place| inside?(place, @story.within) }
       places, rules = narrow(places, inside, rules, "within", "not inside “#{@story.within}”") if inside.any?
     end
 
     if rules.exclude?("within") && @book.counties.any?
-      in_area = places.select { |place| @book.counties.include?(place.county) }
+      in_area = places.select { |place| @book.counties.include?(county_of(place)) }
       places, rules = narrow(places, in_area, rules, "book_area", "not in #{@book.counties.to_sentence(two_words_connector: ' or ', last_word_connector: ' or ')}")
       return none("outside_book_area", "No candidate lies in the counties the book is about.") if places.empty?
     end
 
-    categories = TYPE_CATEGORIES[@story.place_type]
-    if categories && places.size > 1
+    categories = larger ? LARGER_CATEGORIES : TYPE_CATEGORIES[@story.place_type]
+    if categories && (larger || places.size > 1)
       typed = places.select { |place| categories.include?(place.category) }
-      places, rules = narrow(places, typed, rules, "type", "not a #{@story.place_type}") if typed.any?
+      return none("not_found", "Logainm has no “#{@story.place_name}”, nor a town, parish, barony or county “#{@story.within}”.") if larger && typed.empty?
+
+      places, rules = narrow(places, typed, rules, "type", larger ? "not a town, parish, barony or county" : "not a #{@story.place_type}") if typed.any?
+    end
+
+    if larger && (county = places.find { |place| place.category == "county" })
+      places, rules = narrow(places, [ county ], rules, "county", "the county #{county.name} holds its namesakes; the book does not say which it means")
     end
 
     if places.size > 1 && @story.place_type != "street or building"
@@ -110,8 +121,10 @@ class ChoosePlace
     return none("ambiguous", "#{places.size} candidates remain: #{places.map { |place| describe(place) }.join('; ')}.") unless places.one?
 
     chosen = places.first
+    why = rules.any? ? "the one candidate left after #{rules.join(', then ')}" : "the only candidate"
+    why = "Logainm has no “#{@story.place_name}”, so the larger place the book gives, “#{@story.within}”; #{why}" if larger
     { logainm_id: chosen.logainm_id, rule: rules.any? ? rules.join("+") : "only_candidate", considered: @considered,
-      reason: "Chose #{describe(chosen)}: #{rules.any? ? "the one candidate left after #{rules.join(', then ')}" : 'the only candidate'}." }
+      reason: "Chose #{describe(chosen)}: #{why}." }
   end
 
   def narrow(places, kept, rules, rule, why)
@@ -122,19 +135,23 @@ class ChoosePlace
     [ kept, rules + [ rule ] ]
   end
 
+  # A county lies in itself: Logainm gives a county no county.
+  def county_of(place) = place.category == "county" ? place.name : place.county
+
   # Logainm puts the place inside one whose name the book's words contain.
   def inside?(place, words)
     [ place.county, *place.containers.map { |container| container["name"] } ].compact.any? { |name| TextMatch.words_in?(name, words) }
   end
 
   # Units of one place: all in one county, each within SAME_PLACE_KM of the
-  # others, or, if it has no point, containing one of them.
+  # others, or, if it has no point, containing one of them. A county's point is
+  # its middle, far from its namesake town, so a county too must contain one.
   def one_place?(places)
-    located = places.select(&:located?)
-    return false if located.empty? || places.map(&:county).uniq.size > 1
+    located = places.select { |place| place.located? && place.category != "county" }
+    return false if located.empty? || places.map { |place| county_of(place) }.uniq.size > 1
 
     places.all? do |place|
-      if place.located?
+      if located.include?(place)
         located.all? { |other| kilometres(place, other) <= SAME_PLACE_KM }
       else
         located.any? { |other| other.containers.include?({ "name" => place.name, "category" => place.category }) }
