@@ -380,32 +380,83 @@ on its street, or an abbey at its town, counted against the steps. Such an answe
 names the Logainm place that holds it (`checks.holder_logainm_id`, required) and is scored
 against that like any other. The 85 such answers, all Claude's, already named that place
 in their note; it was copied from there (where a note named two, the one holding the site:
-Leeson Street Lower for the bridge, Castleknock's settlement for its castle). Two answers
-were coarser than the book and are corrected: it puts the Quarter Sessions in "the old
-Session House in Green Street" and the shop "in Kennedy's Lane", not just in Dublin.
+Leeson Street Lower for the bridge, Castleknock's settlement for its castle). One answer
+was coarser than the book and is corrected: it puts the Quarter Sessions in "the old
+Session House in Green Street", not just in Dublin. (Kennedy's Lane was corrected the same
+way at first, wrongly: Logainm's lane is another, in South Dublin; see below.)
 
 | Verdict on the hand-check (270), lookup-v4, choose-v4 | old scoring | new |
 |---|---|---|
-| right | 56 | 80 |
+| right | 56 | 79 |
 | near | 23 | 25 |
 | coarse | 16 | 40 |
 | too precise | 0 | 0 |
 | missed | 49 | 84 |
-| wrong | 54 | 4 |
+| wrong | 54 | 5 |
 | rightly none | 55 | 20 |
 | not a story, unsure | 17 | 17 |
 
-- **50 "wrong" were the flaw.** 24 are right (among them Finglas's abbey, churchyard and cross at
-  Finglas ×7, the church of Trim at Trim ×2, Grafton Street, Dawson Street, Green Street,
-  Kennedy's Lane, Slane), 24 coarse (Dublin's sites at County Dublin), 2 near (Marino House
-  at Donnycarney, the Rath of Laoghaire at Tara's village point).
-- **4 are wrong**, the four known: Baldoyle, Knockmaroon, Clonmacnoise, Naas.
+- **49 "wrong" were the flaw.** 23 are right (among them Finglas's abbey, churchyard and
+  cross at Finglas ×7, the church of Trim at Trim ×2, Grafton Street, Dawson Street, Green
+  Street, Slane), 24 coarse (Dublin's sites at County Dublin), 2 near (Marino House at
+  Donnycarney, the Rath of Laoghaire at Tara's village point).
+- **5 are wrong:** the four known (Baldoyle, Knockmaroon, Clonmacnoise, Naas) and Kennedy's
+  Lane, where Logainm's only lane of that name is in South Dublin, not the city.
 - **35 "rightly none" are missed:** the steps chose nothing where they could have chosen
   what holds the site: the Grey Friary at Trim ×4, the Royal Hibernian Hotel on Dawson
   Street, Clery's and the G.P.O. on Sackville Street, Jacob's on Bishop Street. Rightly
   none is now only for stories abroad or set nowhere (20).
 
-Missed (84) is now the largest loss by far, and lookup the step to improve.
+Missed (84) is now the largest loss by far.
+
+## The unsure answers decided, and the new stories answered (16 December)
+
+Claude decided the 66 answers it had marked unsure, reading each passage again (49 kept,
+17 changed), and answered the 16 stories of the two passages read again. All 286 stories
+now have an answer, none unsure; all are still Claude's, and a person's save overrides any.
+The rules it applied, from the README's definition of a story:
+
+- A bare record of an event counts: building work, a founding, a deed perfected, a dispute
+  decided, a find (Patrick's church at Duleek is now a story). A habit, a state of affairs,
+  or news of events elsewhere does not (the woman "from Dolphin's Barn" is now not one).
+- Where someone was from, a bishop's see, or where pilgrims were going is not where it
+  happened: Saint Erc's death, the burning of the "idoll of Trym", the arrest of its
+  pilgrims and Finian's baptism are now nowhere in particular.
+- Never more precise than the book: "Sackville Street", which Logainm has only in halves, is
+  held by Dublin city; an unnamed cross street by Grafton Street too; a castle "near Trim"
+  that Logainm lacks by County Meath; Da Derga's Court, which the book puts at
+  Bohernabreena or near Donnybrook, by County Dublin; a journey turned back at three
+  sentry posts by the county that holds them.
+
+Five answers outside the 66 were wrong and are corrected. Logainm has the General Post
+Office (1418532), which the 15 December answers said it lacked (4 answers); it also has
+the Four Courts, Christ Church Cathedral and the Magazine Fort, but not Dublin Castle, the
+Mansion House or the Bank of Ireland. Castle Street does not hold Dublin Castle, so the
+Castle yard is held by Dublin city. Kennedy's Lane goes back to Dublin city.
+
+| Verdict, lookup-v4, choose-v4 | before (270 answered) | after (286) |
+|---|---|---|
+| right | 80 | 85 |
+| near | 25 | 29 |
+| coarse | 40 | 41 |
+| too precise | 0 | 1 |
+| missed | 84 | 91 |
+| wrong | 4 | 6 |
+| rightly none | 20 | 23 |
+| not a story | 10 | 10 |
+| unsure | 7 | 0 |
+
+(The "before" column is the table above with Kennedy's Lane still counted right.)
+
+- **Wrong (6):** the four known, Kennedy's Lane, and Saint Erc's death chosen at Slane,
+  his see.
+- **Near:** three of the new Trim stories chose Trim townland (39220), not the town, because
+  extraction typed Trim a townland. The Curse of Tara chose Tara's village point, not the hill.
+- **Missed (91), by why nothing was chosen:** outside the book's counties 34, not found 25,
+  ambiguous 14, no place named 14, name not in the text 4. The book-area rule in
+  ChoosePlace is the largest single cause: Butler's Trim tells of a Parliament in Dublin
+  and Simnel crowned at Christ Church, and Mellifont's history reaches Graiguenamanagh
+  and Holy Cross, and the rule drops every candidate outside the book's counties.
 
 ## Step by step
 

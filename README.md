@@ -128,9 +128,10 @@ MeasureBook also reads Logainm's Administrative Names (68,362 names,
    extract-v3 and lookup-v2 followed, and those answers were cleared with the stories.
    The development set's 270 stories (178 passages, 9 books, extract-v3) were answered
    15 December by Claude; lookup-v3 (16 December) fixed two of them, and lookup-v4 and
-   choose-v4 placed 15 missed stories at their county or town. The 16 stories of the two
-   passages read again on 16 December have no answers yet. Next: a person reviews the 66
-   marked unsure and 15 at random, which measures how far Claude's answers can be trusted.
+   choose-v4 placed 15 missed stories at their county or town. On 16 December Claude
+   answered the 16 stories of the two passages read again, and decided the 66 it had marked
+   unsure against the book's text, so all 286 have an answer and none is unsure. Next: a
+   person checks 20 of Claude's answers at random, which measures how far they can be trusted.
 7. **Score each step** against those answers, sort every wrong pin into the four causes
    above, check whether the measurements predicted them, and write it in FINDINGS.md.
 8. **Improve only the worst step**, under a new version, and score again.
