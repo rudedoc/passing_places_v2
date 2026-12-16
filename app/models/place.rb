@@ -5,6 +5,8 @@ class Place < ApplicationRecord
   IRELAND_LAT = 51.3..55.5
   IRELAND_LNG = -10.7..-5.3
 
+  has_one :wikidata_entry, primary_key: :logainm_id, foreign_key: :logainm_id
+
   validates :logainm_id, presence: true, uniqueness: true
 
   # Writes a place from a Logainm place hash (a search result or a /{id} answer).

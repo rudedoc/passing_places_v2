@@ -1,4 +1,4 @@
-# Step 7 of 7. Puts a story on the map at its chosen place, and no more
+# Step 7 of 8. Puts a story on the map at its chosen place, and no more
 # precisely than that place is: a castle is a site, a townland a townland, a
 # street a street, a town a settlement. A county or a river gets no point, because one point would
 # claim more than is known. Neither does a place Logainm holds no point for.

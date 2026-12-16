@@ -6,7 +6,7 @@ module ActiveSupport
   class TestCase
     parallelize(workers: :number_of_processors)
 
-    # Tests never call the model or Logainm: these stand in for them.
+    # Tests never call the model, Logainm or Wikidata: these stand in for them.
     class FakeModel
       def initialize(*answers) = @answers = answers
 
@@ -33,6 +33,23 @@ module ActiveSupport
       end
 
       def place(id) = @answers.fetch(id.to_i) { raise Logainm::Error, "Logainm GET /#{id} → 404" }
+    end
+
+    class FakeWikidata
+      attr_reader :asked
+
+      def initialize(answers) = (@answers = answers) && (@asked = [])
+
+      def entries_for(logainm_id)
+        @asked << logainm_id
+        answer = @answers.fetch(logainm_id, [])
+        answer.is_a?(Exception) ? raise(answer) : answer
+      end
+    end
+
+    # One row of a Wikidata answer, for an entry giving a Logainm id.
+    def wikidata_row(item, label, links: 3, **values)
+      { "item" => "http://www.wikidata.org/entity/#{item}", "itemLabel" => label, "links" => links.to_s, **values.transform_keys(&:to_s) }
     end
 
     def create_book(text: "First paragraph.", counties: [], **attributes)

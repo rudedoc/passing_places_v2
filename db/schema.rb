@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -200,6 +200,27 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_000001) do
     t.index ["book_id"], name: "index_stories_on_book_id"
     t.index ["extraction_id", "position"], name: "index_stories_on_extraction_id_and_position", unique: true
     t.index ["extraction_id"], name: "index_stories_on_extraction_id"
+  end
+
+  create_table "wikidata_entries", force: :cascade do |t|
+    t.integer "logainm_id", null: false
+    t.string "status", null: false
+    t.text "reason", null: false
+    t.string "wikidata_id"
+    t.string "label"
+    t.text "description"
+    t.string "name_ga"
+    t.string "kinds", default: [], null: false, array: true
+    t.string "inception"
+    t.string "image"
+    t.string "wikipedia_url"
+    t.integer "sitelinks"
+    t.integer "entry_count"
+    t.jsonb "raw", default: [], null: false
+    t.string "describe_version", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["logainm_id"], name: "index_wikidata_entries_on_logainm_id", unique: true
   end
 
   add_foreign_key "checks", "places", column: "logainm_id", primary_key: "logainm_id"

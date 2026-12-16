@@ -1,4 +1,4 @@
-# The seven steps, run in order. Each task takes an optional book slug, and runs
+# The eight steps, run in order. Each task takes an optional book slug, and runs
 # every book without one: bin/rails "pipeline:split[killarney]". The slug
 # "development" names the books the steps are developed on.
 #
@@ -141,5 +141,13 @@ namespace :pipeline do
   desc "Step 7: pin every story again"
   task :pin, [ :slug ] => :environment do |_, args|
     books_for(args).each { |book| place_stories(book.stories, from: :pin); puts "#{book.slug}: pinned again" }
+  end
+
+  desc "Step 8: describe every chosen place from Wikidata, by its Logainm id (context, not evidence)"
+  task :describe, [ :slug ] => :environment do |_, args|
+    ids = Choice.where.not(logainm_id: nil).joins(lookup: :story).where(stories: { book_id: books_for(args).map(&:id) }).distinct.pluck(:logainm_id)
+    client = Wikidata.new
+    Place.where(logainm_id: ids).order(:logainm_id).each { |place| DescribePlace.call(place, client:) }
+    puts "#{ids.size} places: #{WikidataEntry.where(logainm_id: ids).group(:status).count.map { |status, count| "#{status} #{count}" }.join(', ')}"
   end
 end

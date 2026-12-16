@@ -246,6 +246,49 @@ count as stories (decided 14 December).
   divisions) in the city, not parishes, villages or townlands, so Chapelizod went to its
   electoral division and Lucan Road to a modern street. choose-v3 stays.
 
+## Wikidata as a second source, measured (16 December, no app change)
+
+Every story's names (210, in LookUpPlace's forms) asked of Wikidata: items in Ireland, or
+with a Logainm ID (P5097), whose English label or alternative name is the name. Compared
+with lookup-v3 and choose-v3 and with the hand-check answers. "Best-known" is the item
+with the most Wikipedia links.
+
+- **As a check on choices, it is noisy.** It catches 3 of the 4 wrong choices: Wikidata's
+  Baldoyle is 39 km from the pin, and its best-known Naas (Kildare's county town) and
+  Clonmacnoise (the monastery, Logainm 1165805) are other records than those chosen. It
+  has nothing for Knockmaroon. But "best-known is another record" also flags 15 good pins,
+  mostly another unit of the same place (Mulhuddart's suburb against its parish, Ward,
+  Newtown, Navan).
+- **As a source of candidates, it finds what Logainm's search misses.** Of the 64 missed
+  stories, Wikidata holds the right Logainm record for 17, as its best-known for 14:
+  Kingstown ×5 (an alternative name of Dún Laoghaire, 1166922, which Logainm's search for
+  "Kingstown" does not return), and places outside the book's counties: Dublin ×3,
+  Kilkenny ×2, Wexford, Dundalk, East Meath, Greystones. It is silent for 34.
+- **Best-known is not evidence.** Filling every story with no pin from Wikidata's
+  best-known (10 or more links) would add 21 pins: 15 right, and Durrow ×2 (Laois's town,
+  not Offaly's monastery), the Liffey for Dublin, Ireland, and two sites Logainm lacks.
+- **No help with monuments:** the exact record for 5 of 25 "near" stories, none of them
+  Mellifont Abbey, Trim Castle, Tara or Howth (Wikidata has the abbey and the castle,
+  without Logainm IDs).
+- **Abroad:** Wikidata offered an Irish record for 1 of 20 (Cornwall, a Wexford townland).
+
+## Wikidata context for chosen places (describe-v1, 16 December)
+
+`pipeline:describe[development]`: 57 chosen places, 2 minutes, one query each.
+
+- **44 have a Wikidata entry, 13 none.** Of the 44: an Irish name 43, a picture 31, an
+  English Wikipedia article 30, an inception year 3. No Logainm id was given by two entries.
+  98 of 112 pinned stories now carry context, 70 with a Wikipedia article.
+- **None, by kind:** 7 streets (Wikidata's streets seldom carry a Logainm id), and
+  villages chosen as Logainm's "population centre" where Wikidata gives only another unit
+  of the same place an id: Clonsilla (its suburb entry carries the townland's id), Ward
+  and Tara (entries for the parish, electoral division or townlands only); Luttrellstown
+  has no entry with a Logainm id at all. Joined strictly by id, these get nothing.
+- **Context shows up a wrong choice:** Baldoyle's story is pinned at "Baldoyle or
+  Curtistown Lower", which Wikidata calls a townland in Kilmessan, County Meath.
+- **Wikidata is not always right either:** its inception year for Dundalk is 3499 BC.
+  Narration must say where each fact came from.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

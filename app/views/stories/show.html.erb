@@ -19,6 +19,14 @@
       <% end %>
     </section>
 
+    <% if @choice&.place %>
+      <section class="mb-6">
+        <h2 class="font-semibold">Wikidata <span class="text-xs font-normal text-stone-500">DescribePlace</span></h2>
+        <p class="text-xs text-stone-500 mb-1">About the chosen place, joined by its Logainm id: context for telling the story, not evidence of where it happened.</p>
+        <%= render "wikidata_entries/entry", entry: @choice.place.wikidata_entry %>
+      </section>
+    <% end %>
+
     <section class="mb-6">
       <h2 class="font-semibold">Choice <span class="text-xs font-normal text-stone-500">ChoosePlace</span></h2>
       <% if @choice %>

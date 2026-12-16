@@ -5,6 +5,9 @@
   <%= @place.located? ? "#{@place.latitude}, #{@place.longitude}#{' (approximate)' if @place.accurate == false}" : "no point" %>
 </p>
 
+<h2 class="font-semibold">Wikidata <span class="text-xs font-normal text-stone-500">DescribePlace</span></h2>
+<div class="mb-4"><%= render "wikidata_entries/entry", entry: @place.wikidata_entry %></div>
+
 <h2 class="font-semibold">Lies within</h2>
 <ul class="text-sm mb-4">
   <% @place.containers.each do |container| %><li><%= container["name"] %> <span class="text-stone-500"><%= container["category"] %></span></li><% end %>

@@ -1,4 +1,4 @@
-# Step 1 of 7, for a Project Gutenberg book (LoadScan loads scans). Turns the
+# Step 1 of 8, for a Project Gutenberg book (LoadScan loads scans). Turns the
 # original text, as Gutenberg served it, into plain paragraphs separated by
 # blank lines: Gutenberg's header and licence cut off and wrapped lines joined. Lists (contents, indexes) and verse keep
 # their line breaks.

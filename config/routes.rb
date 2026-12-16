@@ -2,7 +2,7 @@ Rails.application.routes.draw do
   root "books#index"
 
   # One page per step for each book: show is step 1 (text), then measure,
-  # passages, stories, lookups, choices and map.
+  # passages, stories, lookups, choices, map and wikidata.
   resources :books, only: %i[index show], param: :slug do
     member do
       get :measure
@@ -11,6 +11,7 @@ Rails.application.routes.draw do
       get :lookups
       get :choices
       get :map
+      get :wikidata
     end
   end
   resources :measurements, only: :index

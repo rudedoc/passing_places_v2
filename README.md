@@ -6,7 +6,7 @@ the book's own words allow. This is a fresh start after `../dark_drive` (the fir
 in both it was hard to tell why a story landed in the wrong place. This app is built so
 that question can always be answered.
 
-## The seven steps
+## The eight steps
 
 Each step is one small class in `app/steps`, saves its output in its own table, and has
 its own page. Every output row points at the row it was made from.
@@ -20,6 +20,7 @@ its own page. Every output row points at the row it was made from.
 | 5 | `LookUpPlace` | a story's place name | `lookups`: every name asked of Logainm and every place answered | Lookups |
 | 6 | `ChoosePlace` | a lookup | `choices`: one place or none, the rule that decided, why each candidate was dropped | Choices |
 | 7 | `PinPlace` | a choice | `pins`: a point and its precision, or why there is none | Map |
+| 8 | `DescribePlace` | a chosen place | `wikidata_entries`: the Wikidata entry giving its Logainm id (description, kinds, Irish name, picture, Wikipedia article), or why there is none. Context for telling a story, never evidence of where | Wikidata |
 
 ## The gate
 
@@ -88,6 +89,7 @@ PASSAGES=20 bin/rails "pipeline:price[development]"  # the 9 books the steps are
 bin/rails pipeline:recheck          # step 4's checks again, on the saved answers; calls nothing
 FORCE=1 bin/rails pipeline:clear    # delete step 4's output and all after it, to read afresh
 bin/rails pipeline:lookup           # steps 5–7 (pipeline:choose re-runs 6–7, pipeline:pin 7)
+bin/rails pipeline:describe         # step 8: Wikidata, for every chosen place; no key needed
 bin/dev                             # http://localhost:3000
 ```
 
@@ -143,6 +145,14 @@ lacks inside the book's area), with its own page; every pin says which source ga
 point. First compare Wikidata and OpenStreetMap on the 39 missing names and 17 site
 stories, judged by hand, and build only the source that wins. Resumes once the earlier
 steps' open items are settled.
+
+**Taken up, 16 December: Wikidata, for context.** Measured against the hand-check
+(FINDINGS.md), Wikidata is too noisy to check choices but adds context to a chosen place:
+`DescribePlace` (step 8) joins it by Logainm id, never by name, and never as evidence of
+where. We keep Wikidata's own fields (CC0) and links; Wikipedia's text (CC BY-SA) is linked,
+not copied, and Commons pictures are shown linked to their page, which gives author and
+licence. Next, if wanted: Wikidata's other names as extra candidates for LookUpPlace
+(Kingstown for Dún Laoghaire). OpenStreetMap and the monument inventories stay parked.
 
 Not in scope until the findings ask for it: the encounter engine, narration, mobile.
 

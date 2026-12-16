@@ -59,6 +59,14 @@ class BooksController < ApplicationController
     @precisions = @pins.reorder(nil).group(:precision).count
   end
 
+  # Step 8: what Wikidata says about each chosen place.
+  def wikidata
+    choices = Choice.where.not(logainm_id: nil).joins(lookup: :story).where(stories: { book_id: @book.id }).includes(place: :wikidata_entry, lookup: :story)
+    @places = choices.group_by(&:place).sort_by { |place, _| place.name.to_s }
+    @statuses = @places.map { |place, _| place.wikidata_entry&.status || "not described" }.tally
+    @places = @places.select { |place, _| (place.wikidata_entry&.status || "not described") == params[:status] } if params[:status].present?
+  end
+
   private
 
   def set_book

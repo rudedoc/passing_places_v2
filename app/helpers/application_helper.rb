@@ -4,7 +4,7 @@ module ApplicationHelper
     [ :text, "Text", :book_path, "LoadBook or LoadScan" ], [ :measure, "Measure", :measure_book_path, "MeasureBook" ],
     [ :passages, "Passages", :passages_book_path, "SplitBook" ], [ :stories, "Stories", :stories_book_path, "ExtractStories" ],
     [ :lookups, "Lookups", :lookups_book_path, "LookUpPlace" ], [ :choices, "Choices", :choices_book_path, "ChoosePlace" ],
-    [ :map, "Map", :map_book_path, "PinPlace" ]
+    [ :map, "Map", :map_book_path, "PinPlace" ], [ :wikidata, "Wikidata", :wikidata_book_path, "DescribePlace" ]
   ].freeze
 
   PRECISION_COLOURS = {

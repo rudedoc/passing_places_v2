@@ -1,4 +1,4 @@
-# Step 2 of 7. Measures a book's loaded text before any money is spent on it.
+# Step 2 of 8. Measures a book's loaded text before any money is spent on it.
 #
 # Gates say whether the text is fit to read. A book over any limit fails, and
 # pipeline:extract will not read it unless forced. The limits sit above all 23
