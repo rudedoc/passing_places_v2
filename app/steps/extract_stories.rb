@@ -74,7 +74,8 @@ class ExtractStories
 
   class Error < StandardError; end
 
-  def self.call(passage, client: OpenRouter.new(purpose: "extract")) = new(passage, client).call
+  # Room for long reasoning: 2 of 178 passages ran past 16,000 tokens (14 December).
+  def self.call(passage, client: OpenRouter.new(purpose: "extract", max_tokens: 32_000)) = new(passage, client).call
 
   def self.recheck(extraction) = new(extraction.passage, nil).recheck(extraction)
 
