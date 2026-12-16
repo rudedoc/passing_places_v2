@@ -18,6 +18,7 @@ Rails.application.routes.draw do
     resource :check, only: :update
   end
   resources :checks, only: :index
+  resource :map, only: :show
   resources :llm_calls, only: :show
   resources :places, only: :show, param: :logainm_id
 

@@ -9,7 +9,7 @@ class PagesTest < ActionDispatch::IntegrationTest
     MeasureBook.call(book, dictionary: Dictionary.new(%w[first paragraph]), place_names: PlaceNames.new({}, Set.new))
 
     [ root_path, book_path(book), measure_book_path(book), measurements_path, passages_book_path(book), stories_book_path(book), lookups_book_path(book),
-      choices_book_path(book), map_book_path(book), story_path(story), place_path(7) ].each do |path|
+      choices_book_path(book), map_book_path(book), map_path, story_path(story), place_path(7) ].each do |path|
       get path
       assert_response :success, path
     end

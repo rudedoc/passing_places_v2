@@ -1,0 +1,11 @@
+<% content_for :title, "Map · Passing Places" %>
+
+<h1 class="text-xl font-semibold mb-2">Every pin</h1>
+<p class="text-sm text-stone-600 mb-2 max-w-3xl">
+  Every story <b>PinPlace</b> put on the map, from every book: <%= @pins.size %> <%= "story".pluralize(@pins.size) %>.
+  Circles grow with the number of stories that share a point. Each book's own map also lists the stories that are not on it.
+</p>
+<%= filter_links(@books, :book, params[:book]) %>
+<%= precision_legend(@precisions) %>
+
+<div data-controller="map" data-map-points-value="<%= pin_points(@pins, with_book: true).to_json %>" class="h-[40rem] border border-stone-300 mb-6"></div>

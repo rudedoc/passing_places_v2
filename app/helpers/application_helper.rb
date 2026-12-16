@@ -64,11 +64,26 @@ module ApplicationHelper
 
   def precision_colour(precision) = PRECISION_COLOURS.fetch(precision, "#94a3b8")
 
+  # A coloured dot and a count for each precision on a map.
+  def precision_legend(precisions)
+    keys = precisions.sort_by { |_, count| -count }.map do |precision, count|
+      tag.span(class: "inline-flex items-center gap-1 mr-3") do
+        tag.span(class: "inline-block w-3 h-3 rounded-full", style: "background: #{precision_colour(precision)}") + "#{precision} (#{count})"
+      end
+    end
+    tag.p(safe_join(keys), class: "text-sm mb-3")
+  end
+
   # One marker per point, however many stories share it: a stack shows as a bigger circle.
-  def pin_points(pins)
+  # With with_book, each story names its book, for a map of several books.
+  def pin_points(pins, with_book: false)
     pins.select(&:pinned?).group_by { |pin| [ pin.latitude, pin.longitude ] }.map do |(lat, lng), stack|
       place = stack.first.choice.place
-      items = stack.map { |pin| story = pin.choice.lookup.story; "<li>#{link_to story.title, story_path(story)}</li>" }
+      items = stack.map do |pin|
+        story = pin.choice.lookup.story
+        book = " <span style=\"color: #78716c\">(#{link_to story.book.title.truncate(40), map_book_path(story.book)})</span>" if with_book
+        "<li>#{link_to story.title, story_path(story)}#{book}</li>"
+      end
       { lat: lat.to_f, lng: lng.to_f, colour: precision_colour(stack.first.precision), radius: 5 + 2 * Math.sqrt(stack.size),
         html: "<b>#{h place.name}</b> (#{h place.category}, #{stack.first.precision}) — #{stack.size} #{'story'.pluralize(stack.size)}<ul>#{items.join}</ul>" }
     end

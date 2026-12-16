@@ -4,11 +4,7 @@
   <b>PinPlace</b> (<code>app/steps/pin_place.rb</code>) puts each story at its chosen place, no more precisely than
   that place is. Circles grow with the number of stories that share a point.
 </p>
-<p class="text-sm mb-3">
-  <% @precisions.sort_by { |_, count| -count }.each do |precision, count| %>
-    <span class="inline-flex items-center gap-1 mr-3"><span class="inline-block w-3 h-3 rounded-full" style="background: <%= precision_colour(precision) %>"></span><%= precision %> (<%= count %>)</span>
-  <% end %>
-</p>
+<%= precision_legend(@precisions) %>
 
 <div data-controller="map" data-map-points-value="<%= pin_points(@pins).to_json %>" class="h-[32rem] border border-stone-300 mb-6"></div>
 
