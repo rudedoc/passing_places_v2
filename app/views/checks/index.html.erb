@@ -46,7 +46,7 @@
         <td class="p-2 text-xs">
           <% if check.nil? %><span class="text-stone-400">not checked</span>
           <% elsif !check.is_story %>not a story
-          <% else %><%= check.place ? "#{check.place.name}, #{check.place.category}" : Check::PLACE_ANSWERS[check.place_answer] %><%= " · #{check.precision}" if check.precision %><%= tag.div(check.place_note, class: "text-stone-500") if check.place_note %>
+          <% else %><%= check.place ? "#{check.place.name}, #{check.place.category}" : Check::PLACE_ANSWERS[check.place_answer] %><%= ", held by #{check.holder.name}, #{check.holder.category}" if check.holder %><%= " · #{check.precision}" if check.precision %><%= tag.div(check.place_note, class: "text-stone-500") if check.place_note %>
           <% end %>
           <%= tag.div(check.note, class: check.note.start_with?("Unsure") && check.by_claude? ? "text-amber-700 mt-1" : "text-stone-500 mt-1") if check&.note %>
         </td>

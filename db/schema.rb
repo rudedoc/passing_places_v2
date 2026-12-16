@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_16_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_000002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -48,10 +48,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_000001) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "answered_by", default: "person", null: false
+    t.integer "holder_logainm_id"
     t.index ["story_id"], name: "index_checks_on_story_id", unique: true
     t.check_constraint "(place_answer::text = 'logainm'::text) = (logainm_id IS NOT NULL)", name: "checks_logainm_id"
     t.check_constraint "\"precision\"::text = ANY (ARRAY['site'::character varying, 'street'::character varying, 'townland'::character varying, 'settlement'::character varying, 'parish'::character varying, 'barony'::character varying, 'county'::character varying]::text[])", name: "checks_precision"
     t.check_constraint "answered_by::text = ANY (ARRAY['person'::character varying, 'claude'::character varying]::text[])", name: "checks_answered_by"
+    t.check_constraint "holder_logainm_id IS NULL OR place_answer::text = 'not_in_logainm'::text", name: "checks_holder_logainm_id"
     t.check_constraint "place_answer::text = ANY (ARRAY['logainm'::character varying, 'not_in_logainm'::character varying, 'abroad'::character varying, 'nowhere'::character varying, 'unsure'::character varying]::text[])", name: "checks_place_answer"
   end
 

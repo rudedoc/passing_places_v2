@@ -27,6 +27,14 @@ class ChecksTest < ActionDispatch::IntegrationTest
     assert_equal "wrong", @first.check.verdict
   end
 
+  test "saves a place Logainm lacks with the Logainm place that holds it" do
+    patch story_check_path(@first), params: { check: { is_story: "yes", where: "not_in_logainm", holder_logainm: "https://www.logainm.ie/7.aspx",
+                                                       other_logainm: "9", place_note: "the friary at Muckross" } }
+
+    check = @first.reload.check
+    assert_equal [ "not_in_logainm", nil, 7, "right" ], [ check.place_answer, check.logainm_id, check.holder_logainm_id, check.verdict ]
+  end
+
   test "saving an answer Claude gave makes it a person's" do
     Check.create!(story: @first, is_story: true, place_answer: "abroad", answered_by: "claude")
     patch story_check_path(@first), params: { check: { is_story: "yes", where: "abroad" } }

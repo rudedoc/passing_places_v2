@@ -59,7 +59,9 @@ leases, inscriptions and a family's or district's history summed up do not.
 `/checks` lists every answer beside the current choice, with a verdict: right, coarse (the
 steps chose a larger place that holds the answer), too precise (one inside it), near
 (another place within 3 km), wrong, missed (the steps chose nothing), rightly none, unsure,
-or not a story.
+or not a story. A place Logainm lacks (a hotel, an abbey) is answered with the Logainm
+place that holds it, its street or town, and scored against that; so rightly none is left
+for stories abroad or set nowhere in particular.
 
 Logainm answers are cached in `places` and `place_searches`, so a name is asked once.
 Every model call is kept in `llm_calls` with its prompt, answer and cost (`/llm_calls/:id`).

@@ -26,7 +26,11 @@
       <label class="block"><%= radio_button_tag "check[where]", "other", other %> another Logainm place:
         <%= text_field_tag "check[other_logainm]", (@check.logainm_id if other), placeholder: "id or logainm.ie link", class: "border border-stone-300 px-1 w-48" %></label>
       <% Check::PLACE_ANSWERS.except("logainm").each do |answer, label| %>
-        <label class="block"><%= radio_button_tag "check[where]", answer, where == answer %> <%= label %></label>
+        <label class="block"><%= radio_button_tag "check[where]", answer, where == answer %> <%= label %>
+          <% if answer == "not_in_logainm" %>, held by the Logainm place
+            <%= text_field_tag "check[holder_logainm]", @check.holder_logainm_id, placeholder: "id or logainm.ie link", class: "border border-stone-300 px-1 w-48" %>
+            <%= tag.span(@check.holder.name, class: "text-stone-500") if @check.holder %>
+          <% end %></label>
       <% end %>
       <%= text_field_tag "check[place_note]", @check.place_note, placeholder: "the place, if Logainm lacks it: “Skinner Row, now Christchurch Place”", class: "border border-stone-300 px-1 w-full mt-1" %>
     </fieldset>

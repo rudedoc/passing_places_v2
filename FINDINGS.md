@@ -373,6 +373,40 @@ containing it, not by distance (keeping "Dublin" the city for the story set ther
 - **Pins: 121 to 124**, the three sites at their towns. County Dublin, Meath and Westmeath
   are chosen but not pinned, so the map hardly changes; the stories now record their county.
 
+## Scoring a place Logainm lacks against the place that holds it (16 December)
+
+`Check#verdict` scored every choice for a place Logainm lacks as wrong, so a hotel placed
+on its street, or an abbey at its town, counted against the steps. Such an answer now
+names the Logainm place that holds it (`checks.holder_logainm_id`, required) and is scored
+against that like any other. The 85 such answers, all Claude's, already named that place
+in their note; it was copied from there (where a note named two, the one holding the site:
+Leeson Street Lower for the bridge, Castleknock's settlement for its castle). Two answers
+were coarser than the book and are corrected: it puts the Quarter Sessions in "the old
+Session House in Green Street" and the shop "in Kennedy's Lane", not just in Dublin.
+
+| Verdict on the hand-check (270), lookup-v4, choose-v4 | old scoring | new |
+|---|---|---|
+| right | 56 | 80 |
+| near | 23 | 25 |
+| coarse | 16 | 40 |
+| too precise | 0 | 0 |
+| missed | 49 | 84 |
+| wrong | 54 | 4 |
+| rightly none | 55 | 20 |
+| not a story, unsure | 17 | 17 |
+
+- **50 "wrong" were the flaw.** 24 are right (among them Finglas's abbey, churchyard and cross at
+  Finglas ×7, the church of Trim at Trim ×2, Grafton Street, Dawson Street, Green Street,
+  Kennedy's Lane, Slane), 24 coarse (Dublin's sites at County Dublin), 2 near (Marino House
+  at Donnycarney, the Rath of Laoghaire at Tara's village point).
+- **4 are wrong**, the four known: Baldoyle, Knockmaroon, Clonmacnoise, Naas.
+- **35 "rightly none" are missed:** the steps chose nothing where they could have chosen
+  what holds the site: the Grey Friary at Trim ×4, the Royal Hibernian Hotel on Dawson
+  Street, Clery's and the G.P.O. on Sackville Street, Jacob's on Bishop Street. Rightly
+  none is now only for stories abroad or set nowhere (20).
+
+Missed (84) is now the largest loss by far, and lookup the step to improve.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

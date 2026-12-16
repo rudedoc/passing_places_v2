@@ -39,14 +39,26 @@ class CheckTest < ActiveSupport::TestCase
     @story.choice.destroy!
     @story.reload
     assert_equal "missed", verdict(place_answer: "logainm", logainm_id: 7)
-    assert_equal "rightly none", verdict(place_answer: "not_in_logainm")
+    assert_equal "missed", verdict(place_answer: "not_in_logainm", holder_logainm_id: 7), "it could have been placed at what holds it"
     assert_equal "rightly none", verdict(place_answer: "abroad")
+  end
+
+  test "a place Logainm lacks is scored against the place that holds it" do
+    Place.record!(logainm(13, "Killarney", category: "civil parish"))
+    Place.find_by(logainm_id: 7).update!(raw: logainm(7, "Muckross").merge("includedIn" => [ { "id" => 13, "nameEN" => "Killarney" } ]))
+    Place.record!(logainm(14, "Muckross Lane", category: "street").merge("includedIn" => [ { "id" => 7, "nameEN" => "Muckross" } ]))
+
+    assert_equal "right", verdict(place_answer: "not_in_logainm", holder_logainm_id: 7), "the friary's townland was chosen"
+    assert_equal "coarse", verdict(place_answer: "not_in_logainm", holder_logainm_id: 14), "the townland holds the lane that holds the site"
+    assert_equal "too precise", verdict(place_answer: "not_in_logainm", holder_logainm_id: 13)
   end
 
   test "needs an answer, and a Logainm place when it says there is one" do
     assert_not Check.new(story: @story).valid?
     assert_not Check.new(story: @story, is_story: true).valid?
     assert_not Check.new(story: @story, is_story: true, place_answer: "logainm").valid?
+    assert_not Check.new(story: @story, is_story: true, place_answer: "not_in_logainm").valid?, "needs the place that holds it"
+    assert Check.new(story: @story, is_story: true, place_answer: "not_in_logainm", holder_logainm_id: 7).valid?
     assert Check.new(story: @story, is_story: false).valid?
   end
 end

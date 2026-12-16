@@ -5,7 +5,7 @@ class ChecksController < ApplicationController
   class_attribute :logainm, default: -> { Logainm.new }
 
   def index
-    @stories = Story.includes(:book, check: :place, lookup: { choice: :place }).order(:book_id, :id)
+    @stories = Story.includes(:book, check: [ :place, :holder ], lookup: { choice: :place }).order(:book_id, :id)
     @book = Book.find_by!(slug: params[:book]) if params[:book].present?
     @stories = @stories.where(book: @book) if @book
     @unsure = params[:show] == "unsure"
@@ -31,13 +31,15 @@ class ChecksController < ApplicationController
   private
 
   # The form gives where as "logainm:<id>", "other" (with a Logainm id or link
-  # typed in), "not_in_logainm", "nowhere" or "unsure".
+  # typed in), "not_in_logainm" (with the Logainm place that holds it),
+  # "nowhere" or "unsure".
   def answers
-    given = params.require(:check).permit(:is_story, :where, :other_logainm, :place_note, :precision, :note)
+    given = params.require(:check).permit(:is_story, :where, :other_logainm, :holder_logainm, :place_note, :precision, :note)
     kind, id = given[:where].to_s.split(":")
     id = given[:other_logainm].to_s[/\d+/] if kind == "other"
     { is_story: { "yes" => true, "no" => false }[given[:is_story]], place_answer: kind == "other" ? "logainm" : kind.presence,
       logainm_id: (place_for(id)&.logainm_id if %w[logainm other].include?(kind)),
+      holder_logainm_id: (place_for(given[:holder_logainm].to_s[/\d+/])&.logainm_id if kind == "not_in_logainm"),
       place_note: given[:place_note].presence, precision: given[:precision].presence, note: given[:note].presence,
       answered_by: "person" }
   end
