@@ -53,11 +53,7 @@ class BooksController < ApplicationController
     @choices = @choices.where(rule: params[:rule]) if params[:rule].present?
   end
 
-  # Step 7: the pins, on a map.
-  def map
-    @pins = Pin.joins(choice: { lookup: :story }).where(stories: { book_id: @book.id }).includes(choice: [ :place, { lookup: :story } ]).order("stories.id")
-    @precisions = @pins.reorder(nil).group(:precision).count
-  end
+  # Step 7, the pins, is the map (MapsController).
 
   # Step 8: what Wikidata says about each chosen place.
   def wikidata

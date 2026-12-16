@@ -11,15 +11,15 @@
 # keeps candidates there when a passage gives no larger place. Leave it empty
 # for a book about all of Ireland.
 #
-# Which candidates are read for stories is decided by MeasureBook's gate and by
-# choice: see /measurements. A book that fails the gate is read only if
-# read_despite_gate says why: a judgement, shown on the book's pages.
+# A book is read for stories only if MeasureBook's gate passes it, or if it
+# fails and read_despite_gate says why: a judgement, shown on the book's pages.
 
-# --- Dublin and Meath candidates, 13 December 2026 ---------------------------
+# --- The nine Dublin and Meath books, 16 December 2026 -------------------------
 # Dropped 14 December, failing the gate: Gilbert's History of the City of Dublin
-# vol. 1 (archive.org historyofcityofd01gilb: Latin, old depositions and "li" read
-# for "h") and the Statistical Survey of Meath (statisticalsurv00thomgoog: the long
-# s read as "f", few place names).
+# vol. 1 (archive.org historyofcityofd01gilb) and the Statistical Survey of Meath
+# (statisticalsurv00thomgoog). Dropped 16 December, never read for stories: the
+# other 20 measured books, 14 from across Ireland (the proofread baseline that
+# config/vocabulary.txt was built from) and 6 more Dublin candidates.
 
 - provider: gutenberg
   provider_id: "43470"
@@ -40,77 +40,6 @@
   counties: [Dublin]
   text_url: https://www.gutenberg.org/cache/epub/55668/pg55668.txt
   sha256: 358dc7bdea3bc2c940ebc1f19f8b9fea656c8acf08d7bf7a226eab4012877859
-
-- provider: gutenberg
-  provider_id: "12853"
-  slug: wearing-of-the-green
-  title: The "Wearing of the Green," or The Prosecuted Funeral Procession
-  author: A. M. Sullivan
-  published_year: 1868
-  counties: [Dublin]
-  text_url: https://www.gutenberg.org/cache/epub/12853/pg12853.txt
-  sha256: 856e7d92c057ac37d4e4a6752f44701594d774c39ac791e227b4915eef1e5552
-
-- provider: gutenberg
-  provider_id: "39500"
-  slug: beauties-and-antiquities
-  title: Beauties and Antiquities of Ireland
-  author: Thomas O'Neill Russell
-  published_year: 1897
-  counties: []
-  text_url: https://www.gutenberg.org/cache/epub/39500/pg39500.txt
-  sha256: 68f8d212572ab2e4fc31c77bb428560992fa4b9f8a63ac4913f32639ed518137
-
-- provider: gutenberg
-  provider_id: "70000"
-  slug: wakemans-handbook
-  title: Wakeman's Handbook of Irish Antiquities
-  author: W. F. Wakeman, edited by John Cooke
-  published_year: 1903
-  rights_status: internal_research # the editor's death year is unknown
-  counties: []
-  text_url: https://aleph.pglaf.org/7/0/0/0/70000/70000-0.txt
-  sha256: 79332ae7f2ae94bc8795b3db2a1ed73480086c4e208c8739f54204a5dfd0edcd
-
-- provider: gutenberg
-  provider_id: "28529"
-  slug: impartial-narrative-1798
-  title: An Impartial Narrative of the Most Important Engagements … During the Irish Rebellion, 1798
-  author: John Jones
-  published_year: 1799
-  counties: []
-  text_url: https://www.gutenberg.org/cache/epub/28529/pg28529.txt
-  sha256: 29d0e94afc489a92a85b0b79df229e31a2fefbce693ad0b8aecc5c6098464d66
-
-- provider: gutenberg
-  provider_id: "54396"
-  slug: irish-penny-journal-21
-  title: The Irish Penny Journal, No. 21, 21 November 1840
-  author: Various
-  published_year: 1840
-  counties: []
-  text_url: https://aleph.pglaf.org/5/4/3/9/54396/54396-0.txt
-  sha256: 6b94840ad293f07d953cc4fb671ff3ef1afbb9afca3078efb6654be6c72a5cd1
-
-- provider: gutenberg
-  provider_id: "54416"
-  slug: irish-penny-journal-22
-  title: The Irish Penny Journal, No. 22, 28 November 1840
-  author: Various
-  published_year: 1840
-  counties: []
-  text_url: https://aleph.pglaf.org/5/4/4/1/54416/54416-0.txt
-  sha256: 004c73b426a2b53cba0e9b3a04022a279a64f460d8b432f3992e6733f46fa449
-
-- provider: gutenberg
-  provider_id: "55357"
-  slug: irish-penny-journal-46
-  title: The Irish Penny Journal, No. 46, 15 May 1841
-  author: Various
-  published_year: 1841
-  counties: []
-  text_url: https://aleph.pglaf.org/5/5/3/5/55357/55357-0.txt
-  sha256: ef5cbc4cfd4af643200354da259612e71d12fb14c8bb1c363f3c57736b65495d
 
 - provider: internet_archive
   provider_id: somenoticesofcas00butl
@@ -183,88 +112,6 @@
   text_url: https://archive.org/download/neighborhoodofdu00joyc/neighborhoodofdu00joyc_djvu.txt
   sha256: d72df3c544647f3b0775cd12939fe6f572fe03c37c2729d3872015b3a243d763
 
-# --- The first set, 13 December 2026: kinds and areas across Ireland ----------
-# Kept as a baseline of proofread texts for MeasureBook.
-
-- provider: gutenberg
-  provider_id: "45144"
-  slug: killarney
-  title: Killarney
-  author: Mary Gorges
-  published_year: 1912
-  counties: [Kerry]
-  text_url: https://aleph.pglaf.org/4/5/1/4/45144/45144-0.txt
-  sha256: 1ec997208f8019412a99edf9bdabc68fa0c0c7c02218d9b93eaf16179c524a4f
-
-- provider: gutenberg
-  provider_id: "76556"
-  slug: description-of-killarney
-  title: A description of Killarney
-  author: Dunn
-  counties: [Kerry]
-  text_url: https://aleph.pglaf.org/7/6/5/5/76556/76556-0.txt
-  sha256: 145c7ddc06743782baaf2ef4f8cc208ab8779904bde2addfed23acb5643519c0
-
-- provider: gutenberg
-  provider_id: "25115"
-  slug: three-days-in-skibbereen
-  title: A Journal of a Visit of Three Days to Skibbereen, and Its Neighbourhood
-  author: Elihu Burritt
-  published_year: 1847
-  counties: [Cork]
-  text_url: https://www.gutenberg.org/cache/epub/25115/pg25115.txt
-  sha256: 921a15ec2cc8ac35177eed583b411146875f08e3cb75a5e953fc90f9cac86319
-
-- provider: gutenberg
-  provider_id: "41250"
-  slug: mearing-stones
-  title: "Mearing Stones: Leaves from My Note-Book on Tramp in Donegal"
-  author: Joseph Campbell
-  published_year: 1911
-  counties: [Donegal]
-  text_url: https://aleph.pglaf.org/4/1/2/5/41250/41250-0.txt
-  sha256: c5d5a4321401fe737e65fc14aa0c785e7dd16eb27b2711c7d7d466999b88f1ff
-
-- provider: gutenberg
-  provider_id: "43096"
-  slug: leinster
-  title: Leinster
-  author: Stephen Gwynn
-  published_year: 1911
-  counties: [Carlow, Dublin, Kildare, Kilkenny, Laois, Longford, Louth, Meath, Offaly, Westmeath, Wexford, Wicklow]
-  text_url: https://aleph.pglaf.org/4/3/0/9/43096/43096-0.txt
-  sha256: e31351a266d29dbbc7a3e7a207bde74cbdd7963df0abff87c445e4d7a2560abf
-
-- provider: gutenberg
-  provider_id: "54724"
-  slug: folk-tales-of-breffny
-  title: Folk Tales of Breffny
-  author: Bampton Hunt
-  published_year: 1912
-  counties: [Cavan, Leitrim]
-  text_url: https://aleph.pglaf.org/5/4/7/2/54724/54724-0.txt
-  sha256: 3e369f13f9db19a5a4f512cb3362c1277bc2eed83c16fad69989b20b48ea9e3d
-
-- provider: gutenberg
-  provider_id: "37840"
-  slug: south-isles-of-aran
-  title: The South Isles of Aran (County Galway)
-  author: Oliver J. Burke
-  published_year: 1887
-  counties: [Galway]
-  text_url: https://aleph.pglaf.org/3/7/8/4/37840/37840-8.txt
-  sha256: f9ec0a241cf5d8770c65d97ced8b1c36b84468c146fdab16f7523428dd8b3792
-
-- provider: gutenberg
-  provider_id: "59349"
-  slug: through-connemara
-  title: Through Connemara in a Governess Cart
-  author: E. Œ. Somerville and Martin Ross
-  published_year: 1893
-  counties: [Galway, Mayo]
-  text_url: https://aleph.pglaf.org/5/9/3/4/59349/59349-0.txt
-  sha256: 3dba5c4346a6474cdc754c372cfaae669065e260bae2a54fb2b5e4ceb1218f3e
-
 - provider: gutenberg
   provider_id: "38999"
   slug: mellifont-abbey
@@ -274,53 +121,3 @@
   counties: [Louth, Meath]
   text_url: https://aleph.pglaf.org/3/8/9/9/38999/38999-8.txt
   sha256: de4cfd416f9c671b298251bac4328c3664d4b59691da2383eba6ffb7476c4b1c
-
-- provider: gutenberg
-  provider_id: "22387"
-  slug: tour-in-ireland-1776
-  title: A Tour in Ireland, 1776–1779
-  author: Arthur Young
-  published_year: 1897
-  counties: []
-  text_url: https://aleph.pglaf.org/2/2/3/8/22387/22387.txt
-  sha256: ce70c35cb5527aae341dbca6bc4cabb64eb92b199bbb9bb44264a1aa195e967f
-
-- provider: gutenberg
-  provider_id: "39752"
-  slug: fairy-legends-of-the-south
-  title: Fairy Legends and Traditions of the South of Ireland
-  author: T. Crofton Croker
-  published_year: 1825
-  counties: [Clare, Cork, Kerry, Limerick, Tipperary, Waterford]
-  text_url: https://www.gutenberg.org/cache/epub/39752/pg39752.txt
-  sha256: ec5de800b7b34077aaac64ccb295003cc54c432364ead60305c994753517d519
-
-- provider: gutenberg
-  provider_id: "62488"
-  slug: castles-of-ireland
-  title: "Castles of Ireland: Some Fortress Histories and Legends"
-  author: Constance Louisa Adams
-  published_year: 1904
-  counties: []
-  text_url: https://www.gutenberg.org/cache/epub/62488/pg62488.txt
-  sha256: 08cb1a8a3621ad11b7de7c730b247a63b0c463a46f7616e27b71c927113607d5
-
-- provider: gutenberg
-  provider_id: "54518"
-  slug: battle-fields-of-ireland
-  title: The Battle-fields of Ireland, from 1688 to 1691
-  author: John Boyle
-  published_year: 1867
-  counties: []
-  text_url: https://www.gutenberg.org/cache/epub/54518/pg54518.txt
-  sha256: def1058e18c1d46448fc104063d6e96631a8ea49ba6bcfb59da9833f64081b98
-
-- provider: gutenberg
-  provider_id: "49313"
-  slug: lake-dwellings-of-ireland
-  title: The Lake Dwellings of Ireland
-  author: W. G. Wood-Martin
-  published_year: 1886
-  counties: []
-  text_url: https://aleph.pglaf.org/4/9/3/1/49313/49313-0.txt
-  sha256: 59fc24f8ee8f2a770ebcce6e07dbc2b8fcb94b8cc2785033bff01f732fb5e877

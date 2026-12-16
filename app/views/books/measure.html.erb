@@ -1,10 +1,8 @@
 <%= render "header", book: @book, step: :measure %>
 
 <p class="text-sm text-stone-600 mb-4 max-w-3xl">
-  <b>MeasureBook</b> (<code>app/steps/measure_book.rb</code>) measures the loaded text before anything is spent on it.
-  <i>Gates</i> decide whether the text is fit to read: a book over any limit is not read for stories unless forced.
-  <i>Signals</i> say whether it is worth reading, and block nothing.
-  <%= link_to "All books side by side", measurements_path, class: "text-sky-700" %>.
+  <b>MeasureBook</b> (<code>app/steps/measure_book.rb</code>) measures the loaded text before anything is spent on it:
+  is it fit to read? A book over any limit is not read for stories unless <code>config/books.yml</code> says why.
 </p>
 
 <% if @measurement.nil? %>
@@ -28,11 +26,11 @@
     <tbody>
       <% MeasureBook::METRICS.each do |name, metric| %>
         <% value = @measurement.metrics[name] %>
-        <% over = metric[:gate] && value > metric[:gate] %>
+        <% over = value > metric[:gate] %>
         <tr class="border-t border-stone-200 align-top">
           <td class="p-2 font-medium"><%= name.humanize %></td>
           <td class="p-2 text-right whitespace-nowrap <%= over ? 'text-red-700 font-semibold' : '' %>"><%= value %> <span class="text-xs text-stone-500"><%= metric[:unit] %></span></td>
-          <td class="p-2 whitespace-nowrap"><%= metric[:gate] ? "#{over ? '✗' : '✓'} ≤ #{metric[:gate]}" : tag.span("signal", class: "text-stone-500") %></td>
+          <td class="p-2 whitespace-nowrap"><%= over ? '✗' : '✓' %> ≤ <%= metric[:gate] %></td>
           <td class="p-2 text-xs text-stone-600 max-w-xs"><%= metric[:about] %></td>
           <td class="p-2 text-xs">
             <% evidence = @measurement.evidence[name].to_a %>

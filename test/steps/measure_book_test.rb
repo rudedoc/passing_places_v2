@@ -2,25 +2,14 @@ require "test_helper"
 
 class MeasureBookTest < ActiveSupport::TestCase
   DICTIONARY = Dictionary.new(%w[the castle stood above river where king held court that which was fair town trim grange came from])
-  PLACES = PlaceNames.new({ "Trim" => [ "Meath" ], "Kells" => [ "Meath", "Kilkenny" ], "Grange" => [ "Cork" ], "Dublin" => [ "Dublin" ] },
-                          Set["Trim", "Kells", "Dublin"])
 
-  def measure(text) = MeasureBook.call(create_book(text:), dictionary: DICTIONARY, place_names: PLACES)
+  def measure(text) = MeasureBook.call(create_book(text:), dictionary: DICTIONARY)
 
-  test "a clean text passes, and its place names are counted" do
+  test "a clean text passes" do
     measurement = measure("The castle stood above the river at Trim. The king held court at Kells, which was fair.")
 
     assert measurement.passed?
     assert_equal 0.0, measurement.metrics["unknown_words"]
-    assert_equal [ [ "Kells", 1 ], [ "Trim", 1 ] ], measurement.evidence["place_names"]
-    assert_equal 50.0, measurement.metrics["namesakes"], "Kells is in two counties"
-    assert_equal 100.0, measurement.metrics["focus"], "both are in Meath"
-  end
-
-  test "an English word counts as a place only mid-sentence, and only when a town has the name" do
-    measurement = measure("Trim was fair. The king came from Trim. The castle stood above the Grange.")
-
-    assert_equal [ [ "Trim", 1 ] ], measurement.evidence["place_names"]
   end
 
   test "OCR damage fails the gates, and says which" do
@@ -49,7 +38,7 @@ class MeasureBookTest < ActiveSupport::TestCase
     book = create_book(text: "The castle stood above the river.")
     assert_equal "not measured", book.gate
 
-    MeasureBook.call(book, dictionary: DICTIONARY, place_names: PLACES)
+    MeasureBook.call(book, dictionary: DICTIONARY)
     assert book.reload.cleared?
 
     book.update!(text: "The castle fell.")
@@ -59,7 +48,7 @@ class MeasureBookTest < ActiveSupport::TestCase
 
   test "a book that failed is read only when config/books.yml records why, and only on the measured text" do
     book = create_book(text: "Tlie castle ^ stood above tlie river ■ wliich was fair.")
-    MeasureBook.call(book, dictionary: DICTIONARY, place_names: PLACES)
+    MeasureBook.call(book, dictionary: DICTIONARY)
     assert_not book.reload.cleared?
 
     book.update!(read_despite_gate: "a 20-passage sample read as well as a proofread book")

@@ -1,9 +1,13 @@
-# Every pinned story from every book, on one map.
+# Step 7's page: every story PinPlace put on the map, from every book or, with
+# ?book=slug, from one, with the stories it could not put there and why.
 class MapsController < ApplicationController
   def show
-    @pins = Pin.pinned.joins(choice: { lookup: { story: :book } }).includes(choice: [ :place, { lookup: { story: :book } } ]).order("stories.id")
-    @books = @pins.reorder(nil).group("books.slug").count
-    @pins = @pins.where(books: { slug: params[:book] }) if params[:book].present?
+    pins = Pin.joins(choice: { lookup: { story: :book } }).includes(choice: [ :place, { lookup: { story: :book } } ]).order("stories.id")
+    @books = pins.pinned.reorder(nil).group("books.slug").count
+    @book = Book.find_by!(slug: params[:book]) if params[:book].present?
+    pins = pins.where(books: { id: @book.id }) if @book
+    @pins = pins.pinned
+    @unpinned = @book ? pins.where(latitude: nil) : Pin.none
     @precisions = @pins.reorder(nil).group(:precision).count
   end
 end

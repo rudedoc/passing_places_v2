@@ -26,16 +26,6 @@ namespace :books do
       puts "#{book.slug}: #{text.length} characters"
     end
   end
-
-  desc "Write config/vocabulary.txt: the words at least two proofread (Gutenberg) books use, for MeasureBook and LoadScan"
-  task vocabulary: :environment do
-    books = Book.where(provider: LoadBook::PROVIDER).where.not(text: nil).order(:id)
-    words = Dictionary.vocabulary(books.map(&:text))
-    header = "# Every lowercase word used by at least #{Dictionary::MIN_BOOKS} of these #{books.size} proofread Gutenberg books " \
-             "(bin/rails books:vocabulary): #{books.map(&:slug).join(', ')}."
-    File.write(Dictionary::VOCABULARY, ([ header ] + words).join("\n") + "\n")
-    puts "#{words.size} words from #{books.size} books"
-  end
 end
 
 namespace :places do

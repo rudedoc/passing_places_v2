@@ -4,8 +4,11 @@ module ApplicationHelper
     [ :text, "Text", :book_path, "LoadBook or LoadScan" ], [ :measure, "Measure", :measure_book_path, "MeasureBook" ],
     [ :passages, "Passages", :passages_book_path, "SplitBook" ], [ :stories, "Stories", :stories_book_path, "ExtractStories" ],
     [ :lookups, "Lookups", :lookups_book_path, "LookUpPlace" ], [ :choices, "Choices", :choices_book_path, "ChoosePlace" ],
-    [ :map, "Map", :map_book_path, "PinPlace" ], [ :wikidata, "Wikidata", :wikidata_book_path, "DescribePlace" ]
+    [ :map, "Map", :pins_map_path, "PinPlace" ], [ :wikidata, "Wikidata", :wikidata_book_path, "DescribePlace" ]
   ].freeze
+
+  # Step 7's page: the map, showing one book.
+  def pins_map_path(book) = map_path(book: book.slug)
 
   PRECISION_COLOURS = {
     "site" => "#b91c1c", "street" => "#db2777", "townland" => "#ea580c", "settlement" => "#2563eb",
@@ -81,7 +84,7 @@ module ApplicationHelper
       place = stack.first.choice.place
       items = stack.map do |pin|
         story = pin.choice.lookup.story
-        book = " <span style=\"color: #78716c\">(#{link_to story.book.title.truncate(40), map_book_path(story.book)})</span>" if with_book
+        book = " <span style=\"color: #78716c\">(#{link_to story.book.title.truncate(40), pins_map_path(story.book)})</span>" if with_book
         "<li>#{link_to story.title, story_path(story)}#{book}</li>"
       end
       { lat: lat.to_f, lng: lng.to_f, colour: precision_colour(stack.first.precision), radius: 5 + 2 * Math.sqrt(stack.size),

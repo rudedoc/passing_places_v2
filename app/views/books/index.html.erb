@@ -4,7 +4,6 @@
 <p class="text-stone-600 mb-6 max-w-3xl">
   Each book goes through seven steps, each one a class in <code>app/steps</code>. Every step keeps its
   output, so any pin can be traced back to the words it came from. The numbers below link to each step's page.
-  <%= link_to "Compare the books' measurements", measurements_path, class: "text-sky-700" %>.
 </p>
 
 <table class="w-full text-sm bg-white border border-stone-200">
@@ -38,7 +37,7 @@
         <td class="p-2 text-right"><%= link_to @counts[:stories][book.id].to_i, stories_book_path(book) %></td>
         <td class="p-2 text-right"><%= link_to @counts[:found][book.id].to_i, lookups_book_path(book) %></td>
         <td class="p-2 text-right"><%= link_to @counts[:chosen][book.id].to_i, choices_book_path(book) %></td>
-        <td class="p-2 text-right"><%= link_to @counts[:pinned][book.id].to_i, map_book_path(book) %></td>
+        <td class="p-2 text-right"><%= link_to @counts[:pinned][book.id].to_i, pins_map_path(book) %></td>
       </tr>
     <% end %>
   </tbody>

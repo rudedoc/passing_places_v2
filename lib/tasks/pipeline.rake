@@ -1,27 +1,17 @@
 # The eight steps, run in order. Each task takes an optional book slug, and runs
-# every book without one: bin/rails "pipeline:split[killarney]". The slug
-# "development" names the books the steps are developed on.
+# every book without one: bin/rails "pipeline:split[butler-trim]".
 #
 # A step's output hangs off its input, so running a step again deletes what the
-# later steps made from it. The lookup, choose and pin tasks therefore run the
+# later steps made from it. The lookup and choose tasks therefore run the
 # steps after them too. Load and split refuse to delete stories without FORCE=1.
 # Extraction reads only books that MeasureBook's gate cleared: they passed, or
 # config/books.yml records why they are read anyway (read_despite_gate). With
 # PASSAGES=20 it reads a sample of 20 passages from each book.
 namespace :pipeline do
-  # Dublin and Meath books of different kinds: proofread memoir, fact-dense parish
-  # history (Ball, the Diocese), topography (Joyce, the Boyne), legend, single
-  # sites quoting Latin charters (Mellifont, Butler's Trim), and a city in 1916.
-  DEVELOPMENT = %w[police-magistrate county-dublin-6 neighbourhood-of-dublin dublin-in-irish-legend
-                   beauties-of-the-boyne diocese-of-meath-1 mellifont-abbey sinn-fein-rebellion butler-trim].freeze
-
   def books_for(args)
-    slugs = args[:slug] == "development" ? DEVELOPMENT : args[:slug]
-    return Book.order(:id) unless slugs
+    return Book.order(:id) unless args[:slug]
 
-    books = Book.where(slug: slugs).order(:id)
-    missing = Array(slugs) - books.map(&:slug)
-    missing.empty? ? books : abort("no book #{missing.join(', ')}")
+    Book.where(slug: args[:slug]).order(:id).presence || abort("no book #{args[:slug]}")
   end
 
   def force? = ENV["FORCE"] == "1"
@@ -38,10 +28,7 @@ namespace :pipeline do
   def place_stories(stories, from:)
     stories.includes(:lookup).each do |story|
       lookup = from == :lookup ? LookUpPlace.call(story) : story.lookup
-      next unless lookup
-
-      choice = from == :pin ? lookup.choice : ChoosePlace.call(lookup)
-      PinPlace.call(choice) if choice
+      PinPlace.call(ChoosePlace.call(lookup)) if lookup
     end
   end
 
@@ -119,15 +106,6 @@ namespace :pipeline do
     end
   end
 
-  desc "Step 4 again, without the model: check every story against the book, from the saved answers"
-  task :recheck, [ :slug ] => :environment do |_, args|
-    books_for(args).each do |book|
-      extractions = book.extractions.where(status: "read").includes(:llm_call, :stories, passage: :book)
-      extractions.each { |extraction| ExtractStories.recheck(extraction) }
-      puts "#{book.slug}: #{extractions.size} passages checked again, #{book.stories.where(quote_found: false).count} quotes not found"
-    end
-  end
-
   desc "Steps 5–7: look up, choose and pin every story"
   task :lookup, [ :slug ] => :environment do |_, args|
     books_for(args).each { |book| place_stories(book.stories, from: :lookup); puts "#{book.slug}: #{book.stories.count} stories placed" }
@@ -136,11 +114,6 @@ namespace :pipeline do
   desc "Steps 6–7: choose and pin every story again (no Logainm calls)"
   task :choose, [ :slug ] => :environment do |_, args|
     books_for(args).each { |book| place_stories(book.stories, from: :choose); puts "#{book.slug}: chosen again" }
-  end
-
-  desc "Step 7: pin every story again"
-  task :pin, [ :slug ] => :environment do |_, args|
-    books_for(args).each { |book| place_stories(book.stories, from: :pin); puts "#{book.slug}: pinned again" }
   end
 
   desc "Step 8: describe every chosen place from Wikidata, by its Logainm id (context, not evidence)"

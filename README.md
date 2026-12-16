@@ -14,7 +14,7 @@ its own page. Every output row points at the row it was made from.
 | # | Class | Reads | Writes | Page |
 |---|---|---|---|---|
 | 1 | `LoadBook`, or `LoadScan` for a scan | the original text | `books.text`: header and licence cut, lines joined; for a scan, page numbers and running heads dropped, broken paragraphs and words joined (`books.load_report` counts each change) | Text |
-| 2 | `MeasureBook` | `books.text` | `measurements`: how clean the text is, how many places it names, and the gate's verdict | Measure |
+| 2 | `MeasureBook` | `books.text` | `measurements`: how clean the text is, and the gate's verdict | Measure |
 | 3 | `SplitBook` | `books.text` | `passages`: whole paragraphs, about 4,000 characters, never across a heading | Passages |
 | 4 | `ExtractStories` | a passage | `extractions`, `stories`: quote, place name, words for where, kind of place, larger place, each checked against the book | Stories |
 | 5 | `LookUpPlace` | a story's place name | `lookups`: every name asked of Logainm (if none is found, the larger place the book gives, marked so) and every place answered | Lookups |
@@ -27,10 +27,8 @@ its own page. Every output row points at the row it was made from.
 `MeasureBook` measures each loaded text before money is spent on it. Its **gates** say
 whether the text is fit to read: unknown words, garbled OCR, words split at line ends,
 page furniture (page numbers, running heads), and broken paragraphs (ones that start in
-lowercase). A book over any limit is not read for
-stories unless a reason is recorded (below). Its **signals** say whether a book is worth reading: place names
-per 1,000 words, how many have namesakes in other counties, and how many are in Dublin or
-Meath. They block nothing. `/measurements` sets every book side by side.
+lowercase). A book over any limit is not read for stories unless a reason is recorded
+(below).
 
 The limits sit above every proofread Gutenberg book, and are provisional: a narrow failure
 is a judgement, not a no. A book that fails is read only if `config/books.yml` records why
@@ -69,16 +67,14 @@ Because Lookup and Choose are separate steps, every wrong pin has one cause:
 bin/setup --skip-server
 bin/rails books:import              # config/books.yml → books
 bin/rails places:import_previous    # once: the Logainm cache from ../passing_places
-bin/rails pipeline:load             # step 1, every book (or pipeline:load[killarney])
+bin/rails pipeline:load             # step 1, every book (or pipeline:load[butler-trim])
 bin/rails pipeline:measure          # step 2: the gate
 bin/rails pipeline:split            # step 3
 bin/rails pipeline:price            # what step 4 would cost for cleared books; calls nothing
-SPEND=yes bin/rails "pipeline:extract[killarney]"   # step 4: calls the model, costs money
-SPEND=yes PASSAGES=20 bin/rails "pipeline:extract[killarney]"   # a sample of 20 passages
-PASSAGES=20 bin/rails "pipeline:price[development]"  # the 9 books the steps are developed on
-bin/rails pipeline:recheck          # step 4's checks again, on the saved answers; calls nothing
+SPEND=yes bin/rails "pipeline:extract[butler-trim]"   # step 4: calls the model, costs money
+SPEND=yes PASSAGES=20 bin/rails "pipeline:extract[butler-trim]"   # a sample of 20 passages
 FORCE=1 bin/rails pipeline:clear    # delete step 4's output and all after it, to read afresh
-bin/rails pipeline:lookup           # steps 5–7 (pipeline:choose re-runs 6–7, pipeline:pin 7)
+bin/rails pipeline:lookup           # steps 5–7 (pipeline:choose re-runs 6–7)
 bin/rails pipeline:describe         # step 8: Wikidata, for every chosen place; no key needed
 bin/dev                             # http://localhost:3000
 ```
@@ -93,11 +89,9 @@ cleared, and there is no flag to force it: record the reason in `config/books.ym
 
 MeasureBook and LoadScan judge words against a dictionary: the system's word list
 (`/usr/share/dict/words`) and `config/vocabulary.txt`, every lowercase word that at least
-two of the proofread Gutenberg books use, which adds the inflections and British spellings
-the system list lacks. `bin/rails books:vocabulary` writes it again; measure again after.
-MeasureBook also reads Logainm's Administrative Names (68,362 names,
-`storage/logainm/administrative_names.tsv`, not in Git; Digital Repository of Ireland, DOI
-10.7486/DRI.j673fb23q, CC BY-SA 4.0: attribute Logainm.ie and DCU Gaois).
+two of the 23 proofread Gutenberg books measured on 13 December use, which adds the
+inflections and British spellings the system list lacks. It was built once; those books
+were dropped 16 December.
 
 ## The plan
 
@@ -107,7 +101,9 @@ MeasureBook also reads Logainm's Administrative Names (68,362 names,
    books measured. All 23 Gutenberg books pass.
 3. **Load scans properly.** Done 13 December: `LoadScan`. Three of the eight scans now
    pass (see FINDINGS.md).
-4. **Choose the Dublin and Meath books** from the measurements.
+4. **Choose the Dublin and Meath books** from the measurements. Done 14 December: the nine
+   in `config/books.yml`. The other 20 measured books, never read for stories, were
+   dropped 16 December.
 5. **Read a sample** and look at every page before spending more. Done 13 December: 20
    passages from each of three Dublin books, $0.22 (see FINDINGS.md).
 6. **Hand-check the stories.** Done, then dropped, 16 December. 286 stories were answered,
