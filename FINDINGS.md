@@ -289,6 +289,40 @@ with the most Wikipedia links.
 - **Wikidata is not always right either:** its inception year for Dundalk is 3499 BC.
   Narration must say where each fact came from.
 
+## A frontier model for extraction, measured (16 December, no app change)
+
+Claude Opus 5.5 (Anthropic API, effort high, adaptive thinking, 16,000-token cap) read 40
+passages of the development set with extract-v3's own prompt and schema: the 2 that GLM
+5.2 failed on (output reached max_tokens), 26 holding the hand-check's hardest cases, 7
+placed cleanly and 5 where GLM found no story. Its answers went through the books' checks,
+lookup-v3 and choose-v3 in a transaction that was rolled back, and were scored against the
+hand-check answers of the stories GLM found (130). The answers were given by Claude
+(15 December), so the judge and one reader are the same family of model.
+
+- **Cost: $1.67 against $0.36**, though it wrote a third of the tokens (58,976 output
+  against 185,010, reasoning included). It thinks little: 12 seconds a passage, 10 tokens
+  for an empty one. Reading the whole development set would cost about $7.50.
+- **It read both passages GLM could not finish**: 14 stories, 8 placed (College Green,
+  Grafton Street, St. Stephen's Green, the GPO, Trim ×3, Tara), not yet hand-checked.
+- **Elsewhere it changed little.** 107 of GLM's 130 stories have an Opus counterpart: 91
+  with the same place name and 99 with the same verdict. Lookup and choose, not the reader,
+  decide them: Sackville Street, the G.P.O., Kingstown and Ben Edar are missed whoever
+  reads them.
+- **Fewer, larger stories: 115 against 130, 47 placed against 55.** It joins events at one
+  place: three bribes of Trim's Chief Justice become one story, and two shootings in Dawson
+  Street join one in Upper Mount Street (placed there). It drops stories that name no
+  place (four in one Sinn Féin passage, all "missed"), two of GLM's five non-stories, and
+  one right story (Monkstown's fox).
+- **Its names can be harder to look up.** "Ben Edar" with Howth as the larger place (GLM
+  gave "Howth"), Newtown's other name "Saint Peter of Newtown" (lookup-v3 tries the longer
+  form first, which makes the choice ambiguous), and "Carrick" for Carrick-Oris (wrongly
+  chosen). It named Kells where GLM named nothing.
+- **Better kinds of place:** "other" for 41 of its stories against 94 of GLM's.
+
+On the hand-check, Opus would not place more stories correctly; GLM stays the reader. Still
+to fix: the two passages GLM could not finish. Worth measuring next: lookup trying the
+larger place the book gives when the name itself is not found.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:
