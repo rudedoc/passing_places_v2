@@ -6,7 +6,7 @@ module ActiveSupport
   class TestCase
     parallelize(workers: :number_of_processors)
 
-    # Tests never call the model, Logainm or Wikidata: these stand in for them.
+    # Tests never call the model, Logainm, Wikidata or the Internet Archive: these stand in for them.
     class FakeModel
       def initialize(*answers) = @answers = answers
 
@@ -45,6 +45,35 @@ module ActiveSupport
         answer = @answers.fetch(logainm_id, [])
         answer.is_a?(Exception) ? raise(answer) : answer
       end
+    end
+
+    # The Internet Archive: hits for each search whose query includes a key, and item records by identifier.
+    class FakeArchive
+      attr_reader :asked, :checked
+
+      def initialize(hits = {}, items = {}) = (@hits, @items, @asked, @checked = hits, items, [], [])
+
+      def search(query)
+        @asked << query
+        @hits.select { |key, _| query.include?(key) }.values.flatten.map(&:dup)
+      end
+
+      def item(identifier)
+        @checked << identifier
+        answer = @items[identifier]
+        answer.is_a?(Exception) ? raise(answer) : answer
+      end
+    end
+
+    class FakeGutenberg
+      def initialize(records = []) = @records = records
+
+      attr_reader :records
+    end
+
+    # A search hit, as InternetArchive#search gives it.
+    def archive_hit(identifier, title, **values)
+      { identifier:, title:, author: nil, year: 1850, volume: nil, subjects: [], downloads: 10, **values }
     end
 
     # One row of a Wikidata answer, for an entry giving a Logainm id.

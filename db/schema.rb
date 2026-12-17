@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_16_000003) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -35,6 +35,32 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_000003) do
     t.index ["provider", "provider_id"], name: "index_books_on_provider_and_provider_id", unique: true
     t.index ["slug"], name: "index_books_on_slug", unique: true
     t.check_constraint "rights_status::text = ANY (ARRAY['public_release'::character varying, 'internal_research'::character varying, 'blocked'::character varying]::text[])", name: "books_rights_status"
+  end
+
+  create_table "candidates", force: :cascade do |t|
+    t.string "target", null: false
+    t.string "provider", null: false
+    t.string "identifier", null: false
+    t.string "title", null: false
+    t.string "author"
+    t.integer "year"
+    t.string "volume"
+    t.string "subjects", default: [], null: false, array: true
+    t.string "found_by", default: [], null: false, array: true
+    t.integer "downloads"
+    t.integer "score", null: false
+    t.string "score_reasons", default: [], null: false, array: true
+    t.integer "rank", null: false
+    t.string "outcome", null: false
+    t.text "reason", null: false
+    t.string "text_url"
+    t.bigint "text_bytes"
+    t.string "source_url", null: false
+    t.string "find_version", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["target", "provider", "identifier"], name: "index_candidates_on_target_and_provider_and_identifier", unique: true
+    t.check_constraint "outcome::text = ANY (ARRAY['shortlisted'::character varying, 'ranked'::character varying, 'turned_away'::character varying, 'failed'::character varying]::text[])", name: "candidates_outcome"
   end
 
   create_table "choices", force: :cascade do |t|

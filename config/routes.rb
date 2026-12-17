@@ -14,6 +14,7 @@ Rails.application.routes.draw do
       get :wikidata
     end
   end
+  resources :candidates, only: :index # step 0, FindBooks: /candidates?target=meath
   resources :stories, only: :show
   resource :map, only: :show
   resources :llm_calls, only: :show

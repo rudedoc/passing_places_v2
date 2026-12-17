@@ -1,6 +1,16 @@
 require "net/http"
 
 namespace :books do
+  desc "Step 0: search for books about a target in config/targets.yml (every target if none named); downloads no text"
+  task :find, [ :target ] => :environment do |_, args|
+    (args[:target] ? [ Target.find(args[:target]) ] : Target.all).each do |target|
+      candidates = FindBooks.call(target)
+      counts = candidates.reorder(nil).group(:outcome).count.map { |outcome, count| "#{outcome.tr('_', ' ')} #{count}" }
+      puts "#{target.key}: #{candidates.size} found (#{counts.join(', ')})"
+      candidates.where(outcome: "shortlisted").each { |candidate| puts "  #{candidate.rank}. #{candidate.title.truncate(80)} (#{candidate.year || '?'}) #{candidate.score_reasons.join('; ')}" }
+    end
+  end
+
   desc "Record the books in config/books.yml, with their original texts"
   task import: :environment do
     YAML.load_file(Rails.root.join("config/books.yml")).each do |entry|

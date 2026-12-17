@@ -1,0 +1,47 @@
+# The places FindBooks searches for books about: bin/rails "books:find[meath]".
+#
+# name: searched in titles and subjects. For a county, a hit must also say
+#   Ireland, Irish, "County Meath", "Co. Meath" or "County of Meath" (the form an
+#   1800s title page uses). For a smaller place, give county: and a hit must say
+#   that county, Ireland or Irish.
+# towns: searched in titles, with the Ireland guard: Kells, Newcastle and
+#   Johnstown are places in other countries too. For the counties these are
+#   Logainm's towns (Administrative Names, the copy of 19 September 2026), each
+#   spelling, less the county town of the same name and the English words Kill
+#   and Rush. Added by hand, needing the guard too: Tara, Castletown and Carton,
+#   and some of Dublin's districts.
+# terms: searched in titles without the guard, so each must be distinctive:
+#   monuments, rivers, old names. A guard hides books whose record never says
+#   Ireland (dark_drive measured this on Cavan, 27 September 2026).
+
+meath:
+  name: Meath
+  towns: [Ashbourne, Athboy, Ballivor, Bettystown, Betaghstown, Carlanstown, Clonard, Clonee, Donore, Drumconrath,
+          Duleek, Dunboyne, Dunshaughlin, Gormanston, Gormanstown, Enfield, Julianstown, Kells, Kildalkey, Kilmessan,
+          Laytown, Longwood, Mornington, Navan, Nobber, Oldcastle, Rathmolyon, Ratoath, Slane, Stamullen, Summerhill,
+          Trim, Tara]
+  terms: [Boyne, Newgrange, Knowth, Dowth, Loughcrew, Teltown, Bective, Skryne, Tlachtga, Bregia] # not Dunsany: the writer
+
+dublin:
+  name: Dublin
+  towns: [Balbriggan, Ballyboughal, Brittas, Clondalkin, Donabate, Dún Laoghaire, Garristown, Glencullen, Loughshinny,
+          Lucan, Lusk, Malahide, Naul, Newcastle, Portmarnock, Portrane, Rathcoole, Saggart, Skerries, Swords, Tallaght,
+          Kingstown, Blackrock, Dundrum, Finglas, Drumcondra, Booterstown]
+  terms: [Liffey, Howth, Clontarf, Kilmainham, Glasnevin, Fingal, Rathfarnham, Rathmines, Chapelizod, Ringsend,
+          Killiney, Donnybrook, Dalkey, Phoenix Park]
+
+kildare:
+  name: Kildare
+  towns: [Allenwood, Athy, Ballitore, Ballymore Eustace, Calverstown, Castledermot, Celbridge, Clane, Blackwood,
+          Newbridge, Droichead Nua, Johnstown, Kilcock, Kilcullen, Kilmeague, Leixlip, Monasterevin, Monasterevan, Naas,
+          Nurney, Prosperous, Rathangan, Robertstown, Sallins, Straffan, Castletown, Carton]
+  terms: [Curragh, Maynooth, Hill of Allen, Bog of Allen, Clongowes, Moone, Knockaulin, St. Brigid, St. Bridget,
+          Saint Brigid, Saint Bridget]
+
+wicklow:
+  name: Wicklow
+  towns: [Arklow, Ashford, Aughrim, Avoca, Baltinglass, Blessington, Bray, Carnew, Delgany, Donard, Dunlavin,
+          Enniskerry, Glenealy, Greystones, Kilcoole, Kilmacanogue, Kilpedder, Laragh, Newcastle, Newtownmountkennedy,
+          Newtown Mount Kennedy, Rathdrum, Rathnew, Redcross, Roundwood, Shillelagh, Stratford, Tinahely]
+  terms: [Glendalough, Ovoca, Vale of Avoca, Powerscourt, Glen of the Downs, Devil's Glen, Imaal, Glenmalure,
+          Lugnaquilla, Luggala, St. Kevin, Saint Kevin]

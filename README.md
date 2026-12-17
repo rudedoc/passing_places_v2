@@ -22,6 +22,29 @@ its own page. Every output row points at the row it was made from.
 | 7 | `PinPlace` | a choice | `pins`: a point and its precision, or why there is none | Map |
 | 8 | `DescribePlace` | a chosen place | `wikidata_entries`: the Wikidata entry giving its Logainm id (description, kinds, Irish name, picture, Wikipedia article), or why there is none. Context for telling a story, never evidence of where | Wikidata |
 
+## Finding books (step 0)
+
+`FindBooks` searches for books about a target in `config/targets.yml`: a county, or a
+smaller place within one. It asks the Internet Archive's catalogue (English texts dated
+1700–1930) and Project Gutenberg's (a copy of `pg_catalog.csv` in `storage/gutenberg`, not
+in Git) three ways: the target's name in titles and subjects, guarded so the record must
+also say Ireland, Irish or "County of Meath"; its towns in titles, guarded by Ireland; and
+distinctive terms (monuments, rivers, old names) in titles, unguarded.
+
+Every hit is ranked by its catalogue record alone: +3 when the title names the target,
++2 a town or term, +1 when the subjects name it, +1 for a word saying what kind of book it
+is (history, antiquities, survey, legends, tour…), −5 for one saying it tells no stories
+(report, census, sermon, poems, a tale…). Going down the ranking it checks each record
+until 25 books are shortlisted: a score of 3 or more, a text file that can be downloaded
+(not a lending copy), at least 40 KB of it, and not another copy of a book above it or of
+one we have. Everything is saved, shortlisted, ranked below the shortlist (not checked) or
+turned away with the reason, and shown at `/candidates`. No text is downloaded.
+
+A record is a few words, so the score only orders the list; how densely a text names
+places does not predict its yield either (FINDINGS.md, 17 December). What will decide is a
+20-passage sample of each shortlisted book, through steps 1–7: pins per passage read.
+That stage is not built yet.
+
 ## The gate
 
 `MeasureBook` measures each loaded text before money is spent on it. Its **gates** say
@@ -65,6 +88,8 @@ Because Lookup and Choose are separate steps, every wrong pin has one cause:
 
 ```sh
 bin/setup --skip-server
+bin/rails books:find                # step 0: search for books about every target; downloads no text
+bin/rails "books:find[meath]"       # … about one target in config/targets.yml
 bin/rails books:import              # config/books.yml → books
 bin/rails places:import_previous    # once: the Logainm cache from ../passing_places
 bin/rails pipeline:load             # step 1, every book (or pipeline:load[butler-trim])
@@ -114,6 +139,9 @@ were dropped 16 December.
    version. The last measure: ChoosePlace's book-area rule left the most stories unplaced
    (34 of 91), dropping places the books name outside their counties.
 8. **Read the rest** of the chosen books (`pipeline:price` says what it costs).
+9. **Find more books**, for Meath, Dublin, Kildare and Wicklow. Started 17 December:
+   `FindBooks` searches and shortlists (step 0). Next: download the shortlist, gate it,
+   read a 20-passage sample of each, and keep the books whose samples pin the most.
 
 **Parked, 13 December: places beyond Logainm.** In the first sample, 39 of 114 stories had
 no Logainm place (Dublin streets and buildings, places abroad), and all 17 pinned stories
@@ -140,8 +168,7 @@ Not in scope until the findings ask for it: the encounter engine, narration, mob
 
 ## Books
 
-`config/books.yml` lists the candidates: 23 proofread Gutenberg texts and 8 Internet Archive
-scans. 17 of them are about Dublin and Meath. The 14 others, from the first set, cover kinds
-and areas across Ireland and are kept as a baseline of proofread text. Texts are kept in
-`storage/books` (not in Git) and checked against the SHA-256 in the list. A book whose
+`config/books.yml` lists the nine books: three proofread Gutenberg texts and six Internet
+Archive scans, about Dublin and Meath. Texts are kept in `storage/books` (not in Git) and
+checked against the SHA-256 in the list. A book whose
 author or editor has no known death year is `internal_research` until checked.

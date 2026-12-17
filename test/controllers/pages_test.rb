@@ -10,9 +10,12 @@ class PagesTest < ActionDispatch::IntegrationTest
       wikidata_row("Q1", "Muckross", itemDescription: "townland in Kerry", image: "http://commons.wikimedia.org/wiki/Special:FilePath/M.jpg")
     ]))
     MeasureBook.call(book, dictionary: Dictionary.new(%w[first paragraph]))
+    FindBooks.call(Target.new(key: "kerry", name: "Kerry", county: nil, towns: [], terms: []), gutenberg: FakeGutenberg.new,
+                   archive: FakeArchive.new({ '"Kerry"' => [ archive_hit("kerry", "History of Kerry") ] }, { "kerry" => { text_url: "x", text_bytes: 50_000 } }))
 
     [ root_path, book_path(book), measure_book_path(book), passages_book_path(book), stories_book_path(book), lookups_book_path(book),
-      choices_book_path(book), map_path(book: book.slug), wikidata_book_path(book), map_path, story_path(story), place_path(7) ].each do |path|
+      choices_book_path(book), map_path(book: book.slug), wikidata_book_path(book), map_path, candidates_path,
+      candidates_path(target: "kerry", outcome: "shortlisted"), story_path(story), place_path(7) ].each do |path|
       get path
       assert_response :success, path
     end

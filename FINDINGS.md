@@ -459,8 +459,78 @@ Castle yard is held by Dublin city. Kennedy's Lane goes back to Dublin city.
   and Holy Cross, and the rule drops every candidate outside the book's counties.
 
 These were the hand-check's last answers. It was removed the same day: the steps keep only
-what they are sure of, and nothing is checked by hand. The 286 answers are exported to
-`tmp/checks-2026-12-16.json` (not in Git); the verdicts above are the record.
+what they are sure of, and nothing is checked by hand. The 286 answers were exported to
+`tmp/checks-2026-12-16.json` (not in Git, since moved to the Trash); the verdicts above are the record.
+
+## Does a book's place-name density predict its yield? (17 December, no app change)
+
+Asked before building book discovery: could a downloaded text be ranked for free, by how
+densely it names its own counties' places, before paying to read a sample? Measured on the
+nine books with measure-v3's old place-name count (Logainm's Administrative Names), against
+what the 20-passage sample of each, spread evenly through the book, actually yielded.
+
+| Book | Pins per passage read | Stories per passage read | Its counties' place names per 1,000 words | Different places in its counties |
+|---|---|---|---|---|
+| county-dublin-6 | 1.60 | 1.95 | 19.6 | 166 |
+| sinn-fein-rebellion | 0.95 | 3.20 | 2.3 | 8 |
+| mellifont-abbey | 0.75 | 1.50 | 7.4 | 34 |
+| butler-trim | 0.70 | 1.35 | 14.7 | 149 |
+| beauties-of-the-boyne | 0.65 | 1.45 | 9.4 | 106 |
+| dublin-in-irish-legend | 0.61 | 1.72 | 8.2 | 20 |
+| diocese-of-meath-1 | 0.40 | 1.20 | 10.4 | 203 |
+| police-magistrate | 0.35 | 1.45 | 3.0 | 43 |
+| neighbourhood-of-dublin | 0.25 | 0.65 | 17.4 | 218 |
+
+- No form of the measure ranks the books by yield. Six were tried (all names, names in the
+  book's counties, names found only there, their share, distinct names, distinct names per
+  10,000 words), on the whole text and on the sample read: rank correlations with pins per
+  passage from −0.38 to +0.28. Nine books would need about ±0.7 to mean anything.
+- Against stories found, density points the wrong way (−0.48). The Neighbourhood of Dublin
+  is a tour listing places: 218 Dublin places and the fewest stories. The Sinn Féin
+  Rebellion names 8 Logainm places (its streets and buildings are not administrative
+  names) and finds the most stories per passage.
+- Stories found in the sample do predict pins (+0.78): reading a sample measures the thing
+  itself.
+- Not tested: whether density screens out books plainly about somewhere else. All nine
+  are on target.
+
+So book discovery ranks by the catalogue record and then reads a sample; it does not
+measure place density.
+
+## Finding books for Meath, Dublin, Kildare and Wicklow (find-v1, 17 December)
+
+`FindBooks` searched the Internet Archive's catalogue and Gutenberg's for each county:
+its name (guarded), Logainm's towns (guarded) and distinctive terms (unguarded). Only
+catalogue records were read; no text was downloaded.
+
+| County | Hits | Scoring 3+ | At the top score (5) | Shortlisted | Text of the shortlist |
+|---|---|---|---|---|---|
+| Meath | 148 | 39 | 3 | 17 | 8.5 MB |
+| Dublin | 2,259 | 783 | 96 | 25 | 18.5 MB |
+| Kildare | 261 | 92 | 2 | 25 | 23.5 MB |
+| Wicklow | 126 | 48 | 5 | 20 | 7.1 MB |
+
+- **Meath and Wicklow run out.** Fewer than 25 of their records score 3, have a
+  downloadable text of 40 KB or more, and are not copies. Most of Meath's hits are short
+  journal articles (under 40 KB) or score below 3.
+- **Dublin cannot be ordered by its record.** 96 books tie at the top score, and the 25
+  shortlisted are the most downloaded of them, not the most useful: the Theatre Royal's
+  annals and a register of wills sit beside histories of the county.
+- **Terms bring in namesakes.** 11 of Meath's 17 shortlisted name the Boyne, mostly the
+  battle and national histories of it. Aughrim (a Wicklow town) found the battle of Aughrim,
+  in Galway. Names in authors' and translators' names were scored as places (Mabel Boyne,
+  de Slane); Dunsany, the writer, was dropped from Meath's terms.
+- **Measured against dark_drive's hand decisions** on its Kildare and Wicklow candidates
+  (2 and 3 September): of the books scoring 3 or more, 42% (Kildare) and 55% (Wicklow) had
+  been kept, against 38% and 30% of all the usable books. After adding plays and clergy
+  charges to the kinds that tell no stories, 45% and 65%; that change was made looking at
+  these same decisions, so those two are optimistic. dark_drive's model suggestions were
+  kept 74% and 94% of the time, but every book kept had been suggested by it, so that is
+  partly agreement with itself, not a fair comparison.
+
+So the record rules narrow a county's hits to the books about it, and turn away what
+cannot be read, but rank the on-target books barely better than chance against a person's
+choices, and not at all among Dublin's ties.
 
 ## Step by step
 
