@@ -38,6 +38,21 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "a story whose book names a landmark that was found is shown at it, a dot, with whose point it is" do
+    book = create_book(title: "Killarney Legends", counties: [ "Kerry" ])
+    story = pinned_story(book:, title: "The yew of Muckross", quote: "the friars kept a yew tree", place_words: "in the friary of Muckross", place_words_found: true)
+    Monument.create!(source: "smr", ref: "KE071-001----", kind: "Religious house - Franciscan friars", name: "Muckross Friary", latitude: 52.003, longitude: -9.5)
+    assert FindLandmark.call(story.pin).found?
+
+    get story_path(story)
+    assert_includes response.body, "At Muckross Friary in"
+    assert_includes response.body, "The dot marks Muckross Friary, which the book names"
+    assert_includes response.body, "Sites and Monuments Record, KE071-001---- (CC BY 4.0)"
+    get root_path
+    mark = JSON.parse(Nokogiri::HTML(response.body).at("[data-marks-points-value]")["data-marks-points-value"]).sole
+    assert_equal [ 52.003, 0 ], [ mark["lat"], mark["metres"] ]
+  end
+
   test "how it works counts every step down to the stories the map shows" do
     book = create_book(title: "Killarney Legends", counties: [ "Kerry" ])
     pinned_story(book:, title: "The yew of Muckross")

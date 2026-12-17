@@ -1,4 +1,4 @@
-# Step 2 of 8. Measures a book's loaded text before any money is spent on it:
+# Step 2 of 9. Measures a book's loaded text before any money is spent on it:
 # is it fit to read? A book over any limit fails, and pipeline:extract will not
 # read it unless config/books.yml says why. The limits sat above all 23 proofread
 # Gutenberg books measured on 13 December, so a failure means OCR damage, a

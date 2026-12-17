@@ -629,6 +629,73 @@ The places are right but coarse, and they stack:
   3; Mulhuddart as the parish for 3 and the village for 2. The kind of place the model gave
   ("townland", "parish") picks a different unit of the same place, so their marks overlap.
 
+## Landmarks inside the chosen place (dry run, 17 December)
+
+33 placed stories, none yet at a site, name a landmark in the book's words or the type the
+model gave them: castle, church, abbey, churchyard, bridge, house or cross. For each, the
+SMR (`monuments`) and OpenStreetMap (`osm_features`) were searched within the pin's circle
+(pin-v2's radius; for a townland, the SMR records in that townland too) for landmarks of
+the kind named. A landmark counts as found when one there is named in the book's words
+("Trim Castle" for "his own Castle of Trim", "Dunsoughly Castle" for "Dunsoghly Castle"),
+or when it is the only one of its kind there (several within 150 m count as one site). A
+scratch script, not a step: nothing was written.
+
+| | One landmark | Several | None |
+|---|---|---|---|
+| OpenStreetMap | 16 | 9 | 8 |
+| SMR | 14 | 13 | 6 |
+| Either | **19** | 8 | 6 |
+
+- **Where both find one, they agree to 1–19 m** (11 stories): Trim Castle, Castleknock
+  Castle, St Canice's church and graveyard at Finglas, Mellifont's graveyard, Grange Abbey.
+- **Each fills the other's gaps.** OpenStreetMap names what the SMR only types: Dunsoughly
+  Castle among four castle records near Ward, Slane Church, Newtown Abbey. The SMR finds
+  what OpenStreetMap's circle misses: Mellifont Abbey, 910 m from the townland's point but
+  recorded in the townland, and the one bridge at Finglas.
+- **Several, in towns** (8): Trim's churches (6 in OpenStreetMap, 10 in the SMR), the houses
+  of Dawson Street and St Stephen's Green, Mulhuddart's two churches. These need the name:
+  where the book gives none, the story stays at its town.
+- **None** (6): Finglas Abbey (twice: no record of the kind), two unnamed houses, Grafton
+  Street's cross, and Dublin Castle, whose story (#314) was chosen at Dublin's city point,
+  2.9 km away: the choice is wrong there, not the search.
+- **The 19 are candidates, not answers**: no one has looked at them yet.
+
+## Landmarks found (FindLandmark, landmark-v1, 17 December)
+
+Run on all 286 pins, from the local tables: **12 found**, 6 several, 3 none, 100 unnamed
+(the book's words for where name no landmark), 165 skipped (no point, a site already, or
+wider than a parish). 11 of the 12 are published: those 11 stories moved on the public map from
+a circle to a dot.
+
+| Stories | The book's words | Landmark | Rule | Point | From the pin |
+|---|---|---|---|---|---|
+| #237, #238 | "in his own Castle of Trim", "in the castle yard" (Trim) | Trim Castle | named | SMR | 540 m |
+| #134 | "at the monastery of Mellifont" | Mellifont Abbey | named | SMR, by townland | 906 m |
+| #119 | "\"God's Acre\" at Mellifont, the cemetery of the monks" | Mellifont's graveyard | only one | SMR, by townland | 847 m |
+| #287 | "Within the castle walls" (Dunsoghly Castle) | Dunsoughly Castle | named | SMR | 227 m |
+| #266 | "the Castleknock stronghold" | Castleknock Castle | named | SMR | 650 m |
+| #298, #315 | "in the churchyard" (Finglas) | St Canice's graveyard | only one | SMR | 204 m |
+| #275, #278 | "Mulhuddart church", "to the church of Mulhuddart" | Church of Mary (ruins) | only one | SMR | 1,111 m |
+| #339 | "the cathedral church of Saint Peter of Newtown, near Trim" | Newtown Abbey | named | SMR | 253 m |
+| #255 | "in the Church of the Grange of the Priory of All Saints at Baldoyle" | Grange Abbey | named | OpenStreetMap | 383 m |
+
+- **Several** (6): the churches of Trim (twice: five sites, the book naming none), Chapelizod,
+  Donnycarney and Donnybrook, and "Finglas Bridge", which is neither Finglaswood Bridge nor
+  Cardiff's Bridge by name.
+- **None** (3): Finglas's "Celtic abbey" (twice: the SMR records the site as a church, not
+  a religious house) and Dublin Castle (#314, chosen at Dublin's city point 2.9 km away:
+  the choice is wrong, not the search).
+- **Stricter than the dry run (19)**, on purpose. The step reads only the book's words: the
+  dry run also took the kind of place the model gave, which is generated text. Seven stories
+  the model typed castle or church have words that name none ("at Castleknock", "stationed
+  at the Ward"), and stay at their town. And every record of the kind must make one site:
+  Ward's four castle records are four sites, so OpenStreetMap's one castle there is not
+  enough.
+- **Fixed while building**: "the cross streets" read as a cross; "Our Lady's Well", a
+  place of worship in OpenStreetMap, counted as a church; "Chapelizod" matched "chapel".
+- **All 12 marked right** on the review page, the same day. All placed stories: 121 right,
+  2 wrong (#314 and #359, both at Dublin's city point), 2 unmarked.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

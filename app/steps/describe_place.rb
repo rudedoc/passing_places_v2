@@ -1,4 +1,4 @@
-# Step 8 of 8. Finds what Wikidata says about a chosen place: the entry that
+# Step 9 of 9. Finds what Wikidata says about a chosen place: the entry that
 # gives its Logainm id (Wikidata's property P5097), with its description, kinds,
 # Irish name, inception year, a picture and its English Wikipedia article.
 #

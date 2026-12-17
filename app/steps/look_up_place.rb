@@ -1,4 +1,4 @@
-# Step 5 of 8. Asks Logainm for every place that answers to a story's place
+# Step 5 of 9. Asks Logainm for every place that answers to a story's place
 # name. It tries the name as the book writes it, then plainer forms of it
 # ("the Castle of Trim", "Castle of Trim", "Trim"; "St." spelled "Saint" and
 # "Lower Dominick Street" as "Dominick Street Lower", as Logainm spells them),

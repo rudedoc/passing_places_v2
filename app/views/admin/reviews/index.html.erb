@@ -40,7 +40,7 @@
       <tr class="border-t border-hairline">
         <td class="p-2"><%= link_to story.title, admin_review_path(story), class: "text-sign" %></td>
         <td class="p-2 text-ink-2"><%= story.choice.place.name %>, <%= story.choice.place.county %></td>
-        <td class="p-2 text-ink-3"><%= story.pin.precision %> · <%= story.choice.rule %></td>
+        <td class="p-2 text-ink-3"><%= story.spot.precision %> · <%= story.choice.rule %></td>
         <td class="p-2"><%= link_to "every step", admin_story_path(story), class: "text-sign" %></td>
       </tr>
     <% end %>

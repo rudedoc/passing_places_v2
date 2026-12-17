@@ -23,7 +23,7 @@ class Admin::ReviewsController < Admin::BaseController
     stories = placed
     story = stories.find { |candidate| candidate.id == params[:story_id].to_i } or raise ActiveRecord::RecordNotFound
     review = story.review || story.build_review
-    review.update!(verdict: params.require(:verdict), logainm_id: story.choice.logainm_id, precision: story.pin.precision)
+    review.update!(verdict: params.require(:verdict), logainm_id: story.choice.logainm_id, precision: story.spot.precision)
 
     following = next_unmarked(stories, stories.index(story))
     redirect_to following ? admin_review_path(following) : admin_reviews_path, status: :see_other
@@ -34,7 +34,7 @@ class Admin::ReviewsController < Admin::BaseController
   # Placed: a pin with a point. In book order, then where in the book. The
   # books without their texts, which would be loaded once per story.
   def placed
-    stories = Story.joins(:book, :passage, :pin).merge(Pin.pinned).preload(:review, :pin, choice: :place)
+    stories = Story.joins(:book, :passage, :pin).merge(Pin.pinned).preload(:review, :pin, :landmark, choice: :place)
                    .order("books.title", "passages.position", "stories.position").to_a
     books = Book.select(:id, :slug, :title, :rights_status).where(id: stories.map(&:book_id)).index_by(&:id)
     stories.each { |story| story.association(:book).target = books.fetch(story.book_id) }

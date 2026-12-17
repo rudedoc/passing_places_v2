@@ -1,0 +1,77 @@
+<% content_for :title, "Landmarks" %>
+<h1 class="text-2xl font-bold">Landmarks</h1>
+<p class="text-sm text-ink-2 mb-4 max-w-3xl">
+  Loaded from outside the books, to find the castle, church or bridge a story names inside the place chosen for it.
+  No step reads them yet. <code>bin/rails sources:monuments</code> and <code>bin/rails sources:osm</code> reload them.
+</p>
+
+<div class="grid gap-6 md:grid-cols-2 mb-6">
+  <section>
+    <h2 class="font-semibold">National Monuments Service <span class="text-xs font-normal text-ink-3">archaeology.ie, CC BY 4.0 · monuments</span></h2>
+    <table class="text-sm w-full tabular-nums">
+      <thead><tr class="text-left text-ink-3"><th class="font-normal">Source</th><th class="font-normal text-right">Records</th><th class="font-normal text-right">With a position</th></tr></thead>
+      <tbody>
+        <% Monument::SOURCES.each do |source, title| %>
+          <tr class="border-t border-hairline"><td><%= title %></td><td class="text-right"><%= number_with_delimiter @sources[source].to_i %></td><td class="text-right"><%= number_with_delimiter @located[source].to_i %></td></tr>
+        <% end %>
+        <% @lists.sort.each do |list, count| %>
+          <tr class="border-t border-hairline text-ink-2"><td class="pl-4">of the SMR: <%= list.humanize.downcase %></td><td class="text-right"><%= number_with_delimiter count %></td><td></td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 class="font-semibold">OpenStreetMap <span class="text-xs font-normal text-ink-3">© OpenStreetMap contributors, ODbL · osm_features</span></h2>
+    <p class="text-sm text-ink-2"><%= number_with_delimiter @kinds.sum(&:last) %> features of <%= @kinds.size %> kinds. The commonest:</p>
+    <p class="text-sm text-ink-2"><%= @kinds.first(30).map { |kind, count| "#{kind} #{number_with_delimiter count}" }.join(", ") %></p>
+  </section>
+</div>
+
+<%= form_with url: admin_landmarks_path, method: :get, class: "flex flex-wrap items-end gap-2 text-sm mb-4" do %>
+  <label>Near Logainm place <%= number_field_tag :near, params[:near], class: "block w-36 border border-hairline px-2 py-1" %></label>
+  <label>within metres <%= number_field_tag :metres, @metres || 1_500, step: 100, class: "block w-28 border border-hairline px-2 py-1" %></label>
+  <%= submit_tag "Show", name: nil, class: "border border-hairline px-3 py-1 cursor-pointer" %>
+<% end %>
+
+<% if params[:near].present? && !@place&.located? %>
+  <p class="text-sm text-ink-2">No place with a point has Logainm id <%= params[:near] %> in the cache.</p>
+<% elsif @place %>
+  <h2 class="font-semibold mb-1">
+    Within <%= number_with_delimiter @metres %> m of <%= link_to @place.name, admin_place_path(@place.logainm_id), class: "text-sign" %>
+    <span class="text-ink-3 font-normal"><%= @place.category %>, <%= @place.county %></span>
+  </h2>
+  <% points = [ { lat: @place.latitude.to_f, lng: @place.longitude.to_f, colour: "#b91c1c", radius: 9, html: h(@place.name) } ] +
+       @monuments.select(&:latitude).map { |m| { lat: m.latitude.to_f, lng: m.longitude.to_f, colour: "#1f6f4f", radius: 5, html: h([ m.name, m.kind, m.ref ].compact.join(" · ")) } } +
+       @features.map { |f| { lat: f.latitude.to_f, lng: f.longitude.to_f, colour: "#b45309", radius: 5, html: h([ f.name, f.kind ].compact.join(" · ")) } } %>
+  <div data-controller="map" data-map-points-value="<%= points.to_json %>" class="h-96 border border-hairline mb-2"></div>
+  <p class="text-xs text-ink-3 mb-4">Red: the place's point. Green: National Monuments Service. Amber: OpenStreetMap.</p>
+
+  <div class="grid gap-6 lg:grid-cols-2">
+    <section>
+      <h3 class="font-semibold">National Monuments Service (<%= @monuments.size %>)</h3>
+      <table class="text-sm w-full">
+        <% @monuments.each do |monument| %>
+          <tr class="border-t border-hairline align-top">
+            <td class="tabular-nums text-right pr-2 text-ink-3"><%= monument.metres.to_i %> m</td>
+            <td><%= monument.kind %><%= " · #{monument.name}" if monument.name %>
+              <span class="text-ink-3"><%= monument.townland&.titleize %><%= " · #{monument.lists.join(', ').tr('_', ' ')}" if monument.lists.any? %></span></td>
+            <td class="whitespace-nowrap"><%= monument.url ? link_to(monument.ref, monument.url, class: "text-sign") : monument.ref %></td>
+          </tr>
+        <% end %>
+      </table>
+    </section>
+    <section>
+      <h3 class="font-semibold">OpenStreetMap (<%= @features.size %>)</h3>
+      <table class="text-sm w-full">
+        <% @features.each do |feature| %>
+          <tr class="border-t border-hairline align-top">
+            <td class="tabular-nums text-right pr-2 text-ink-3"><%= feature.metres.to_i %> m</td>
+            <td><%= feature.name || "(no name)" %> <span class="text-ink-3"><%= feature.kind %></span></td>
+            <td class="whitespace-nowrap"><%= link_to "#{feature.osm_type} #{feature.osm_id}", feature.url, class: "text-sign" %></td>
+          </tr>
+        <% end %>
+      </table>
+    </section>
+  </div>
+<% end %>

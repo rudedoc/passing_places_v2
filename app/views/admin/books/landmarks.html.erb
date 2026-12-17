@@ -1,0 +1,50 @@
+<%= render "header", book: @book, step: :landmarks %>
+
+<p class="text-sm text-ink-2 mb-2 max-w-3xl">
+  <b>FindLandmark</b> (<code>app/steps/find_landmark.rb</code>) reads the book's words for where, as found in the book, for a
+  castle, abbey, church, churchyard, bridge, well, cross, round tower or gate, and looks for it within the pin's circle in the
+  Sites and Monuments Record and OpenStreetMap (<%= link_to "Landmarks", admin_landmarks_path, class: "text-sign" %>). It is
+  <i>found</i> when the book's words name it (<i>named</i>) or it is the only one of its kind there (<i>only_one</i>); records
+  within 150 m are one site. <i>Several</i> and <i>none</i> leave the story at its pin; <i>unnamed</i> means the words name no
+  landmark.
+</p>
+<%= filter_links(@outcomes, :outcome, params[:outcome]) %>
+
+<% found = @landmarks.select(&:found?) %>
+<% if found.any? %>
+  <% points = found.map { |landmark| { lat: landmark.latitude.to_f, lng: landmark.longitude.to_f, colour: "#1f6f4f", radius: 7,
+                                       html: h("#{landmark.label}: #{landmark.pin.choice.lookup.story.title}") } } %>
+  <div data-controller="map" data-map-points-value="<%= points.to_json %>" class="h-72 border border-hairline mb-4"></div>
+<% end %>
+
+<table class="w-full text-sm bg-card border border-hairline">
+  <thead class="bg-card-muted text-left">
+    <tr><th class="p-2">Story</th><th class="p-2">The book says</th><th class="p-2">Outcome</th><th class="p-2">Decision</th><th class="p-2">Considered</th></tr>
+  </thead>
+  <tbody>
+    <% @landmarks.each do |landmark| %>
+      <% story, place = landmark.pin.choice.lookup.story, landmark.pin.choice.place %>
+      <tr class="border-t border-hairline align-top">
+        <td class="p-2 w-56"><%= link_to story.title, admin_story_path(story), class: "text-sign hover:underline" %>
+          <div class="text-xs text-ink-3"><%= landmark.pin.precision %><%= " · #{place.name}" if place %></div></td>
+        <td class="p-2 text-xs w-56"><%= landmark.words || "—" %><%= " (#{landmark.kind})" if landmark.kind %></td>
+        <td class="p-2 text-xs"><%= landmark.outcome %><%= " · #{landmark.rule}" if landmark.rule %></td>
+        <td class="p-2 text-xs"><%= landmark.reason %>
+          <% if landmark.found? %><div><%= link_to landmark.ref, landmark.url, class: "text-sign" %></div><% end %></td>
+        <td class="p-2 text-xs">
+          <% if landmark.considered.any? %>
+            <details>
+              <summary class="cursor-pointer text-ink-3"><%= landmark.considered.size %> records</summary>
+              <ul>
+                <% landmark.considered.each do |record| %>
+                  <li><%= record["metres"] %> m · <%= link_to record["ref"], record["url"], class: "text-sign" %> · <%= record["kind"] %><%= " · #{record['name']}" if record["name"] %><%= " · named" if record["named"] %></li>
+                <% end %>
+              </ul>
+            </details>
+          <% end %>
+          <% if place&.located? && landmark.kind %><%= link_to "nearby →", admin_landmarks_path(near: place.logainm_id, metres: landmark.pin.radius), class: "text-sign" %><% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

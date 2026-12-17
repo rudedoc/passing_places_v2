@@ -1,4 +1,4 @@
-# The eight steps, run in order. Each task takes an optional book slug, and runs
+# The nine steps, run in order. Each task takes an optional book slug, and runs
 # every book without one: bin/rails "pipeline:split[butler-trim]".
 #
 # A step's output hangs off its input, so running a step again deletes what the
@@ -28,7 +28,7 @@ namespace :pipeline do
   def place_stories(stories, from:)
     stories.includes(:lookup).each do |story|
       lookup = from == :lookup ? LookUpPlace.call(story) : story.lookup
-      PinPlace.call(ChoosePlace.call(lookup)) if lookup
+      FindLandmark.call(PinPlace.call(ChoosePlace.call(lookup))) if lookup
     end
   end
 
@@ -106,17 +106,24 @@ namespace :pipeline do
     end
   end
 
-  desc "Steps 5–7: look up, choose and pin every story"
+  desc "Steps 5–8: look up, choose, pin every story and find the landmark its book names"
   task :lookup, [ :slug ] => :environment do |_, args|
     books_for(args).each { |book| place_stories(book.stories, from: :lookup); puts "#{book.slug}: #{book.stories.count} stories placed" }
   end
 
-  desc "Steps 6–7: choose and pin every story again (no Logainm calls)"
+  desc "Steps 6–8: choose, pin and find landmarks again (no Logainm calls)"
   task :choose, [ :slug ] => :environment do |_, args|
     books_for(args).each { |book| place_stories(book.stories, from: :choose); puts "#{book.slug}: chosen again" }
   end
 
-  desc "Step 8: describe every chosen place from Wikidata, by its Logainm id (context, not evidence)"
+  desc "Step 8: find again the landmark each pinned story's book names (local tables only)"
+  task :landmarks, [ :slug ] => :environment do |_, args|
+    pins = Pin.joins(choice: { lookup: :story }).where(stories: { book_id: books_for(args).map(&:id) }).includes(choice: [ :place, { lookup: :story } ])
+    pins.each { |pin| FindLandmark.call(pin) }
+    puts "#{pins.size} pins: " + Landmark.where(pin: pins).group(:outcome).count.map { |outcome, count| "#{outcome} #{count}" }.join(", ")
+  end
+
+  desc "Step 9: describe every chosen place from Wikidata, by its Logainm id (context, not evidence)"
   task :describe, [ :slug ] => :environment do |_, args|
     ids = Choice.where.not(logainm_id: nil).joins(lookup: :story).where(stories: { book_id: books_for(args).map(&:id) }).distinct.pluck(:logainm_id)
     client = Wikidata.new

@@ -10,7 +10,7 @@ Rails.application.routes.draw do
 
   # The admin pages: every step's output, for checking the work. One page per
   # step for each book: show is step 1 (text), then measure, passages, stories,
-  # lookups, choices and wikidata. Step 7's page is the map, for one book
+  # lookups, choices, landmarks and wikidata. Step 7's page is the map, for one book
   # (/admin/map?book=slug) or all of them. Step 0 is candidates and rankings.
   namespace :admin do
     root "books#index"
@@ -21,6 +21,7 @@ Rails.application.routes.draw do
         get :stories
         get :lookups
         get :choices
+        get :landmarks
         get :wikidata
       end
     end
@@ -31,6 +32,7 @@ Rails.application.routes.draw do
     resource :map, only: :show
     resources :llm_calls, only: :show
     resources :places, only: :show, param: :logainm_id
+    resources :landmarks, only: :index # the monuments and OpenStreetMap features, and those near a place
   end
 
   get "up" => "rails/health#show", as: :rails_health_check

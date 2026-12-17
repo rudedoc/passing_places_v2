@@ -1,11 +1,5 @@
 # Helpers for the public pages, and the header link the admin pages share.
 module ApplicationHelper
-  # How far a story may lie from its point, in metres, by its pin's precision.
-  # The public map draws a site as a dot and anything vaguer as a circle this
-  # wide: the mark is the precision (dark_drive's rule). Logainm's approximate
-  # points add 300 m.
-  DOUBT = { "site" => 0, "street" => 150, "townland" => 700, "settlement" => 1_200, "feature" => 1_500, "parish" => 3_000, "barony" => 8_000 }.freeze
-
   # Where a story happened, as closely as its book says.
   WHERE = {
     "site" => "At %s", "street" => "On %s", "townland" => "Somewhere in the townland of %s", "settlement" => "Somewhere in %s",
@@ -24,16 +18,22 @@ module ApplicationHelper
                          class: "rounded-full font-medium #{size} #{active ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-card-muted hover:text-ink'}"
   end
 
-  # "Somewhere in the townland of Mellifont", the place name linked to its page.
+  # "Somewhere in the townland of Mellifont", or "At Trim Castle in Trim" where the book
+  # names a landmark that was found, the place name linked to its page.
   def where_words(story, link: true)
-    place = story.choice.place
-    before, after = WHERE.fetch(story.pin.precision, "At %s").split("%s", 2)
+    place, spot = story.choice.place, story.spot
     name = link ? link_to(place.name, place_path(place.logainm_id), class: "underline decoration-hairline underline-offset-4 hover:text-sign") : place.name
+    return safe_join([ "At #{spot.label} in ", name ]) if spot.is_a?(Landmark)
+
+    before, after = WHERE.fetch(spot.precision, "At %s").split("%s", 2)
     safe_join([ before, name, after ])
   end
 
-  # What the mark on the map says about how sure the place is.
-  def mark_note(pin)
+  # What the mark on the map says about how sure the place is, and whose point it is.
+  def mark_note(spot)
+    return "The dot marks #{spot.label}, which the book names. Its point is from #{spot.credit}." if spot.is_a?(Landmark)
+
+    pin = spot
     if pin.precision == "site"
       return "The book names the spot, but Logainm gives its point only roughly, so the map shows a small circle." if pin.approximate
 
@@ -47,14 +47,15 @@ module ApplicationHelper
 
   def book_line(book) = [ book.author, book.published_year ].compact_blank.join(", ")
 
-  # One mark per place, [{ lat, lng, metres, html }], for the public map.
+  # One mark per place, and per landmark in it, [{ lat, lng, metres, html }], for the public map.
   def story_marks(stories)
-    stories.group_by { |story| story.choice.logainm_id }.map do |_, here|
-      pin, place = here.first.pin, here.first.choice.place
+    stories.group_by { |story| [ story.choice.logainm_id, story.spot.try(:ref) ] }.map do |_, here|
+      spot, place = here.first.spot, here.first.choice.place
       links = here.map { |story| tag.li(link_to(story.title, story_path(story))) }
-      html = tag.p(link_to(place.name, place_path(place.logainm_id)), class: "font-book text-base italic") +
+      title = link_to(spot.is_a?(Landmark) ? "#{spot.label.upcase_first}, #{place.name}" : place.name, place_path(place.logainm_id))
+      html = tag.p(title, class: "font-book text-base italic") +
              tag.p(pluralize(here.size, "story"), class: "text-xs text-ink-3") + tag.ul(safe_join(links), class: "mt-1 space-y-1")
-      { lat: pin.latitude.to_f, lng: pin.longitude.to_f, metres: DOUBT.fetch(pin.precision, 1_500) + (pin.approximate ? 300 : 0), html: html.to_str }
+      { lat: spot.latitude.to_f, lng: spot.longitude.to_f, metres: spot.radius, html: html.to_str }
     end
   end
 end

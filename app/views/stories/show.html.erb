@@ -15,7 +15,7 @@
 
   <div data-controller="marks" data-marks-points-value="<%= story_marks([ @story, *@also ]).to_json %>"
        class="mt-6 h-72 rounded-lg border border-hairline"></div>
-  <p class="mt-2 text-xs text-ink-3"><%= mark_note(@story.pin) %></p>
+  <p class="mt-2 text-xs text-ink-3"><%= mark_note(@story.spot) %></p>
 
   <%= render "places/about", place: @place %>
 

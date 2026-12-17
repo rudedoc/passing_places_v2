@@ -1,4 +1,4 @@
-# Step 1 of 8, for a scanned book: turns the Internet Archive's OCR text into
+# Step 1 of 9, for a scanned book: turns the Internet Archive's OCR text into
 # plain paragraphs, as LoadBook does for Gutenberg's proofread text. It mends
 # what scanning a printed page leaves behind, and nothing else:
 #

@@ -55,7 +55,15 @@ class Admin::BooksController < Admin::BaseController
 
   # Step 7, the pins, is the map (MapsController).
 
-  # Step 8: what Wikidata says about each chosen place.
+  # Step 9: what Wikidata says about each chosen place.
+  # Step 8: the landmark each pinned story's book names, found or not.
+  def landmarks
+    @landmarks = Landmark.joins(pin: { choice: { lookup: :story } }).where(stories: { book_id: @book.id })
+                         .includes(pin: { choice: [ :place, { lookup: :story } ] }).order("stories.id")
+    @outcomes = @landmarks.reorder(nil).group(:outcome).count
+    @landmarks = @landmarks.where(outcome: params[:outcome]) if params[:outcome].present?
+  end
+
   def wikidata
     choices = Choice.where.not(logainm_id: nil).joins(lookup: :story).where(stories: { book_id: @book.id }).includes(place: :wikidata_entry, lookup: :story)
     @places = choices.group_by(&:place).sort_by { |place, _| place.name.to_s }

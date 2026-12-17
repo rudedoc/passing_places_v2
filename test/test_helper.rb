@@ -6,7 +6,7 @@ module ActiveSupport
   class TestCase
     parallelize(workers: :number_of_processors)
 
-    # Tests never call the model, Logainm, Wikidata or the Internet Archive: these stand in for them.
+    # Tests never call the model, Logainm, Wikidata, the Internet Archive or the heritage services: these stand in for them.
     class FakeModel
       def initialize(*answers) = @answers = answers
 
@@ -33,6 +33,13 @@ module ActiveSupport
       end
 
       def place(id) = @answers.fetch(id.to_i) { raise Logainm::Error, "Logainm GET /#{id} → 404" }
+    end
+
+    # The National Monuments Service's feature services: records by service name, and by layer for World Heritage.
+    class FakeHeritageData
+      def initialize(records) = @records = records
+
+      def records(service, layer: 0) = @records.fetch(service == "UNESCOHeritageSites" ? "#{service}/#{layer}" : service, [])
     end
 
     class FakeWikidata

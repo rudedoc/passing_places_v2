@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Read [README.md](README.md) first: the eight steps, how to run them, and the plan.
+Read [README.md](README.md) first: the nine steps, how to run them, and the plan.
 
 ## Keep it small
 
@@ -20,9 +20,12 @@ Read [README.md](README.md) first: the eight steps, how to run them, and the pla
 - Generated text is never evidence. A quote, place name or larger place counts only when
   it is found in the book (the `*_found` checks); a name the book does not contain is not
   looked up.
-- Sources are books only. Logainm alone says where a place is. Wikidata adds context to a
-  chosen place, joined by its Logainm id, never by name, and is never evidence of where a
-  story happened (decided 16 December).
+- Sources are books only. Logainm alone says where a place is. Inside the place it gives,
+  the Sites and Monuments Record and OpenStreetMap may give the point of a landmark the
+  book's own words name, a castle, church or bridge (FindLandmark, decided 17 December):
+  they never choose the place. Wikidata adds context to a chosen place, joined by its
+  Logainm id, never by name, and is never evidence of where a story happened (decided 16
+  December).
 - A book being on the web does not license it: `books.rights_status` decides. Dúchas stays out.
 - Name the model, provider and estimated cost before any spend (`bin/rails pipeline:price`).
   The model is GLM 5.2 via OpenRouter, DeepInfra only, zero retention, no fallback.

@@ -1,4 +1,4 @@
-# Step 3 of 8. Cuts a book's text into passages: runs of whole paragraphs of
+# Step 3 of 9. Cuts a book's text into passages: runs of whole paragraphs of
 # about TARGET characters that never cross a heading. Each passage keeps the
 # heading above it as its chapter, and where it lies in the book's text. A list
 # (contents, an index) becomes a passage of kind "list" and is not read for stories.

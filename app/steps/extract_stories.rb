@@ -1,4 +1,4 @@
-# Step 4 of 8. Asks the model for the stories in one passage, each with what
+# Step 4 of 9. Asks the model for the stories in one passage, each with what
 # happened, a quote and the book's own words for where it happens. The words are
 # then checked against the book, and each story keeps the result: a model can
 # tidy a quote or supply a place name from its own knowledge, and neither is

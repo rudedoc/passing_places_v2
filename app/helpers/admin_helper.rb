@@ -5,7 +5,8 @@ module AdminHelper
     [ :text, "Text", :admin_book_path, "LoadBook or LoadScan" ], [ :measure, "Measure", :measure_admin_book_path, "MeasureBook" ],
     [ :passages, "Passages", :passages_admin_book_path, "SplitBook" ], [ :stories, "Stories", :stories_admin_book_path, "ExtractStories" ],
     [ :lookups, "Lookups", :lookups_admin_book_path, "LookUpPlace" ], [ :choices, "Choices", :choices_admin_book_path, "ChoosePlace" ],
-    [ :map, "Map", :pins_map_path, "PinPlace" ], [ :wikidata, "Wikidata", :wikidata_admin_book_path, "DescribePlace" ]
+    [ :map, "Map", :pins_map_path, "PinPlace" ], [ :landmarks, "Landmarks", :landmarks_admin_book_path, "FindLandmark" ],
+    [ :wikidata, "Wikidata", :wikidata_admin_book_path, "DescribePlace" ]
   ].freeze
 
   # Step 7's page: the map, showing one book.

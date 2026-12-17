@@ -10,9 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_17_000003) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_000007) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+  enable_extension "postgis"
 
   create_table "books", force: :cascade do |t|
     t.string "provider", null: false
@@ -86,6 +87,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_000003) do
     t.check_constraint "status::text = ANY (ARRAY['read'::character varying, 'failed'::character varying]::text[])", name: "extractions_status"
   end
 
+  create_table "landmarks", force: :cascade do |t|
+    t.bigint "pin_id", null: false
+    t.string "outcome", null: false
+    t.string "kind"
+    t.text "words"
+    t.string "rule"
+    t.string "name"
+    t.string "source"
+    t.string "ref"
+    t.string "url"
+    t.decimal "latitude", precision: 9, scale: 6
+    t.decimal "longitude", precision: 9, scale: 6
+    t.integer "metres"
+    t.jsonb "considered", default: [], null: false
+    t.text "reason", null: false
+    t.string "landmark_version", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["pin_id"], name: "index_landmarks_on_pin_id", unique: true
+    t.check_constraint "outcome::text = ANY (ARRAY['found'::character varying, 'several'::character varying, 'none'::character varying, 'unnamed'::character varying, 'skipped'::character varying]::text[])", name: "landmarks_outcome"
+  end
+
   create_table "llm_calls", force: :cascade do |t|
     t.string "purpose", null: false
     t.string "model", null: false
@@ -127,6 +150,44 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_000003) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["book_id"], name: "index_measurements_on_book_id", unique: true
+  end
+
+  create_table "monuments", force: :cascade do |t|
+    t.string "source", null: false
+    t.string "ref", null: false
+    t.string "name"
+    t.string "kind", null: false
+    t.string "county"
+    t.string "townland"
+    t.string "locality"
+    t.decimal "latitude", precision: 9, scale: 6
+    t.decimal "longitude", precision: 9, scale: 6
+    t.integer "year"
+    t.text "notes"
+    t.text "citations"
+    t.string "url"
+    t.string "lists", default: [], null: false, array: true
+    t.jsonb "raw", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "geography(st_setsrid(st_makepoint((longitude)::double precision, (latitude)::double precision), 4326))", name: "monuments_point", using: :gist
+    t.index ["source", "ref"], name: "index_monuments_on_source_and_ref", unique: true
+    t.check_constraint "source::text = ANY (ARRAY['smr'::character varying, 'wreck'::character varying, 'world_heritage'::character varying]::text[])", name: "monuments_source"
+  end
+
+  create_table "osm_features", force: :cascade do |t|
+    t.string "osm_type", null: false
+    t.bigint "osm_id", null: false
+    t.string "kind", null: false
+    t.string "name"
+    t.string "name_ga"
+    t.decimal "latitude", precision: 9, scale: 6, null: false
+    t.decimal "longitude", precision: 9, scale: 6, null: false
+    t.jsonb "tags", default: {}, null: false
+    t.index "geography(st_setsrid(st_makepoint((longitude)::double precision, (latitude)::double precision), 4326))", name: "osm_features_point", using: :gist
+    t.index ["kind"], name: "index_osm_features_on_kind"
+    t.index ["osm_type", "osm_id"], name: "index_osm_features_on_osm_type_and_osm_id", unique: true
+    t.check_constraint "osm_type::text = ANY (ARRAY['node'::character varying, 'way'::character varying, 'relation'::character varying]::text[])", name: "osm_features_type"
   end
 
   create_table "passages", force: :cascade do |t|
@@ -267,6 +328,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_000003) do
   add_foreign_key "choices", "places", column: "logainm_id", primary_key: "logainm_id"
   add_foreign_key "extractions", "llm_calls"
   add_foreign_key "extractions", "passages", on_delete: :cascade
+  add_foreign_key "landmarks", "pins", on_delete: :cascade
   add_foreign_key "lookups", "stories", on_delete: :cascade
   add_foreign_key "measurements", "books", on_delete: :cascade
   add_foreign_key "passages", "books", on_delete: :cascade

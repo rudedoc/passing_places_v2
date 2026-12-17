@@ -14,6 +14,7 @@
 </ul>
 
 <% if @place.located? %>
+  <p class="text-sm mb-2"><%= link_to "Monuments and OpenStreetMap landmarks within 1.5 km →", admin_landmarks_path(near: @place.logainm_id), class: "text-sign" %></p>
   <div data-controller="map" data-map-points-value="<%= [{ lat: @place.latitude.to_f, lng: @place.longitude.to_f, colour: '#b91c1c', radius: 9, html: h(@place.name) }].to_json %>" class="h-72 border border-hairline mb-4"></div>
 <% end %>
 

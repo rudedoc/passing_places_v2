@@ -17,6 +17,14 @@
       <% end %>
     </section>
 
+    <% if (landmark = @pin&.landmark) %>
+      <section class="mb-6">
+        <h2 class="font-semibold">Landmark <span class="text-xs font-normal text-ink-3">FindLandmark</span></h2>
+        <p class="text-sm"><b><%= landmark.outcome %></b><%= " (#{landmark.rule})" if landmark.rule %> — <%= landmark.reason %></p>
+        <% if landmark.found? %><p class="text-xs text-ink-3"><%= link_to landmark.ref, landmark.url, class: "text-sign" %> · <%= landmark.latitude %>, <%= landmark.longitude %></p><% end %>
+      </section>
+    <% end %>
+
     <% if @choice&.place %>
       <section class="mb-6">
         <h2 class="font-semibold">Wikidata <span class="text-xs font-normal text-ink-3">DescribePlace</span></h2>

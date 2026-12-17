@@ -1,7 +1,7 @@
 <% content_for :title, "Review: #{@story.title}" %>
-<% place, pin, review = @story.choice.place, @story.pin, @story.review %>
-<% mark = { lat: pin.latitude.to_f, lng: pin.longitude.to_f, metres: ApplicationHelper::DOUBT.fetch(pin.precision, 1_500) + (pin.approximate ? 300 : 0),
-            html: tag.p(place.name, class: "font-book italic").to_str } %>
+<% place, spot, review = @story.choice.place, @story.spot, @story.review %>
+<% mark = { lat: spot.latitude.to_f, lng: spot.longitude.to_f, metres: spot.radius,
+            html: tag.p(spot.is_a?(Landmark) ? spot.label : place.name, class: "font-book italic").to_str } %>
 <div class="mx-auto max-w-2xl" data-controller="review" data-action="keydown@document->review#key">
   <div class="flex items-center gap-3 text-sm">
     <%= link_to "All", admin_reviews_path, class: "text-sign" %>
@@ -24,11 +24,12 @@
   <% end %>
 
   <div class="mt-3 rounded-lg border border-hairline bg-card px-4 py-3">
-    <p><span class="inline-block h-3 w-3 rounded-full align-middle" style="background: <%= precision_colour(pin.precision) %>"></span>
+    <p><span class="inline-block h-3 w-3 rounded-full align-middle" style="background: <%= precision_colour(spot.precision) %>"></span>
       <b><%= link_to place.name, admin_place_path(place.logainm_id), class: "hover:text-sign" %></b>
       <span class="text-sm text-ink-3"><%= place_line(place) %></span></p>
-    <p class="text-sm text-ink-2"><%= where_words(@story, link: false) %> <span class="text-ink-3">(<%= pin.precision %><%= ", approximate" if pin.approximate %>)</span></p>
+    <p class="text-sm text-ink-2"><%= where_words(@story, link: false) %> <span class="text-ink-3">(<%= spot.precision %><%= ", approximate" if spot.try(:approximate) %>)</span></p>
     <p class="mt-1 text-xs text-ink-3"><%= @story.choice.reason %></p>
+    <% if spot.is_a?(Landmark) %><p class="mt-1 text-xs text-ink-3"><%= spot.reason %> <%= link_to spot.ref, spot.url, class: "text-sign" %></p><% end %>
   </div>
 
   <div data-controller="marks" data-marks-points-value="<%= [ mark ].to_json %>" class="mt-3 h-64 rounded-lg border border-hairline sm:h-80"></div>

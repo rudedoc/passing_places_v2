@@ -22,9 +22,11 @@ The **admin pages** (`/admin`) are for checking the work: every step's output, w
 workings. They are not protected: anyone who can reach the server can read them.
 **Review** (`/admin/reviews`) shows each placed story in turn, in book order, to mark
 thumbs up or down: was it put in the right place? Skip leaves one unmarked for later.
-Keys: U right, D wrong, S skip, arrows to move.
+Keys: U right, D wrong, S skip, arrows to move. **Landmarks** (`/admin/landmarks`) shows
+the monuments and OpenStreetMap tables, and what lies near any place (linked from each
+place's page); each book's Landmarks tab shows what FindLandmark found.
 
-## The eight steps
+## The nine steps
 
 Each step is one small class in `app/steps`, saves its output in its own table, and has
 its own admin page. Every output row points at the row it was made from.
@@ -38,7 +40,8 @@ its own admin page. Every output row points at the row it was made from.
 | 5 | `LookUpPlace` | a story's place name | `lookups`: every name asked of Logainm (if none is found, the larger place the book gives, marked so) and every place answered | Lookups |
 | 6 | `ChoosePlace` | a lookup | `choices`: one place or none, the rule that decided, why each candidate was dropped | Choices |
 | 7 | `PinPlace` | a choice | `pins`: a point and its precision, or why there is none | Map |
-| 8 | `DescribePlace` | a chosen place | `wikidata_entries`: the Wikidata entry giving its Logainm id (description, kinds, Irish name, picture, Wikipedia article), or why there is none. Context for telling a story, never evidence of where | Wikidata |
+| 8 | `FindLandmark` | a pin, and the landmark tables | `landmarks`: the castle, church, bridge or other landmark the book's words name inside the pinned place, at its SMR or OpenStreetMap point, or why there is none | Landmarks |
+| 9 | `DescribePlace` | a chosen place | `wikidata_entries`: the Wikidata entry giving its Logainm id (description, kinds, Irish name, picture, Wikipedia article), or why there is none. Context for telling a story, never evidence of where | Wikidata |
 
 ## Finding books (step 0)
 
@@ -137,8 +140,11 @@ bin/rails pipeline:price            # what step 4 would cost for cleared books; 
 SPEND=yes bin/rails "pipeline:extract[butler-trim]"   # step 4: calls the model, costs money
 SPEND=yes PASSAGES=20 bin/rails "pipeline:extract[butler-trim]"   # a sample of 20 passages
 FORCE=1 bin/rails pipeline:clear    # delete step 4's output and all after it, to read afresh
-bin/rails pipeline:lookup           # steps 5–7 (pipeline:choose re-runs 6–7)
-bin/rails pipeline:describe         # step 8: Wikidata, for every chosen place; no key needed
+bin/rails pipeline:lookup           # steps 5–8 (pipeline:choose re-runs 6–8)
+bin/rails pipeline:landmarks        # step 8 alone, from the local landmark tables (a second)
+bin/rails pipeline:describe         # step 9: Wikidata, for every chosen place; no key needed
+bin/rails sources:monuments         # the National Monuments Service's records → monuments (40 s)
+bin/rails sources:osm               # OpenStreetMap's landmarks → osm_features (20 s; osm2pgsql, PostGIS)
 bin/dev                             # http://localhost:3000
 ```
 
@@ -155,6 +161,71 @@ MeasureBook and LoadScan judge words against a dictionary: the system's word lis
 two of the 23 proofread Gutenberg books measured on 13 December use, which adds the
 inflections and British spellings the system list lacks. It was built once; those books
 were dropped 16 December.
+
+## Landmarks
+
+Two tables hold what a story may name inside the place chosen for it: the castle, church,
+graveyard or bridge. `FindLandmark` (step 8) reads them. `Monument.near` and
+`OsmFeature.near` find those within so many metres of a point, with PostGIS: the database
+has the extension, the positions are plain latitude and longitude columns (which
+`schema.rb` can describe, as it cannot PostGIS's own column types), and each table has a
+spatial index on their point.
+
+**`monuments`**: the National Monuments Service's open data, the datasets archaeology.ie
+links to (CC BY 4.0: credit the National Monuments Service), in one table. `LoadMonuments`
+fills it.
+
+| Dataset | From | Rows | With a position |
+|---|---|---|---|
+| Sites and Monuments Record (SMR) | national CSV, `storage/sources/smr.csv` | 151,309 | 140,428 |
+| … of it, holy wells, rock art, sweathouses, stone circles | feature services | 3,025, 950, 258, 255 | |
+| … of it, Monuments to Visit, which names its records | feature service | 100 | |
+| Wreck Inventory of Ireland | CSV, `storage/sources/wrecks.csv` | 17,981 | 3,564 |
+| World Heritage properties: Brú na Bóinne, Sceilg Mhichíl | feature service | 2 | 2 |
+
+The columns are what the datasets share: `source` (smr, wreck, world_heritage), `ref` (the
+SMR number, wreck number or UNESCO id), `name`, `kind` (the monument class, or the wreck's
+classification), `county`, `townland`, `locality`, `latitude`, `longitude`, `year` (a
+wreck's loss), `notes`, `citations`, `url` and `lists` (the smaller datasets a record is
+in). `raw` keeps every source row whole, under its dataset's name. The smaller datasets are
+lists of SMR records, so they add to a record's `lists` rather than adding rows; two listed
+holy wells missing from the CSV have rows of their own. The SMR names nothing: only Monuments
+to Visit gives names. An SMR record at ITM 0, 0 is unlocated (10,879), whatever its
+latitude says. Left out: the SMR's zones of notification, 81,409 outlines drawn round the
+same records, which add no name or kind.
+
+**`osm_features`**: OpenStreetMap's landmarks for Ireland and Northern Ireland (© OpenStreetMap
+contributors, ODbL), 97,823 of them, each at its point or the centre of its shape with all
+its tags. `LoadOsm` runs osm2pgsql with `config/osm_features.lua` over Geofabrik's extract
+(`storage/sources/ireland-and-northern-ireland.osm.pbf`) into a schema of its own,
+`osm_import`, copies the rows into `osm_features` and drops the schema. Kept:
+historic features of every kind, places of worship, monasteries, graveyards, castles,
+churches, ruins, town gates, named bridges, crosses, towers, wells and springs,
+heritage-listed features, named attractions and museums. Left out: roads, buildings, shops
+and places (Logainm says where places are). Under ODbL, a point taken from it onto the
+public map must be credited, and a database made from it shared alike. The public story
+page names whose point a landmark is: the National Monuments Service's SMR record, or the
+OpenStreetMap object.
+
+**FindLandmark** reads the book's words for where (its place name and the words around it,
+only where found in the book; the kind of place the model gave is not evidence) for a
+castle, abbey, church, churchyard, bridge, well, cross, round tower or town gate. It looks
+for one within the pin's circle, and for a townland among the SMR's records in that
+townland, in both tables. Records within 150 m of each other are one site. A site is found
+when the book's words name it, every word of its name (Trim Castle for "his own Castle of
+Trim"; one spelling may differ by two letters, Dunsoughly for Dunsoghly), or when it is the
+only site of that kind there; a modern church counts only where no old one is found.
+Several, or none, leave the story at its pin. The point is the SMR's where the site has an
+SMR record, else OpenStreetMap's. A found landmark moves the story's mark from its circle
+to a dot (`Story#spot`), and the review page asks again about a story that moved.
+
+The files are dark_drive's downloads (16 and 22 August 2026; the SMR file is the size of
+the one served today). To refresh, download again: the SMR CSV from
+`https://heritagedata.maps.arcgis.com/sharing/rest/content/items/63841b2807504a24942e44955119c339/data`,
+the wrecks CSV from
+`https://www.arcgis.com/sharing/rest/content/items/d4b084c880b546fabe38345461b563d2/data`, and
+`https://download.geofabrik.de/europe/ireland-and-northern-ireland-latest.osm.pbf`. Each load
+replaces its table.
 
 ## The plan
 
@@ -197,11 +268,18 @@ steps' open items are settled.
 
 **Taken up, 16 December: Wikidata, for context.** Measured against the hand-check
 (FINDINGS.md), Wikidata is too noisy to check choices but adds context to a chosen place:
-`DescribePlace` (step 8) joins it by Logainm id, never by name, and never as evidence of
+`DescribePlace` (step 9) joins it by Logainm id, never by name, and never as evidence of
 where. We keep Wikidata's own fields (CC0) and links; Wikipedia's text (CC BY-SA) is linked,
 not copied, and Commons pictures are shown linked to their page, which gives author and
 licence. Next, if wanted: Wikidata's other names as extra candidates for LookUpPlace
-(Kingstown for Dún Laoghaire). OpenStreetMap and the monument inventories stay parked.
+(Kingstown for Dún Laoghaire).
+
+**Taken up, 17 December: the monuments and OpenStreetMap, for landmarks.** 33 placed stories
+name a castle, church, graveyard, bridge or house, and a dry run found one such landmark in
+the chosen place for 19 of them (FINDINGS.md). Both are loaded into tables of their own,
+and `FindLandmark` (step 8) puts 12 stories at the landmark their book names (Landmarks,
+above). CLAUDE.md's rule now says what a landmark may decide: the point of a landmark the
+book names, inside the place Logainm gave, never the place.
 
 Not in scope until the findings ask for it: the encounter engine, narration, mobile.
 

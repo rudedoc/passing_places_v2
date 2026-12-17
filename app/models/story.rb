@@ -7,11 +7,16 @@ class Story < ApplicationRecord
   has_one :lookup, dependent: :delete
   has_one :choice, through: :lookup
   has_one :pin, through: :choice
+  has_one :landmark, through: :pin
   has_one :review, dependent: :delete
 
   # What the public pages show: stories on the map whose quote is in the book,
   # from books cleared for public release (books.rights_status decides).
   scope :published, -> { joins(:book, :pin).merge(Pin.pinned).where(quote_found: true, books: { rights_status: "public_release" }) }
+
+  # Where the map puts the story: at the landmark its book names, when FindLandmark found
+  # one, else at its pin.
+  def spot = landmark&.found? ? landmark : pin
 
   # Stories whose chosen place is this one.
   scope :at, ->(logainm_id) { where(id: Lookup.joins(:choice).where(choices: { logainm_id: }).select(:story_id)) }

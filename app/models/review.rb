@@ -9,5 +9,5 @@ class Review < ApplicationRecord
   validates :verdict, inclusion: { in: VERDICTS }
 
   def up? = verdict == "up"
-  def judges?(story) = story.choice&.logainm_id == logainm_id && story.pin&.precision == precision
+  def judges?(story) = story.choice&.logainm_id == logainm_id && story.spot&.precision == precision
 end

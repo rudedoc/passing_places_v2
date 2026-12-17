@@ -7,6 +7,6 @@ class BooksController < ApplicationController
 
   def show
     @book = Book.published.find_by!(slug: params[:slug])
-    @stories = Story.published.where(book: @book).includes(:pin, choice: :place).order(:id).to_a
+    @stories = Story.published.where(book: @book).includes(:pin, :landmark, choice: :place).order(:id).to_a
   end
 end

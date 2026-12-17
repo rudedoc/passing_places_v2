@@ -1,4 +1,4 @@
-# Step 6 of 8. Chooses one of a story's candidate places, or none. Each rule
+# Step 6 of 9. Chooses one of a story's candidate places, or none. Each rule
 # narrows the candidates, in this order, and every candidate it drops is saved
 # with the reason:
 #
