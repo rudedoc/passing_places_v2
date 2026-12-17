@@ -2,13 +2,13 @@
 module ApplicationHelper
   # Where a story happened, as closely as its book says.
   WHERE = {
-    "site" => "At %s", "street" => "On %s", "townland" => "Somewhere in the townland of %s", "settlement" => "Somewhere in %s",
+    "site" => "At %s", "street" => "On %s", "townland" => "Somewhere in the townland of %s", "settlement" => "Somewhere in %s", "city" => "Somewhere in %s",
     "feature" => "At or near %s", "parish" => "Somewhere in the parish of %s", "barony" => "Somewhere in the barony of %s"
   }.freeze
 
   # What the circle around a story's place means.
   CIRCLE = {
-    "street" => "the street", "townland" => "the townland", "settlement" => "the town", "feature" => "the place",
+    "street" => "the street", "townland" => "the townland", "settlement" => "the town", "city" => "the city", "feature" => "the place",
     "parish" => "the parish", "barony" => "the barony"
   }.freeze
 

@@ -1,9 +1,11 @@
 # Step 7 of 9. Puts a story on the map at its chosen place, and no more
 # precisely than that place is: a castle is a site, a townland a townland, a
-# street a street, a town a settlement. A county or a river gets no point, because one point would
-# claim more than is known. Neither does a place Logainm holds no point for.
+# street a street, a town a settlement, a city a city (its circle four times a
+# town's: Logainm's point for Dublin is by the docks, 2.9 km from Dublin Castle).
+# A county or a river gets no point, because one point would claim more than is
+# known. Neither does a place Logainm holds no point for.
 class PinPlace
-  VERSION = "pin-v2"
+  VERSION = "pin-v3"
 
   PRECISION = {
     "site" => [ "castle", "monument", "ecclesiastical site", "house", "bridge", "well", "tomb", "cairn", "enclosure",
@@ -11,7 +13,8 @@ class PinPlace
                 "landing-place", "waterfall", "man-made feature", "minor feature", "rock or rocks", "harbour", "field" ],
     "street" => [ "street", "road" ],
     "townland" => [ "townland", "sub-townland" ],
-    "settlement" => [ "town", "village", "city", "population centre", "locality" ],
+    "settlement" => [ "town", "village", "population centre", "locality" ],
+    "city" => [ "city" ],
     "parish" => [ "civil parish", "electoral division" ],
     "barony" => [ "barony", "municipal district" ],
     "county" => [ "county", "administrative county", "province", "diocese" ],

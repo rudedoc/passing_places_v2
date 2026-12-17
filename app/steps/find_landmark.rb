@@ -13,8 +13,8 @@
 # (CC BY 4.0), else OpenStreetMap's (ODbL). A pin already at a site, or wider than a
 # parish, is not looked in.
 class FindLandmark
-  VERSION = "landmark-v1"
-  LOOKED = %w[street townland settlement feature parish].freeze
+  VERSION = "landmark-v2"
+  LOOKED = %w[street townland settlement city feature parish].freeze
   SITE = 150 # metres
 
   # Each kind: the book's words for it, the SMR's classes, and OpenStreetMap's kinds and names.

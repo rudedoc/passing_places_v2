@@ -14,11 +14,11 @@ module AdminHelper
 
   # A pin's colour is its precision, from dark_drive's palette: sign green for a
   # site, its map purple for a street, tourist brown for a townland, map blue for
-  # a settlement, lough blue for a river or hill, contour ochre for a parish and
+  # a settlement or city, lough blue for a river or hill, contour ochre for a parish and
   # grey for a barony. Daylight values, since the map tiles are daylight
   # whatever the page is.
   PRECISION_COLOURS = {
-    "site" => "#1f6f4f", "street" => "#45228f", "townland" => "#7a4d33", "settlement" => "#1756ae",
+    "site" => "#1f6f4f", "street" => "#45228f", "townland" => "#7a4d33", "settlement" => "#1756ae", "city" => "#1756ae",
     "feature" => "#3d6f8e", "parish" => "#b8865a", "barony" => "#918a7d"
   }.freeze
 

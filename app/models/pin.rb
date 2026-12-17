@@ -3,7 +3,7 @@ class Pin < ApplicationRecord
   # How far a story may lie from its point, in metres, by its precision. The public map
   # draws a site as a dot and anything vaguer as a circle this wide: the mark is the
   # precision (dark_drive's rule).
-  DOUBT = { "site" => 0, "street" => 150, "townland" => 700, "settlement" => 1_200, "feature" => 1_500, "parish" => 3_000, "barony" => 8_000 }.freeze
+  DOUBT = { "site" => 0, "street" => 150, "townland" => 700, "settlement" => 1_200, "city" => 4_000, "feature" => 1_500, "parish" => 3_000, "barony" => 8_000 }.freeze
 
   belongs_to :choice
   has_one :landmark, dependent: :delete

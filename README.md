@@ -277,7 +277,7 @@ licence. Next, if wanted: Wikidata's other names as extra candidates for LookUpP
 **Taken up, 17 December: the monuments and OpenStreetMap, for landmarks.** 33 placed stories
 name a castle, church, graveyard, bridge or house, and a dry run found one such landmark in
 the chosen place for 19 of them (FINDINGS.md). Both are loaded into tables of their own,
-and `FindLandmark` (step 8) puts 12 stories at the landmark their book names (Landmarks,
+and `FindLandmark` (step 8) puts 13 stories at the landmark their book names (Landmarks,
 above). CLAUDE.md's rule now says what a landmark may decide: the point of a landmark the
 book names, inside the place Logainm gave, never the place.
 

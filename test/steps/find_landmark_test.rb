@@ -73,6 +73,13 @@ class FindLandmarkTest < ActiveSupport::TestCase
     assert_equal [ "found", "Yellow Steeple" ], [ landmark.outcome, landmark.name ], "old before modern; a well is no church"
   end
 
+  test "a city is looked in across its wider circle" do
+    osm(10, "historic:castle", 2_900, name: "Dublin Castle")
+    smr("DU018-020001-", "Castle - tower house", 3_500)
+    landmark = FindLandmark.call(pin_at("in Dublin Castle", name: "Dublin Castle", category: "city"))
+    assert_equal [ "found", "named", "Dublin Castle", 2_900 ], [ landmark.outcome, landmark.rule, landmark.name, landmark.metres ]
+  end
+
   test "a name spelt two letters apart is the same name" do
     osm(8, "historic:castle", 300, name: "Dunsoughly Castle")
     osm(9, "historic:castle", 1_000, name: "Ward Castle")

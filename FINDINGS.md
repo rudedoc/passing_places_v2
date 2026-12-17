@@ -696,6 +696,20 @@ a circle to a dot.
 - **All 12 marked right** on the review page, the same day. All placed stories: 121 right,
   2 wrong (#314 and #359, both at Dublin's city point), 2 unmarked.
 
+## A city's circle (pin-v3, landmark-v2, 17 December)
+
+Both stories marked wrong sat on Logainm's point for Dublin, which lies by the docks: 2.3 km
+from the GPO, 2.9 km from Dublin Castle, 3.6 km from the Grand Canal at Portobello. A city
+was pinned as a settlement, a 1.2 km circle, too small to hold it, so FindLandmark could not
+reach Dublin Castle. A city is now its own precision with a 4 km circle (the old city
+between the canals), and FindLandmark looks in it.
+
+- **#314, "in Dublin Castle"**: now at Dublin Castle (SMR DU018-020488, an Anglo-Norman
+  masonry castle; named by OpenStreetMap), 2.9 km from the city's point.
+- **#359, "at Dublin in Ireland"** and **#209, "in the city of Dublin"**: no landmark named;
+  they stay on the city, now drawn as a 4 km circle.
+- Nothing else moved: 3 pins are cities (all Dublin), 13 landmarks found.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:
