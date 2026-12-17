@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_17_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_000003) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -53,14 +53,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_000001) do
     t.integer "rank", null: false
     t.string "outcome", null: false
     t.text "reason", null: false
-    t.string "text_url"
-    t.bigint "text_bytes"
     t.string "source_url", null: false
     t.string "find_version", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["target", "provider", "identifier"], name: "index_candidates_on_target_and_provider_and_identifier", unique: true
-    t.check_constraint "outcome::text = ANY (ARRAY['shortlisted'::character varying, 'ranked'::character varying, 'turned_away'::character varying, 'failed'::character varying]::text[])", name: "candidates_outcome"
+    t.check_constraint "outcome::text = ANY (ARRAY['kept'::character varying, 'turned_away'::character varying]::text[])", name: "candidates_outcome"
   end
 
   create_table "choices", force: :cascade do |t|
@@ -186,6 +184,40 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_000001) do
     t.index ["logainm_id"], name: "index_places_on_logainm_id", unique: true
   end
 
+  create_table "rankings", force: :cascade do |t|
+    t.bigint "candidate_id", null: false
+    t.bigint "llm_call_id"
+    t.string "target", null: false
+    t.boolean "relevant"
+    t.string "relevance"
+    t.string "work_type"
+    t.string "place_yield"
+    t.text "note"
+    t.integer "rank", null: false
+    t.string "outcome", null: false
+    t.text "reason", null: false
+    t.string "text_url"
+    t.bigint "text_bytes"
+    t.string "rank_version", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["candidate_id"], name: "index_rankings_on_candidate_id", unique: true
+    t.index ["llm_call_id"], name: "index_rankings_on_llm_call_id"
+    t.index ["target", "rank"], name: "index_rankings_on_target_and_rank"
+    t.check_constraint "outcome::text = ANY (ARRAY['shortlisted'::character varying, 'ranked'::character varying, 'turned_away'::character varying, 'failed'::character varying]::text[])", name: "rankings_outcome"
+  end
+
+  create_table "reviews", force: :cascade do |t|
+    t.bigint "story_id", null: false
+    t.string "verdict", null: false
+    t.integer "logainm_id", null: false
+    t.string "precision", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["story_id"], name: "index_reviews_on_story_id", unique: true
+    t.check_constraint "verdict::text = ANY (ARRAY['up'::character varying, 'down'::character varying]::text[])", name: "reviews_verdict"
+  end
+
   create_table "stories", force: :cascade do |t|
     t.bigint "extraction_id", null: false
     t.bigint "book_id", null: false
@@ -239,6 +271,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_000001) do
   add_foreign_key "measurements", "books", on_delete: :cascade
   add_foreign_key "passages", "books", on_delete: :cascade
   add_foreign_key "pins", "choices", on_delete: :cascade
+  add_foreign_key "rankings", "candidates", on_delete: :cascade
+  add_foreign_key "rankings", "llm_calls"
+  add_foreign_key "reviews", "stories", on_delete: :cascade
   add_foreign_key "stories", "books", on_delete: :cascade
   add_foreign_key "stories", "extractions", on_delete: :cascade
 end

@@ -1,6 +1,6 @@
 require "test_helper"
 
-# Every page renders with a story that has been through every step.
+# Every admin page renders with a story that has been through every step.
 class PagesTest < ActionDispatch::IntegrationTest
   test "each step's page and the story trace render" do
     book = create_book(counties: [ "Kerry" ])
@@ -10,12 +10,16 @@ class PagesTest < ActionDispatch::IntegrationTest
       wikidata_row("Q1", "Muckross", itemDescription: "townland in Kerry", image: "http://commons.wikimedia.org/wiki/Special:FilePath/M.jpg")
     ]))
     MeasureBook.call(book, dictionary: Dictionary.new(%w[first paragraph]))
-    FindBooks.call(Target.new(key: "kerry", name: "Kerry", county: nil, towns: [], terms: []), gutenberg: FakeGutenberg.new,
-                   archive: FakeArchive.new({ '"Kerry"' => [ archive_hit("kerry", "History of Kerry") ] }, { "kerry" => { text_url: "x", text_bytes: 50_000 } }))
+    kerry = Target.new(key: "kerry", name: "Kerry", county: nil, towns: [], terms: [])
+    found = FindBooks.call(kerry, gutenberg: FakeGutenberg.new, archive: FakeArchive.new({ '"Kerry"' => [ archive_hit("kerry", "History of Kerry") ] }))
+    RankBooks.call(kerry, client: FakeModel.new({ books: [ { id: found.first.id.to_s, relevant: true, relevance: "target_specific", work_type: "history",
+                                                            place_yield: "high", note: "a county history" } ] }),
+                          archive: FakeArchive.new({}, { "kerry" => { text_url: "x", text_bytes: 50_000 } }))
 
-    [ root_path, book_path(book), measure_book_path(book), passages_book_path(book), stories_book_path(book), lookups_book_path(book),
-      choices_book_path(book), map_path(book: book.slug), wikidata_book_path(book), map_path, candidates_path,
-      candidates_path(target: "kerry", outcome: "shortlisted"), story_path(story), place_path(7) ].each do |path|
+    [ admin_root_path, admin_book_path(book), measure_admin_book_path(book), passages_admin_book_path(book), stories_admin_book_path(book), lookups_admin_book_path(book),
+      choices_admin_book_path(book), admin_map_path(book: book.slug), wikidata_admin_book_path(book), admin_map_path, admin_candidates_path,
+      admin_candidates_path(target: "kerry", outcome: "kept"), admin_rankings_path, admin_rankings_path(target: "kerry", outcome: "shortlisted"),
+      admin_llm_call_path(Ranking.last.llm_call_id), admin_story_path(story), admin_place_path(7) ].each do |path|
       get path
       assert_response :success, path
     end

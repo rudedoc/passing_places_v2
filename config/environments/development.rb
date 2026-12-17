@@ -1,6 +1,10 @@
 require "active_support/core_ext/integer/time"
 
 Rails.application.configure do
+  # Reach the app from a phone through an ngrok tunnel (ngrok http 3200), with
+  # the Host left as the tunnel's, so forms and redirects use its address.
+  config.hosts << ".ngrok-free.dev"
+
   # Settings specified here will take precedence over those in config/application.rb.
 
   # Make code changes take effect immediately without server restart.

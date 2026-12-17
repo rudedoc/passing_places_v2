@@ -1,11 +1,8 @@
-# One story traced through every step, from its pin back to its passage.
+# A story for reading: what happened, in the book's words, and where.
 class StoriesController < ApplicationController
   def show
-    @story = Story.includes(:book, extraction: [ :passage, :llm_call ]).find(params[:id])
-    @passage = @story.extraction.passage
-    @lookup = @story.lookup
-    @choice = @lookup&.choice
-    @pin = @choice&.pin
-    @candidates = @lookup ? @lookup.candidates.to_a.sort_by { |place| place.logainm_id == @choice&.logainm_id ? 0 : 1 } : []
+    @story = Story.published.includes(:book, :pin, choice: { place: :wikidata_entry }).find(params[:id])
+    @place = @story.choice.place
+    @also = Story.published.at(@place.logainm_id).where.not(id: @story.id).includes(:book, :pin, choice: :place).order(:id).to_a
   end
 end

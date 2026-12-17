@@ -1,0 +1,20 @@
+<%# What DescribePlace found in Wikidata for one place: local entry (or nil). %>
+<% if entry.nil? %>
+  <p class="text-sm text-ink-3">Not yet described: <code>bin/rails pipeline:describe</code>.</p>
+<% elsif entry.found? %>
+  <div class="flex gap-3 items-start">
+    <% if entry.image %>
+      <%= link_to image_tag(entry.thumbnail(160), alt: entry.label, loading: "lazy", class: "w-28 border border-hairline"), entry.image_page, title: "The picture on Wikimedia Commons, with its author and licence" %>
+    <% end %>
+    <div class="text-sm">
+      <p><%= link_to entry.label, entry.url, class: "font-semibold text-sign" %><%= " · #{entry.name_ga}" if entry.name_ga %> — <%= entry.description || "no description" %></p>
+      <p class="text-xs text-ink-2">
+        <%= entry.kinds.any? ? entry.kinds.join(", ") : "no kind given" %><%= " · inception #{entry.inception}" if entry.inception %> ·
+        <%= entry.sitelinks %> Wikipedia <%= "article".pluralize(entry.sitelinks) %><% if entry.wikipedia_url %> · <%= link_to "English Wikipedia", entry.wikipedia_url, class: "text-sign" %><% end %>
+      </p>
+      <p class="text-xs text-ink-3"><%= entry.reason %></p>
+    </div>
+  </div>
+<% else %>
+  <p class="text-sm"><b><%= entry.status %></b> <span class="text-ink-2">— <%= entry.reason %></span></p>
+<% end %>

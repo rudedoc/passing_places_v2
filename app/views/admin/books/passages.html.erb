@@ -1,0 +1,31 @@
+<%= render "header", book: @book, step: :passages %>
+
+<p class="text-sm text-ink-2 mb-2 max-w-3xl">
+  <b>SplitBook</b> (<code>app/steps/split_book.rb</code>) cuts the text into runs of whole paragraphs of about
+  <%= number_with_delimiter SplitBook::TARGET %> characters, never across a heading. The heading above a passage is
+  its chapter. A <i>list</i> (contents, index) is not read for stories.
+</p>
+<%= filter_links(@kinds, :kind, params[:kind]) %>
+
+<table class="w-full text-sm bg-card border border-hairline">
+  <thead class="bg-card-muted text-left">
+    <tr><th class="p-2">#</th><th class="p-2">Chapter</th><th class="p-2">Kind</th><th class="p-2 text-right">Chars</th><th class="p-2 text-right">Stories</th><th class="p-2">Text</th></tr>
+  </thead>
+  <tbody>
+    <% @passages.each do |passage| %>
+      <tr id="p<%= passage.position %>" class="border-t border-hairline align-top <%= 'text-ink-3' if passage.kind == 'list' %>">
+        <td class="p-2"><%= passage.position %></td>
+        <td class="p-2 text-xs w-56"><%= passage.chapter %></td>
+        <td class="p-2"><%= passage.kind %></td>
+        <td class="p-2 text-right"><%= number_with_delimiter passage.text.length %></td>
+        <td class="p-2 text-right"><%= passage.extraction ? (passage.extraction.read? ? passage.extraction.stories.size : "failed") : "–" %></td>
+        <td class="p-2">
+          <details>
+            <summary class="cursor-pointer"><%= truncate(passage.text.squish, length: 150) %></summary>
+            <div class="whitespace-pre-wrap mt-2 font-book text-sm text-ink"><%= passage.text %></div>
+          </details>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "Passing Places" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= render "layouts/fonts" %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-screen bg-ground text-ink">
+    <header class="border-b border-hairline bg-card">
+      <div class="max-w-6xl mx-auto px-5 py-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <%= link_to admin_root_path, class: "inline-flex items-center gap-3 whitespace-nowrap font-display text-xl font-medium text-ink" do %>
+          <%= image_tag "compass.svg", alt: "", width: 36, height: 36, class: "h-9 w-9 shrink-0" %>
+          Passing Places
+          <span class="rounded-full bg-tourist/15 px-2 py-0.5 font-sans text-xs font-semibold uppercase tracking-wider text-tourist">admin</span>
+        <% end %>
+        <span class="hidden text-xs text-ink-3 lg:inline">book → measure → passages → stories → lookups → choices → pins → wikidata</span>
+        <nav aria-label="Admin" class="ml-auto flex flex-wrap gap-1">
+          <%= nav_pill "Books", admin_root_path, active: controller_name == "books" %>
+          <%= nav_pill "Books found", admin_candidates_path %>
+          <%= nav_pill "Books ranked", admin_rankings_path %>
+          <%= nav_pill "Map", admin_map_path %>
+          <%= nav_pill "Review", admin_reviews_path, active: controller_name == "reviews" %>
+          <%= nav_pill "Public site ↗", root_path, active: false %>
+        </nav>
+      </div>
+    </header>
+    <%# Wide tables scroll sideways on a phone, not the page. %>
+    <main class="max-w-6xl mx-auto px-5 py-6 overflow-x-auto">
+      <% if notice %><p class="mb-4 rounded-md px-4 py-3 text-sm bg-accent-soft text-accent"><%= notice %></p><% end %>
+      <% if alert %><p class="mb-4 rounded-md px-4 py-3 text-sm bg-rust-soft text-rust"><%= alert %></p><% end %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

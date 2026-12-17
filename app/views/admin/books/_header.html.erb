@@ -1,0 +1,14 @@
+<% content_for :title, "#{step_name(step)} · #{book.title}" %>
+<p class="text-sm"><%= link_to "Books", admin_root_path, class: "text-sign" %> /</p>
+<h1 class="text-2xl font-bold"><%= book.title %></h1>
+<p class="text-sm text-ink-2 mb-4">
+  <%= book.author %><%= ", #{book.published_year}" if book.published_year %> ·
+  <%= link_to "#{book.provider == "gutenberg" ? "Gutenberg" : "Internet Archive"} #{book.provider_id}", book.source_url, class: "text-sign" %> ·
+  <%= book.counties.any? ? book.counties.join(", ") : "all Ireland" %> ·
+  <% if book.read_by_decision? %>
+    <%= link_to "read despite the gate: #{book.read_despite_gate}", measure_admin_book_path(book), class: "text-tourist" %>
+  <% else %>
+    <%= link_to (book.cleared? ? "cleared for reading" : "not cleared: #{book.gate}"), measure_admin_book_path(book), class: book.cleared? ? "text-sign" : "text-rust" %>
+  <% end %>
+</p>
+<%= step_tabs(book, step) %>

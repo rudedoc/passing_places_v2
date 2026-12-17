@@ -1,0 +1,24 @@
+<%= render "header", book: @book, step: :wikidata %>
+
+<p class="text-sm text-ink-2 mb-2 max-w-3xl">
+  <b>DescribePlace</b> (<code>app/steps/describe_place.rb</code>) finds the Wikidata entry that gives each chosen
+  place's Logainm id, and keeps what it says. It is context for telling a story, never evidence of where one
+  happened: the place was chosen from the book's words, and is joined to Wikidata by its id, never by name.
+  Wikidata is free to use (CC0); the pictures are Wikimedia Commons', each under its own licence.
+</p>
+<%= filter_links(@statuses, :status, params[:status]) %>
+
+<table class="w-full text-sm bg-card border border-hairline">
+  <% @places.each do |place, choices| %>
+    <tr class="border-t border-hairline align-top">
+      <td class="p-2 w-64">
+        <%= link_to place.name, admin_place_path(place.logainm_id), class: "text-sign" %>
+        <p class="text-xs text-ink-3"><%= place.category %>, <%= place.county %></p>
+        <ul class="text-xs mt-1">
+          <% choices.each do |choice| %><li><%= link_to choice.lookup.story.title, admin_story_path(choice.lookup.story), class: "text-ink-2 hover:underline" %></li><% end %>
+        </ul>
+      </td>
+      <td class="p-2"><%= render "admin/wikidata_entries/entry", entry: place.wikidata_entry %></td>
+    </tr>
+  <% end %>
+</table>

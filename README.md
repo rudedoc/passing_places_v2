@@ -6,10 +6,28 @@ the book's own words allow. This is a fresh start after `../dark_drive` (the fir
 in both it was hard to tell why a story landed in the wrong place. This app is built so
 that question can always be answered.
 
+## Two sets of pages
+
+The **public pages** are for reading: a map of every story (`/`), each story with the
+book's own words and where it happened, each place with what Wikidata says of it, and each
+book. They show only published stories (`Story.published`): on the map, with a quote found
+in the book, from a book whose `rights_status` is public release. A story's mark says how
+sure its place is, as in dark_drive: a dot where the book names the spot, and a circle as
+wide as the townland, town or parish where it names no more. **How it works**
+(`/how-it-works`, the `Funnel` model) follows the books down to the map, step by step: what
+each step kept, what it let go and why, counted from the tables as they stand. Its last
+figure is always `Story.published`.
+
+The **admin pages** (`/admin`) are for checking the work: every step's output, with the
+workings. They are not protected: anyone who can reach the server can read them.
+**Review** (`/admin/reviews`) shows each placed story in turn, in book order, to mark
+thumbs up or down: was it put in the right place? Skip leaves one unmarked for later.
+Keys: U right, D wrong, S skip, arrows to move.
+
 ## The eight steps
 
 Each step is one small class in `app/steps`, saves its output in its own table, and has
-its own page. Every output row points at the row it was made from.
+its own admin page. Every output row points at the row it was made from.
 
 | # | Class | Reads | Writes | Page |
 |---|---|---|---|---|
@@ -31,19 +49,33 @@ in Git) three ways: the target's name in titles and subjects, guarded so the rec
 also say Ireland, Irish or "County of Meath"; its towns in titles, guarded by Ireland; and
 distinctive terms (monuments, rivers, old names) in titles, unguarded.
 
-Every hit is ranked by its catalogue record alone: +3 when the title names the target,
-+2 a town or term, +1 when the subjects name it, +1 for a word saying what kind of book it
-is (history, antiquities, survey, legends, tour…), −5 for one saying it tells no stories
-(report, census, sermon, poems, a tale…). Going down the ranking it checks each record
-until 25 books are shortlisted: a score of 3 or more, a text file that can be downloaded
-(not a lending copy), at least 40 KB of it, and not another copy of a book above it or of
-one we have. Everything is saved, shortlisted, ranked below the shortlist (not checked) or
-turned away with the reason, and shown at `/candidates`. No text is downloaded.
+Every hit is scored by its catalogue record alone: +3 when the title names the target, +2
+a town or term, +1 when the subjects name it, +1 for a word saying what kind of book it is
+(history, antiquities, survey, legends, tour…), −5 for one saying it tells no stories
+(report, census, sermon, poems, a tale…). A hit scoring 3 or more is kept, unless it is a
+book we have or another copy of one; the rest are turned away with the reason. All are
+shown at `/admin/candidates`. The score only filters: it ranked barely better than chance
+(FINDINGS.md, 17 December).
 
-A record is a few words, so the score only orders the list; how densely a text names
-places does not predict its yield either (FINDINGS.md, 17 December). What will decide is a
-20-passage sample of each shortlisted book, through steps 1–7: pins per passage read.
-That stage is not built yet.
+`RankBooks` then orders the kept books. It sends their records to the model in batches of
+40 and asks, for each: is it about the target, how closely (specific, regional, national),
+what kind of book, and how much of it is likely to tell what happened at named places there
+(very high to low). Low yield goes last; the rest go specific before regional before
+national, then by yield, then by FindBooks' rank. Going down that order it checks each book
+until 25 are shortlisted: a text file that can be downloaded (not a lending copy), at least
+40 KB of it, not another copy of a book above it, and no more than two volumes of one work
+(if they yield, the rest are read). A work is known by the first eight words of its title,
+or a longer title that begins with a whole shorter one. Below the shortlist nothing is
+checked. Everything is saved, with the model's verdict, and shown at `/admin/rankings`.
+
+A book judged once keeps its verdict: running RankBooks again asks only about books not yet
+judged, and `bin/rails books:price` prices only those (`FRESH=1` asks about all of them
+again). FindBooks updates its rows in place, so searching again keeps the verdicts too.
+
+The verdict is a guess from a title, so it only orders; how densely a text names places
+does not predict its yield either (FINDINGS.md, 17 December). What will decide is a
+20-passage sample of each shortlisted book, through steps 1–7: pins per passage read. That
+stage is not built yet.
 
 ## The gate
 
@@ -57,15 +89,19 @@ The limits sit above every proofread Gutenberg book, and are provisional: a narr
 is a judgement, not a no. A book that fails is read only if `config/books.yml` records why
 under `read_despite_gate`, and its pages show the reason.
 
-Each story also has a trace page (`/stories/:id`) that shows the steps side by side,
+Each story also has a trace page (`/admin/stories/:id`) that shows the steps side by side,
 with the passage, the quote and place name highlighted, and every candidate on a map.
 
 ## Only what the steps are sure of
 
-Nothing is checked by hand (the hand-check was removed 16 December). A story is placed only
-when the steps are sure: the place name is in the book, Logainm has it, and ChoosePlace's
-rules leave exactly one place. Anything less is saved as none, with its reason, and shown
-on the step's page; a none is never guessed into a pin.
+The steps never read a person's answers (the hand-check was removed 16 December). A story
+is placed only when the steps are sure: the place name is in the book, Logainm has it, and
+ChoosePlace's rules leave exactly one place. Anything less is saved as none, with its
+reason, and shown on the step's page; a none is never guessed into a pin.
+
+A person may mark each placed story right or wrong (`reviews`, 17 December). The mark is
+kept with the place and precision it judged, so a re-run that moves the story asks for it
+again. The marks measure the steps; they never change a pin.
 
 A story is what ExtractStories asks for: something that happened, or is told as having
 happened, at a place, where one can say who did what there. A bare record of an event
@@ -90,6 +126,8 @@ Because Lookup and Choose are separate steps, every wrong pin has one cause:
 bin/setup --skip-server
 bin/rails books:find                # step 0: search for books about every target; downloads no text
 bin/rails "books:find[meath]"       # … about one target in config/targets.yml
+bin/rails books:price               # what ranking the kept books not yet judged would cost; calls nothing
+SPEND=yes bin/rails books:rank      # step 0: the model orders the kept books; costs money only for new ones
 bin/rails books:import              # config/books.yml → books
 bin/rails places:import_previous    # once: the Logainm cache from ../passing_places
 bin/rails pipeline:load             # step 1, every book (or pipeline:load[butler-trim])
@@ -140,7 +178,8 @@ were dropped 16 December.
    (34 of 91), dropping places the books name outside their counties.
 8. **Read the rest** of the chosen books (`pipeline:price` says what it costs).
 9. **Find more books**, for Meath, Dublin, Kildare and Wicklow. Started 17 December:
-   `FindBooks` searches and shortlists (step 0). Next: download the shortlist, gate it,
+   `FindBooks` searches and filters, `RankBooks` orders and shortlists (step 0). Next:
+   download the shortlist, gate it,
    read a 20-passage sample of each, and keep the books whose samples pin the most.
 
 **Parked, 13 December: places beyond Logainm.** In the first sample, 39 of 114 stories had

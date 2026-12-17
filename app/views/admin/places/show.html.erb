@@ -1,0 +1,31 @@
+<% content_for :title, @place.name %>
+<h1 class="text-2xl font-bold"><%= @place.name %> <span class="text-ink-3 text-lg"><%= @place.name_ga %></span></h1>
+<p class="text-sm text-ink-2 mb-4">
+  <%= @place.category %> · <%= link_to "Logainm #{@place.logainm_id}", @place.url, class: "text-sign" %> ·
+  <%= @place.located? ? "#{@place.latitude}, #{@place.longitude}#{' (approximate)' if @place.accurate == false}" : "no point" %>
+</p>
+
+<h2 class="font-semibold">Wikidata <span class="text-xs font-normal text-ink-3">DescribePlace</span></h2>
+<div class="mb-4"><%= render "admin/wikidata_entries/entry", entry: @place.wikidata_entry %></div>
+
+<h2 class="font-semibold">Lies within</h2>
+<ul class="text-sm mb-4">
+  <% @place.containers.each do |container| %><li><%= container["name"] %> <span class="text-ink-3"><%= container["category"] %></span></li><% end %>
+</ul>
+
+<% if @place.located? %>
+  <div data-controller="map" data-map-points-value="<%= [{ lat: @place.latitude.to_f, lng: @place.longitude.to_f, colour: '#b91c1c', radius: 9, html: h(@place.name) }].to_json %>" class="h-72 border border-hairline mb-4"></div>
+<% end %>
+
+<h2 class="font-semibold">Stories chosen here (<%= @choices.size %>)</h2>
+<ul class="text-sm mb-4">
+  <% @choices.each do |choice| %>
+    <% story = choice.lookup.story %>
+    <li><%= link_to story.title, admin_story_path(story), class: "text-sign" %> <span class="text-ink-3"><%= story.book.title %></span></li>
+  <% end %>
+</ul>
+
+<details>
+  <summary class="cursor-pointer text-sm text-ink-3">Logainm's answer</summary>
+  <pre class="bg-card border border-hairline p-3 text-xs whitespace-pre-wrap"><%= JSON.pretty_generate(@place.raw) %></pre>
+</details>

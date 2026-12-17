@@ -1,105 +1,60 @@
+# Helpers for the public pages, and the header link the admin pages share.
 module ApplicationHelper
-  # The pipeline's steps, in order: key, tab name, page, class.
-  STEPS = [
-    [ :text, "Text", :book_path, "LoadBook or LoadScan" ], [ :measure, "Measure", :measure_book_path, "MeasureBook" ],
-    [ :passages, "Passages", :passages_book_path, "SplitBook" ], [ :stories, "Stories", :stories_book_path, "ExtractStories" ],
-    [ :lookups, "Lookups", :lookups_book_path, "LookUpPlace" ], [ :choices, "Choices", :choices_book_path, "ChoosePlace" ],
-    [ :map, "Map", :pins_map_path, "PinPlace" ], [ :wikidata, "Wikidata", :wikidata_book_path, "DescribePlace" ]
-  ].freeze
+  # How far a story may lie from its point, in metres, by its pin's precision.
+  # The public map draws a site as a dot and anything vaguer as a circle this
+  # wide: the mark is the precision (dark_drive's rule). Logainm's approximate
+  # points add 300 m.
+  DOUBT = { "site" => 0, "street" => 150, "townland" => 700, "settlement" => 1_200, "feature" => 1_500, "parish" => 3_000, "barony" => 8_000 }.freeze
 
-  # Step 7's page: the map, showing one book.
-  def pins_map_path(book) = map_path(book: book.slug)
-
-  PRECISION_COLOURS = {
-    "site" => "#b91c1c", "street" => "#db2777", "townland" => "#ea580c", "settlement" => "#2563eb",
-    "feature" => "#059669", "parish" => "#7c3aed", "barony" => "#64748b"
+  # Where a story happened, as closely as its book says.
+  WHERE = {
+    "site" => "At %s", "street" => "On %s", "townland" => "Somewhere in the townland of %s", "settlement" => "Somewhere in %s",
+    "feature" => "At or near %s", "parish" => "Somewhere in the parish of %s", "barony" => "Somewhere in the barony of %s"
   }.freeze
 
-  # The gate's verdict in a word, linked to the book's Measure page.
-  def gate_link(book)
-    word, colour = if book.read_by_decision? then [ "read by decision", "text-amber-700" ]
-    elsif book.cleared? then [ "passed", "text-emerald-700" ]
-    elsif book.measurement.nil? then [ "not measured", "text-stone-500" ]
-    elsif !book.measurement.current? then [ "measure again", "text-red-700" ]
-    else [ "failed", "text-red-700" ]
+  # What the circle around a story's place means.
+  CIRCLE = {
+    "street" => "the street", "townland" => "the townland", "settlement" => "the town", "feature" => "the place",
+    "parish" => "the parish", "barony" => "the barony"
+  }.freeze
+
+  # A link in a header, marked when it is the page you are on.
+  def nav_pill(label, path, active: current_page?(path), size: "text-xs px-2.5 py-1")
+    link_to label, path, aria: ({ current: "page" } if active),
+                         class: "rounded-full font-medium #{size} #{active ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-card-muted hover:text-ink'}"
+  end
+
+  # "Somewhere in the townland of Mellifont", the place name linked to its page.
+  def where_words(story, link: true)
+    place = story.choice.place
+    before, after = WHERE.fetch(story.pin.precision, "At %s").split("%s", 2)
+    name = link ? link_to(place.name, place_path(place.logainm_id), class: "underline decoration-hairline underline-offset-4 hover:text-sign") : place.name
+    safe_join([ before, name, after ])
+  end
+
+  # What the mark on the map says about how sure the place is.
+  def mark_note(pin)
+    if pin.precision == "site"
+      return "The book names the spot, but Logainm gives its point only roughly, so the map shows a small circle." if pin.approximate
+
+      return "The dot marks the spot the book names."
     end
-    link_to word, measure_book_path(book), class: colour
+    "The book places it no closer than #{CIRCLE.fetch(pin.precision, 'the place')}, so the map shows a circle, not a point: it happened somewhere within it."
   end
 
-  def step_name(key) = STEPS.find { |step| step.first == key }[1]
+  # "Townland, County Louth".
+  def place_line(place) = [ place.category.upcase_first, place.county && "County #{place.county}" ].compact.join(", ")
 
-  def step_tabs(book, current)
-    tag.nav(class: "flex flex-wrap gap-1 border-b border-stone-300 mb-6") do
-      safe_join(STEPS.each_with_index.map do |(key, name, path, step), index|
-        active = key == current
-        link_to "#{index + 1} #{name}", public_send(path, book), title: step,
-                class: "px-3 py-2 text-sm rounded-t #{active ? 'bg-white border border-b-white border-stone-300 -mb-px font-semibold' : 'text-stone-600 hover:text-stone-900'}"
-      end)
-    end
-  end
+  def book_line(book) = [ book.author, book.published_year ].compact_blank.join(", ")
 
-  # ✓ when the model's words are in the book; a warning when they are not.
-  def check(found, blank: false)
-    return tag.span("—", class: "text-stone-400") if blank
-    found ? tag.span("✓", class: "text-emerald-600", title: "found in the book") : tag.span("✗ not in the book", class: "text-red-600 text-xs font-semibold")
-  end
-
-  # Filter links over counts: {"found" => 12, ...}.
-  def filter_links(counts, param, current)
-    links = [ link_to("all (#{counts.values.sum})", url_for(param => nil), class: current.blank? ? "font-semibold" : "text-sky-700") ]
-    links += counts.sort_by { |_, count| -count }.map do |value, count|
-      link_to "#{value} (#{count})", url_for(param => value), class: current == value ? "font-semibold" : "text-sky-700"
-    end
-    tag.p(safe_join(links, " · "), class: "text-sm mb-4")
-  end
-
-  # The passage with the story's quote marked in amber and its place name in blue.
-  def highlight_passage(text, quote: nil, name: nil)
-    html = ERB::Util.html_escape(text).to_str
-    escaped_quote = ERB::Util.html_escape(quote.to_s).to_str
-    html = html.sub(escaped_quote) { "<mark class=\"bg-amber-200\">#{escaped_quote}</mark>" } if quote.present?
-    if name.present?
-      pattern = /(?<!\p{L})#{Regexp.escape(ERB::Util.html_escape(name).to_str)}(?!\p{L})/i
-      html = html.gsub(pattern) { "<mark class=\"bg-sky-200\">#{Regexp.last_match[0]}</mark>" }
-    end
-    html.html_safe
-  end
-
-  def precision_colour(precision) = PRECISION_COLOURS.fetch(precision, "#94a3b8")
-
-  # A coloured dot and a count for each precision on a map.
-  def precision_legend(precisions)
-    keys = precisions.sort_by { |_, count| -count }.map do |precision, count|
-      tag.span(class: "inline-flex items-center gap-1 mr-3") do
-        tag.span(class: "inline-block w-3 h-3 rounded-full", style: "background: #{precision_colour(precision)}") + "#{precision} (#{count})"
-      end
-    end
-    tag.p(safe_join(keys), class: "text-sm mb-3")
-  end
-
-  # One marker per point, however many stories share it: a stack shows as a bigger circle.
-  # With with_book, each story names its book, for a map of several books.
-  def pin_points(pins, with_book: false)
-    pins.select(&:pinned?).group_by { |pin| [ pin.latitude, pin.longitude ] }.map do |(lat, lng), stack|
-      place = stack.first.choice.place
-      items = stack.map do |pin|
-        story = pin.choice.lookup.story
-        book = " <span style=\"color: #78716c\">(#{link_to story.book.title.truncate(40), pins_map_path(story.book)})</span>" if with_book
-        "<li>#{link_to story.title, story_path(story)}#{book}</li>"
-      end
-      { lat: lat.to_f, lng: lng.to_f, colour: precision_colour(stack.first.precision), radius: 5 + 2 * Math.sqrt(stack.size),
-        html: "<b>#{h place.name}</b> (#{h place.category}, #{stack.first.precision}) — #{stack.size} #{'story'.pluralize(stack.size)}<ul>#{items.join}</ul>" }
+  # One mark per place, [{ lat, lng, metres, html }], for the public map.
+  def story_marks(stories)
+    stories.group_by { |story| story.choice.logainm_id }.map do |_, here|
+      pin, place = here.first.pin, here.first.choice.place
+      links = here.map { |story| tag.li(link_to(story.title, story_path(story))) }
+      html = tag.p(link_to(place.name, place_path(place.logainm_id)), class: "font-book text-base italic") +
+             tag.p(pluralize(here.size, "story"), class: "text-xs text-ink-3") + tag.ul(safe_join(links), class: "mt-1 space-y-1")
+      { lat: pin.latitude.to_f, lng: pin.longitude.to_f, metres: DOUBT.fetch(pin.precision, 1_500) + (pin.approximate ? 300 : 0), html: html.to_str }
     end
   end
-
-  # Every candidate for one story; the chosen one stands out.
-  def candidate_points(candidates, chosen_id)
-    candidates.select(&:located?).map do |place|
-      chosen = place.logainm_id == chosen_id
-      { lat: place.latitude.to_f, lng: place.longitude.to_f, colour: chosen ? "#b91c1c" : "#64748b", radius: chosen ? 9 : 6,
-        html: "#{link_to place.name, place_path(place.logainm_id)} — #{h place.category}, #{h place.county}#{' <b>(chosen)</b>' if chosen}" }
-    end
-  end
-
-  def usd(amount) = format("$%.4f", amount)
 end

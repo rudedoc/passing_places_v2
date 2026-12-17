@@ -1,45 +1,8 @@
-<% content_for :title, "Passing Places" %>
-
-<h1 class="text-2xl font-semibold mb-1">Books</h1>
-<p class="text-stone-600 mb-6 max-w-3xl">
-  Each book goes through seven steps, each one a class in <code>app/steps</code>. Every step keeps its
-  output, so any pin can be traced back to the words it came from. The numbers below link to each step's page.
-</p>
-
-<table class="w-full text-sm bg-white border border-stone-200">
-  <thead class="bg-stone-100 text-left">
-    <tr>
-      <th class="p-2">Book</th>
-      <th class="p-2">Counties</th>
-      <th class="p-2" title="MeasureBook's gate">Gate</th>
-      <th class="p-2 text-right" title="SplitBook: prose passages">Passages</th>
-      <th class="p-2 text-right" title="ExtractStories: passages read (failed)">Read</th>
-      <th class="p-2 text-right" title="ExtractStories">Stories</th>
-      <th class="p-2 text-right" title="LookUpPlace: stories with a candidate">Found</th>
-      <th class="p-2 text-right" title="ChoosePlace: stories with a place chosen">Chosen</th>
-      <th class="p-2 text-right" title="PinPlace: stories on the map">Pinned</th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @books.each do |book| %>
-      <tr class="border-t border-stone-200">
-        <td class="p-2">
-          <%= link_to book.title, book_path(book), class: "text-sky-800 hover:underline" %>
-          <div class="text-xs text-stone-500"><%= book.author %><%= ", #{book.published_year}" if book.published_year %> · <%= book.provider == "gutenberg" ? "Gutenberg" : "scan" %></div>
-        </td>
-        <td class="p-2 text-xs text-stone-600"><%= book.counties.any? ? book.counties.join(", ") : "all Ireland" %></td>
-        <td class="p-2 text-xs"><%= gate_link(book) %></td>
-        <td class="p-2 text-right"><%= link_to @counts[:passages][book.id].to_i, passages_book_path(book) %></td>
-        <td class="p-2 text-right">
-          <%= link_to @counts[:read][book.id].to_i, stories_book_path(book) %>
-          <% if @counts[:failed][book.id] %><span class="text-red-600">(<%= @counts[:failed][book.id] %>)</span><% end %>
-        </td>
-        <td class="p-2 text-right"><%= link_to @counts[:stories][book.id].to_i, stories_book_path(book) %></td>
-        <td class="p-2 text-right"><%= link_to @counts[:found][book.id].to_i, lookups_book_path(book) %></td>
-        <td class="p-2 text-right"><%= link_to @counts[:chosen][book.id].to_i, choices_book_path(book) %></td>
-        <td class="p-2 text-right"><%= link_to @counts[:pinned][book.id].to_i, pins_map_path(book) %></td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
-<p class="text-xs text-stone-500 mt-2">Spent on model calls so far: <%= usd(@spent) %></p>
+<% content_for :title, "Books · Passing Places" %>
+<section class="mx-auto max-w-3xl px-4 py-6">
+  <h1 class="text-2xl font-bold">Books</h1>
+  <p class="mt-2 max-w-prose text-ink-2">The books the stories come from, all old enough to be out of copyright.</p>
+  <ul class="mt-4 divide-y divide-hairline">
+    <%= render partial: "books/book", collection: @books, locals: { counts: @counts } %>
+  </ul>
+</section>

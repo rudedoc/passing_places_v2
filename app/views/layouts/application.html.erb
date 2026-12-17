@@ -1,31 +1,46 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <title><%= content_for(:title) || "Passing Places" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Stories from old Irish books, each placed on the map no more precisely than its book allows.">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= yield :head %>
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= render "layouts/fonts" %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="bg-stone-50 text-stone-900">
-    <header class="border-b border-stone-200 bg-white">
-      <div class="max-w-6xl mx-auto px-5 py-3 flex flex-wrap items-baseline gap-x-6">
-        <%= link_to "Passing Places", root_path, class: "font-semibold" %>
-        <span class="text-sm text-stone-500">book → measure → passages → stories → lookups → choices → pins → wikidata</span>
-        <nav class="text-sm ml-auto flex gap-4">
-          <%= link_to "Books found", candidates_path, class: "text-sky-700" %>
-          <%= link_to "Map", map_path, class: "text-sky-700" %>
+  <body class="flex min-h-screen flex-col bg-ground text-ink">
+    <header class="border-b border-hairline bg-card">
+      <div class="mx-auto flex max-w-3xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5">
+        <%= link_to root_path, class: "inline-flex items-center gap-2.5 whitespace-nowrap font-display text-lg font-medium text-ink" do %>
+          <%= image_tag "compass.svg", alt: "", width: 32, height: 32, class: "h-8 w-8 shrink-0" %>
+          Passing Places
+        <% end %>
+        <nav aria-label="Primary" class="ml-auto flex gap-1">
+          <%= nav_pill "Map", root_path, size: "text-sm px-3 py-1.5" %>
+          <%= nav_pill "Books", books_path, active: controller_name == "books", size: "text-sm px-3 py-1.5" %>
+          <%= nav_pill "How it works", funnel_path, size: "text-sm px-3 py-1.5" %>
         </nav>
       </div>
     </header>
-    <main class="max-w-6xl mx-auto px-5 py-6">
-      <% if notice %><p class="mb-4 text-sm px-3 py-2 border border-emerald-300 bg-emerald-50"><%= notice %></p><% end %>
-      <% if alert %><p class="mb-4 text-sm px-3 py-2 border border-red-300 bg-red-50"><%= alert %></p><% end %>
-      <%= yield %>
-    </main>
+
+    <main class="flex-1"><%= yield %></main>
+
+    <footer class="border-t border-hairline">
+      <p class="mx-auto max-w-3xl px-4 py-6 text-xs leading-relaxed text-ink-3">
+        Stories read from out-of-copyright books from Project Gutenberg and the Internet Archive. Where each place
+        is comes from <%= link_to "Logainm.ie", "https://www.logainm.ie", class: "text-sign" %>, the Placenames
+        Database of Ireland; notes on places from <%= link_to "Wikidata", "https://www.wikidata.org", class: "text-sign" %>;
+        the map © <%= link_to "OpenStreetMap", "https://www.openstreetmap.org/copyright", class: "text-sign" %> contributors.
+      </p>
+    </footer>
   </body>
 </html>

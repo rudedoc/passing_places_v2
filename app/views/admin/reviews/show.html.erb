@@ -1,0 +1,63 @@
+<% content_for :title, "Review: #{@story.title}" %>
+<% place, pin, review = @story.choice.place, @story.pin, @story.review %>
+<% mark = { lat: pin.latitude.to_f, lng: pin.longitude.to_f, metres: ApplicationHelper::DOUBT.fetch(pin.precision, 1_500) + (pin.approximate ? 300 : 0),
+            html: tag.p(place.name, class: "font-book italic").to_str } %>
+<div class="mx-auto max-w-2xl" data-controller="review" data-action="keydown@document->review#key">
+  <div class="flex items-center gap-3 text-sm">
+    <%= link_to "All", admin_reviews_path, class: "text-sign" %>
+    <span class="text-ink-3"><%= @position %> of <%= @total %>: <%= @counts["up"].to_i %> right, <%= @counts["down"].to_i %> wrong, <%= @left %> to go</span>
+    <span class="ml-auto flex gap-1">
+      <% [ [ @previous, "←", "previous", "Story before" ], [ @next, "→", "next", "Story after" ] ].each do |story, arrow, target, label| %>
+        <% if story %>
+          <%= link_to arrow, admin_review_path(story), aria: { label: }, data: { review_target: target },
+                      class: "rounded-md border border-hairline bg-card px-3 py-1 text-ink-2 hover:text-ink" %>
+        <% end %>
+      <% end %>
+    </span>
+  </div>
+
+  <p class="mt-4 text-xs text-ink-3"><%= @story.book.title %><%= " · research only, not public" unless @story.book.rights_status == "public_release" %></p>
+  <h1 class="text-xl font-bold leading-tight"><%= @story.title %></h1>
+  <blockquote class="mt-2 font-book leading-relaxed">“<%= highlight_passage(@story.quote, name: @story.place_name) %>”</blockquote>
+  <% if @story.place_words_found && @story.place_words.present? %>
+    <p class="mt-2 text-sm"><span class="text-ink-3">Where, in the book's words:</span> <%= @story.place_words %></p>
+  <% end %>
+
+  <div class="mt-3 rounded-lg border border-hairline bg-card px-4 py-3">
+    <p><span class="inline-block h-3 w-3 rounded-full align-middle" style="background: <%= precision_colour(pin.precision) %>"></span>
+      <b><%= link_to place.name, admin_place_path(place.logainm_id), class: "hover:text-sign" %></b>
+      <span class="text-sm text-ink-3"><%= place_line(place) %></span></p>
+    <p class="text-sm text-ink-2"><%= where_words(@story, link: false) %> <span class="text-ink-3">(<%= pin.precision %><%= ", approximate" if pin.approximate %>)</span></p>
+    <p class="mt-1 text-xs text-ink-3"><%= @story.choice.reason %></p>
+  </div>
+
+  <div data-controller="marks" data-marks-points-value="<%= [ mark ].to_json %>" class="mt-3 h-64 rounded-lg border border-hairline sm:h-80"></div>
+
+  <% if review %>
+    <p class="mt-3 text-sm <%= marked?(@story) ? 'text-ink-2' : 'text-rust' %>">
+      <%= marked?(@story) ? "Marked #{review.up? ? 'right' : 'wrong'}" : "Marked #{review.up? ? 'right' : 'wrong'} for another place or precision: re-run since, so mark it again" %>
+      <span class="text-ink-3">(<%= time_ago_in_words(review.updated_at) %> ago)</span>
+    </p>
+  <% end %>
+
+  <div class="mt-3 grid grid-cols-2 gap-3">
+    <% [ [ "up", "👍 Right place", "bg-sign text-ground hover:bg-sign-hover" ], [ "down", "👎 Wrong place", "bg-rust text-ground hover:opacity-90" ] ].each do |verdict, label, colours| %>
+      <% current = marked?(@story) && review.verdict == verdict %>
+      <%= button_to label, admin_review_path(@story), method: :patch, params: { verdict: }, form: { data: { review_target: verdict } },
+                    class: "w-full rounded-lg py-4 text-lg font-semibold #{colours} #{'ring-4 ring-contour' if current}" %>
+    <% end %>
+  </div>
+  <% if @skip %>
+    <%= link_to "Skip for now", admin_review_path(@skip), data: { review_target: "skip" },
+                class: "mt-3 block w-full rounded-lg border border-hairline bg-card py-3 text-center font-semibold text-ink-2 hover:text-ink" %>
+  <% end %>
+  <p class="mt-2 hidden text-center text-xs text-ink-3 sm:block">Keys: U right · D wrong · S skip · ← → move</p>
+
+  <details class="mt-5">
+    <summary class="cursor-pointer text-sm text-sign">The passage</summary>
+    <div class="mt-2 whitespace-pre-line rounded-lg border border-hairline bg-card p-3 font-book text-sm leading-relaxed">
+      <%= highlight_passage(@story.passage.text, quote: @story.quote, name: @story.place_name) %>
+    </div>
+  </details>
+  <p class="mt-3 text-sm"><%= link_to "Every step for this story", admin_story_path(@story), class: "text-sign" %></p>
+</div>

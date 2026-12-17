@@ -1,0 +1,63 @@
+<% content_for :title, "Books ranked · Passing Places" %>
+<h1 class="text-xl font-bold mb-2">Books ranked<%= " for #{@target.titleize}" if @target %></h1>
+<p class="text-sm text-ink-2 mb-2 max-w-3xl">
+  <b>RankBooks</b> (<code>app/steps/rank_books.rb</code>) asks <%= OpenRouter::MODEL %> what it makes of the catalogue
+  record of each book <%= link_to "FindBooks kept", admin_candidates_path(target: @target, outcome: "kept"), class: "text-sign" %>:
+  is it about the target, what kind of book, and how much of it is likely to tell what happened at named places there.
+  Low yield goes last; the rest go specific before regional before national, then by yield, then by FindBooks' rank.
+  Going down that order, the first <%= RankBooks::SHORTLIST %> whose text can be downloaded are shortlisted; the rest
+  are not checked. A guess from a title is no evidence: the verdict only orders, and a shortlisted book is worth having
+  if a sample of it yields stories.
+</p>
+<%= filter_links(@targets, :target, @target) %>
+<% if @target %>
+  <p class="text-sm mb-4">
+    <%= safe_join([ link_to("all (#{@outcomes.values.sum})", admin_rankings_path(target: @target), class: @outcome ? "text-sign" : "font-semibold"),
+                    *Ranking::OUTCOMES.select { |outcome| @outcomes[outcome] }.map do |outcome|
+                      link_to "#{outcome.tr('_', ' ')} (#{@outcomes[outcome]})", admin_rankings_path(target: @target, outcome:),
+                              class: @outcome == outcome ? "font-semibold" : "text-sign"
+                    end ], " · ") %>
+  </p>
+  <% if @total > @rankings.size %>
+    <p class="text-xs text-ink-3 mb-2">The first <%= @rankings.size %> of <%= @total %>, by rank.</p>
+  <% end %>
+  <table class="w-full text-sm bg-card border border-hairline">
+    <thead class="bg-card-muted text-left">
+      <tr>
+        <th class="p-2 text-right">Rank</th>
+        <th class="p-2">Book</th>
+        <th class="p-2">The model's verdict</th>
+        <th class="p-2 text-right" title="FindBooks' points from the catalogue record">Record</th>
+        <th class="p-2">Outcome</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @rankings.each do |ranking| %>
+        <% candidate = ranking.candidate %>
+        <tr class="border-t border-hairline align-top <%= 'bg-accent-soft' if ranking.shortlisted? %>">
+          <td class="p-2 text-right"><%= ranking.rank %></td>
+          <td class="p-2">
+            <%= link_to candidate.title.truncate(140), candidate.source_url, class: "text-sign hover:underline" %>
+            <div class="text-xs text-ink-3">
+              <%= [ candidate.author, candidate.year, candidate.volume,
+                    candidate.provider == "gutenberg" ? "Gutenberg #{candidate.identifier}" : candidate.identifier,
+                    ranking.text_bytes && "#{ranking.text_bytes / 1000} KB of text" ].compact_blank.join(" · ") %>
+            </div>
+          </td>
+          <td class="p-2 text-xs">
+            <% if ranking.relevance %>
+              <b><%= [ ranking.relevance, ranking.place_yield && "#{ranking.place_yield} yield", ranking.work_type ].compact.map { |value| value.tr("_", " ") }.join(" · ") %></b>
+              <div class="text-ink-2"><%= ranking.note %></div>
+            <% end %>
+            <%= link_to "model call", admin_llm_call_path(ranking.llm_call_id), class: "text-sign" if ranking.llm_call_id %>
+          </td>
+          <td class="p-2 text-right" title="<%= candidate.score_reasons.join("\n") %>"><%= candidate.score %></td>
+          <td class="p-2 text-xs">
+            <b><%= ranking.outcome.tr("_", " ") %></b>
+            <div class="text-ink-2"><%= ranking.reason %></div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

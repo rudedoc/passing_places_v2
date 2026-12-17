@@ -1,0 +1,45 @@
+<% content_for :title, "Passing Places" %>
+
+<h1 class="text-2xl font-bold mb-1">Books</h1>
+<p class="text-ink-2 mb-6 max-w-3xl">
+  Each book goes through seven steps, each one a class in <code>app/steps</code>. Every step keeps its
+  output, so any pin can be traced back to the words it came from. The numbers below link to each step's page.
+</p>
+
+<table class="w-full text-sm bg-card border border-hairline">
+  <thead class="bg-card-muted text-left">
+    <tr>
+      <th class="p-2">Book</th>
+      <th class="p-2">Counties</th>
+      <th class="p-2" title="MeasureBook's gate">Gate</th>
+      <th class="p-2 text-right" title="SplitBook: prose passages">Passages</th>
+      <th class="p-2 text-right" title="ExtractStories: passages read (failed)">Read</th>
+      <th class="p-2 text-right" title="ExtractStories">Stories</th>
+      <th class="p-2 text-right" title="LookUpPlace: stories with a candidate">Found</th>
+      <th class="p-2 text-right" title="ChoosePlace: stories with a place chosen">Chosen</th>
+      <th class="p-2 text-right" title="PinPlace: stories on the map">Pinned</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @books.each do |book| %>
+      <tr class="border-t border-hairline">
+        <td class="p-2">
+          <%= link_to book.title, admin_book_path(book), class: "text-sign hover:underline" %>
+          <div class="text-xs text-ink-3"><%= book.author %><%= ", #{book.published_year}" if book.published_year %> · <%= book.provider == "gutenberg" ? "Gutenberg" : "scan" %></div>
+        </td>
+        <td class="p-2 text-xs text-ink-2"><%= book.counties.any? ? book.counties.join(", ") : "all Ireland" %></td>
+        <td class="p-2 text-xs"><%= gate_link(book) %></td>
+        <td class="p-2 text-right"><%= link_to @counts[:passages][book.id].to_i, passages_admin_book_path(book) %></td>
+        <td class="p-2 text-right">
+          <%= link_to @counts[:read][book.id].to_i, stories_admin_book_path(book) %>
+          <% if @counts[:failed][book.id] %><span class="text-rust">(<%= @counts[:failed][book.id] %>)</span><% end %>
+        </td>
+        <td class="p-2 text-right"><%= link_to @counts[:stories][book.id].to_i, stories_admin_book_path(book) %></td>
+        <td class="p-2 text-right"><%= link_to @counts[:found][book.id].to_i, lookups_admin_book_path(book) %></td>
+        <td class="p-2 text-right"><%= link_to @counts[:chosen][book.id].to_i, choices_admin_book_path(book) %></td>
+        <td class="p-2 text-right"><%= link_to @counts[:pinned][book.id].to_i, pins_map_path(book) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+<p class="text-xs text-ink-3 mt-2">Spent on model calls so far: <%= usd(@spent) %></p>

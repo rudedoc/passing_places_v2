@@ -7,6 +7,9 @@ class Book < ApplicationRecord
 
   validates :provider, :provider_id, :slug, :title, :rights_status, :original_text, :original_sha256, presence: true
 
+  # Books with a story on the public pages.
+  scope :published, -> { where(id: Story.published.select(:book_id)) }
+
   def to_param = slug
 
   def loaded? = text.present?

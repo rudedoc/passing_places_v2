@@ -1,0 +1,48 @@
+<% content_for :title, "Review" %>
+<% marked = @stories.select { |story| marked?(story) } %>
+<% wrong = marked.reject { |story| story.review.up? } %>
+<% stale = @stories.count { |story| story.review && !marked?(story) } %>
+<h1 class="text-2xl font-bold">Review</h1>
+<p class="mb-4 max-w-3xl text-sm text-ink-2">
+  Every placed story, one at a time: was it put in the right place? Thumbs up or down, and on to the next unmarked.
+  A mark is kept with the place and precision it judged, so a re-run that moves a story asks for it again.
+  The steps never read the marks.
+</p>
+
+<p class="mb-4 text-sm">
+  <b><%= @stories.size %></b> placed, <b><%= marked.size - wrong.size %></b> right, <b><%= wrong.size %></b> wrong,
+  <b><%= @stories.size - marked.size %></b> to go<%= " (#{stale} marked before a re-run moved them)" if stale.positive? %>
+</p>
+<% if @first_unmarked %>
+  <%= link_to marked.any? ? "Carry on" : "Start", admin_review_path(@first_unmarked), class: "inline-block rounded-md bg-sign px-4 py-2 text-sm font-semibold text-ground hover:bg-sign-hover" %>
+<% end %>
+
+<table class="mt-6 w-full max-w-3xl bg-card text-sm border border-hairline">
+  <thead class="bg-card-muted text-left">
+    <tr><th class="p-2">Book</th><th class="p-2 text-right">Placed</th><th class="p-2 text-right">Right</th><th class="p-2 text-right">Wrong</th><th class="p-2 text-right">To go</th></tr>
+  </thead>
+  <% @stories.group_by(&:book).each do |book, stories| %>
+    <% done = stories.select { |story| marked?(story) } %>
+    <tr class="border-t border-hairline">
+      <td class="p-2"><%= link_to book.title, admin_review_path(stories.find { |story| !marked?(story) } || stories.first), class: "text-sign" %></td>
+      <td class="p-2 text-right tabular-nums"><%= stories.size %></td>
+      <td class="p-2 text-right tabular-nums"><%= done.count { |story| story.review.up? } %></td>
+      <td class="p-2 text-right tabular-nums"><%= done.count { |story| !story.review.up? } %></td>
+      <td class="p-2 text-right tabular-nums"><%= stories.size - done.size %></td>
+    </tr>
+  <% end %>
+</table>
+
+<% if wrong.any? %>
+  <h2 class="mt-8 font-semibold">Marked wrong</h2>
+  <table class="mt-2 w-full max-w-3xl bg-card text-sm border border-hairline">
+    <% wrong.each do |story| %>
+      <tr class="border-t border-hairline">
+        <td class="p-2"><%= link_to story.title, admin_review_path(story), class: "text-sign" %></td>
+        <td class="p-2 text-ink-2"><%= story.choice.place.name %>, <%= story.choice.place.county %></td>
+        <td class="p-2 text-ink-3"><%= story.pin.precision %> · <%= story.choice.rule %></td>
+        <td class="p-2"><%= link_to "every step", admin_story_path(story), class: "text-sign" %></td>
+      </tr>
+    <% end %>
+  </table>
+<% end %>

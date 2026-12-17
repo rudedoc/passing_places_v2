@@ -1,14 +1,9 @@
-<div class="bg-white border border-stone-200 p-3 mb-2 text-sm">
-  <div class="flex justify-between gap-4">
-    <%= link_to story.title, story_path(story), class: "font-semibold text-sky-800 hover:underline" %>
-    <span class="text-xs text-stone-500"><%= story.place_type %></span>
-  </div>
-  <p class="text-stone-600"><%= story.summary %></p>
-  <% if story.happened %><p class="text-xs text-stone-500 mt-1">what happened: <%= story.happened %></p><% end %>
-  <p class="mt-1 italic">“<%= story.quote %>” <%= check(story.quote_found) %></p>
-  <dl class="grid grid-cols-[8rem_1fr] gap-x-2 mt-1 text-xs">
-    <dt class="text-stone-500">place name</dt><dd><%= story.place_name || "—" %> <%= check(story.place_name_found, blank: story.place_name.blank?) %><%= " · also #{story.other_names.join(', ')}" if story.other_names.any? %></dd>
-    <dt class="text-stone-500">words for where</dt><dd><%= story.place_words || "—" %> <%= check(story.place_words_found, blank: story.place_words.blank?) %></dd>
-    <dt class="text-stone-500">within</dt><dd><%= story.within || "—" %> <%= check(story.within_found, blank: story.within.blank?) %></dd>
-  </dl>
-</div>
+<%# A story in a list: where, its title, and what happened. Locals: story, show_book, and show_where (true). %>
+<li>
+  <%= link_to story_path(story), class: "group block py-4" do %>
+    <% if local_assigns.fetch(:show_where, true) %><span class="block font-book text-sm italic text-tourist"><%= where_words(story, link: false) %></span><% end %>
+    <span class="mt-0.5 block font-bold leading-snug text-ink group-hover:text-sign"><%= story.title %></span>
+    <span class="mt-1 block text-sm text-ink-2"><%= story.summary || story.happened %></span>
+    <% if show_book %><span class="mt-1 block text-xs text-ink-3"><%= story.book.title %></span><% end %>
+  <% end %>
+</li>

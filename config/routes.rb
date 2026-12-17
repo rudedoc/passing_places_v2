@@ -1,24 +1,37 @@
 Rails.application.routes.draw do
-  root "books#index"
-
-  # One page per step for each book: show is step 1 (text), then measure,
-  # passages, stories, lookups, choices and wikidata. Step 7's page is the map,
-  # for one book (/map?book=slug) or all of them.
-  resources :books, only: %i[index show], param: :slug do
-    member do
-      get :measure
-      get :passages
-      get :stories
-      get :lookups
-      get :choices
-      get :wikidata
-    end
-  end
-  resources :candidates, only: :index # step 0, FindBooks: /candidates?target=meath
+  # The public pages, for reading: the map of stories, each story, each place and
+  # each book. They show only Story.published: stories on the map, whose quote
+  # is in the book, from books cleared for public release.
+  root "home#show"
   resources :stories, only: :show
-  resource :map, only: :show
-  resources :llm_calls, only: :show
   resources :places, only: :show, param: :logainm_id
+  resources :books, only: %i[index show], param: :slug
+  get "how-it-works" => "funnels#show", as: :funnel # from the books to the map, step by step, in figures
+
+  # The admin pages: every step's output, for checking the work. One page per
+  # step for each book: show is step 1 (text), then measure, passages, stories,
+  # lookups, choices and wikidata. Step 7's page is the map, for one book
+  # (/admin/map?book=slug) or all of them. Step 0 is candidates and rankings.
+  namespace :admin do
+    root "books#index"
+    resources :books, only: %i[index show], param: :slug do
+      member do
+        get :measure
+        get :passages
+        get :stories
+        get :lookups
+        get :choices
+        get :wikidata
+      end
+    end
+    resources :candidates, only: :index # step 0, FindBooks: /admin/candidates?target=meath
+    resources :rankings, only: :index # step 0, RankBooks: /admin/rankings?target=meath
+    resources :stories, only: :show
+    resources :reviews, only: %i[index show update], param: :story_id # thumbs up or down on each placed story
+    resource :map, only: :show
+    resources :llm_calls, only: :show
+    resources :places, only: :show, param: :logainm_id
+  end
 
   get "up" => "rails/health#show", as: :rails_health_check
 end

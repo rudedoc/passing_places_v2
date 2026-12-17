@@ -4,6 +4,9 @@
 #
 #   within     keep those that Logainm puts inside the larger place the book
 #              names for the story ("near Killarney", "Co. Kerry").
+#   county     otherwise, if the book's own words for where name a county
+#              ("in the Phoenix Park, near Dublin"), keep those in it: what the
+#              book says of the story beats what the book is about (county_named).
 #   book area  otherwise keep those in the counties the book is about. If the
 #              book has counties and no candidate is in them, choose none.
 #   type       keep those whose Logainm category is the kind of place the book
@@ -19,11 +22,14 @@
 #
 # One candidate left is chosen. More than one is ambiguous, and none is chosen:
 # namesakes in different parts of a county (four Jamestowns in Dublin) stay so.
+# Nor is a lone street chosen for a story not about a street when a place of
+# the same name was a candidate: the street is named after that place, dropped
+# by a rule above (Knockmaroon, near Dublin, was put on a street in Meath).
 # For the larger place (Logainm has none by the story's own name), within is
 # skipped, type keeps a town, parish, barony or county, and a county beats its
 # namesakes: "Dublin" may be the city or the county, and the county holds both.
 class ChoosePlace
-  VERSION = "choose-v4"
+  VERSION = "choose-v5"
 
   TYPE_CATEGORIES = {
     "town or village" => [ "town", "village", "city", "population centre", "locality" ],
@@ -75,7 +81,7 @@ class ChoosePlace
   def decide
     return none(@lookup.status, NOTHING_TO_CHOOSE.fetch(@lookup.status)) unless @lookup.status == "found"
 
-    places = @lookup.candidates.to_a
+    places = candidates = @lookup.candidates.to_a
     larger = @lookup.larger_place?
     @considered = places.map { |place| { "logainm_id" => place.logainm_id, "name" => place.name, "category" => place.category, "county" => place.county } }
     rules = []
@@ -85,7 +91,9 @@ class ChoosePlace
       places, rules = narrow(places, inside, rules, "within", "not inside “#{@story.within}”") if inside.any?
     end
 
-    if rules.exclude?("within") && @book.counties.any?
+    if rules.exclude?("within") && (named = places.select { |place| county_named?(place) }).any?
+      places, rules = narrow(places, named, rules, "county_named", "not in the county the book's words name")
+    elsif rules.exclude?("within") && @book.counties.any?
       in_area = places.select { |place| @book.counties.include?(county_of(place)) }
       places, rules = narrow(places, in_area, rules, "book_area", "not in #{@book.counties.to_sentence(two_words_connector: ' or ', last_word_connector: ' or ')}")
       return none("outside_book_area", "No candidate lies in the counties the book is about.") if places.empty?
@@ -121,6 +129,11 @@ class ChoosePlace
     return none("ambiguous", "#{places.size} candidates remain: #{places.map { |place| describe(place) }.join('; ')}.") unless places.one?
 
     chosen = places.first
+    if (namesake = named_after(chosen, candidates))
+      @considered.find { |entry| entry["logainm_id"] == chosen.logainm_id }.merge!("dropped_by" => "named_after", "why" => "a street named after #{describe(namesake)}")
+      return none("named_after", "Only a street is left, and #{describe(namesake)} bears its name: the street is named after it, and the story is not about a street.")
+    end
+
     why = rules.any? ? "the one candidate left after #{rules.join(', then ')}" : "the only candidate"
     why = "Logainm has no “#{@story.place_name}”, so the larger place the book gives, “#{@story.within}”; #{why}" if larger
     { logainm_id: chosen.logainm_id, rule: rules.any? ? rules.join("+") : "only_candidate", considered: @considered,
@@ -133,6 +146,21 @@ class ChoosePlace
 
     dropped.each { |place| @considered.find { |entry| entry["logainm_id"] == place.logainm_id }.merge!("dropped_by" => rule, "why" => why) }
     [ kept, rules + [ rule ] ]
+  end
+
+  # A place, not a street, of the street's own name, when the story is not about a street.
+  def named_after(chosen, candidates)
+    return unless STREETS.include?(chosen.category) && @story.place_type != "street or building"
+
+    candidates.find { |place| STREETS.exclude?(place.category) && place.name.casecmp?(chosen.name) }
+  end
+
+  # The book's words for where the story happened, less its own place name, name the place's county.
+  def county_named?(place)
+    return false unless @story.place_words_found && (county = county_of(place))
+
+    @around ||= [ @story.place_name, *@story.other_names ].compact_blank.reduce(@story.place_words.to_s) { |words, name| words.gsub(/\b#{Regexp.escape(name)}\b/i, " ") }
+    TextMatch.words_in?(county, @around)
   end
 
   # A county lies in itself: Logainm gives a county no county.

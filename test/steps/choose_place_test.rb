@@ -30,6 +30,38 @@ class ChoosePlaceTest < ActiveSupport::TestCase
     assert_equal "outside_book_area", choice.rule
   end
 
+  test "chooses no street named after a place the book area dropped, unless the story is about a street" do
+    book = create_book(counties: [ "Meath" ])
+    candidates = -> { [ logainm(1, "Knockmaroon", category: "locality", county: "Dublin"), logainm(2, "Knockmaroon", category: "street", county: "Meath") ] }
+
+    choice = ChoosePlace.call(lookup_with(create_story(passage: create_passage(book:), place_name: "Knockmaroon"), *candidates.call))
+    assert_nil choice.logainm_id
+    assert_equal "named_after", choice.rule
+    assert_match "Knockmaroon, locality, Dublin bears its name", choice.reason
+    assert_equal "named_after", choice.considered.find { |entry| entry["logainm_id"] == 2 }["dropped_by"]
+
+    street = create_story(passage: create_passage(book:), place_name: "Knockmaroon", place_type: "street or building")
+    assert_equal 2, ChoosePlace.call(lookup_with(street, *candidates.call)).logainm_id
+    grafton = create_story(passage: create_passage(book: create_book(counties: [ "Dublin" ])), place_name: "Grafton Street")
+    assert_equal 3, ChoosePlace.call(lookup_with(grafton, logainm(3, "Grafton Street", category: "street", county: "Dublin"))).logainm_id
+  end
+
+  test "keeps the county the book's own words name before the counties the book is about" do
+    book = create_book(counties: [ "Meath" ])
+    candidates = [ logainm(1, "Knockmaroon", category: "locality", county: "Dublin"), logainm(2, "Knockmaroon", category: "street", county: "Meath") ]
+    story = create_story(passage: create_passage(book:), place_name: "Knockmaroon",
+                         place_words: "at Knockmaroon, in the Phoenix Park, near Dublin", place_words_found: true)
+
+    choice = ChoosePlace.call(lookup_with(story, *candidates))
+    assert_equal [ 1, "county_named" ], [ choice.logainm_id, choice.rule ]
+
+    unfound = create_story(passage: create_passage(book:), place_name: "Knockmaroon", place_words: "near Dublin", place_words_found: false)
+    assert_equal "named_after", ChoosePlace.call(lookup_with(unfound, *candidates)).rule, "words not found in the book are no evidence"
+    own_name = create_story(passage: create_passage(book:), place_name: "Dublin Road", place_words: "on the Dublin Road", place_words_found: true)
+    assert_equal 4, ChoosePlace.call(lookup_with(own_name, logainm(3, "Dublin Road", category: "street", county: "Dublin"),
+                                                 logainm(4, "Dublin Road", category: "street", county: "Meath"))).logainm_id, "its own name is not a county named"
+  end
+
   test "chooses none when several candidates remain" do
     story = create_story(place_name: "Ross")
     choice = ChoosePlace.call(lookup_with(story, logainm(1, "Ross"), logainm(2, "Ross", county: "Meath")))

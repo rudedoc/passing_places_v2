@@ -1,31 +1,21 @@
-<% content_for :title, @place.name %>
-<h1 class="text-2xl font-semibold"><%= @place.name %> <span class="text-stone-500 text-lg"><%= @place.name_ga %></span></h1>
-<p class="text-sm text-stone-600 mb-4">
-  <%= @place.category %> · <%= link_to "Logainm #{@place.logainm_id}", @place.url, class: "text-sky-700" %> ·
-  <%= @place.located? ? "#{@place.latitude}, #{@place.longitude}#{' (approximate)' if @place.accurate == false}" : "no point" %>
-</p>
-
-<h2 class="font-semibold">Wikidata <span class="text-xs font-normal text-stone-500">DescribePlace</span></h2>
-<div class="mb-4"><%= render "wikidata_entries/entry", entry: @place.wikidata_entry %></div>
-
-<h2 class="font-semibold">Lies within</h2>
-<ul class="text-sm mb-4">
-  <% @place.containers.each do |container| %><li><%= container["name"] %> <span class="text-stone-500"><%= container["category"] %></span></li><% end %>
-</ul>
-
-<% if @place.located? %>
-  <div data-controller="map" data-map-points-value="<%= [{ lat: @place.latitude.to_f, lng: @place.longitude.to_f, colour: '#b91c1c', radius: 9, html: h(@place.name) }].to_json %>" class="h-72 border border-stone-300 mb-4"></div>
-<% end %>
-
-<h2 class="font-semibold">Stories chosen here (<%= @choices.size %>)</h2>
-<ul class="text-sm mb-4">
-  <% @choices.each do |choice| %>
-    <% story = choice.lookup.story %>
-    <li><%= link_to story.title, story_path(story), class: "text-sky-700" %> <span class="text-stone-500"><%= story.book.title %></span></li>
+<% content_for :title, "#{@place.name} · Passing Places" %>
+<article class="mx-auto max-w-2xl px-4 py-6">
+  <p class="text-sm text-ink-3"><%= place_line(@place) %></p>
+  <h1 class="mt-1 font-book text-3xl italic leading-tight"><%= @place.name %></h1>
+  <% if @place.name_ga.present? && @place.name_ga != @place.name %>
+    <p class="font-book text-lg italic text-ink-3" lang="ga"><%= @place.name_ga %></p>
   <% end %>
-</ul>
 
-<details>
-  <summary class="cursor-pointer text-sm text-stone-500">Logainm's answer</summary>
-  <pre class="bg-white border border-stone-200 p-3 text-xs whitespace-pre-wrap"><%= JSON.pretty_generate(@place.raw) %></pre>
-</details>
+  <div data-controller="marks" data-marks-points-value="<%= story_marks(@stories).to_json %>"
+       class="mt-5 h-72 rounded-lg border border-hairline"></div>
+  <p class="mt-2 text-xs text-ink-3">
+    Where it is, from <%= link_to "Logainm.ie", @place.url, class: "text-sign" %>.
+  </p>
+
+  <%= render "places/about", place: @place %>
+
+  <section class="mt-8">
+    <h2 class="text-lg font-bold"><%= pluralize(@stories.size, "story") %> told of <span class="font-book font-normal italic"><%= @place.name %></span></h2>
+    <ul class="divide-y divide-hairline"><%= render partial: "stories/story", collection: @stories, locals: { show_book: true, show_where: false } %></ul>
+  </section>
+</article>

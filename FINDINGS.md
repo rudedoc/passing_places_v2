@@ -532,6 +532,103 @@ So the record rules narrow a county's hits to the books about it, and turn away 
 cannot be read, but rank the on-target books barely better than chance against a person's
 choices, and not at all among Dublin's ties.
 
+What changed (find-v2, rank-v1): FindBooks now only filters, keeping records that score 3
+or more (Meath 35, Dublin 779, Kildare 92, Wicklow 48), and `RankBooks` has the model order
+them from their records before the shortlist is drawn. Whether its order is any better is
+to be measured the same way as everything else: pins per passage of each shortlisted
+book's sample.
+
+## Ordering the books by the model (rank-v1, then rank-v2, 17 December)
+
+`RankBooks` sent every kept record to GLM 5.2 (via OpenRouter, DeepInfra), 40 to a call:
+26 calls, $0.24. The verdicts are kept: rank-v2 redrew the shortlists from them at no cost.
+
+| County | Kept records | Judged not about it | About it | Specific to it | Shortlisted | Text |
+|---|---|---|---|---|---|---|
+| Meath | 35 | 10 | 25 | 22 | 12 | 5.8 MB |
+| Dublin | 779 | 542 | 237 | 202 | 25 | 19.7 MB |
+| Kildare | 92 | 34 | 58 | 48 | 25 | 16.5 MB |
+| Wicklow | 48 | 12 | 36 | 25 | 15 | 5.2 MB |
+
+- **Dublin's ties are broken.** Of the 779, the model put 542 aside; a sample of them was
+  broadsides, grand jury panels, bills, poems and a regimental history. The shortlist is now
+  histories of the city, the county and its parishes, and guides; the Theatre Royal and the
+  register of wills are gone.
+- **rank-v1 let copies and one work through.** Two copies of one Boyne book and one Dublin
+  book (catalogues punctuate subtitles differently), copies with no volume given, and eight
+  volumes of the Kildare journal took a third of Kildare's places, and six parts of Ball's
+  history of County Dublin six of Dublin's. rank-v2 keys a work on its
+  first eight words, reads "Co." as county, counts a longer title that begins with a whole
+  shorter one (five words or more) as the same work, turns away a copy with no volume when
+  a volume of the work ranks higher, and takes at most two volumes of a work: if they yield,
+  the rest are read. Ten volumes were held back and ten unnumbered copies turned away.
+- **The five-word rule can join two books.** "The life of Saint Bridget" (1861) was taken
+  for a copy of a Gutenberg "Life of Saint Bridget, virgin and abbess"; another copy of the
+  1861 book is shortlisted, so nothing is lost here.
+- **Meath and Wicklow still run out.** Meath's 12 include the siege of Londonderry and a
+  history of England (national, low yield): the model said so, and they are last. More books
+  for those counties need other searches, not a better order.
+
+Whether the model's order is any better than the record's is still to be measured: pins
+per passage of each shortlisted book's 20-passage sample.
+
+## A street named after a place, and a county the book names (choose-v5, 17 December)
+
+Story #321 (*Beauties of the Boyne*) tells of a tumulus "at Knockmaroon, in the Phoenix
+Park, near Dublin". Logainm has a Knockmaroon locality and hill in Dublin, and a street
+called Knockmaroon near Oldcastle, Meath. Logainm puts nothing inside the Phoenix Park, so
+the within rule kept nothing; the book area (Meath and Louth) then dropped both Dublin
+places, and the street, alone, was chosen and pinned as a street: 70 km out, looking
+precise. #367 ("King Mesgedra's Court in Naas", research only) went to a Dublin street
+called Naas the same way. The 20 other stories chosen at a street are streets the story
+names (Grafton Street, St. Stephen's Green).
+
+choose-v5 adds two rules:
+
+- **county_named**, before the book area: when the book's own words for where (found in
+  the book, less the story's own place name) name a county, keep the candidates in it.
+  What the book says of the story beats what the book is about.
+- **named_after**: no lone street for a story not about a street when a place of the same
+  name was a candidate; the street is named after it.
+
+Re-run on all 286 stories, five changed and none of the rest: #321 to Knockmaroon, Dublin
+(a settlement); #123 to Dunbrody's parish, Wexford ("of Dunbrody, Co. Wexford"); #138 and
+#265 to counties Waterford and Westmeath, which get no pin; #367 to none. The map went from
+110 stories to 111.
+
+Two other ways were tried and not taken. Reading all of the book's words for where as a
+larger place, not only a county, moved Killyon to an electoral division and Donore to a
+doubtful townland, through Logainm's modern "Trim (municipal district)". Ignoring modern
+areas as containers instead would lose Newtown Trim (#338, #339), right only through one.
+
+## The placed stories reviewed (choose-v5, pin-v2, 17 December)
+
+Every placed story was marked thumbs up or down at `/admin/reviews`: 122 of 125, **120
+right and 2 wrong**. Both wrong were put at Dublin's city point: #314, "in Dublin Castle",
+and #359, Tristan arriving "at Dublin in Ireland".
+
+The places are right but coarse, and they stack:
+
+| Precision | Placed | Right | Wrong |
+|---|---|---|---|
+| settlement | 68 | 65 | 2 |
+| townland | 23 | 22 | 0 |
+| street | 19 | 19 | 0 |
+| parish | 10 | 9 | 0 |
+| site | 4 | 4 | 0 |
+| feature | 1 | 1 | 0 |
+
+- **125 stories on 59 points.** Finglas holds 12, Mellifont 11, Trim 12 (as two marks), St.
+  Stephen's Green 5. Most say no more than the place: "at Finglas", "in Trim".
+- **26 of the 121 not at a site name a building or site** the story happened in, and are
+  placed at its town, townland or parish: "in his own Castle of Trim", "at the monastery of
+  Mellifont", "Mulhuddart church", "Within the castle walls" (Dunsoghly). Logainm is a
+  gazetteer of names: it has the town, rarely the castle or the churchyard. None of the 17
+  stories the model typed castle or church or abbey is at a site.
+- **One place, two marks.** Trim is chosen as the town for 9 stories and the townland for
+  3; Mulhuddart as the parish for 3 and the village for 2. The kind of place the model gave
+  ("townland", "parish") picks a different unit of the same place, so their marks overlap.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

@@ -1,0 +1,50 @@
+<%= render "header", book: @book, step: :text %>
+
+<% if @book.provider == LoadScan::PROVIDER %>
+  <p class="text-sm text-ink-2 mb-4 max-w-3xl">
+    <b>LoadScan</b> (<code>app/steps/load_scan.rb</code>, <%= @book.load_version || "not run" %>) turns the scan's
+    OCR text into paragraphs: it drops page numbers and running heads, joins paragraphs cut by a page, footnote or
+    caption, mends words broken at line ends, and removes marks standing alone. Misread words stay; Measure counts them.
+  </p>
+  <% if @book.load_report.any? %>
+    <table class="w-full text-sm bg-card border border-hairline mb-6">
+      <thead class="bg-card-muted text-left"><tr><th class="p-2">Change</th><th class="p-2 text-right">Count</th><th class="p-2">Commonest</th></tr></thead>
+      <tbody>
+        <% @book.load_report.sort.each do |kind, entry| %>
+          <tr class="border-t border-hairline align-top">
+            <td class="p-2 whitespace-nowrap"><%= kind.humanize %></td>
+            <td class="p-2 text-right"><%= number_with_delimiter entry["count"] %></td>
+            <td class="p-2 text-xs">
+              <details><summary class="cursor-pointer"><%= entry["examples"].first(3).map { |item, count| "#{item.inspect[1..-2]}#{" ×#{count}" if count > 1}" }.join(" · ") %></summary>
+                <div class="mt-1"><%= entry["examples"].map { |item, count| "#{item.inspect[1..-2]}#{" ×#{count}" if count > 1}" }.join(" · ") %></div>
+              </details>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+<% else %>
+  <p class="text-sm text-ink-2 mb-4 max-w-3xl">
+    <b>LoadBook</b> (<code>app/steps/load_book.rb</code>, <%= @book.load_version || "not run" %>) cuts
+    Gutenberg's header and licence from the original and joins wrapped lines into paragraphs.
+  </p>
+<% end %>
+
+<dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm mb-6">
+  <div><dt class="text-ink-3">Original</dt><dd><%= number_with_delimiter @book.original_text.length %> characters</dd></div>
+  <div><dt class="text-ink-3">Loaded</dt><dd><%= number_with_delimiter @book.text.to_s.length %> characters</dd></div>
+  <div><dt class="text-ink-3">Paragraphs</dt><dd><%= number_with_delimiter @book.text.to_s.split("\n\n").size %></dd></div>
+  <div><dt class="text-ink-3">Original SHA-256</dt><dd class="font-mono text-xs"><%= @book.original_sha256[0, 16] %>…</dd></div>
+</dl>
+
+<div class="grid md:grid-cols-2 gap-4">
+  <section>
+    <h2 class="font-semibold mb-1">Original, as served</h2>
+    <pre class="bg-card border border-hairline p-3 text-xs h-[36rem] overflow-auto whitespace-pre-wrap"><%= @book.original_text %></pre>
+  </section>
+  <section>
+    <h2 class="font-semibold mb-1">Loaded</h2>
+    <pre class="bg-card border border-hairline p-3 text-xs h-[36rem] overflow-auto whitespace-pre-wrap"><%= @book.text %></pre>
+  </section>
+</div>

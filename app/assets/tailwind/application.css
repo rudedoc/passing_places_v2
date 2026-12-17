@@ -1,1 +1,151 @@
 @import "tailwindcss";
+
+/* Passing Places: the map, the road sign and the book, carried over from
+   dark_drive (its DESIGN.md, 17 December). Limewash and parchment, never
+   white; peat-dark ink; Irish directional-sign green as the one action colour;
+   tourist-sign brown, lough blue and rust in support. Fraunces for what is read
+   slowly (quotes, the wordmark), Overpass, from the road-sign face, for the
+   interface, and Overpass Mono for figures and ids. */
+@theme static {
+  --color-ground: #f4f1ea;
+  --color-ground-deep: #ece7dc;
+  --color-card: #fdfcf8;
+  --color-card-muted: #f8f5ee;
+  --color-ink: #201e1b;
+  --color-ink-2: #625d54;
+  --color-ink-3: #918a7d;
+  --color-sign: #1f6f4f;
+  --color-sign-hover: #175a40;
+  --color-accent: var(--color-sign);
+  --color-accent-hover: var(--color-sign-hover);
+  --color-accent-soft: #e1ebe6;
+  --color-tourist: #7a4d33;
+  --color-lough: #3d6f8e;
+  --color-contour: #b8865a;
+  --color-hairline: #d9d3c6;
+  --color-rust: #8a4227;
+  --color-rust-soft: #f0e1d8;
+  /* Bars and marks in a chart: dark_drive's saturated map green. The sign
+     green reads as grey to a chart's checks (dataviz validator, 17 December). */
+  --color-data: #00784f;
+
+  --font-display: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
+  --font-book: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
+  --font-sans: "Overpass", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Overpass Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* The night palette, when the system asks for it. The map's marks keep their
+   daylight colours (ApplicationHelper::PRECISION_COLOURS), because
+   OpenStreetMap's tiles are daylight whatever is around them. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-ground: #151412;
+    --color-ground-deep: #100f0e;
+    --color-card: #1d1b18;
+    --color-card-muted: #24211d;
+    --color-ink: #ece7dd;
+    --color-ink-2: #aaa294;
+    --color-ink-3: #7d766b;
+    --color-sign: #8ab9a8;
+    --color-sign-hover: #acd0c2;
+    --color-accent-soft: #22322c;
+    --color-tourist: #c99a7c;
+    --color-lough: #8fb6cf;
+    --color-contour: #a8804f;
+    --color-hairline: #37332d;
+    --color-rust: #dd9673;
+    --color-rust-soft: #38251d;
+    --color-data: #009d67;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-ground);
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-variant-numeric: oldstyle-nums;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  table, input, output, .font-mono {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  mark {
+    color: inherit;
+  }
+}
+
+/* Leaflet's chrome in the application's colours. Unlayered, like
+   leaflet.css, so these win by specificity. */
+html .leaflet-container {
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.leaflet-container .leaflet-popup-content-wrapper,
+.leaflet-container .leaflet-popup-tip,
+.leaflet-container .leaflet-tooltip,
+.leaflet-container .leaflet-bar a {
+  border-color: var(--color-hairline) !important;
+  background: var(--color-card) !important;
+  color: var(--color-ink) !important;
+}
+
+.leaflet-container .leaflet-popup-content-wrapper {
+  border: 1px solid var(--color-hairline);
+  border-radius: 0.65rem;
+  box-shadow: 0 18px 50px rgb(24 22 19 / 0.24);
+}
+
+.leaflet-container .leaflet-popup-content a {
+  color: var(--color-sign);
+}
+
+.leaflet-container .leaflet-popup-close-button {
+  color: var(--color-ink-2) !important;
+}
+
+.leaflet-container .leaflet-bar {
+  border-color: var(--color-hairline);
+  box-shadow: 0 5px 18px rgb(24 22 19 / 0.12);
+}
+
+.leaflet-container .leaflet-bar a:hover {
+  background: var(--color-accent-soft) !important;
+  color: var(--color-accent-hover) !important;
+}
+
+.leaflet-container .leaflet-control-attribution {
+  background: var(--color-card);
+  color: var(--color-ink-2);
+}
+
+.leaflet-container .leaflet-control-attribution a {
+  color: var(--color-sign) !important;
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <title>Passing Places compass rose</title>
+  <path d="M48 8 L51.06 40.61 L64.26 31.74 L55.39 44.94 L85 48 L55.39 51.06 L64.26 64.26 L51.06 55.39 L48 85 L44.94 55.39 L31.74 64.26 L40.61 51.06 L11 48 L40.61 44.94 L31.74 31.74 L44.94 40.61Z" fill="#fff" stroke="#fff" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M48 8 L51.06 40.61 L64.26 31.74 L55.39 44.94 L85 48 L55.39 51.06 L64.26 64.26 L51.06 55.39 L48 85 L44.94 55.39 L31.74 64.26 L40.61 51.06 L11 48 L40.61 44.94 L31.74 31.74 L44.94 40.61Z" fill="#fff" stroke="#201e1b" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M48 48 L48 8 L51.06 40.61Z M48 48 L64.26 31.74 L55.39 44.94Z M48 48 L85 48 L55.39 51.06Z M48 48 L64.26 64.26 L51.06 55.39Z M48 48 L48 85 L44.94 55.39Z M48 48 L31.74 64.26 L40.61 51.06Z M48 48 L11 48 L40.61 44.94Z M48 48 L31.74 31.74 L44.94 40.61Z" fill="#201e1b"/>
+</svg>

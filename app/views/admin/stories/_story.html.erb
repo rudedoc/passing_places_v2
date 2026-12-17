@@ -1,0 +1,14 @@
+<div class="bg-card border border-hairline p-3 mb-2 text-sm">
+  <div class="flex justify-between gap-4">
+    <%= link_to story.title, admin_story_path(story), class: "font-semibold text-sign hover:underline" %>
+    <span class="text-xs text-ink-3"><%= story.place_type %></span>
+  </div>
+  <p class="text-ink-2"><%= story.summary %></p>
+  <% if story.happened %><p class="text-xs text-ink-3 mt-1">what happened: <%= story.happened %></p><% end %>
+  <p class="mt-1 font-book italic">“<%= story.quote %>” <%= check(story.quote_found) %></p>
+  <dl class="grid grid-cols-[8rem_1fr] gap-x-2 mt-1 text-xs">
+    <dt class="text-ink-3">place name</dt><dd><%= story.place_name || "—" %> <%= check(story.place_name_found, blank: story.place_name.blank?) %><%= " · also #{story.other_names.join(', ')}" if story.other_names.any? %></dd>
+    <dt class="text-ink-3">words for where</dt><dd><%= story.place_words || "—" %> <%= check(story.place_words_found, blank: story.place_words.blank?) %></dd>
+    <dt class="text-ink-3">within</dt><dd><%= story.within || "—" %> <%= check(story.within_found, blank: story.within.blank?) %></dd>
+  </dl>
+</div>

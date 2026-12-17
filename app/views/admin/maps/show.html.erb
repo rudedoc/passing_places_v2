@@ -1,0 +1,29 @@
+<% if @book %>
+  <%= render "admin/books/header", book: @book, step: :map %>
+<% else %>
+  <% content_for :title, "Map · Passing Places" %>
+  <h1 class="text-xl font-bold mb-2">Every pin</h1>
+<% end %>
+<p class="text-sm text-ink-2 mb-2 max-w-3xl">
+  <b>PinPlace</b> (<code>app/steps/pin_place.rb</code>) puts each story at its chosen place, no more precisely than
+  that place is: <%= @pins.size %> <%= "story".pluralize(@pins.size) %> on the map. Circles grow with the number of
+  stories that share a point.
+</p>
+<%= filter_links(@books, :book, params[:book]) %>
+<%= precision_legend(@precisions) %>
+
+<div data-controller="map" data-map-points-value="<%= pin_points(@pins, with_book: @book.nil?).to_json %>" class="h-[40rem] border border-hairline mb-6"></div>
+
+<% if @unpinned.any? %>
+  <h2 class="font-semibold mb-2">Not on the map (<%= @unpinned.size %>)</h2>
+  <table class="w-full text-sm bg-card border border-hairline">
+    <% @unpinned.each do |pin| %>
+      <% story = pin.choice.lookup.story %>
+      <tr class="border-t border-hairline">
+        <td class="p-2 w-64"><%= link_to story.title, admin_story_path(story), class: "text-sign hover:underline" %></td>
+        <td class="p-2 text-xs"><%= story.place_name || "—" %></td>
+        <td class="p-2 text-xs text-ink-2"><%= pin.reason %></td>
+      </tr>
+    <% end %>
+  </table>
+<% end %>

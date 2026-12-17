@@ -1,14 +1,48 @@
 require "net/http"
 
 namespace :books do
+  def targets_for(args) = args[:target] ? [ Target.find(args[:target]) ] : Target.all
+
   desc "Step 0: search for books about a target in config/targets.yml (every target if none named); downloads no text"
   task :find, [ :target ] => :environment do |_, args|
-    (args[:target] ? [ Target.find(args[:target]) ] : Target.all).each do |target|
+    targets_for(args).each do |target|
       candidates = FindBooks.call(target)
       counts = candidates.reorder(nil).group(:outcome).count.map { |outcome, count| "#{outcome.tr('_', ' ')} #{count}" }
       puts "#{target.key}: #{candidates.size} found (#{counts.join(', ')})"
-      candidates.where(outcome: "shortlisted").each { |candidate| puts "  #{candidate.rank}. #{candidate.title.truncate(80)} (#{candidate.year || '?'}) #{candidate.score_reasons.join('; ')}" }
     end
+  end
+
+  desc "What step 0's ranking would cost: the model reading the record of every kept book not judged yet"
+  task :price, [ :target ] => :environment do |_, args|
+    total = [ 0, 0 ]
+    targets_for(args).each do |target|
+      ranker = RankBooks.new(target)
+      judged = ENV["FRESH"] == "1" ? Ranking.none : Ranking.where.not(relevant: nil)
+      kept = Candidate.where(target: target.key, outcome: "kept").where.not(id: judged.select(:candidate_id)).to_a
+      batches = (kept.size / RankBooks::BATCH.to_f).ceil
+      input = (kept.sum { |candidate| ranker.line(candidate).length + 1 } + batches * (ranker.system.length + 60)) / 4.0
+      # About 60 tokens a verdict, and 1,500 to 6,000 of reasoning a batch: a guess until measured.
+      low, high = [ 1_500, 6_000 ].map { |reasoning| (input * OpenRouter::PRICES[:input] + (kept.size * 60 + batches * reasoning) * OpenRouter::PRICES[:output]) / 1_000_000 * 1.1 }
+      total = [ total[0] + low, total[1] + high ]
+      puts format("%-10s %4d books in %2d batches  $%.2f to $%.2f", target.key, kept.size, batches, low, high)
+    end
+    puts format("%-10s %26s  $%.2f to $%.2f   (#{OpenRouter::MODEL})", "total", "", *total)
+  end
+
+  desc "Step 0: the model orders the kept books and the best with text are shortlisted (spends money: needs SPEND=yes; FRESH=1 asks again about books already judged)"
+  task :rank, [ :target ] => :environment do |_, args|
+    abort "Ranking calls #{OpenRouter::MODEL} and costs money. Check bin/rails books:price, then run with SPEND=yes." unless ENV["SPEND"] == "yes"
+
+    targets_for(args).each do |target|
+      Ranking.where(target: target.key).delete_all if ENV["FRESH"] == "1"
+      rankings = RankBooks.call(target)
+      counts = rankings.reorder(nil).group(:outcome).count.map { |outcome, count| "#{outcome.tr('_', ' ')} #{count}" }
+      puts "#{target.key}: #{rankings.size} ranked (#{counts.join(', ')})"
+      rankings.select(&:shortlisted?).each do |ranking|
+        puts "  #{ranking.rank}. #{ranking.candidate.title.truncate(80)} (#{ranking.candidate.year || '?'}) #{ranking.relevance}, #{ranking.place_yield}"
+      end
+    end
+    puts "spent today: $#{LlmCall.spent_today_usd.round(2)}"
   end
 
   desc "Record the books in config/books.yml, with their original texts"
