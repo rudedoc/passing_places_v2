@@ -43,12 +43,13 @@ class Funnel
   end
 
   def stories
-    all = Story.joins(:book).left_joins(lookup: { choice: :pin })
+    all = Story.joins(:book).left_joins(lookup: { choice: { pin: :landmark } })
     quoted = all.where(quote_found: true)
     named = quoted.where(lookups: { status: %w[found not_found] })
     known = named.where(lookups: { status: "found" })
     chosen = known.where.not(choices: { logainm_id: nil })
-    pinned = chosen.where.not(pins: { latitude: nil })
+    on_map = "pins.latitude IS NOT NULL OR landmarks.outcome = 'found'"
+    pinned = chosen.where(on_map)
     shown = pinned.where(books: { rights_status: "public_release" })
     Section.new("story", "The stories", "Something that happened, or is told as having happened, at a place.", [
       Stage.new("Found", "Each story comes with a quote from the passage and the book's own words for where it happened.", all.count, nil, {}),
@@ -65,9 +66,9 @@ class Funnel
                                                    "outside_book_area" => "the places of that name lie outside the book's area",
                                                    "not_found" => "no place of that name was left to choose",
                                                    "named_after" => "only a street named after the place was left")),
-      Stage.new("On the map", "A story is placed no more precisely than its place: a castle is a spot, a townland a circle.",
-                pinned.count, chosen.count, reasons(chosen.where(pins: { latitude: nil }), "pins.precision",
-                                                    "county" => "a county, province or diocese: one point would claim too much",
+      Stage.new("On the map", "A story is placed no more precisely than its place: a castle is a spot, a townland a circle. A building the book names is a spot, even in a county.",
+                pinned.count, chosen.count, reasons(chosen.where.not(on_map), "pins.precision",
+                                                    "county" => "a county, province or diocese, and no building the book names found in it: one point would claim too much",
                                                     "line" => "a river or canal: one point would claim too much",
                                                     "street" => "Logainm has no point for the street")),
       Stage.new("Shown here", "Only stories from books free to publish.", shown.count, pinned.count,

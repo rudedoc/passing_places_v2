@@ -36,8 +36,9 @@ class LookUpPlaceTest < ActiveSupport::TestCase
     lookup = LookUpPlace.call(story, client: FakeLogainm.new("dublin" => [ logainm(4, "Dublin", category: "city", county: "Dublin") ]))
 
     assert_equal [ "found", [ 4 ] ], [ lookup.status, lookup.logainm_ids ]
-    assert_equal [ "Sackville Street", "City of Dublin", "Dublin" ], lookup.queries.map { |query| query["query"] }
-    assert_equal [ nil, true, true ], lookup.queries.map { |query| query["larger"] }
+    assert_equal [ "Sackville Street", "Sackvile Street", "Sackville Stret", "City of Dublin", "Dublin" ], lookup.queries.map { |query| query["query"] }
+    assert_equal [ nil, nil, nil, true, true ], lookup.queries.map { |query| query["larger"] }
+    assert_equal [ nil, true, true, nil, nil ], lookup.queries.map { |query| query["respelt"] }
     assert lookup.larger_place?
   end
 
@@ -46,6 +47,30 @@ class LookUpPlaceTest < ActiveSupport::TestCase
     lookup = LookUpPlace.call(story, client: FakeLogainm.new("dublin" => [ logainm(4, "Dublin") ]))
     assert_equal "not_found", lookup.status
     assert_not lookup.larger_place?
+  end
+
+  test "tries the name respelt, a doubled letter single, when the book's spelling finds nothing" do
+    story = create_story(place_name: "Glennasmole", place_name_found: true)
+    lookup = LookUpPlace.call(story, client: FakeLogainm.new("glenasmole" => [ logainm(5, "Glenasmole", category: "valley", county: "Dublin") ]))
+    assert_equal [ "found", [ 5 ] ], [ lookup.status, lookup.logainm_ids ]
+    assert_equal [ [ "Glennasmole", nil ], [ "Glenasmole", true ] ], lookup.queries.map { |query| query.values_at("query", "respelt") }
+  end
+
+  test "the book's county, when OpenStreetMap holds a building there by the book's name; not for a place abroad" do
+    book = create_book(counties: [ "Dublin" ])
+    OsmFeature.create!(osm_type: "way", osm_id: 1, kind: "named:amenity:university", name: "Royal College of Surgeons in Ireland",
+                       tags: {}, latitude: 53.339, longitude: -6.262, county: "Dublin")
+    client = FakeLogainm.new("dublin" => [ logainm(6, "Dublin", category: "county", county: nil) ])
+
+    story = create_story(passage: create_passage(book:), place_name: "College of Surgeons", place_name_found: true)
+    lookup = LookUpPlace.call(story, client:)
+    assert_equal [ "found", [ 6 ] ], [ lookup.status, lookup.logainm_ids ]
+    assert_equal "OpenStreetMap holds “Royal College of Surgeons in Ireland” (way/1) in County Dublin", lookup.queries.last["via"]
+    assert lookup.larger_place?
+    assert_match "so the book's county: OpenStreetMap holds", ChoosePlace.call(lookup).reason
+
+    abroad = create_story(passage: create_passage(book:), place_name: "Protestant Church", place_name_found: true, within: "Gibraltar", within_found: true)
+    assert_equal "not_found", LookUpPlace.call(abroad, client:).status
   end
 
   test "does not look up a name the book does not contain" do

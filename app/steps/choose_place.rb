@@ -25,11 +25,12 @@
 # Nor is a lone street chosen for a story not about a street when a place of
 # the same name was a candidate: the street is named after that place, dropped
 # by a rule above (Knockmaroon, near Dublin, was put on a street in Meath).
-# For the larger place (Logainm has none by the story's own name), within is
+# For the larger place (Logainm has none by the story's own name: the one the
+# book gives, or the book's county where OpenStreetMap holds the name), within is
 # skipped, type keeps a town, parish, barony or county, and a county beats its
 # namesakes: "Dublin" may be the city or the county, and the county holds both.
 class ChoosePlace
-  VERSION = "choose-v5"
+  VERSION = "choose-v6"
 
   TYPE_CATEGORIES = {
     "town or village" => [ "town", "village", "city", "population centre", "locality" ],
@@ -102,7 +103,7 @@ class ChoosePlace
     categories = larger ? LARGER_CATEGORIES : TYPE_CATEGORIES[@story.place_type]
     if categories && (larger || places.size > 1)
       typed = places.select { |place| categories.include?(place.category) }
-      return none("not_found", "Logainm has no “#{@story.place_name}”, nor a town, parish, barony or county “#{@story.within}”.") if larger && typed.empty?
+      return none("not_found", "Logainm has no “#{@story.place_name}”, nor a town, parish, barony or county “#{@lookup.queries.last['query']}”.") if larger && typed.empty?
 
       places, rules = narrow(places, typed, rules, "type", larger ? "not a town, parish, barony or county" : "not a #{@story.place_type}") if typed.any?
     end
@@ -135,7 +136,7 @@ class ChoosePlace
     end
 
     why = rules.any? ? "the one candidate left after #{rules.join(', then ')}" : "the only candidate"
-    why = "Logainm has no “#{@story.place_name}”, so the larger place the book gives, “#{@story.within}”; #{why}" if larger
+    why = "Logainm has no “#{@story.place_name}”, so #{@lookup.queries.last['via'] ? "the book's county: #{@lookup.queries.last['via']}" : "the larger place the book gives, “#{@story.within}”"}; #{why}" if larger
     { logainm_id: chosen.logainm_id, rule: rules.any? ? rules.join("+") : "only_candidate", considered: @considered,
       reason: "Chose #{describe(chosen)}: #{why}." }
   end

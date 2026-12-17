@@ -17,7 +17,7 @@
         <td class="p-2 w-56"><%= link_to lookup.story.title, admin_story_path(lookup.story), class: "text-sign hover:underline" %></td>
         <td class="p-2"><%= lookup.story.place_name || "—" %><div class="text-xs text-ink-3"><%= lookup.status %></div></td>
         <td class="p-2 text-xs">
-          <% lookup.queries.each do |query| %><div>“<%= query["query"] %>”<%= " (the larger place)" if query["larger"] %> → <%= query["count"] %></div><% end %>
+          <% lookup.queries.each do |query| %><div>“<%= query["query"] %>”<%= " (respelt)" if query["respelt"] %><%= query["via"] ? " (the book's county: #{query['via']})" : (" (the larger place)" if query["larger"]) %> → <%= query["count"] %></div><% end %>
         </td>
         <td class="p-2 text-xs">
           <% lookup.logainm_ids.each do |id| %>

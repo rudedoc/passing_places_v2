@@ -1,18 +1,19 @@
 <%= render "header", book: @book, step: :landmarks %>
 
 <p class="text-sm text-ink-2 mb-2 max-w-3xl">
-  <b>FindLandmark</b> (<code>app/steps/find_landmark.rb</code>) reads the book's words for where, as found in the book, for a
-  castle, abbey, church, churchyard, bridge, well, cross, round tower or gate, and looks for it within the pin's circle in the
-  Sites and Monuments Record and OpenStreetMap (<%= link_to "Landmarks", admin_landmarks_path, class: "text-sign" %>). It is
-  <i>found</i> when the book's words name it (<i>named</i>) or it is the only one of its kind there (<i>only_one</i>); records
-  within 150 m are one site. <i>Several</i> and <i>none</i> leave the story at its pin; <i>unnamed</i> means the words name no
-  landmark.
+  <b>FindLandmark</b> (<code>app/steps/find_landmark.rb</code>) looks in the Sites and Monuments Record and OpenStreetMap
+  (<%= link_to "Landmarks", admin_landmarks_path, class: "text-sign" %>) first for a building or street whose name, an old
+  name or initials are the book's place name (<i>name</i>): within the pin's circle, or in the county where Logainm gives only
+  a county. Then, within the circle, for a castle, abbey, church, churchyard, bridge, well, cross, round tower or gate the
+  book's words name. It is <i>found</i> when the book's words name it (<i>named</i>) or it is the only one of its kind there
+  (<i>only_one</i>); records within 150 m are one site, and a street's stretches one street. <i>Several</i> and <i>none</i>
+  leave the story at its pin; <i>unnamed</i> means the words name no landmark.
 </p>
 <%= filter_links(@outcomes, :outcome, params[:outcome]) %>
 
 <% found = @landmarks.select(&:found?) %>
 <% if found.any? %>
-  <% points = found.map { |landmark| { lat: landmark.latitude.to_f, lng: landmark.longitude.to_f, colour: "#1f6f4f", radius: 7,
+  <% points = found.map { |landmark| { lat: landmark.latitude.to_f, lng: landmark.longitude.to_f, colour: "#1f6f4f", radius: landmark.radius.zero? ? 7 : 12,
                                        html: h("#{landmark.label}: #{landmark.pin.choice.lookup.story.title}") } } %>
   <div data-controller="map" data-map-points-value="<%= points.to_json %>" class="h-72 border border-hairline mb-4"></div>
 <% end %>
@@ -37,7 +38,7 @@
               <summary class="cursor-pointer text-ink-3"><%= landmark.considered.size %> records</summary>
               <ul>
                 <% landmark.considered.each do |record| %>
-                  <li><%= record["metres"] %> m · <%= link_to record["ref"], record["url"], class: "text-sign" %> · <%= record["kind"] %><%= " · #{record['name']}" if record["name"] %><%= " · named" if record["named"] %></li>
+                  <li><%= "#{record['metres']} m · " if record["metres"] %><%= link_to record["ref"], record["url"], class: "text-sign" %> · <%= record["kind"] %><%= " · #{record['name']}" if record["name"] %><%= " · named" if record["named"] %><%= " · now #{record['now']}" if record["now"] && record["now"] != record["name"] %></li>
                 <% end %>
               </ul>
             </details>

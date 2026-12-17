@@ -37,10 +37,10 @@ its own admin page. Every output row points at the row it was made from.
 | 2 | `MeasureBook` | `books.text` | `measurements`: how clean the text is, and the gate's verdict | Measure |
 | 3 | `SplitBook` | `books.text` | `passages`: whole paragraphs, about 4,000 characters, never across a heading | Passages |
 | 4 | `ExtractStories` | a passage | `extractions`, `stories`: quote, place name, words for where, kind of place, larger place, each checked against the book | Stories |
-| 5 | `LookUpPlace` | a story's place name | `lookups`: every name asked of Logainm (if none is found, the larger place the book gives, marked so) and every place answered | Lookups |
+| 5 | `LookUpPlace` | a story's place name | `lookups`: every name asked of Logainm and every place answered. If none is found: the names respelt, then the larger place the book gives, then the book's county where OpenStreetMap holds a building or street of the name in it, each marked so | Lookups |
 | 6 | `ChoosePlace` | a lookup | `choices`: one place or none, the rule that decided, why each candidate was dropped | Choices |
 | 7 | `PinPlace` | a choice | `pins`: a point and its precision, or why there is none | Map |
-| 8 | `FindLandmark` | a pin, and the landmark tables | `landmarks`: the castle, church, bridge or other landmark the book's words name inside the pinned place, at its SMR or OpenStreetMap point, or why there is none | Landmarks |
+| 8 | `FindLandmark` | a pin, and the landmark tables | `landmarks`: the building or street the book names (by name, old name or initials), else the castle, church, bridge or other landmark its words name, inside the pinned place or its county, at its SMR or OpenStreetMap point, or why there is none | Landmarks |
 | 9 | `DescribePlace` | a chosen place | `wikidata_entries`: the Wikidata entry giving its Logainm id (description, kinds, Irish name, picture, Wikipedia article), or why there is none. Context for telling a story, never evidence of where | Wikidata |
 
 ## Finding books (step 0)
@@ -144,7 +144,7 @@ bin/rails pipeline:lookup           # steps 5–8 (pipeline:choose re-runs 6–8
 bin/rails pipeline:landmarks        # step 8 alone, from the local landmark tables (a second)
 bin/rails pipeline:describe         # step 9: Wikidata, for every chosen place; no key needed
 bin/rails sources:monuments         # the National Monuments Service's records → monuments (40 s)
-bin/rails sources:osm               # OpenStreetMap's landmarks → osm_features (20 s; osm2pgsql, PostGIS)
+bin/rails sources:osm               # OpenStreetMap's landmarks, buildings, renamed streets → osm_features (30 s; osm2pgsql, PostGIS)
 bin/dev                             # http://localhost:3000
 ```
 
@@ -165,7 +165,7 @@ were dropped 16 December.
 ## Landmarks
 
 Two tables hold what a story may name inside the place chosen for it: the castle, church,
-graveyard or bridge. `FindLandmark` (step 8) reads them. `Monument.near` and
+graveyard or bridge, and the building or street. `FindLandmark` (step 8) reads them. `Monument.near` and
 `OsmFeature.near` find those within so many metres of a point, with PostGIS: the database
 has the extension, the positions are plain latitude and longitude columns (which
 `schema.rb` can describe, as it cannot PostGIS's own column types), and each table has a
@@ -195,21 +195,37 @@ latitude says. Left out: the SMR's zones of notification, 81,409 outlines drawn 
 same records, which add no name or kind.
 
 **`osm_features`**: OpenStreetMap's landmarks for Ireland and Northern Ireland (© OpenStreetMap
-contributors, ODbL), 97,823 of them, each at its point or the centre of its shape with all
-its tags. `LoadOsm` runs osm2pgsql with `config/osm_features.lua` over Geofabrik's extract
-(`storage/sources/ireland-and-northern-ireland.osm.pbf`) into a schema of its own,
-`osm_import`, copies the rows into `osm_features` and drops the schema. Kept:
-historic features of every kind, places of worship, monasteries, graveyards, castles,
-churches, ruins, town gates, named bridges, crosses, towers, wells and springs,
-heritage-listed features, named attractions and museums. Left out: roads, buildings, shops
-and places (Logainm says where places are). Under ODbL, a point taken from it onto the
+contributors, ODbL), 166,334 of them, each at its point or the centre of its shape with all
+its tags and its county. `LoadOsm` runs osm2pgsql with `config/osm_features.lua` over
+Geofabrik's extract (`storage/sources/ireland-and-northern-ireland.osm.pbf`) into a schema
+of its own, `osm_import`, gives each feature the county whose boundary holds it (the 32
+counties' boundaries, which carry their Logainm ids), copies the rows into `osm_features`
+and drops the schema. Kept: historic features of every kind, places of worship,
+monasteries, graveyards, castles, churches, ruins, town gates, named bridges, crosses,
+towers, wells and springs, heritage-listed features, named attractions and museums; and,
+found only by name (kind `named:`), buildings, amenities, offices, hotels and parks with a
+name or an old name (70,545), and streets with an old name (1,703: O'Connell Street, once
+Sackville Street). Left out: shops, pubs and cafes, old ward boundaries, and places
+(Logainm says where places are). Under ODbL, a point taken from it onto the
 public map must be credited, and a database made from it shared alike. The public story
 page names whose point a landmark is: the National Monuments Service's SMR record, or the
 OpenStreetMap object.
 
-**FindLandmark** reads the book's words for where (its place name and the words around it,
-only where found in the book; the kind of place the model gave is not evidence) for a
-castle, abbey, church, churchyard, bridge, well, cross, round tower or town gate. It looks
+**FindLandmark** looks first for a building or street whose name is the book's place name
+(found in the book), in either table: by its name, an old name OpenStreetMap records, or
+its initials (the G.P.O.). Every word of the record's name must be in the book's, and every
+word of the book's that says which must be in the record's ("The Hibernian" is not the Royal
+Hibernian Hotel); words of the place it lies in, of rank and of side are passed over
+("Dublin City Hall" is the City Hall, "Upper Sackville Street" Sackville Street). It looks
+in the pin's circle, or where Logainm gives only a county, in the county, where a name of
+one word counts only for a record that is heritage-listed, historic or under an old name (a
+viewpoint called Boyne is not the river; a ruined house called Delville in Lucan is not
+Delany's in Glasnevin). An old record is preferred, then the most fully named. A street's
+stretches are one site, and the story is put in a circle holding the whole street.
+
+Else it reads the book's words for where (its place name and the words around it, only
+where found in the book; the kind of place the model gave is not evidence) for a castle,
+abbey, church, churchyard, bridge, well, cross, round tower or town gate. It looks
 for one within the pin's circle, and for a townland among the SMR's records in that
 townland, in both tables. Records within 150 m of each other are one site. A site is found
 when the book's words name it, every word of its name (Trim Castle for "his own Castle of
@@ -279,7 +295,10 @@ name a castle, church, graveyard, bridge or house, and a dry run found one such 
 the chosen place for 19 of them (FINDINGS.md). Both are loaded into tables of their own,
 and `FindLandmark` (step 8) puts 13 stories at the landmark their book names (Landmarks,
 above). CLAUDE.md's rule now says what a landmark may decide: the point of a landmark the
-book names, inside the place Logainm gave, never the place.
+book names, inside the place Logainm gave, never the place. The same day, for stories
+Logainm did not place: Logainm first, then OpenStreetMap's buildings and renamed streets by
+name, inside the book's county where Logainm has nothing finer, and respellings of the
+book's names. 26 more stories placed, 21 of them published (FINDINGS.md).
 
 Not in scope until the findings ask for it: the encounter engine, narration, mobile.
 

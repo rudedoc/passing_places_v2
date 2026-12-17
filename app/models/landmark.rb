@@ -1,5 +1,6 @@
-# FindLandmark's result for a pin: the landmark the book names inside the pinned place, its
-# point from the SMR or OpenStreetMap, or why there is none.
+# FindLandmark's result for a pin: the landmark, building or street the book names inside the
+# pinned place (or, where Logainm gives only a county, in the county), its point from the SMR
+# or OpenStreetMap, or why there is none.
 class Landmark < ApplicationRecord
   OUTCOMES = %w[found several none unnamed skipped].freeze
 
@@ -9,9 +10,8 @@ class Landmark < ApplicationRecord
 
   def found? = outcome == "found"
 
-  # On the map a landmark is a site: a dot, no circle.
-  def precision = "site"
-  def radius = 0
+  # On the map a building is a site, a dot; a street is a circle holding its length.
+  def precision = radius.zero? ? "site" : "street"
 
   # "Trim Castle", or "the churchyard" when no record names it.
   def label = name || "the #{kind}"

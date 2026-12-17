@@ -31,10 +31,10 @@ class Admin::ReviewsController < Admin::BaseController
 
   private
 
-  # Placed: a pin with a point. In book order, then where in the book. The
+  # Placed: a pin with a point, or a landmark found. In book order, then where in the book. The
   # books without their texts, which would be loaded once per story.
   def placed
-    stories = Story.joins(:book, :passage, :pin).merge(Pin.pinned).preload(:review, :pin, :landmark, choice: :place)
+    stories = Story.placed.joins(:book, :passage).preload(:review, :pin, :landmark, choice: :place)
                    .order("books.title", "passages.position", "stories.position").to_a
     books = Book.select(:id, :slug, :title, :rights_status).where(id: stories.map(&:book_id)).index_by(&:id)
     stories.each { |story| story.association(:book).target = books.fetch(story.book_id) }

@@ -710,6 +710,48 @@ between the canals), and FindLandmark looks in it.
   they stay on the city, now drawn as a 4 km circle.
 - Nothing else moved: 3 pins are cities (all Dublin), 13 landmarks found.
 
+## Logainm first, then OpenStreetMap by name (lookup-v5, choose-v6, landmark-v3, 17 December)
+
+Of 161 stories not on the map, the largest group was Dublin's: 36 placed only in County
+Dublin and about 25 whose names Logainm lacks, most from the 1916 diary (*Sinn Féin
+Rebellion*) and the police magistrate's book. They name buildings and streets: the G.P.O.,
+the College of Surgeons, Sackville Street. OpenStreetMap (already loaded) holds most of them,
+under today's names or old ones: O'Connell Street is tagged "Lower/Upper Sackville Street",
+City Hall "Royal Exchange", Christchurch Place "Skinners Row". Logainm has the General Post
+Office and O'Connell Street, but as Upper and Lower halves and not under the old name.
+
+Built: LookUpPlace asks Logainm first, then its names respelt (a doubled letter single,
+hyphens dropped), then the larger place the book gives, then the book's county where
+OpenStreetMap holds a building or street of the name. FindLandmark looks first for a
+building or street by name, old name or initials, in the pin's circle or the county.
+osm_features gains 70,545 named buildings, amenities and offices and 1,703 renamed streets,
+each with its county (166,334 in all).
+
+| | Before | After |
+|---|---|---|
+| Stories placed | 125 | 151 |
+| Published | 111 | 132 |
+| Landmarks found | 13 | 33 (20 by name) |
+
+- **By name, 20:** General Post Office ×4 (by initials, the heritage-listed one preferred over
+  Garristown's), Sackville Street ×5 (O'Connell Street's stretches, one 494 m circle), Royal
+  College of Surgeons ×3, Dublin City Hall, Liberty Hall, Clerys, Mercer's Hospital (an old
+  name on an RCSI building), W&R Jacob's, Skinner Row (Christchurch Place), the Coombe and the
+  Mansion House. All in County Dublin, all but one from the 1916 diary.
+- **Respelt, 6:** Glennasmole ×5 (Glenasmole; *Dublin in Irish Legend*, not published) and
+  "Rock-road" (Rock Road).
+- **Several, left at the county:** "Exchange" (the Royal Exchange, now City Hall, and an
+  office called The Exchange), "Bank of Ireland" (104 branches and machines), "Phoenix House".
+- **Not recorded:** the Royal Hibernian Hotel ×3 and the Linen Hall barracks (demolished),
+  Boland's bakery, Jacob's biscuit factory ×2 (the record is "W&R Jacob & Co.", and every word
+  of the book's name must be in it), the Head Police-Office.
+- **Refused, rightly:** a one-word name across a county counts only for a heritage-listed,
+  historic or renamed record. Without that rule, "Boyne" went to a viewpoint called Boyne,
+  "Lower Castle Yard" to a shop called Castle Yard in Dalkey, and Delany's "Delville"
+  (Glasnevin, demolished) to a ruined house called Delville in Lucan.
+- The 13 landmarks found before are unchanged. Not yet checked by a person: the 21 newly
+  published stories are on the review page.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

@@ -19,11 +19,13 @@ module ApplicationHelper
   end
 
   # "Somewhere in the townland of Mellifont", or "At Trim Castle in Trim" where the book
-  # names a landmark that was found, the place name linked to its page.
+  # names a landmark that was found ("On Sackville Street in County Dublin" for a street),
+  # the place name linked to its page.
   def where_words(story, link: true)
     place, spot = story.choice.place, story.spot
-    name = link ? link_to(place.name, place_path(place.logainm_id), class: "underline decoration-hairline underline-offset-4 hover:text-sign") : place.name
-    return safe_join([ "At #{spot.label} in ", name ]) if spot.is_a?(Landmark)
+    text = place.category == "county" ? "County #{place.name}" : place.name
+    name = link ? link_to(text, place_path(place.logainm_id), class: "underline decoration-hairline underline-offset-4 hover:text-sign") : text
+    return safe_join([ "#{spot.precision == 'street' ? 'On' : 'At'} #{spot.label} in ", name ]) if spot.is_a?(Landmark)
 
     before, after = WHERE.fetch(spot.precision, "At %s").split("%s", 2)
     safe_join([ before, name, after ])
@@ -31,7 +33,11 @@ module ApplicationHelper
 
   # What the mark on the map says about how sure the place is, and whose point it is.
   def mark_note(spot)
-    return "The dot marks #{spot.label}, which the book names. Its point is from #{spot.credit}." if spot.is_a?(Landmark)
+    if spot.is_a?(Landmark)
+      return "The circle holds #{spot.label}, which the book names, from end to end. Its stretches are from #{spot.credit}." if spot.precision == "street"
+
+      return "The dot marks #{spot.label}, which the book names. Its point is from #{spot.credit}."
+    end
 
     pin = spot
     if pin.precision == "site"

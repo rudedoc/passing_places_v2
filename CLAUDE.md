@@ -19,11 +19,15 @@ Read [README.md](README.md) first: the nine steps, how to run them, and the plan
 - Never place a story more precisely than its book supports. A town's point is not a site in it.
 - Generated text is never evidence. A quote, place name or larger place counts only when
   it is found in the book (the `*_found` checks); a name the book does not contain is not
-  looked up.
-- Sources are books only. Logainm alone says where a place is. Inside the place it gives,
-  the Sites and Monuments Record and OpenStreetMap may give the point of a landmark the
-  book's own words name, a castle, church or bridge (FindLandmark, decided 17 December):
-  they never choose the place. Wikidata adds context to a chosen place, joined by its
+  looked up (plainer forms and respellings of one it does contain are).
+- Sources are books only. Logainm says where a place is, and is asked first. Inside the
+  place it gives, the Sites and Monuments Record and OpenStreetMap may give the point of a
+  landmark, building or street the book's own words name: a castle, church or bridge, or
+  by its name, an old name or its initials (the G.P.O., Sackville Street), even where the
+  place is only a county (FindLandmark, decided 17 December). Only when Logainm has
+  nothing by the book's names may OpenStreetMap say the name is in the book's county, and
+  Logainm still gives the county (LookUpPlace). They never choose a place over Logainm's.
+  Wikidata adds context to a chosen place, joined by its
   Logainm id, never by name, and is never evidence of where a story happened (decided 16
   December).
 - A book being on the web does not license it: `books.rights_status` decides. Dúchas stays out.

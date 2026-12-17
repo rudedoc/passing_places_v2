@@ -53,6 +53,24 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     assert_equal [ 52.003, 0 ], [ mark["lat"], mark["metres"] ]
   end
 
+  test "a story Logainm places only in a county is shown, on the map, at the building its book names" do
+    book = create_book(title: "The Rising", counties: [ "Dublin" ])
+    story = create_story(passage: create_passage(book:), title: "The flag on the Post Office", place_name: "G.P.O.", place_name_found: true)
+    pin = PinPlace.call(ChoosePlace.call(lookup_with(story, logainm(9, "Dublin", category: "county", county: nil))))
+    OsmFeature.create!(osm_type: "node", osm_id: 1, kind: "heritage", name: "General Post Office", tags: { "heritage" => "4" },
+                       county: "Dublin", latitude: 53.3498, longitude: -6.2603)
+    assert_not pin.pinned?
+    assert FindLandmark.call(pin).found?
+
+    get story_path(story)
+    assert_includes response.body, "At General Post Office in"
+    assert_includes response.body, "County Dublin"
+    assert_includes response.body, "OpenStreetMap, node/1 (© OpenStreetMap contributors, ODbL)"
+    get root_path
+    mark = JSON.parse(Nokogiri::HTML(response.body).at("[data-marks-points-value]")["data-marks-points-value"]).sole
+    assert_equal [ 53.3498, 0 ], [ mark["lat"], mark["metres"] ]
+  end
+
   test "how it works counts every step down to the stories the map shows" do
     book = create_book(title: "Killarney Legends", counties: [ "Kerry" ])
     pinned_story(book:, title: "The yew of Muckross")

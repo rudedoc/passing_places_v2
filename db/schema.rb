@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_17_000007) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_000008) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -105,6 +105,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_000007) do
     t.string "landmark_version", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "radius", default: 0, null: false
     t.index ["pin_id"], name: "index_landmarks_on_pin_id", unique: true
     t.check_constraint "outcome::text = ANY (ARRAY['found'::character varying, 'several'::character varying, 'none'::character varying, 'unnamed'::character varying, 'skipped'::character varying]::text[])", name: "landmarks_outcome"
   end
@@ -184,7 +185,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_000007) do
     t.decimal "latitude", precision: 9, scale: 6, null: false
     t.decimal "longitude", precision: 9, scale: 6, null: false
     t.jsonb "tags", default: {}, null: false
+    t.string "county"
     t.index "geography(st_setsrid(st_makepoint((longitude)::double precision, (latitude)::double precision), 4326))", name: "osm_features_point", using: :gist
+    t.index ["county"], name: "index_osm_features_on_county"
     t.index ["kind"], name: "index_osm_features_on_kind"
     t.index ["osm_type", "osm_id"], name: "index_osm_features_on_osm_type_and_osm_id", unique: true
     t.check_constraint "osm_type::text = ANY (ARRAY['node'::character varying, 'way'::character varying, 'relation'::character varying]::text[])", name: "osm_features_type"

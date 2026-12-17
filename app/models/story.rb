@@ -10,9 +10,13 @@ class Story < ApplicationRecord
   has_one :landmark, through: :pin
   has_one :review, dependent: :delete
 
+  # On the map: at a pin with a point, or at a landmark found in the place, which for a
+  # place Logainm gives only as a county is the only point there is.
+  scope :placed, -> { joins(:pin).left_joins(:landmark).where("pins.latitude IS NOT NULL OR landmarks.outcome = 'found'") }
+
   # What the public pages show: stories on the map whose quote is in the book,
   # from books cleared for public release (books.rights_status decides).
-  scope :published, -> { joins(:book, :pin).merge(Pin.pinned).where(quote_found: true, books: { rights_status: "public_release" }) }
+  scope :published, -> { placed.joins(:book).where(quote_found: true, books: { rights_status: "public_release" }) }
 
   # Where the map puts the story: at the landmark its book names, when FindLandmark found
   # one, else at its pin.

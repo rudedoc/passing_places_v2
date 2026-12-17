@@ -1,19 +1,23 @@
-# Step 8 of 9. Finds the landmark a story's book names inside the place its pin stands for:
-# a castle, abbey, church, churchyard, bridge, well, cross, round tower or town gate. Only
-# the book's own words for where count (its place name and the words around it), and only
-# where they are found in the book: the type the model gave is not evidence.
+# Step 8 of 9. Finds the landmark a story's book names inside the place its pin stands for.
+# Only the book's own words for where count, and only where they are found in the book: the
+# type the model gave is not evidence. The point is an SMR record's where the site has one
+# (CC BY 4.0), else OpenStreetMap's (ODbL). Several sites, or none, leave the story at its pin.
 #
-# Candidates of the kind named are the SMR's records (monuments) and OpenStreetMap's
-# features (osm_features) within the pin's circle, and for a townland the SMR's records in
-# that townland. A modern church counts only where no old one is found. Records within 150 m
-# of each other are one site, mapped twice. A site is found when the book's words name it,
-# every word of its name ("his own Castle of Trim" names Trim Castle; Dunsoughly and
-# Dunsoghly are one word), or when it is the only site of that kind there. Several sites,
-# or none, leave the story at its pin. The point is an SMR record's where the site has one
-# (CC BY 4.0), else OpenStreetMap's (ODbL). A pin already at a site, or wider than a
-# parish, is not looked in.
+# By name first: a building or street whose name is the book's place name, by OpenStreetMap's
+# or the SMR's name for it, an old name OpenStreetMap records (Sackville Street, now O'Connell
+# Street), or its initials (the G.P.O.). Looked for in the pin's circle, or where Logainm gives
+# only a county, in the county, where a name of one word counts only for an old record. A
+# heritage-listed or historic record is preferred, then the most fully named. A street's stretches are one site, and the story is put in a circle holding it.
+#
+# Else by kind: a castle, abbey, church, churchyard, bridge, well, cross, round tower or town
+# gate, the SMR's records (monuments) and OpenStreetMap's features (osm_features) of the kind
+# within the pin's circle, and for a townland the SMR's records in that townland. A modern
+# church counts only where no old one is found. Records within 150 m of each other are one
+# site, mapped twice. A site is found when the book's words name it, every word of its name
+# ("his own Castle of Trim" names Trim Castle; Dunsoughly and Dunsoghly are one word), or when
+# it is the only site of that kind there. A pin at a site, or wider than a parish, is not looked in.
 class FindLandmark
-  VERSION = "landmark-v2"
+  VERSION = "landmark-v3"
   LOOKED = %w[street townland settlement city feature parish].freeze
   SITE = 150 # metres
 
@@ -34,9 +38,6 @@ class FindLandmark
     "gate" => [ /\b(town|city)? ?gate\b/i, [ "Gateway", "Gatehouse", "Town defences" ], /\A(gate|historic:city_gate)\z/, /\bgate\b/i ]
   }.freeze
   CHURCHES = %w[churchyard abbey church].freeze # one family: a name of one does not rule out another
-  # Words of a landmark's name that say what it is, not which: a name of these alone names nothing.
-  GENERIC = %w[the of at in a an and saint st s old county city castle keep abbey church churchyard graveyard cemetery
-               bridge well holy cross high round tower gate priory friary monastery cathedral chapel ruins ruin].freeze
 
   def self.call(pin) = new(pin).call
 
@@ -54,8 +55,14 @@ class FindLandmark
   private
 
   def decide
-    return { outcome: "skipped", reason: "No point to look around." } unless @pin.pinned?
-    return { outcome: "skipped", reason: "Pinned as a #{@pin.precision}: #{@pin.precision == 'site' ? 'nothing finer to find' : 'too wide to pick a landmark in'}." } unless LOOKED.include?(@pin.precision)
+    county = @pin.precision == "county"
+    return { outcome: "skipped", reason: "No point to look around." } unless @pin.pinned? || county
+    return { outcome: "skipped", reason: "Pinned as a #{@pin.precision}: #{@pin.precision == 'site' ? 'nothing finer to find' : 'too wide to pick a landmark in'}." } unless county || LOOKED.include?(@pin.precision)
+
+    name = @story.place_name if @story.place_name_found
+    found = name && by_name(name, county)
+    return found if found
+    return { outcome: name ? "none" : "unnamed", words: name, reason: "No building or street named “#{name}” is recorded in County #{@place.name}." } if county
 
     words = [ (@story.place_name if @story.place_name_found), (@story.place_words if @story.place_words_found) ].compact.join(" ")
     return { outcome: "unnamed", reason: "None of the words for where were found in the book." } if words.blank?
@@ -64,9 +71,9 @@ class FindLandmark
     return { outcome: "unnamed", words:, reason: "The book's words for where (“#{words}”) name no landmark." } unless kind
 
     candidates = old_first(smr(classes) + osm(kind, osm_kinds, osm_names))
-    named = candidates.select { |candidate| named?(candidate["name"], words) }
+    named = candidates.select { |candidate| LandmarkName.named?(candidate["name"], words) }
     pool, rule = named.any? ? [ named, "named" ] : [ candidates, "only_one" ]
-    sites = sites_of(pool)
+    sites = Sites.around_first(pool, SITE)
     base = { kind:, words:, considered: candidates.map { |candidate| candidate.merge("named" => named.include?(candidate)) } }
     area = "#{@pin.radius} m of #{@place.name}'s point#{' or in its townland' if @pin.precision == 'townland'}"
     return base.merge(outcome: "none", reason: "The book's words name #{kind.start_with?(/[aeiou]/) ? "an" : "a"} #{kind} (“#{words}”), but none is recorded within #{area}.") if sites.empty?
@@ -84,10 +91,10 @@ class FindLandmark
   end
 
   # OpenStreetMap's features of the kind, less those whose name says they are another kind
-  # (Our Lady's Well, a place of worship, is no church).
+  # (Our Lady's Well, a place of worship, is no church), and those found only by name.
   def osm(kind, kinds, names)
     others = KINDS.except(kind, *(CHURCHES if CHURCHES.include?(kind))).values.map(&:last)
-    features = OsmFeature.near(@pin.latitude, @pin.longitude, @pin.radius).select do |feature|
+    features = OsmFeature.near(@pin.latitude, @pin.longitude, @pin.radius).where.not("kind LIKE 'named:%'").select do |feature|
       name = feature.name.to_s
       (feature.kind.match?(kinds) || name.match?(names)) && (name.match?(names) || others.none? { |other| name.match?(other) })
     end
@@ -97,32 +104,47 @@ class FindLandmark
     end
   end
 
+  # Records whose name, an old name or initials, is the book's place name: in the county, or the pin's circle.
+  def by_name(name, county)
+    osm = county ? OsmFeature.where(county: @place.name) : OsmFeature.near(@pin.latitude, @pin.longitude, @pin.radius)
+    smr = (county ? Monument.where(county: @place.name.upcase) : Monument.near(@pin.latitude, @pin.longitude, @pin.radius)).located.where(source: "smr")
+    candidates = { "osm" => osm, "smr" => smr }.flat_map do |source, records|
+      records.named(name, around: [ @place.name ], old_only: county && LandmarkName.one_word?(name)).map do |record, given, score|
+        ref = source == "smr" ? record.ref : "#{record.osm_type}/#{record.osm_id}"
+        candidate(source, ref, given, record.kind, record, record.url, old: record.old?).merge("now" => record.name, "score" => score)
+      end
+    end
+    return if candidates.empty?
+
+    pool = old_first(candidates)
+    sites = Sites.chained(pool.select { |candidate| candidate["score"] == pool.pluck("score").max }, SITE)
+    where = county ? "in County #{@place.name}" : "within #{@pin.radius} m of #{@place.name}'s point"
+    base = { rule: "name", words: name, considered: candidates }
+    return base.merge(outcome: "several", reason: "#{sites.size} places #{where} bear the book's name “#{name}”: #{sites.map { |site| site.first['name'] }.uniq.to_sentence}.") if sites.many?
+
+    base.merge(named_site(sites.first, name, where))
+  end
+
+  # A building at its record's point; a street, renamed or not, in a circle holding all its stretches.
+  def named_site(site, name, where)
+    street = site.all? { |record| record["kind"] == "named:street" }
+    middle = %w[latitude longitude].index_with { |axis| site.sum { |record| record[axis] } / site.size }
+    point = street ? site.min_by { |record| apart(record, middle) } : site.min_by { |record| [ record["source"] == "smr" ? 0 : 1, -record["score"] ] }
+    now = site.filter_map { |record| record["now"] }.uniq - [ name ]
+    how = LandmarkName.initials(name) ? "its initials" : (site.any? { |record| record["name"] == record["now"] } ? "its name" : "an old name of it")
+    label = street ? name : point["name"]
+    { outcome: "found", kind: street ? "street" : "building", name: label, radius: street ? site.map { |record| apart(point, record) }.max.round + Pin::DOUBT["street"] : 0,
+      **point.slice("source", "ref", "url", "latitude", "longitude", "metres").symbolize_keys,
+      reason: "#{street ? 'On' : 'At'} #{label}#{" (now #{now.to_sentence})" if now.any? && how != "its name"}, #{point['source'] == 'smr' ? 'SMR' : 'OpenStreetMap'} #{point['ref']}#{" and #{site.size - 1} more" if site.many?}, #{where}: the book's “#{name}” is #{how}." }
+  end
+
   def candidate(source, ref, name, kind, row, url, old:)
     point = { "latitude" => row.latitude.to_f, "longitude" => row.longitude.to_f }
-    { "source" => source, "ref" => ref, "name" => name, "kind" => kind, "url" => url, "old" => old, **point, "metres" => apart(point, pin_point).round }
+    { "source" => source, "ref" => ref, "name" => name, "kind" => kind, "url" => url, "old" => old, **point, "metres" => (apart(point, pin_point).round if @pin.pinned?) }
   end
 
   # Modern churches count only where no old one is found.
   def old_first(candidates) = candidates.any? { |candidate| candidate["old"] } ? candidates.select { |candidate| candidate["old"] } : candidates
-
-  def named?(name, words)
-    wanted = tokens(name.to_s.sub(/\(.*?\)/, "")) - GENERIC
-    said = tokens(words)
-    wanted.any? && wanted.all? { |token| said.any? { |word| same_word?(token, word) } }
-  end
-
-  def tokens(text) = text.downcase.scan(/[[:alpha:]]+/)
-
-  # The same word, spelt within two letters: the first five letters alike, in words of five or more.
-  def same_word?(one, other) = one == other || (one.size >= 5 && other.size >= 5 && one[0, 5] == other[0, 5] && (one.size - other.size).abs <= 2)
-
-  # Candidates grouped into sites: each within SITE metres of its site's first record.
-  def sites_of(candidates)
-    candidates.sort_by { |candidate| candidate["metres"] }.each_with_object([]) do |candidate, sites|
-      site = sites.find { |members| apart(members.first, candidate) <= SITE }
-      site ? site << candidate : sites << [ candidate ]
-    end
-  end
 
   def found(site, candidates, rule, kind, area)
     members = candidates.select { |candidate| site.any? { |record| apart(record, candidate) <= SITE } }
@@ -142,10 +164,5 @@ class FindLandmark
 
   def pin_point = { "latitude" => @pin.latitude.to_f, "longitude" => @pin.longitude.to_f }
 
-  # Metres between two points, on a flat earth: good to a metre over a few kilometres.
-  def apart(one, other)
-    north = one["latitude"] - other["latitude"]
-    east = (one["longitude"] - other["longitude"]) * Math.cos(one["latitude"] * Math::PI / 180)
-    Math.sqrt(north**2 + east**2) * 111_320
-  end
+  def apart(one, other) = Sites.apart(one, other)
 end

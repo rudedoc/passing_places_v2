@@ -52,7 +52,8 @@ class FindLandmarkTest < ActiveSupport::TestCase
     assert_equal "unnamed", FindLandmark.call(pin_at("the cross streets between them")).outcome
     assert_equal "skipped", FindLandmark.call(pin_at("at the castle", category: "barony")).outcome
     assert_equal "skipped", FindLandmark.call(pin_at("at the castle", category: "castle")).outcome
-    assert_equal "skipped", FindLandmark.call(pin_at("at the castle", category: "county")).outcome
+    county = FindLandmark.call(pin_at("at the castle", category: "county"))
+    assert_equal [ "none", "No building or street named “Trim” is recorded in County Trim." ], [ county.outcome, county.reason ], "a county is looked in by name only"
   end
 
   test "a townland's own records count beyond its circle, moved objects do not, and modern churches only without old ones" do
@@ -78,6 +79,53 @@ class FindLandmarkTest < ActiveSupport::TestCase
     smr("DU018-020001-", "Castle - tower house", 3_500)
     landmark = FindLandmark.call(pin_at("in Dublin Castle", name: "Dublin Castle", category: "city"))
     assert_equal [ "found", "named", "Dublin Castle", 2_900 ], [ landmark.outcome, landmark.rule, landmark.name, landmark.metres ]
+  end
+
+  # A story placed only in County Dublin, under the book's own name for where.
+  def in_dublin(name)
+    story = create_story(place_name: name, place_name_found: true)
+    PinPlace.call(ChoosePlace.call(lookup_with(story, logainm(20, "Dublin", category: "county", county: nil, lat: 53.4, lng: -6.3))))
+  end
+
+  def dublin(id, kind, name, metres_north: 0, tags: {})
+    OsmFeature.create!(osm_type: "way", osm_id: id, kind:, name:, tags:, county: "Dublin", latitude: 53.3498 + metres_north / 111_320.0, longitude: -6.2603)
+  end
+
+  test "a building the book names, in the county: by its name, an old name or its initials, the old preferred" do
+    dublin(30, "heritage", "General Post Office", tags: { "heritage" => "4" })
+    dublin(31, "named:amenity:post_office", "Garristown Post Office", metres_north: 20_000)
+    dublin(32, "named:amenity:university", "Royal College of Surgeons in Ireland", metres_north: -1_200)
+    dublin(33, "heritage", "Dublin City Hall", metres_north: -800, tags: { "heritage" => "4", "old_name" => "Royal Exchange" })
+    dublin(34, "named:building", "The Hibernian", metres_north: -900)
+
+    gpo = FindLandmark.call(in_dublin("G.P.O."))
+    assert_equal [ "found", "name", "building", "General Post Office", "way/30", nil, "site" ], [ gpo.outcome, gpo.rule, gpo.kind, gpo.name, gpo.ref, gpo.metres, gpo.precision ]
+    assert_match "the book's “G.P.O.” is its initials", gpo.reason
+    assert_equal gpo, Story.last.spot
+    assert_includes Story.published, Story.last
+
+    assert_equal "Royal College of Surgeons in Ireland", FindLandmark.call(in_dublin("College of Surgeons")).name
+    exchange = FindLandmark.call(in_dublin("Exchange"))
+    assert_equal [ "Royal Exchange", "way/33" ], [ exchange.name, exchange.ref ]
+    assert_match "(now Dublin City Hall)", exchange.reason
+    assert_equal [ "none", nil ], FindLandmark.call(in_dublin("Royal Hibernian Hotel")).then { |landmark| [ landmark.outcome, landmark.name ] }, "The Hibernian is not the hotel"
+    dublin(35, "named:building", "Castle Yard", metres_north: -10_000, tags: { "building" => "retail" })
+    assert_equal "none", FindLandmark.call(in_dublin("Lower Castle Yard")).outcome, "a one-word name counts in a county only for an old record"
+    dublin(36, "ruins", "Delville", metres_north: 5_000, tags: { "building" => "ruins" })
+    assert_equal "none", FindLandmark.call(in_dublin("Delville")).outcome, "nor is a ruin with a name an old record"
+    assert_not_includes Story.published, Story.last
+  end
+
+  test "a renamed street's stretches are one street, in a circle holding them all" do
+    dublin(40, "named:street", "O'Connell Street Lower", tags: { "old_name" => "Lower Sackville Street" })
+    dublin(41, "named:street", "O'Connell Street Lower", metres_north: 120, tags: { "old_name" => "Lower Sackville Street" })
+    dublin(42, "named:street", "O'Connell Street Upper", metres_north: 240, tags: { "old_name:1750-1921" => "Upper Sackville Street" })
+    dublin(43, "named:street", "Sackville Place", metres_north: 60, tags: { "old_name" => "Tuckers Lane" })
+
+    street = FindLandmark.call(in_dublin("Sackville Street"))
+    assert_equal [ "found", "street", "Sackville Street", "way/41", "street" ], [ street.outcome, street.kind, street.name, street.ref, street.precision ]
+    assert_equal 120 + Pin::DOUBT["street"], street.radius
+    assert_match "On Sackville Street (now O'Connell Street Lower and O'Connell Street Upper)", street.reason
   end
 
   test "a name spelt two letters apart is the same name" do
