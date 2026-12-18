@@ -30,17 +30,19 @@ local counties = osm2pgsql.define_relation_table('counties', {
 
 local MAN_MADE = { bridge = true, cross = true, tower = true, lighthouse = true, obelisk = true, water_well = true, windmill = true, watermill = true }
 local CHURCH = { church = true, chapel = true, cathedral = true }
+local PLACE = { city = true, town = true, village = true, suburb = true }
 local FOOD_AND_DRINK = { pub = true, bar = true, restaurant = true, cafe = true, fast_food = true, ice_cream = true,
                          nightclub = true, biergarten = true, food_court = true }
 
--- A name or an old name ("old_name", "old_name:1750-1921").
-local function named(tags)
-    if tags.name then return true end
+-- An old name ("old_name", "old_name:1750-1921").
+local function old_named(tags)
     for key, _ in pairs(tags) do
         if string.sub(key, 1, 8) == 'old_name' then return true end
     end
     return false
 end
+
+local function named(tags) return tags.name ~= nil or old_named(tags) end
 
 local function named_bridge(tags)
     if tags['bridge:name'] then return true end
@@ -49,6 +51,7 @@ end
 
 local function kind_of(tags)
     if tags.type == 'boundary' or (tags.boundary and tags.historic == 'yes') then return nil end -- old wards
+    if PLACE[tags.place] and tags.name and old_named(tags) then return 'place:' .. tags.place end -- Kingstown, now Dún Laoghaire
     if tags.historic and tags.historic ~= 'no' then return 'historic:' .. tags.historic end
     if tags.amenity == 'place_of_worship' then return 'worship' end
     if tags.amenity == 'monastery' or tags.building == 'monastery' then return 'monastery' end
@@ -63,12 +66,7 @@ local function kind_of(tags)
     if tags.heritage or tags['ref:IE:smr'] or tags['ref:IE:niah'] then return 'heritage' end
     if tags.name and (tags.tourism == 'attraction' or tags.tourism == 'museum') then return 'tourism:' .. tags.tourism end
     if not named(tags) then return nil end
-    if tags.highway then
-        for key, _ in pairs(tags) do
-            if string.sub(key, 1, 8) == 'old_name' then return 'named:street' end
-        end
-        return nil
-    end
+    if tags.highway then return old_named(tags) and 'named:street' or nil end
     if tags.amenity and FOOD_AND_DRINK[tags.amenity] then return nil end
     if tags.building and tags.building ~= 'no' then return 'named:building' end
     if tags.amenity then return 'named:amenity:' .. tags.amenity end

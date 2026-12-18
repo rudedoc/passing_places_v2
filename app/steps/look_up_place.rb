@@ -11,16 +11,23 @@
 # finer one, and marked as the larger place so the choice can say so. Last, the
 # book's county, if OpenStreetMap holds a building or street there by the book's
 # name for the place (the College of Surgeons): Logainm still says where the
-# county is, and FindLandmark may find the building in it. Every name tried is
-# saved. It chooses nothing.
+# county is, and FindLandmark may find the building in it.
+#
+# Whatever Logainm answers, if OpenStreetMap gives one of the book's names as an
+# old name of a town ("Kingstown", now Dún Laoghaire), Logainm is asked for the
+# town by today's name, and its town within 2 km of OpenStreetMap's is added,
+# marked so that the choice can prefer it. Every name tried is saved. It chooses
+# nothing.
 #
 # A name the book does not contain is not looked up: the model supplied it,
 # and that is not evidence of where anything is.
 class LookUpPlace
-  VERSION = "lookup-v5"
+  VERSION = "lookup-v6"
   GENERIC = %w[castle abbey church churchyard priory friary cathedral monastery house demesne lands fair barrack barracks
                bridge island lake well fort county city].freeze
   SIDES = %w[lower upper middle north south east west].freeze
+  TOWNS = [ "city", "town", "village", "population centre", "locality" ].freeze
+  TODAY_KM = 2
 
   def self.call(story, client: Logainm.new) = new(story, client).call
 
@@ -58,11 +65,24 @@ class LookUpPlace
 
     longer, others = Array(@story.other_names).partition { |name| TextMatch.words_in?(@story.place_name, name) }
     names, queries = [ *longer, @story.place_name, *others ], []
-    ask(names, queries) ||
-      ask(names.flat_map { |name| self.class.respellings(name) }, queries, "respelt" => true) ||
-      (@story.within_found && ask([ @story.within ], queries, "larger" => true)) ||
-      in_county(queries) ||
-      { status: "not_found", queries: }
+    today = today(names, queries)
+    found = ask(names, queries) || ({ status: "found", queries: } if today.any?) ||
+            ask(names.flat_map { |name| self.class.respellings(name) }, queries, "respelt" => true) ||
+            (@story.within_found && ask([ @story.within ], queries, "larger" => true)) ||
+            in_county(queries)
+    found ? found.merge(logainm_ids: (today + found[:logainm_ids].to_a).uniq) : { status: "not_found", queries: }
+  end
+
+  # Logainm's town by today's name, for a book's name OpenStreetMap gives as its old name.
+  def today(names, queries)
+    OsmFeature.towns.flat_map do |town|
+      old = names.find { |name| town.old_names.any? { |one| one.casecmp?(name) } } or next []
+      ids = Place.where(logainm_id: PlaceSearch.logainm_ids_for(town.name, client: @client), category: TOWNS)
+                 .select { |place| place.located? && place.kilometres_to(town) <= TODAY_KM }.map(&:logainm_id)
+      queries << { "query" => town.name, "count" => ids.size, "old_name" => old, "logainm_ids" => ids,
+                   "via" => "OpenStreetMap gives “#{old}” as an old name of #{town.name} (#{town.osm_type}/#{town.osm_id})" }
+      ids
+    end
   end
 
   # The book's county, if OpenStreetMap holds a building or street in it by the book's name
@@ -70,7 +90,7 @@ class LookUpPlace
   def in_county(queries)
     names = [ @story.place_name, (@story.within if @story.within_found) ].compact
     @story.book.counties.each do |county|
-      feature, given = names.lazy.filter_map { |name| OsmFeature.where(county:).named(name, around: [ county ], old_only: LandmarkName.one_word?(name)).first }.first
+      feature, given = names.lazy.filter_map { |name| OsmFeature.landmarks.where(county:).named(name, around: [ county ], old_only: LandmarkName.one_word?(name)).first }.first
       next unless feature
 
       via = "OpenStreetMap holds “#{given}” (#{feature.osm_type}/#{feature.osm_id}) in County #{county}"

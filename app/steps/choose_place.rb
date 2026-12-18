@@ -12,6 +12,8 @@
 #              is, keep a city, town or county elsewhere (a parliament held in
 #              Dublin, in a book about Meath): a townland elsewhere is a namesake
 #              (the Pigeonhouse in Offaly), so with none of those, choose none.
+#   old name   keep the town the book's name is an old name of (LookUpPlace):
+#              "Kingstown" is Dún Laoghaire, not a townland called Kingstown.
 #   type       keep those whose Logainm category is the kind of place the book
 #              says it is (a castle, a lake), if any are.
 #   not street drop streets, which mostly bear the name of the place they were
@@ -33,7 +35,7 @@
 # skipped, type keeps a town, parish, barony or county, and a county beats its
 # namesakes: "Dublin" may be the city or the county, and the county holds both.
 class ChoosePlace
-  VERSION = "choose-v7"
+  VERSION = "choose-v8"
 
   TYPE_CATEGORIES = {
     "town or village" => [ "town", "village", "city", "population centre", "locality" ],
@@ -108,6 +110,11 @@ class ChoosePlace
       return none("outside_book_area", "No candidate lies in the counties the book is about, and none is a city, town or county.") if places.empty?
     end
 
+    today = @lookup.queries.select { |query| query["old_name"] }
+    if (towns = places.select { |place| today.any? { |query| query["logainm_ids"].include?(place.logainm_id) } }).any?
+      places, rules = narrow(places, towns, rules, "old_name", "not the town the book's name is an old name of")
+    end
+
     categories = larger ? LARGER_CATEGORIES : TYPE_CATEGORIES[@story.place_type]
     if categories && (larger || places.size > 1)
       typed = places.select { |place| categories.include?(place.category) }
@@ -144,6 +151,8 @@ class ChoosePlace
     end
 
     why = rules.any? ? "the one candidate left after #{rules.join(', then ')}" : "the only candidate"
+    old = today.find { |query| query["logainm_ids"].include?(chosen.logainm_id) }
+    why = "#{old['via']}; #{why}" if old
     why = "Logainm has no “#{@story.place_name}”, so #{@lookup.queries.last['via'] ? "the book's county: #{@lookup.queries.last['via']}" : "the larger place the book gives, “#{@story.within}”"}; #{why}" if larger
     { logainm_id: chosen.logainm_id, rule: rules.any? ? rules.join("+") : "only_candidate", considered: @considered,
       reason: "Chose #{describe(chosen)}: #{why}." }

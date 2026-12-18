@@ -778,6 +778,32 @@ Mary's Abbey in Wexford for Trim's), places abroad (Avignon, Cornwall), bare "Ca
 would be placed if ecclesiastical sites were kept elsewhere too, Christ Church not (Logainm
 gives it no point). Not kept: ecclesiastical sites are namesake-prone (Saint Mary's Abbey).
 
+### Old town names (lookup-v6, choose-v8, landmark-v4, 18 December)
+
+Of the 15 ambiguous stories, Kingstown ×5 (troops landing, steamers for Liverpool; the 1916
+diary and the police magistrate) is the harbour town, called Dún Laoghaire since 1920.
+Logainm answers "Kingstown" with three Dublin townlands 4 to 26 km from it, and its record
+for Dún Laoghaire carries no old name, so none was chosen, rightly. OpenStreetMap's
+Dún Laoghaire carries `old_name=Kingstown`; 43 towns, villages and suburbs carry old names
+(Queenstown, Cobh; Maryborough, Portlaoise; Parsonstown, Birr).
+
+Built: those 43 load as `place:` features, kept out of the landmark searches. LookUpPlace
+asks Logainm for the town by today's name when the book's name is its old name, and keeps
+Logainm's town within 2 km of OpenStreetMap's; ChoosePlace prefers it to the places that
+bear the old name now. CLAUDE.md's rule allows it (decided 18 December). All five
+Kingstowns go to Dún Laoghaire as a town (1.2 km circle): placed 165 → 170, published
+146 → 151, nothing else moved.
+
+The reload of OpenStreetMap changed which of two College of Surgeons records, 58 m apart,
+FindLandmark took as the point: ties went by database order. They now go by reference
+(landmark-v4), and the point is the one it was.
+
+Left ambiguous, rightly: Donore ×3 (one near Drogheda, as village, parish and townland, and
+townlands near Moynalty and Trim; the Trim friars' "Friary of Donore" may be the one near
+Trim), Tara and Mellifont (also townlands in another county), Jamestown (four Dublin
+townlands), Newtown (13 Meath townlands), Lucan Road ×2, Leeson Street (Upper and Lower), and
+Hyde Park (the book's is in London).
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

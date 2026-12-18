@@ -17,7 +17,7 @@
 # ("his own Castle of Trim" names Trim Castle; Dunsoughly and Dunsoghly are one word), or when
 # it is the only site of that kind there. A pin at a site, or wider than a parish, is not looked in.
 class FindLandmark
-  VERSION = "landmark-v3"
+  VERSION = "landmark-v4"
   LOOKED = %w[street townland settlement city feature parish].freeze
   SITE = 150 # metres
 
@@ -94,7 +94,7 @@ class FindLandmark
   # (Our Lady's Well, a place of worship, is no church), and those found only by name.
   def osm(kind, kinds, names)
     others = KINDS.except(kind, *(CHURCHES if CHURCHES.include?(kind))).values.map(&:last)
-    features = OsmFeature.near(@pin.latitude, @pin.longitude, @pin.radius).where.not("kind LIKE 'named:%'").select do |feature|
+    features = OsmFeature.landmarks.near(@pin.latitude, @pin.longitude, @pin.radius).where.not("kind LIKE 'named:%'").select do |feature|
       name = feature.name.to_s
       (feature.kind.match?(kinds) || name.match?(names)) && (name.match?(names) || others.none? { |other| name.match?(other) })
     end
@@ -106,7 +106,7 @@ class FindLandmark
 
   # Records whose name, an old name or initials, is the book's place name: in the county, or the pin's circle.
   def by_name(name, county)
-    osm = county ? OsmFeature.where(county: @place.name) : OsmFeature.near(@pin.latitude, @pin.longitude, @pin.radius)
+    osm = county ? OsmFeature.landmarks.where(county: @place.name) : OsmFeature.landmarks.near(@pin.latitude, @pin.longitude, @pin.radius)
     smr = (county ? Monument.where(county: @place.name.upcase) : Monument.near(@pin.latitude, @pin.longitude, @pin.radius)).located.where(source: "smr")
     candidates = { "osm" => osm, "smr" => smr }.flat_map do |source, records|
       records.named(name, around: [ @place.name ], old_only: county && LandmarkName.one_word?(name)).map do |record, given, score|
@@ -129,7 +129,7 @@ class FindLandmark
   def named_site(site, name, where)
     street = site.all? { |record| record["kind"] == "named:street" }
     middle = %w[latitude longitude].index_with { |axis| site.sum { |record| record[axis] } / site.size }
-    point = street ? site.min_by { |record| apart(record, middle) } : site.min_by { |record| [ record["source"] == "smr" ? 0 : 1, -record["score"] ] }
+    point = street ? site.min_by { |record| apart(record, middle) } : site.min_by { |record| [ record["source"] == "smr" ? 0 : 1, -record["score"], record["ref"] ] }
     now = site.filter_map { |record| record["now"] }.uniq - [ name ]
     how = LandmarkName.initials(name) ? "its initials" : (site.any? { |record| record["name"] == record["now"] } ? "its name" : "an old name of it")
     label = street ? name : point["name"]

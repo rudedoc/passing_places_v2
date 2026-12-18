@@ -48,6 +48,21 @@ class ChoosePlaceTest < ActiveSupport::TestCase
     assert_equal "outside_book_area", ChoosePlace.call(lookup_with(pigeonhouse, logainm(3, "Pigeonhouse", county: "Offaly"))).rule
   end
 
+  test "prefers the town the book's name is an old name of to the places that bear it now" do
+    story = create_story(passage: create_passage(book: create_book(counties: [ "Dublin" ])), place_name: "Kingstown")
+    places = [ logainm(1, "Kingstown", county: "Dublin", lat: 53.27), logainm(2, "Kingstown", county: "Dublin", lat: 53.53),
+               logainm(3, "Dún Laoghaire", category: "town", county: "Dublin", lat: 53.29) ].each { |data| Place.record!(data) }
+    via = "OpenStreetMap gives “Kingstown” as an old name of Dún Laoghaire (node/9)"
+    lookup = Lookup.create!(story:, status: "found", lookup_version: "test", logainm_ids: [ 3, 1, 2 ],
+                            queries: [ { "query" => "Dún Laoghaire", "count" => 1, "old_name" => "Kingstown", "logainm_ids" => [ 3 ], "via" => via },
+                                       { "query" => "Kingstown", "count" => 2 } ])
+
+    choice = ChoosePlace.call(lookup)
+    assert_equal [ 3, "old_name" ], [ choice.logainm_id, choice.rule ]
+    assert_equal "Chose Dún Laoghaire, town, Dublin: #{via}; the one candidate left after old_name.", choice.reason
+    assert_equal 3, places.size
+  end
+
   test "reads an old county name as today's" do
     story = create_story(passage: create_passage(book: create_book(counties: [ "Meath" ])), place_name: "Durrow",
                          within: "King's County", within_found: true)

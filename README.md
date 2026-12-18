@@ -37,7 +37,7 @@ its own admin page. Every output row points at the row it was made from.
 | 2 | `MeasureBook` | `books.text` | `measurements`: how clean the text is, and the gate's verdict | Measure |
 | 3 | `SplitBook` | `books.text` | `passages`: whole paragraphs, about 4,000 characters, never across a heading | Passages |
 | 4 | `ExtractStories` | a passage | `extractions`, `stories`: quote, place name, words for where, kind of place, larger place, each checked against the book | Stories |
-| 5 | `LookUpPlace` | a story's place name | `lookups`: every name asked of Logainm and every place answered. If none is found: the names respelt, then the larger place the book gives, then the book's county where OpenStreetMap holds a building or street of the name in it, each marked so | Lookups |
+| 5 | `LookUpPlace` | a story's place name | `lookups`: every name asked of Logainm and every place answered. If none is found: the names respelt, then the larger place the book gives, then the book's county where OpenStreetMap holds a building or street of the name in it, each marked so. Whatever is found, a town by today's name if OpenStreetMap gives the book's name as its old name (Kingstown, Dún Laoghaire) | Lookups |
 | 6 | `ChoosePlace` | a lookup | `choices`: one place or none, the rule that decided, why each candidate was dropped | Choices |
 | 7 | `PinPlace` | a choice | `pins`: a point and its precision, or why there is none | Map |
 | 8 | `FindLandmark` | a pin, and the landmark tables | `landmarks`: the building or street the book names (by name, old name or initials), else the castle, church, bridge or other landmark its words name, inside the pinned place or its county, at its SMR or OpenStreetMap point, or why there is none | Landmarks |
@@ -195,7 +195,7 @@ latitude says. Left out: the SMR's zones of notification, 81,409 outlines drawn 
 same records, which add no name or kind.
 
 **`osm_features`**: OpenStreetMap's landmarks for Ireland and Northern Ireland (© OpenStreetMap
-contributors, ODbL), 166,334 of them, each at its point or the centre of its shape with all
+contributors, ODbL), 166,377 of them, each at its point or the centre of its shape with all
 its tags and its county. `LoadOsm` runs osm2pgsql with `config/osm_features.lua` over
 Geofabrik's extract (`storage/sources/ireland-and-northern-ireland.osm.pbf`) into a schema
 of its own, `osm_import`, gives each feature the county whose boundary holds it (the 32
@@ -205,8 +205,9 @@ monasteries, graveyards, castles, churches, ruins, town gates, named bridges, cr
 towers, wells and springs, heritage-listed features, named attractions and museums; and,
 found only by name (kind `named:`), buildings, amenities, offices, hotels and parks with a
 name or an old name (70,545), and streets with an old name (1,703: O'Connell Street, once
-Sackville Street). Left out: shops, pubs and cafes, old ward boundaries, and places
-(Logainm says where places are). Under ODbL, a point taken from it onto the
+Sackville Street). Places are left out (Logainm says where places are), but for the towns,
+villages and suburbs with an old name (kind `place:`, 43), kept only for that name:
+"Kingstown" is Dún Laoghaire. Left out too: shops, pubs and cafes, and old ward boundaries. Under ODbL, a point taken from it onto the
 public map must be credited, and a database made from it shared alike. The public story
 page names whose point a landmark is: the National Monuments Service's SMR record, or the
 OpenStreetMap object.
@@ -303,6 +304,8 @@ name, inside the book's county where Logainm has nothing finer, and respellings 
 book's names. 26 more stories placed, 21 of them published (FINDINGS.md). Then ChoosePlace
 kept a city, town or county outside the book's counties (a parliament in Dublin, in a book
 about Meath) and read old county names ("King's County"): 14 more placed and published.
+On 18 December, old town names: "Kingstown" is Dún Laoghaire, by OpenStreetMap's old name
+and Logainm's town (lookup-v6, choose-v8): 5 more placed and published (170 and 151).
 
 Not in scope until the findings ask for it: the encounter engine, narration, mobile.
 

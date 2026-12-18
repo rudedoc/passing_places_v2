@@ -56,6 +56,23 @@ class LookUpPlaceTest < ActiveSupport::TestCase
     assert_equal [ [ "Glennasmole", nil ], [ "Glenasmole", true ] ], lookup.queries.map { |query| query.values_at("query", "respelt") }
   end
 
+  test "adds the town OpenStreetMap gives the book's name as an old name of, if Logainm has it there by today's name" do
+    OsmFeature.create!(osm_type: "node", osm_id: 9, kind: "place:town", name: "Dún Laoghaire", tags: { "old_name" => "Kingstown", "old_name:-1821" => "Dunleary", "old_name:source" => "Kingstown" },
+                       latitude: 53.293, longitude: -6.135, county: "Dublin")
+    client = FakeLogainm.new("kingstown" => [ logainm(1, "Kingstown", county: "Dublin", lat: 53.269, lng: -6.249) ],
+                             "dún laoghaire" => [ logainm(2, "Dún Laoghaire", category: "town", county: "Dublin", lat: 53.287, lng: -6.148),
+                                                  logainm(3, "Dún Laoghaire", category: "townland", county: "Dublin", lat: 53.287, lng: -6.148),
+                                                  logainm(4, "Dún Laoghaire", category: "town", county: "Cork", lat: 51.9, lng: -8.47) ])
+
+    lookup = LookUpPlace.call(create_story(place_name: "Kingstown", place_name_found: true), client:)
+    assert_equal [ "found", [ 2, 1 ] ], [ lookup.status, lookup.logainm_ids ], "the town by today's name, near OpenStreetMap's, then the book's name"
+    assert_equal({ "query" => "Dún Laoghaire", "count" => 1, "old_name" => "Kingstown", "logainm_ids" => [ 2 ],
+                   "via" => "OpenStreetMap gives “Kingstown” as an old name of Dún Laoghaire (node/9)" }, lookup.queries.first)
+
+    alone = LookUpPlace.call(create_story(place_name: "Dunleary", place_name_found: true), client: FakeLogainm.new({}))
+    assert_equal [ "found", [ 2 ] ], [ alone.status, alone.logainm_ids ], "found by today's name when Logainm has nothing by the book's"
+  end
+
   test "the book's county, when OpenStreetMap holds a building there by the book's name; not for a place abroad" do
     book = create_book(counties: [ "Dublin" ])
     OsmFeature.create!(osm_type: "way", osm_id: 1, kind: "named:amenity:university", name: "Royal College of Surgeons in Ireland",

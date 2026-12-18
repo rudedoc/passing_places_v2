@@ -49,6 +49,14 @@ module ApplicationHelper
   end
 
   # "Townland, County Louth".
+  # What a name asked of Logainm was, besides the book's own: today's name for an old one, a
+  # respelling, the larger place the book gives, or the book's county.
+  def query_note(query)
+    return " (today's name: #{query['via']})" if query["old_name"]
+
+    [ (" (respelt)" if query["respelt"]), (query["via"] ? " (the book's county: #{query['via']})" : (" (the larger place the book gives)" if query["larger"])) ].join
+  end
+
   def place_line(place) = [ place.category.upcase_first, place.county && "County #{place.county}" ].compact.join(", ")
 
   def book_line(book) = [ book.author, book.published_year ].compact_blank.join(", ")
