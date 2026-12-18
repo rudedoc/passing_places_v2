@@ -262,7 +262,9 @@ replaces its table.
    are sure of, and nothing is checked by hand.
 7. **Improve only the worst step**, judged by its own outcomes and pages, under a new
    version. The last measure: ChoosePlace's book-area rule left the most stories unplaced
-   (34 of 91), dropping places the books name outside their counties.
+   (34 of 91), dropping places the books name outside their counties. choose-v7 (17
+   December) keeps a city, town or county elsewhere and reads old county names; the 20 it
+   still drops are mostly namesakes (the Pigeonhouse in Offaly) or abroad.
 8. **Read the rest** of the chosen books (`pipeline:price` says what it costs).
 9. **Find more books**, for Meath, Dublin, Kildare and Wicklow. Started 17 December:
    `FindBooks` searches and filters, `RankBooks` orders and shortlists (step 0). Next:
@@ -298,7 +300,9 @@ above). CLAUDE.md's rule now says what a landmark may decide: the point of a lan
 book names, inside the place Logainm gave, never the place. The same day, for stories
 Logainm did not place: Logainm first, then OpenStreetMap's buildings and renamed streets by
 name, inside the book's county where Logainm has nothing finer, and respellings of the
-book's names. 26 more stories placed, 21 of them published (FINDINGS.md).
+book's names. 26 more stories placed, 21 of them published (FINDINGS.md). Then ChoosePlace
+kept a city, town or county outside the book's counties (a parliament in Dublin, in a book
+about Meath) and read old county names ("King's County"): 14 more placed and published.
 
 Not in scope until the findings ask for it: the encounter engine, narration, mobile.
 

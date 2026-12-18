@@ -63,7 +63,7 @@ class Funnel
       Stage.new("One place chosen", "Many names belong to several places. One is chosen only when the book settles which.",
                 chosen.count, known.count, reasons(known.where(choices: { logainm_id: nil }), "choices.rule",
                                                    "ambiguous" => "several places of that name, and the book does not say which",
-                                                   "outside_book_area" => "the places of that name lie outside the book's area",
+                                                   "outside_book_area" => "the places of that name lie outside the book's area, and none is a city, town or county",
                                                    "not_found" => "no place of that name was left to choose",
                                                    "named_after" => "only a street named after the place was left")),
       Stage.new("On the map", "A story is placed no more precisely than its place: a castle is a spot, a townland a circle. A building the book names is a spot, even in a county.",

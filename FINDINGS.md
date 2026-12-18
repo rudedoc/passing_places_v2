@@ -752,6 +752,32 @@ each with its county (166,334 in all).
 - The 13 landmarks found before are unchanged. Not yet checked by a person: the 21 newly
   published stories are on the review page.
 
+### Outside the book's area (choose-v7, 17 December)
+
+35 stories were dropped because no place of their name lies in the counties the book is
+about. Searching OpenStreetMap by name in the book's county would have placed none of them:
+most are places outside it that Logainm already has (Dublin, Kilkenny, Christ Church, in
+books about Meath). Two changes, measured first on a rolled-back run, then made:
+
+- **A city, town or county elsewhere is kept** when no candidate is in the book's counties.
+  A townland, street or minor feature elsewhere is still a namesake and dropped.
+  Placed: Dublin ×4 (parliaments and the Council Chamber, from Butler's *Trim* and the
+  *Diocese of Meath*), the Castle of Dublin (then Dublin Castle, by name, in the SMR),
+  Kilkenny ×2 (parliaments), Wexford, Dundalk, Greystones (where the nurse set out on foot),
+  Newry (Mellifont's first daughter house). Dunran, which the book puts only "in Wicklow", is
+  given County Wicklow and no point: the county is kept too, so the larger-place rule still
+  prefers it to its town.
+- **Old county names read as today's:** "King's County" is Offaly, "Queen's County" and
+  "Leix" Laois. Placed: Durrow ×2 (Offaly, not Durrow in Laois, Kilkenny or Westmeath) and
+  Obowey (Timahoe, Laois).
+
+Stories placed 151 → 165, published 132 → 146; nothing else moved. Still dropped, 20:
+namesakes (Pigeonhouse ×3 and Shelbourne in Offaly, Poulaphuca in Clare and Kerry, Saint
+Mary's Abbey in Wexford for Trim's), places abroad (Avignon, Cornwall), bare "Castle" and
+"Park", and two Dublin churches Logainm has as ecclesiastical sites: St Patrick's Cathedral
+would be placed if ecclesiastical sites were kept elsewhere too, Christ Church not (Logainm
+gives it no point). Not kept: ecclesiastical sites are namesake-prone (Saint Mary's Abbey).
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

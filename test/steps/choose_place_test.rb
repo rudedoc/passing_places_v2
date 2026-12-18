@@ -28,6 +28,33 @@ class ChoosePlaceTest < ActiveSupport::TestCase
 
     assert_nil choice.logainm_id
     assert_equal "outside_book_area", choice.rule
+    assert_equal "not in Sligo, nor a city, town or county", choice.considered.first["why"]
+  end
+
+  test "with no candidate in the book's counties, keeps a city, town or county elsewhere, never a townland" do
+    meath = create_book(counties: [ "Meath" ])
+    story = create_story(passage: create_passage(book: meath), place_name: "Dublin", place_type: "town or village")
+    choice = ChoosePlace.call(lookup_with(story, logainm(1, "Dublin", category: "barony", county: "Dublin"),
+                                          logainm(2, "Dublin", category: "city", county: "Dublin")))
+
+    assert_equal [ 2, "city_elsewhere" ], [ choice.logainm_id, choice.rule ]
+    assert_equal "not in Meath, nor a city, town or county", choice.considered.find { |entry| entry["logainm_id"] == 1 }["why"]
+
+    dunran = create_story(passage: create_passage(book: create_book(counties: [ "Dublin" ])), place_name: "Dunran", within: "Wicklow", within_found: true)
+    choice = ChoosePlace.call(larger_lookup(dunran, "Wicklow", [ logainm(4, "Wicklow", category: "town", county: "Wicklow"), logainm(5, "Wicklow", category: "county") ]))
+    assert_equal [ 5, "county" ], [ choice.logainm_id, choice.rule ], "the book gives only the county, so not its town"
+
+    pigeonhouse = create_story(passage: create_passage(book: create_book(counties: [ "Dublin" ])), place_name: "Pigeonhouse")
+    assert_equal "outside_book_area", ChoosePlace.call(lookup_with(pigeonhouse, logainm(3, "Pigeonhouse", county: "Offaly"))).rule
+  end
+
+  test "reads an old county name as today's" do
+    story = create_story(passage: create_passage(book: create_book(counties: [ "Meath" ])), place_name: "Durrow",
+                         within: "King's County", within_found: true)
+    choice = ChoosePlace.call(lookup_with(story, logainm(1, "Durrow", category: "civil parish", county: "Laois"),
+                                          logainm(2, "Durrow", category: "civil parish", county: "Offaly")))
+
+    assert_equal [ 2, "within" ], [ choice.logainm_id, choice.rule ]
   end
 
   test "chooses no street named after a place the book area dropped, unless the story is about a street" do

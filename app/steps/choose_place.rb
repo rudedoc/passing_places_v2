@@ -3,12 +3,15 @@
 # with the reason:
 #
 #   within     keep those that Logainm puts inside the larger place the book
-#              names for the story ("near Killarney", "Co. Kerry").
+#              names for the story ("near Killarney", "Co. Kerry"; an old county
+#              name is read as today's: "King's County" is Offaly).
 #   county     otherwise, if the book's own words for where name a county
 #              ("in the Phoenix Park, near Dublin"), keep those in it: what the
 #              book says of the story beats what the book is about (county_named).
-#   book area  otherwise keep those in the counties the book is about. If the
-#              book has counties and no candidate is in them, choose none.
+#   book area  otherwise keep those in the counties the book is about. If none
+#              is, keep a city, town or county elsewhere (a parliament held in
+#              Dublin, in a book about Meath): a townland elsewhere is a namesake
+#              (the Pigeonhouse in Offaly), so with none of those, choose none.
 #   type       keep those whose Logainm category is the kind of place the book
 #              says it is (a castle, a lake), if any are.
 #   not street drop streets, which mostly bear the name of the place they were
@@ -30,7 +33,7 @@
 # skipped, type keeps a town, parish, barony or county, and a county beats its
 # namesakes: "Dublin" may be the city or the county, and the county holds both.
 class ChoosePlace
-  VERSION = "choose-v6"
+  VERSION = "choose-v7"
 
   TYPE_CATEGORIES = {
     "town or village" => [ "town", "village", "city", "population centre", "locality" ],
@@ -53,6 +56,8 @@ class ChoosePlace
   }.freeze
 
   LARGER_CATEGORIES = [ *TYPE_CATEGORIES["town or village"], "civil parish", "barony", "county", "administrative county" ].freeze
+  ELSEWHERE = [ "city", "town", "county" ].freeze
+  OLD_COUNTIES = { /\bKing[’']?s County\b/i => "Offaly", /\bQueen[’']?s County\b/i => "Laois", /\bLeix\b/i => "Laois" }.freeze
   STREETS = [ "street", "road" ].freeze
   MODERN_AREAS = [ "electoral division", "municipal district", "borough district" ].freeze
   UNITS = [ [ "population centre", "town", "village", "city", "locality" ], [ "civil parish" ], [ "townland", "sub-townland" ] ].freeze
@@ -95,9 +100,12 @@ class ChoosePlace
     if rules.exclude?("within") && (named = places.select { |place| county_named?(place) }).any?
       places, rules = narrow(places, named, rules, "county_named", "not in the county the book's words name")
     elsif rules.exclude?("within") && @book.counties.any?
+      area = @book.counties.to_sentence(two_words_connector: " or ", last_word_connector: " or ")
       in_area = places.select { |place| @book.counties.include?(county_of(place)) }
-      places, rules = narrow(places, in_area, rules, "book_area", "not in #{@book.counties.to_sentence(two_words_connector: ' or ', last_word_connector: ' or ')}")
-      return none("outside_book_area", "No candidate lies in the counties the book is about.") if places.empty?
+      rule, why = in_area.any? ? [ "book_area", "not in #{area}" ] : [ "city_elsewhere", "not in #{area}, nor a city, town or county" ]
+      in_area = places.select { |place| ELSEWHERE.include?(place.category) } if in_area.empty?
+      places, rules = narrow(places, in_area, rules, rule, why)
+      return none("outside_book_area", "No candidate lies in the counties the book is about, and none is a city, town or county.") if places.empty?
     end
 
     categories = larger ? LARGER_CATEGORIES : TYPE_CATEGORIES[@story.place_type]
@@ -160,7 +168,7 @@ class ChoosePlace
   def county_named?(place)
     return false unless @story.place_words_found && (county = county_of(place))
 
-    @around ||= [ @story.place_name, *@story.other_names ].compact_blank.reduce(@story.place_words.to_s) { |words, name| words.gsub(/\b#{Regexp.escape(name)}\b/i, " ") }
+    @around ||= [ @story.place_name, *@story.other_names ].compact_blank.reduce(modern(@story.place_words)) { |words, name| words.gsub(/\b#{Regexp.escape(name)}\b/i, " ") }
     TextMatch.words_in?(county, @around)
   end
 
@@ -169,8 +177,10 @@ class ChoosePlace
 
   # Logainm puts the place inside one whose name the book's words contain.
   def inside?(place, words)
-    [ place.county, *place.containers.map { |container| container["name"] } ].compact.any? { |name| TextMatch.words_in?(name, words) }
+    [ place.county, *place.containers.map { |container| container["name"] } ].compact.any? { |name| TextMatch.words_in?(name, modern(words)) }
   end
+
+  def modern(words) = OLD_COUNTIES.reduce(words.to_s) { |text, (old, now)| text.gsub(old, now) }
 
   # Units of one place: all in one county, each within SAME_PLACE_KM of the
   # others, or, if it has no point, containing one of them. A county's point is
@@ -181,17 +191,11 @@ class ChoosePlace
 
     places.all? do |place|
       if located.include?(place)
-        located.all? { |other| kilometres(place, other) <= SAME_PLACE_KM }
+        located.all? { |other| place.kilometres_to(other) <= SAME_PLACE_KM }
       else
         located.any? { |other| other.containers.include?({ "name" => place.name, "category" => place.category }) }
       end
     end
-  end
-
-  def kilometres(one, other)
-    north = (one.latitude - other.latitude).to_f
-    east = (one.longitude - other.longitude).to_f * Math.cos((one.latitude + other.latitude).to_f / 2 * Math::PI / 180)
-    Math.sqrt(north**2 + east**2) * 111.2
   end
 
   def describe(place) = [ place.name, place.category, place.county ].compact.join(", ")
