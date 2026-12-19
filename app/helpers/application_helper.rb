@@ -53,6 +53,7 @@ module ApplicationHelper
   # respelling, the larger place the book gives, or the book's county.
   def query_note(query)
     return " (today's name: #{query['via']})" if query["old_name"]
+    return " (the larger place the book gives, to see how far the places lie from it)" if query["around"]
 
     [ (" (respelt)" if query["respelt"]), (query["via"] ? " (the book's county: #{query['via']})" : (" (the larger place the book gives)" if query["larger"])) ].join
   end

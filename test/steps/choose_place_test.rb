@@ -187,7 +187,54 @@ class ChoosePlaceTest < ActiveSupport::TestCase
     assert_equal "ambiguous", choice.rule
   end
 
+  test "drops a namesake far from the larger place the book gives, and chooses from the larger place if none is near" do
+    book = create_book(counties: [ "Dublin" ])
+    tallaght = logainm(9, "Tallaght", category: "civil parish", county: "Dublin", lat: 53.27, lng: -6.36)
+    anne = logainm(1, "Saint Anne's", category: "civil parish", county: "Dublin", lat: 53.34, lng: -6.26)
+    story = create_story(passage: create_passage(book:), place_name: "Monastery of St. Anne's", within: "Tallaght", within_found: true)
+    choice = ChoosePlace.call(around_lookup(story, [ anne ], "Tallaght", [ tallaght ]))
+
+    assert_equal [ 9, "far" ], [ choice.logainm_id, choice.rule ]
+    assert_equal "far", choice.considered.find { |entry| entry["logainm_id"] == 1 }["dropped_by"]
+    assert_match "all lie far from “Tallaght”", choice.reason
+
+    near = logainm(2, "Saint Anne's", category: "townland", county: "Dublin", lat: 53.25, lng: -6.35)
+    kept = ChoosePlace.call(around_lookup(create_story(passage: create_passage(book:), place_name: "St. Anne's", within: "Tallaght", within_found: true),
+                                          [ anne, near ], "Tallaght", [ tallaght ]))
+    assert_equal [ 2, "near" ], [ kept.logainm_id, kept.rule ]
+  end
+
+  test "keeps a town by the book's own name, however far from the larger place" do
+    blackrock = logainm(9, "Blackrock", category: "population centre", county: "Dublin", lat: 53.30, lng: -6.18)
+    bray = logainm(1, "Bray", category: "town", county: "Wicklow", lat: 53.20, lng: -6.10)
+    story = create_story(place_name: "Bray", within: "Blackrock", within_found: true)
+    assert_equal 1, ChoosePlace.call(around_lookup(story, [ bray ], "Blackrock", [ blackrock ])).logainm_id
+  end
+
+  test "keeps the county when the book's name says County" do
+    story = create_story(place_name: "County Wicklow")
+    choice = ChoosePlace.call(lookup_with(story, logainm(1, "Wicklow", category: "town", county: "Wicklow", lat: 52.98, lng: -6.04),
+                                          { **logainm(2, "Wicklow", category: "county", lat: 52.95, lng: -6.40), "includedIn" => [] }))
+    assert_equal [ 2, "county_word" ], [ choice.logainm_id, choice.rule ]
+  end
+
+  test "keeps the parish when the book's words say the parish of the name" do
+    story = create_story(place_name: "Church of St. John", within: "Donnybrook", within_found: true, place_words_found: true,
+                         place_words: "is in the parish of Donnybrook, close to the seashore")
+    places = [ logainm(1, "Donnybrook", category: "civil parish", county: "Dublin", lat: 53.33, lng: -6.22),
+               logainm(2, "Donnybrook", category: "population centre", county: "Dublin", lat: 53.32, lng: -6.23) ]
+    choice = ChoosePlace.call(larger_lookup(story, "Donnybrook", places))
+    assert_equal [ 1, "type" ], [ choice.logainm_id, choice.rule ]
+  end
+
   private
+
+  def around_lookup(story, places, name, around)
+    (places + around).each { |data| Place.record!(data) }
+    Lookup.create!(story:, status: "found", logainm_ids: places.map { |data| data["id"] }, lookup_version: "test",
+                   queries: [ { "query" => story.place_name, "count" => places.size },
+                              { "query" => name, "count" => around.size, "around" => true, "logainm_ids" => around.map { |data| data["id"] } } ])
+  end
 
   def larger_lookup(story, name, places)
     places.each { |data| Place.record!(data) }

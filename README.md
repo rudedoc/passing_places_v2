@@ -37,8 +37,8 @@ its own admin page. Every output row points at the row it was made from.
 | 2 | `MeasureBook` | `books.text` | `measurements`: how clean the text is, and the gate's verdict | Measure |
 | 3 | `SplitBook` | `books.text` | `passages`: whole paragraphs, about 4,000 characters, never across a heading | Passages |
 | 4 | `ExtractStories` | a passage | `extractions`, `stories`: quote, place name, words for where, kind of place, larger place, each checked against the book | Stories |
-| 5 | `LookUpPlace` | a story's place name | `lookups`: every name asked of Logainm and every place answered (the place name, and other names the book gives it with a capital letter). If none is found: the names respelt, then the larger place the book gives, then the book's county where OpenStreetMap holds a building or street of the name in it, each marked so. Whatever is found, a town by today's name if OpenStreetMap gives the book's name as its old name (Kingstown, Dún Laoghaire) | Lookups |
-| 6 | `ChoosePlace` | a lookup | `choices`: one place or none, the rule that decided, why each candidate was dropped | Choices |
+| 5 | `LookUpPlace` | a story's place name | `lookups`: every name asked of Logainm and every place answered (the place name, and other names the book gives it with a capital letter). If none is found: the names respelt (a doubled letter single, "-agh" as "-a"), then the larger place the book gives, then the book's county where OpenStreetMap holds a building or street of the name in it, each marked so. If one is found and the book gives a larger place, that too, kept apart, to measure by. Whatever is found, a town by today's name if OpenStreetMap gives the book's name as its old name (Kingstown, Dún Laoghaire). A story read from an index is not looked up | Lookups |
+| 6 | `ChoosePlace` | a lookup | `choices`: one place or none, the rule that decided, why each candidate was dropped (a namesake far from the larger place the book gives is dropped, and the larger place chosen if none is left) | Choices |
 | 7 | `PinPlace` | a choice | `pins`: a point and its precision, or why there is none | Map |
 | 8 | `FindLandmark` | a pin, and the landmark tables | `landmarks`: the building or street the book names (by name, old name or initials), else the castle, church, bridge or other landmark its words name, inside the pinned place or its county, at its SMR or OpenStreetMap point, or why there is none | Landmarks |
 | 9 | `DescribePlace` | a chosen place | `wikidata_entries`: the Wikidata entry giving its Logainm id (description, kinds, Irish name, picture, Wikipedia article), or why there is none. Context for telling a story, never evidence of where | Wikidata |
@@ -321,9 +321,12 @@ On 18 and 19 December, 50 more books lined up from the shortlist: 32 cleared, a 
 sample of each read for $2.82, 483 more stories placed. Reading the results, shops, names
 that are only a kind ("Hospital 1") and kinds after "from" were taken out of FindLandmark
 (lookup-v7, landmark-v5): 650 placed, 385 published. The 12 public books that placed 0.6
-or more a passage are being read in full; reading their results, a stricter spelling rule
+or more a passage were read in full ($8.20): 2,042 placed, 1,738 published; reading their results, a stricter spelling rule
 and street names were taken out of FindLandmark too (lookup-v8, landmark-v6), and other
-names with no capital letter ("the island") out of LookUpPlace (lookup-v9).
+names with no capital letter ("the island") out of LookUpPlace (lookup-v9). A spot check of
+150 published stories found 91% in the right place; from what was wrong, index entries are
+no longer looked up, and county names, "the parish of", "-agh" spellings and namesakes far
+from the book's larger place are read better (lookup-v10, choose-v9).
 
 Not in scope until the findings ask for it: the encounter engine, narration, mobile.
 

@@ -98,6 +98,27 @@ class LookUpPlaceTest < ActiveSupport::TestCase
     assert_equal "not_found", LookUpPlace.call(abroad, client:).status
   end
 
+  test "tries an old -agh ending as -a" do
+    story = create_story(place_name: "Clonsillagh", place_name_found: true)
+    lookup = LookUpPlace.call(story, client: FakeLogainm.new("clonsilla" => [ logainm(7, "Clonsilla", county: "Dublin") ]))
+    assert_equal [ "found", [ 7 ] ], [ lookup.status, lookup.logainm_ids ]
+    assert_equal [ "Clonsillagh", "Clonsilagh", "Clonsilla" ], lookup.queries.map { |query| query["query"] }
+  end
+
+  test "asks for the larger place the book gives as well as the name, and keeps it apart from the candidates" do
+    story = create_story(place_name: "Kill", place_name_found: true, within: "Howth", within_found: true)
+    lookup = LookUpPlace.call(story, client: FakeLogainm.new("kill" => [ logainm(1, "Kill") ], "howth" => [ logainm(2, "Howth") ]))
+    assert_equal [ 1 ], lookup.logainm_ids
+    assert_equal({ "query" => "Howth", "count" => 1, "around" => true, "logainm_ids" => [ 2 ] }, lookup.queries.last)
+    assert_not lookup.larger_place?
+  end
+
+  test "does not look up a name read from an index" do
+    index = create_passage(text: "Kells, founded by Columba, i., 32, 33 ; book of, i., 37, 54; crosses, i., 38 ; synod of, i., 59.")
+    story = create_story(passage: index, place_name: "Kells", place_name_found: true)
+    assert_equal "in_index", LookUpPlace.call(story, client: FakeLogainm.new({})).status
+  end
+
   test "does not look up a name the book does not contain" do
     story = create_story(place_name: "Muckross Abbey", place_name_found: false)
     assert_equal "name_not_in_text", LookUpPlace.call(story, client: FakeLogainm.new({})).status

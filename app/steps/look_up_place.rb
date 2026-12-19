@@ -19,11 +19,17 @@
 # marked so that the choice can prefer it. Every name tried is saved. It chooses
 # nothing.
 #
+# When the name is found and the book gives a larger place too, Logainm is
+# asked for the larger place, apart from the candidates: the choice measures how
+# far each candidate lies from it (Saint Anne's in the city, for a monastery in
+# Tallaght), and may fall back on it.
+#
 # A name the book does not contain is not looked up: the model supplied it,
 # and that is not evidence of where anything is. Nor is an other name with no
-# capital letter: "the island" describes Rhodes, and does not name it.
+# capital letter: "the island" describes Rhodes, and does not name it. Nor is
+# a name read from an index (Passage#index?): "Mullingar ... Wesley at, ii., 81".
 class LookUpPlace
-  VERSION = "lookup-v9"
+  VERSION = "lookup-v10"
   GENERIC = %w[castle abbey church churchyard priory friary cathedral monastery house demesne lands fair barrack barracks
                bridge island lake well fort county city].freeze
   SIDES = %w[lower upper middle north south east west].freeze
@@ -52,10 +58,12 @@ class LookUpPlace
     forms.flat_map { |form| [ form, form.gsub(/\bSt\.?\s+/, "Saint ") ] }.reject(&:blank?).uniq(&:downcase)
   end
 
-  # Other spellings of a name: each doubled letter made single in turn, and hyphens dropped.
+  # Other spellings of a name: each doubled letter made single in turn, hyphens
+  # dropped, and an old "-agh" ending as "-a" (Clonsillagh, Logainm's Clonsilla).
   def self.respellings(name)
     doubles = name.enum_for(:scan, /([[:alpha:]])\1/i).map { Regexp.last_match.begin(0) }
-    [ *doubles.map { |at| name.dup.tap { |respelt| respelt.slice!(at) } }, name.delete("-"), name.tr("-", " ") ].uniq - [ name ]
+    singles = doubles.map { |at| name.dup.tap { |respelt| respelt.slice!(at) } }
+    [ *singles, name.delete("-"), name.tr("-", " "), *[ name, *singles ].map { |form| form.sub(/agh\b/i, "a") } ].uniq - [ name ]
   end
 
   private
@@ -63,6 +71,7 @@ class LookUpPlace
   def search
     return { status: "no_name" } if @story.place_name.blank?
     return { status: "name_not_in_text" } unless @story.place_name_found
+    return { status: "in_index" } if @story.extraction.passage.index?
 
     longer, others = Array(@story.other_names).grep(/\p{Lu}/).partition { |name| TextMatch.words_in?(@story.place_name, name) }
     names, queries = [ *longer, @story.place_name, *others ], []
@@ -71,7 +80,16 @@ class LookUpPlace
             ask(names.flat_map { |name| self.class.respellings(name) }, queries, "respelt" => true) ||
             (@story.within_found && ask([ @story.within ], queries, "larger" => true)) ||
             in_county(queries)
+    around(queries) if found && @story.within_found && !queries.last["larger"]
     found ? found.merge(logainm_ids: (today + found[:logainm_ids].to_a).uniq) : { status: "not_found", queries: }
+  end
+
+  # Logainm's places by the larger place the book gives, saved apart from the candidates.
+  def around(queries)
+    self.class.variants(@story.within).each do |query|
+      ids = PlaceSearch.logainm_ids_for(query, client: @client)
+      return queries << { "query" => query, "count" => ids.size, "around" => true, "logainm_ids" => ids } if ids.any?
+    end
   end
 
   # Logainm's town by today's name, for a book's name OpenStreetMap gives as its old name.

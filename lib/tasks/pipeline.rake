@@ -17,9 +17,10 @@ namespace :pipeline do
   def force? = ENV["FORCE"] == "1"
 
   # The prose passages step 4 would read: all of them, or with PASSAGES=n, n of
-  # them spread evenly through the book (the same n each time), less any read.
+  # them spread evenly through the book (the same n each time), less any read and
+  # any index (Passage#index?).
   def passages_to_read(book)
-    passages = book.passages.prose.includes(:extraction).to_a
+    passages = book.passages.prose.includes(:extraction).to_a.reject(&:index?)
     count = ENV["PASSAGES"].to_i
     passages = (0...count).map { |index| passages[((index + 0.5) * passages.size / count).floor] } if count.positive? && passages.size > count
     passages.reject { |passage| passage.extraction&.read? }

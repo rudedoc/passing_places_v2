@@ -881,6 +881,32 @@ Wrong or missing, seen while reading the results:
 
 ## The twelve read in full (lookup-v8, landmark-v6, 19 December)
 
+All 2,069 prose passages of the 12 read (GLM 5.2, DeepInfra): $8.20 in all for the 12,
+samples included, against $9.32 estimated. 37 passages failed on OpenRouter's rate limit
+(429) and 3 at the 32,000-token limit; all 40 were read on a second try. 2,859 stories,
+1,583 placed and 1,542 published (lookup-v10, choose-v9). Placed a passage, by book:
+
+| Book | Passages | Stories | Placed | Placed a passage |
+|---|---:|---:|---:|---:|
+| Tallaght | 76 | 153 | 119 | 1.57 |
+| Gilbert, History of the City of Dublin | 93 | 231 | 121 | 1.30 |
+| Ball, County Dublin (1902) | 114 | 148 | 120 | 1.05 |
+| Booterstown and Donnybrook | 294 | 370 | 255 | 0.87 |
+| D'Alton, County of Dublin | 416 | 664 | 355 | 0.85 |
+| Ball, County Dublin (1906) | 164 | 174 | 121 | 0.74 |
+| Castledermot crosses | 22 | 27 | 16 | 0.73 |
+| Dublin Catholic cemeteries | 194 | 191 | 115 | 0.59 |
+| County Wicklow guide | 112 | 118 | 64 | 0.57 |
+| Battle of the Boyne | 275 | 428 | 146 | 0.53 |
+| Powerscourt | 94 | 150 | 48 | 0.51 |
+| Diocese of Meath, vol. 2 | 215 | 205 | 103 | 0.48 |
+
+Read in full, the Boyne, the Wicklow guide and Powerscourt placed 0.5 a passage, as their
+samples had. The Diocese of Meath fell from 0.64 to 0.48 when its index stopped being
+looked up. Across all books: 3,706 stories, 2,042 placed, 1,738 published; published at a
+settlement 830, a site 250, a townland 188, a street 169, the city 137, a parish 123, a
+feature 38, a barony 3. 45 newly chosen places were described: 35 found in Wikidata.
+
 Reading the first finished books' landmarks by hand:
 - Fixed (lookup-v8, landmark-v6), checked first on a run of steps 5 to 8 over all 1,849
   stories, rolled back:
@@ -910,6 +936,70 @@ Reading the first finished books' landmarks by hand:
 - The story page now shows the paragraph a story was read from, the whole passage, and how
   it was placed (the book's words, what Logainm was asked and gave, the place chosen and
   those set aside, and the mark): that is how the North Bull was seen.
+
+## A spot check of 50 published stories (19 December)
+
+Fifty published stories chosen at random (lookup-v9, landmark-v6), each read against its
+passage and its placing:
+- 42 in the right place; 7 of them at a landmark, all 7 right (Dublin Castle twice, Monkstown
+  Castle, St Matthew's in Ringsend, Tallaght's old church twice, College Green as Hogges).
+  Some could be finer: Glasnevin Cemetery, Booterstown Church, the Finglas cross ("the
+  ancient cross") and Baggotrath Castle are in their town's or townland's circle.
+- 1 not known: the battle of the wood of Tolka, put at Castleknock, the book's larger place.
+- 3 in the right place but not stories: lines of the index of *The Diocese of Meath*, vol. 2
+  ("Mullingar ... town burned, i., 289"), read as prose. All 35 published stories from
+  passages thick with page references come from that index.
+- 4 wrong:
+  - St John the Evangelist's, Sandymount: the book says "in the parish of Donnybrook", and
+    the village was chosen; its circle (1.5 km) misses the church, 2.3 km away.
+  - The Devil's mill at "Clonsillagh": not found in Logainm (Clonsilla), so put at
+    Castleknock, the larger place; its circle misses Clonsilla, 3.6 km away and more.
+  - A race in Luttrellstown Park (the demesne), 1790: put on Luttrellstown Park, a modern
+    street 2.5 km from the castle, Logainm's only place of the name, as a street (150 m).
+  - Swords Castle's parliament house: the model gave the passage's heading, Donnycarney,
+    though the passage had moved on to Swords.
+
+100 more, chosen the same way and none of the first 50: 94 right, 6 wrong, none from an
+index. Across the 150: 136 right (91%), 10 wrong, 3 index lines, 1 not known. The 6:
+- The quoit club at St Anne's monastery, Glenasmole: put in St Anne's parish in the city.
+  The book puts it in Tallaght, but no candidate lay in Tallaght, so that was not used.
+- Smyth "took the hill-side ... in Tipperary" (1848): put at Tipperary town, the county set
+  aside as the same place as the town. Of 95 published stories placed where a county was so
+  set aside, those read (Dublin, Kilkenny, Armagh) are right; "Tipperary" is the exception.
+- "Into the wilds of the County Wicklow": put at Wicklow town. "County" is dropped from the
+  name before it is asked; 1 published story.
+- The parliament at Baldoyle, 1373, in a book about Trim: every Baldoyle in Dublin set
+  aside as outside the book's area, and a Meath townland, "Baldoyle or Curtistown Lower",
+  kept. Another book places the same parliament right, at Grange Abbey, Baldoyle.
+- Lord Castlemaine's church at Moydrum, near Athlone: the book's larger place, "Meath", is
+  the diocese, which takes in Westmeath, but was read as the county, so a Meath townland,
+  "Moydrum or Bogstown", was kept.
+- Four fairs "in this town" (Swords): put at Donnycarney. The scan of D'Alton lost its
+  headings from Clonliffe to Portrane, so 35 passages, Santry and Swords among them, are
+  all under "Donnycarney". 6 published stories are placed by a name found only in a heading.
+
+Five fixes followed (lookup-v10, choose-v9), each checked on a rolled-back run of steps 5
+to 8 over all 3,156 looked-up stories: 148 changed, 48 of them published.
+- An index (more than 12 page references in 1,000 characters; prose stays under 9) is not
+  looked up, nor read again: the 41 stories above that line all came from the index of
+  The Diocese of Meath, vol. 2. 39 placed, 34 published, come off the map.
+- A name that says County keeps the county: "the County Wicklow" is no longer Wicklow town.
+- "In the parish of Donnybrook" keeps the civil parish: St John's, Sandymount, is inside
+  its circle, not 2.3 km from Donnybrook village.
+- An old "-agh" ending is tried as "-a": Clonsillagh is Clonsilla, Loughreagh Loughrea.
+- A namesake far from the larger place the book gives is dropped. Where no candidate lay
+  inside the larger place, 159 placed stories, most were right (Bullock, which Logainm
+  does not put inside Blackrock), so a candidate is dropped only if more than 8 km from
+  Logainm's place of that name in the book's counties, or with no point, and never a town
+  of the book's own name (Bray, "near Blackrock"). If none is left, the larger place is
+  chosen. Of 15 placed stories over 8 km away, 11 were wrong: Golden Bridge put at Golden
+  in Tipperary, Moira House in Down, Annfield, St Mary's Church, Donnybrook, 11 km off.
+  About 30 stories unplaced before are now at the larger place (Old Bawn, Friarstown at
+  Tallaght; St John's Well at Kilmainham; St Mary's Abbey at Trim), or at a landmark found
+  inside it (Sheep Street, Rosemary Lane, Leinster House). The larger place is a town
+  where the book names one, so a house out in the parish (Templeogue House, 3.5 km from
+  Tallaght) lies outside the circle. One story is made wrong: "the coast of Flanders",
+  under the lost heading Donnycarney, is put at Donnycarney.
 
 ## Step by step
 

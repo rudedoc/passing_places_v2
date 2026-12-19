@@ -5,6 +5,12 @@
 #   within     keep those that Logainm puts inside the larger place the book
 #              names for the story ("near Killarney", "Co. Kerry"; an old county
 #              name is read as today's: "King's County" is Offaly).
+#   near       if none is inside it, drop those more than NEAR_KM from every place
+#              Logainm has by the larger place's name in the book's counties, or
+#              with no point to measure, but not a town by the book's own name
+#              (Bray, for Blackrock). If that
+#              drops all, the larger place is chosen from instead: a monastery of
+#              St Anne's in Tallaght is not Saint Anne's parish in the city.
 #   county     otherwise, if the book's own words for where name a county
 #              ("in the Phoenix Park, near Dublin"), keep those in it: what the
 #              book says of the story beats what the book is about (county_named).
@@ -14,8 +20,11 @@
 #              (the Pigeonhouse in Offaly), so with none of those, choose none.
 #   old name   keep the town the book's name is an old name of (LookUpPlace):
 #              "Kingstown" is Dún Laoghaire, not a townland called Kingstown.
+#   county word if the book's name says County ("the County Wicklow"), keep the county.
 #   type       keep those whose Logainm category is the kind of place the book
-#              says it is (a castle, a lake), if any are.
+#              says it is (a castle, a lake), if any are; a parish, if the book's
+#              words say "the parish of" the name (a church in the parish of
+#              Donnybrook is not in Donnybrook village).
 #   not street drop streets, which mostly bear the name of the place they were
 #              named after, unless the story is about a street.
 #   not modern drop modern administrative areas (an electoral division, a
@@ -35,7 +44,7 @@
 # skipped, type keeps a town, parish, barony or county, and a county beats its
 # namesakes: "Dublin" may be the city or the county, and the county holds both.
 class ChoosePlace
-  VERSION = "choose-v8"
+  VERSION = "choose-v9"
 
   TYPE_CATEGORIES = {
     "town or village" => [ "town", "village", "city", "population centre", "locality" ],
@@ -64,11 +73,15 @@ class ChoosePlace
   MODERN_AREAS = [ "electoral division", "municipal district", "borough district" ].freeze
   UNITS = [ [ "population centre", "town", "village", "city", "locality" ], [ "civil parish" ], [ "townland", "sub-townland" ] ].freeze
   SAME_PLACE_KM = 5
+  NEAR_KM = 8
+  UNMEASURED = [ "county", "administrative county", "barony" ].freeze
+  COUNTY_WORD = /\A(the\s+)?(county|co\.)\s|\scounty\z/i
 
   NOTHING_TO_CHOOSE = {
     "no_name" => "The story names no place.",
     "name_not_in_text" => "The place name is not in the book, so it was not looked up.",
-    "not_found" => "Logainm has no place by that name."
+    "not_found" => "Logainm has no place by that name.",
+    "in_index" => "The story was read from an index, not the book's prose, so its place was not looked up."
   }.freeze
 
   def self.call(lookup) = new(lookup).call
@@ -97,6 +110,7 @@ class ChoosePlace
     if !larger && @story.within_found
       inside = places.select { |place| inside?(place, @story.within) }
       places, rules = narrow(places, inside, rules, "within", "not inside “#{@story.within}”") if inside.any?
+      places, rules, larger = near(places, rules) if inside.empty? && around.any?
     end
 
     if rules.exclude?("within") && (named = places.select { |place| county_named?(place) }).any?
@@ -115,12 +129,17 @@ class ChoosePlace
       places, rules = narrow(places, towns, rules, "old_name", "not the town the book's name is an old name of")
     end
 
-    categories = larger ? LARGER_CATEGORIES : TYPE_CATEGORIES[@story.place_type]
+    if COUNTY_WORD.match?(@story.place_name) && (counties = places.select { |place| place.category == "county" }).any?
+      places, rules = narrow(places, counties, rules, "county_word", "not the county: the book says “#{@story.place_name}”")
+    end
+
+    parish = parish_named? && places.any? { |place| place.category == "civil parish" }
+    categories = parish ? TYPE_CATEGORIES["parish"] : larger ? LARGER_CATEGORIES : TYPE_CATEGORIES[@story.place_type]
     if categories && (larger || places.size > 1)
       typed = places.select { |place| categories.include?(place.category) }
-      return none("not_found", "Logainm has no “#{@story.place_name}”, nor a town, parish, barony or county “#{@lookup.queries.last['query']}”.") if larger && typed.empty?
+      return none("not_found", "#{@far ? "Logainm's “#{@story.place_name}” lie far from “#{@story.within}”" : "Logainm has no “#{@story.place_name}”"}, nor a town, parish, barony or county “#{@lookup.queries.last['query']}”.") if larger && typed.empty?
 
-      places, rules = narrow(places, typed, rules, "type", larger ? "not a town, parish, barony or county" : "not a #{@story.place_type}") if typed.any?
+      places, rules = narrow(places, typed, rules, "type", parish ? "not the parish the book's words name" : larger ? "not a town, parish, barony or county" : "not a #{@story.place_type}") if typed.any?
     end
 
     if larger && (county = places.find { |place| place.category == "county" })
@@ -153,9 +172,44 @@ class ChoosePlace
     why = rules.any? ? "the one candidate left after #{rules.join(', then ')}" : "the only candidate"
     old = today.find { |query| query["logainm_ids"].include?(chosen.logainm_id) }
     why = "#{old['via']}; #{why}" if old
-    why = "Logainm has no “#{@story.place_name}”, so #{@lookup.queries.last['via'] ? "the book's county: #{@lookup.queries.last['via']}" : "the larger place the book gives, “#{@story.within}”"}; #{why}" if larger
+    why = "Logainm has no “#{@story.place_name}”, so #{@lookup.queries.last['via'] ? "the book's county: #{@lookup.queries.last['via']}" : "the larger place the book gives, “#{@story.within}”"}; #{why}" if larger && !@far
+    why = "Logainm's places named “#{@story.place_name}” all lie far from “#{@story.within}”, so the larger place the book gives; #{why}" if @far
     { logainm_id: chosen.logainm_id, rule: rules.any? ? rules.join("+") : "only_candidate", considered: @considered,
       reason: "Chose #{describe(chosen)}: #{why}." }
+  end
+
+  # Logainm's places by the larger place the book gives (LookUpPlace), that have a
+  # point that says where the place is, in the book's counties if it has any.
+  def around
+    @around_places ||= begin
+      query = @lookup.queries.find { |asked| asked["around"] }
+      places = query ? Place.where(logainm_id: query["logainm_ids"]).select { |place| place.located? && UNMEASURED.exclude?(place.category) } : []
+      @book.counties.any? ? places.select { |place| @book.counties.include?(place.county) } : places
+    end
+  end
+
+  def near(places, rules)
+    near = places.select { |place| own_town?(place) || (place.located? && around.any? { |other| place.kilometres_to(other) <= NEAR_KM }) }
+    why = "more than #{NEAR_KM} km from “#{@story.within}”, and not inside it"
+    return [ *narrow(places, near, rules, "near", why), false ] if near.any?
+
+    narrow(places, [], rules, "far", why)
+    candidates = Place.where(logainm_id: @lookup.queries.find { |asked| asked["around"] }["logainm_ids"]).to_a
+    @considered.reject! { |entry| candidates.map(&:logainm_id).include?(entry["logainm_id"]) }
+    @considered += candidates.map { |place| { "logainm_id" => place.logainm_id, "name" => place.name, "category" => place.category, "county" => place.county } }
+    @far = true
+    [ candidates, rules + [ "far" ], true ]
+  end
+
+  # A town by the book's own name for the place, wherever the larger place is.
+  def own_town?(place)
+    LookUpPlace::TOWNS.include?(place.category) && [ @story.place_name, *@story.other_names ].compact.any? { |name| name.casecmp?(place.name) }
+  end
+
+  # The book's words say the parish of the name Logainm answered ("in the parish of Donnybrook").
+  def parish_named?
+    asked = @lookup.queries.reject { |query| query["around"] || query["old_name"] || query["count"].to_i.zero? }.last
+    @story.place_words_found && asked && TextMatch.words_in?("parish of #{asked['query']}", modern(@story.place_words).gsub(/\bSt\.?\s+/, "Saint "))
   end
 
   def narrow(places, kept, rules, rule, why)
