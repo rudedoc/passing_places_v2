@@ -901,6 +901,15 @@ Reading the first finished books' landmarks by hand:
   both went to one unnamed SMR castle, so one is likely wrong. Brian Boru's body "conveyed
   to their cathedral" in Armagh went to the Catholic cathedral's cemetery, not the old
   cathedral.
+- Fixed (lookup-v9): Solyman taking Rhodes in 1522, which D'Alton tells because the Knights
+  of St John held Clontarf, was on the North Bull. Logainm has no Rhodes; the model gave
+  "the island" as another name for it, and Logainm's only Dublin townland of that name is
+  "North Bull or The Island", off Clontarf by chance. Now an other name with no capital
+  letter is not looked up. Checked first on a run of steps 5 to 8 over all 2,778 stories,
+  rolled back: that story, now not found, and no other changed.
+- The story page now shows the paragraph a story was read from, the whole passage, and how
+  it was placed (the book's words, what Logainm was asked and gave, the place chosen and
+  those set aside, and the mark): that is how the North Bull was seen.
 
 ## Step by step
 

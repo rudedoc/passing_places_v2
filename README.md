@@ -37,7 +37,7 @@ its own admin page. Every output row points at the row it was made from.
 | 2 | `MeasureBook` | `books.text` | `measurements`: how clean the text is, and the gate's verdict | Measure |
 | 3 | `SplitBook` | `books.text` | `passages`: whole paragraphs, about 4,000 characters, never across a heading | Passages |
 | 4 | `ExtractStories` | a passage | `extractions`, `stories`: quote, place name, words for where, kind of place, larger place, each checked against the book | Stories |
-| 5 | `LookUpPlace` | a story's place name | `lookups`: every name asked of Logainm and every place answered. If none is found: the names respelt, then the larger place the book gives, then the book's county where OpenStreetMap holds a building or street of the name in it, each marked so. Whatever is found, a town by today's name if OpenStreetMap gives the book's name as its old name (Kingstown, Dún Laoghaire) | Lookups |
+| 5 | `LookUpPlace` | a story's place name | `lookups`: every name asked of Logainm and every place answered (the place name, and other names the book gives it with a capital letter). If none is found: the names respelt, then the larger place the book gives, then the book's county where OpenStreetMap holds a building or street of the name in it, each marked so. Whatever is found, a town by today's name if OpenStreetMap gives the book's name as its old name (Kingstown, Dún Laoghaire) | Lookups |
 | 6 | `ChoosePlace` | a lookup | `choices`: one place or none, the rule that decided, why each candidate was dropped | Choices |
 | 7 | `PinPlace` | a choice | `pins`: a point and its precision, or why there is none | Map |
 | 8 | `FindLandmark` | a pin, and the landmark tables | `landmarks`: the building or street the book names (by name, old name or initials), else the castle, church, bridge or other landmark its words name, inside the pinned place or its county, at its SMR or OpenStreetMap point, or why there is none | Landmarks |
@@ -96,7 +96,9 @@ is a judgement, not a no. A book that fails is read only if `config/books.yml` r
 under `read_despite_gate`, and its pages show the reason.
 
 Each story also has a trace page (`/admin/stories/:id`) that shows the steps side by side,
-with the passage, the quote and place name highlighted, and every candidate on a map.
+with the passage, the quote and place name highlighted, and every candidate on a map. Its
+public page (`/stories/:id`) shows the paragraph it was read from, the whole passage, and
+how it was placed, in plain words.
 
 ## Only what the steps are sure of
 
@@ -320,7 +322,8 @@ sample of each read for $2.82, 483 more stories placed. Reading the results, sho
 that are only a kind ("Hospital 1") and kinds after "from" were taken out of FindLandmark
 (lookup-v7, landmark-v5): 650 placed, 385 published. The 12 public books that placed 0.6
 or more a passage are being read in full; reading their results, a stricter spelling rule
-and street names were taken out of FindLandmark too (lookup-v8, landmark-v6).
+and street names were taken out of FindLandmark too (lookup-v8, landmark-v6), and other
+names with no capital letter ("the island") out of LookUpPlace (lookup-v9).
 
 Not in scope until the findings ask for it: the encounter engine, narration, mobile.
 

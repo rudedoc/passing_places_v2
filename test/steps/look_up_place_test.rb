@@ -22,6 +22,14 @@ class LookUpPlaceTest < ActiveSupport::TestCase
     assert_equal %w[Monkstown Carrickbrennan], lookup.queries.map { |query| query["query"] }
   end
 
+  test "does not try an other name with no capital letter: it describes the place, and does not name it" do
+    story = create_story(place_name: "Rhodes", place_name_found: true, other_names: [ "the island" ])
+    lookup = LookUpPlace.call(story, client: FakeLogainm.new("the island" => [ logainm(4, "North Bull or The Island") ]))
+
+    assert_equal "not_found", lookup.status
+    assert_equal %w[Rhodes], lookup.queries.map { |query| query["query"] }
+  end
+
   test "tries a longer form of the place name the book gives before the place name" do
     story = create_story(place_name: "Dominick Street", place_name_found: true, other_names: [ "Lower Dominick Street" ])
     client = FakeLogainm.new("dominick street" => [ logainm(1, "Dominick Street") ], "dominick street lower" => [ logainm(2, "Dominick Street Lower") ])

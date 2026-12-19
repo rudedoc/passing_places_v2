@@ -20,9 +20,10 @@
 # nothing.
 #
 # A name the book does not contain is not looked up: the model supplied it,
-# and that is not evidence of where anything is.
+# and that is not evidence of where anything is. Nor is an other name with no
+# capital letter: "the island" describes Rhodes, and does not name it.
 class LookUpPlace
-  VERSION = "lookup-v8"
+  VERSION = "lookup-v9"
   GENERIC = %w[castle abbey church churchyard priory friary cathedral monastery house demesne lands fair barrack barracks
                bridge island lake well fort county city].freeze
   SIDES = %w[lower upper middle north south east west].freeze
@@ -63,7 +64,7 @@ class LookUpPlace
     return { status: "no_name" } if @story.place_name.blank?
     return { status: "name_not_in_text" } unless @story.place_name_found
 
-    longer, others = Array(@story.other_names).partition { |name| TextMatch.words_in?(@story.place_name, name) }
+    longer, others = Array(@story.other_names).grep(/\p{Lu}/).partition { |name| TextMatch.words_in?(@story.place_name, name) }
     names, queries = [ *longer, @story.place_name, *others ], []
     today = today(names, queries)
     found = ask(names, queries) || ({ status: "found", queries: } if today.any?) ||
