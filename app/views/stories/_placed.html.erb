@@ -1,0 +1,42 @@
+<%# How a story came to be where the map shows it: the book's words, what Logainm was asked and
+    answered, the place chosen and those set aside, and the mark. The same steps as the admin page, in plain words. %>
+<% lookup, choice, place, spot = story.lookup, story.choice, story.choice.place, story.spot %>
+<% set_aside = choice.considered.select { |entry| entry["dropped_by"] } %>
+<section class="mt-8">
+  <h2 class="text-lg font-bold">How it was placed</h2>
+  <ol class="mt-3 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-ink-2 marker:text-ink-3">
+    <li>
+      <span class="font-semibold text-ink">The book's words.</span>
+      <% if story.place_name_found %>It names the place “<%= story.place_name %>”<%= ", and calls it #{story.other_names.map { |name| "“#{name}”" }.to_sentence} too" if story.other_names.any? %>.<% end %>
+      <% if story.place_words_found %>Its words for where: “<%= story.place_words %>”.<% end %>
+      <% if story.within_found %>It puts the story in <%= story.within %>.<% end %>
+    </li>
+    <% if lookup.queries.any? %>
+      <li>
+        <span class="font-semibold text-ink">Logainm</span>, the Placenames Database of Ireland, was asked
+        <%= lookup.queries.map { |query| "for “#{query['query']}”#{query_note(query)}: #{query['count'].to_i.zero? ? 'no place' : pluralize(query['count'], 'place')}" }.join("; then ") %>.
+      </li>
+    <% end %>
+    <li>
+      <span class="font-semibold text-ink">The place chosen</span> was
+      <%= link_to place.name, place_path(place.logainm_id), class: "text-sign" %> (<%= place_line(place).downcase_first %>)<%= set_aside.any? ? ". Set aside:" : ", the only place Logainm gave." %>
+      <% if set_aside.any? %>
+        <ul class="mt-1 list-disc space-y-0.5 pl-5">
+          <% set_aside.first(6).each do |entry| %>
+            <li><%= entry["name"] %> (<%= [ entry["category"], ("County #{entry['county']}" if entry["county"]) ].compact.join(", ") %>): <%= entry["why"] %></li>
+          <% end %>
+          <% if set_aside.size > 6 %><li class="list-none text-ink-3">and <%= set_aside.size - 6 %> more</li><% end %>
+        </ul>
+      <% end %>
+    </li>
+    <li>
+      <span class="font-semibold text-ink">The mark.</span>
+      <% if spot.is_a?(Landmark) %>
+        <%= spot.reason %> Its point is from <%= spot.credit %>.
+      <% else %>
+        <%= spot.precision == "site" ? "At Logainm's point for it" : "Within #{number_with_delimiter(spot.radius)} m of Logainm's point for #{ApplicationHelper::CIRCLE.fetch(spot.precision, 'the place')}" %><%= ": Logainm marks the point as approximate, so 300 m more" if spot.approximate %>.
+        <% if (landmark = spot.landmark) && landmark.outcome.in?(%w[none several]) %><%= landmark.reason %> So the story stays in the circle.<% end %>
+      <% end %>
+    </li>
+  </ol>
+</section>

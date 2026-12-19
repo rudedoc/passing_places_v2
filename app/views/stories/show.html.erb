@@ -13,9 +13,29 @@
     </figcaption>
   </figure>
 
+  <% paragraphs = passage_paragraphs(@story) %>
+  <% holding = paragraphs.select(&:last).presence || paragraphs %>
+  <section class="mt-6">
+    <h2 class="text-lg font-bold">In the book</h2>
+    <p class="text-xs text-ink-3"><%= passage_line(@story.passage) %></p>
+    <div class="mt-3 space-y-3 font-book leading-relaxed">
+      <% holding.each do |html, _| %><p><%= html %></p><% end %>
+    </div>
+    <% if holding.size < paragraphs.size %>
+      <details class="mt-4 rounded-lg border border-hairline bg-card px-5 py-3">
+        <summary class="cursor-pointer text-sm text-sign">The whole passage, as the book prints it</summary>
+        <div class="mt-3 space-y-3 font-book leading-relaxed text-ink-2">
+          <% paragraphs.each do |html, holds| %><%= tag.p(html, class: ("text-ink" if holds)) %><% end %>
+        </div>
+      </details>
+    <% end %>
+  </section>
+
   <div data-controller="marks" data-marks-points-value="<%= story_marks([ @story, *@also ]).to_json %>"
        class="mt-6 h-72 rounded-lg border border-hairline"></div>
   <p class="mt-2 text-xs text-ink-3"><%= mark_note(@story.spot) %></p>
+
+  <%= render "stories/placed", story: @story %>
 
   <%= render "places/about", place: @place %>
 

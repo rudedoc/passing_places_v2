@@ -31,11 +31,35 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "Somewhere in the townland of"
     assert_includes response.body, "“the friars kept a yew tree”"
     assert_includes response.body, "Townland in County Kerry."
+    story.lookup.update!(queries: [ { "query" => "Muckross", "count" => 1 } ])
+    get story_path(story)
+    placed = Nokogiri::HTML(response.body).css("section").find { |section| section.text.include?("How it was placed") }.text.squish
+    assert_includes placed, "It names the place “Muckross”."
+    assert_includes placed, "was asked for “Muckross”: 1 place."
+    assert_includes placed, "The place chosen was Muckross (townland, County Kerry), the only place Logainm gave."
+    assert_includes placed, "Within 700 m of Logainm's point for the townland."
 
     [ story_path(held_back), story_path(misquoted), book_path(research), place_path(8) ].each do |path|
       get path
       assert_response :not_found, path
     end
+  end
+
+  test "a story's page shows the paragraph it was read from, the quote marked, and the whole passage" do
+    book = create_book(title: "Killarney Legends", counties: [ "Kerry" ])
+    text = "The abbey stood by the lake.\n\nLong ago at Muckross the friars kept a yew tree\n\nthat no one dared to cut. So it grew.\n\nThe end."
+    passage = create_passage(book:, text:, chapter: "MUCKROSS ABBEY,")
+    story = create_story(passage:, title: "The yew of Muckross", quote: "the friars kept a yew tree that no one dared", place_name: "Muckross", place_name_found: true)
+    PinPlace.call(ChoosePlace.call(lookup_with(story, logainm(7, "Muckross"))))
+
+    get story_path(story)
+    page = Nokogiri::HTML(response.body)
+    assert_includes response.body, "Passage 1 of 1, Muckross Abbey"
+    excerpt = page.css("section div.font-book").first
+    assert_equal "the friars kept a yew tree\n\nthat no one dared", excerpt.at("mark").text, "a page break mid-sentence is one paragraph"
+    assert_match "So it grew.", excerpt.text
+    assert_no_match "The abbey stood", excerpt.text
+    assert_match "The abbey stood by the lake.", page.at("details").text
   end
 
   test "a story whose book names a landmark that was found is shown at it, a dot, with whose point it is" do

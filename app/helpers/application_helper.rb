@@ -61,6 +61,29 @@ module ApplicationHelper
 
   def book_line(book) = [ book.author, book.published_year ].compact_blank.join(", ")
 
+  # The passage a story was read from, paragraph by paragraph, the quote marked:
+  # [[html, holds_the_quote]]. A scan's line breaks inside a paragraph read as spaces, and a
+  # paragraph that starts in lowercase goes on the one before (a page break mid-sentence).
+  def passage_paragraphs(story)
+    text = story.passage.text
+    quote = TextMatch.quote_range(story.quote, text)
+    spans = text.to_enum(:scan, /(?:[^\n]|\n(?!\s*\n))+/).map { Regexp.last_match.offset(0) }.reject { |from, to| text[from...to].blank? }
+    spans = spans.each_with_object([]) { |(from, to), joined| joined.any? && text[from...to].lstrip.match?(/\A\p{Ll}/) ? joined.last[1] = to : joined << [ from, to ] }
+    spans.map do |from, to|
+      marked = quote && ([ quote.begin, from ].max...[ quote.end + 1, to ].min)
+      next [ text[from...to], false ] unless marked && marked.begin < marked.end
+
+      [ safe_join([ text[from...marked.begin], tag.mark(text[marked], class: "rounded-sm bg-accent-soft px-0.5 text-ink"), text[marked.end...to] ]), true ]
+    end
+  end
+
+  # "Passage 50 of 431, The First Excursion": a chapter in capitals is put in title case.
+  def passage_line(passage)
+    chapter = passage.chapter.to_s.sub(/[\s,.;:]+\z/, "")
+    chapter = chapter.titleize if chapter.present? && chapter == chapter.upcase
+    [ "Passage #{passage.position} of #{passage.book.passages.count}", chapter.presence ].compact.join(", ")
+  end
+
   # One mark per place, and per landmark in it, [{ lat, lng, metres, html }], for the public map.
   def story_marks(stories)
     stories.group_by { |story| [ story.choice.logainm_id, story.spot.try(:ref) ] }.map do |_, here|
