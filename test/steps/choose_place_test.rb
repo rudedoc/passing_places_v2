@@ -227,6 +227,31 @@ class ChoosePlaceTest < ActiveSupport::TestCase
     assert_equal [ 1, "type" ], [ choice.logainm_id, choice.rule ]
   end
 
+  test "chooses no town elsewhere when towns of the name lie in two counties, nor for a river" do
+    dublin = create_book(counties: [ "Dublin" ])
+    aughrim = create_story(passage: create_passage(book: dublin), place_name: "Aughrim")
+    choice = ChoosePlace.call(lookup_with(aughrim, logainm(1, "Aughrim", category: "town", county: "Wicklow"),
+                                          logainm(2, "Aughrim", category: "population centre", county: "Galway")))
+    assert_equal [ nil, "ambiguous" ], [ choice.logainm_id, choice.rule ]
+    assert_match "lie in Wicklow and Galway", choice.reason
+
+    shannon = create_story(passage: create_passage(book: dublin), place_name: "Shannon", place_type: "river")
+    choice = ChoosePlace.call(lookup_with(shannon, logainm(3, "Shannon", category: "town", county: "Clare")))
+    assert_equal [ nil, "outside_book_area" ], [ choice.logainm_id, choice.rule ]
+
+    village = create_story(passage: create_passage(book: dublin), place_name: "Glencullen", place_type: "valley or pass")
+    choice = ChoosePlace.call(lookup_with(village, logainm(4, "Glencullen", category: "town", county: "Wicklow")))
+    assert_equal 4, choice.logainm_id, "the model has called villages valleys"
+  end
+
+  test "chooses no townland in the book's counties when the name is a town outside them" do
+    story = create_story(passage: create_passage(book: create_book(counties: [ "Meath" ])), place_name: "Baldoyle")
+    choice = ChoosePlace.call(lookup_with(story, logainm(1, "Baldoyle or Curtistown Lower", county: "Meath"),
+                                          logainm(2, "Baldoyle", category: "population centre", county: "Dublin")))
+    assert_equal [ nil, "ambiguous" ], [ choice.logainm_id, choice.rule ]
+    assert_match "is a townland, and Baldoyle, population centre, Dublin is a town", choice.reason
+  end
+
   private
 
   def around_lookup(story, places, name, around)

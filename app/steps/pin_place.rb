@@ -3,9 +3,11 @@
 # street a street, a town a settlement, a city a city (its circle four times a
 # town's: Logainm's point for Dublin is by the docks, 2.9 km from Dublin Castle).
 # A county or a river gets no point, because one point would claim more than is
-# known. Neither does a place Logainm holds no point for.
+# known. Neither does a place Logainm holds no point for. A street whose point
+# Logainm marks as approximate gets a city's circle: Logainm gives such a street
+# the point of its city or town (44 Dublin streets share one point).
 class PinPlace
-  VERSION = "pin-v3"
+  VERSION = "pin-v4"
 
   PRECISION = {
     "site" => [ "castle", "monument", "ecclesiastical site", "house", "bridge", "well", "tomb", "cairn", "enclosure",
@@ -49,6 +51,10 @@ class PinPlace
     return { precision:, reason: "Logainm holds no point in Ireland for #{place.name}." } unless place.located?
 
     approximate = place.accurate == false
+    if approximate && precision == "street"
+      return { precision: "city", latitude: place.latitude, longitude: place.longitude, approximate:,
+               reason: "In a city's circle around #{place.name} (#{place.category}): Logainm marks the street's point as approximate, and gives such a street the point of its city or town." }
+    end
     { precision:, latitude: place.latitude, longitude: place.longitude, approximate:,
       reason: "At #{place.name} (#{place.category}), as a #{precision}#{'; Logainm marks its point as approximate' if approximate}." }
   end

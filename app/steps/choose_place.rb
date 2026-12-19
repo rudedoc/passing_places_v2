@@ -18,6 +18,13 @@
 #              is, keep a city, town or county elsewhere (a parliament held in
 #              Dublin, in a book about Meath): a townland elsewhere is a namesake
 #              (the Pigeonhouse in Offaly), so with none of those, choose none.
+#              Nor is a town elsewhere chosen when towns of the name lie in two
+#              counties (Aughrim, Galway or Wicklow), or for a river, lake, hill,
+#              island or coast (the Shannon is not Shannon town); nor, when the
+#              book gives no larger place, only townlands in the book's counties
+#              where the name is a town outside them (Baldoyle, Cavan, Clonmel):
+#              the book does not say which. (A valley is not among them: the
+#              model has called villages valleys.)
 #   old name   keep the town the book's name is an old name of (LookUpPlace):
 #              "Kingstown" is Dún Laoghaire, not a townland called Kingstown.
 #   county word if the book's name says County ("the County Wicklow"), keep the county.
@@ -44,7 +51,7 @@
 # skipped, type keeps a town, parish, barony or county, and a county beats its
 # namesakes: "Dublin" may be the city or the county, and the county holds both.
 class ChoosePlace
-  VERSION = "choose-v9"
+  VERSION = "choose-v10"
 
   TYPE_CATEGORIES = {
     "town or village" => [ "town", "village", "city", "population centre", "locality" ],
@@ -68,6 +75,7 @@ class ChoosePlace
 
   LARGER_CATEGORIES = [ *TYPE_CATEGORIES["town or village"], "civil parish", "barony", "county", "administrative county" ].freeze
   ELSEWHERE = [ "city", "town", "county" ].freeze
+  NATURAL = [ "river", "lake", "mountain or hill", "island", "coast or bay" ].freeze
   OLD_COUNTIES = { /\bKing[’']?s County\b/i => "Offaly", /\bQueen[’']?s County\b/i => "Laois", /\bLeix\b/i => "Laois" }.freeze
   STREETS = [ "street", "road" ].freeze
   MODERN_AREAS = [ "electoral division", "municipal district", "borough district" ].freeze
@@ -118,6 +126,10 @@ class ChoosePlace
     elsif rules.exclude?("within") && @book.counties.any?
       area = @book.counties.to_sentence(two_words_connector: " or ", last_word_connector: " or ")
       in_area = places.select { |place| @book.counties.include?(county_of(place)) }
+      towns = (places - in_area).select { |place| TYPE_CATEGORIES["town or village"].include?(place.category) }
+      unsure = elsewhere(in_area, towns, area, rules.empty?)
+      return none(*unsure) if unsure
+
       rule, why = in_area.any? ? [ "book_area", "not in #{area}" ] : [ "city_elsewhere", "not in #{area}, nor a city, town or county" ]
       in_area = places.select { |place| ELSEWHERE.include?(place.category) } if in_area.empty?
       places, rules = narrow(places, in_area, rules, rule, why)
@@ -176,6 +188,20 @@ class ChoosePlace
     why = "Logainm's places named “#{@story.place_name}” all lie far from “#{@story.within}”, so the larger place the book gives; #{why}" if @far
     { logainm_id: chosen.logainm_id, rule: rules.any? ? rules.join("+") : "only_candidate", considered: @considered,
       reason: "Chose #{describe(chosen)}: #{why}." }
+  end
+
+  # A reason to choose none at the book's area, or nil: a town outside it is not
+  # certain when towns of the name lie in two counties, or for a natural feature;
+  # nor is a townland inside it when the book gives no larger place.
+  def elsewhere(in_area, towns, area, unplaced)
+    name = "“#{@story.place_name}”"
+    if in_area.empty? && NATURAL.include?(@story.place_type)
+      [ "outside_book_area", "No candidate lies in #{area}, and a #{@story.place_type} is no town elsewhere." ]
+    elsif in_area.empty? && (counties = towns.filter_map(&:county).uniq).size > 1
+      [ "ambiguous", "No candidate lies in #{area}, and towns named #{name} lie in #{counties.to_sentence}: the book does not say which." ]
+    elsif unplaced && in_area.any? && in_area.all? { |place| UNITS.last.include?(place.category) } && towns.any?
+      [ "ambiguous", "Logainm's #{name} in #{area} is a townland, and #{describe(towns.first)} is a town: the book does not say which." ]
+    end
   end
 
   # Logainm's places by the larger place the book gives (LookUpPlace), that have a

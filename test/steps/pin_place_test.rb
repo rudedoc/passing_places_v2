@@ -23,6 +23,11 @@ class PinPlaceTest < ActiveSupport::TestCase
     assert_not pin_for(logainm(4, "Flesk", category: "river")).pinned?
   end
 
+  test "gives a street whose point is approximate a city's circle: Logainm gives it its city's point" do
+    pin = pin_for(logainm(9, "Dolphin's Barn", category: "street", accurate: false, lat: 53.3475, lng: -6.2588))
+    assert_equal [ "city", 4_300, true ], [ pin.precision, pin.radius, pin.approximate ], "a city's circle, widened as approximate"
+  end
+
   test "marks an approximate point, and pins nothing without a place" do
     assert pin_for(logainm(5, "Killarney", category: "town", accurate: false)).approximate
     lookup = Lookup.create!(story: create_story, status: "no_name", lookup_version: "test")

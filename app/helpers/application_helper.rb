@@ -45,6 +45,9 @@ module ApplicationHelper
 
       return "The dot marks the spot the book names."
     end
+    if pin.precision == "city" && PinPlace.precision_of(pin.choice.place&.category) == "street"
+      return "The book names the street, but Logainm gives it only its city's point, so the map shows the city's circle: it happened somewhere within it."
+    end
     "The book places it no closer than #{CIRCLE.fetch(pin.precision, 'the place')}, so the map shows a circle, not a point: it happened somewhere within it."
   end
 

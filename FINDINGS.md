@@ -1001,6 +1001,190 @@ to 8 over all 3,156 looked-up stories: 148 changed, 48 of them published.
   Tallaght) lies outside the circle. One story is made wrong: "the coast of Flanders",
   under the lost heading Donnycarney, is put at Donnycarney.
 
+## A spot check of 200 more (lookup-v10, choose-v9, 19 December)
+
+200 published stories at random, none checked before, from 22 books (D'Alton 42,
+Booterstown 29, the Boyne 20, Tallaght 18, Gilbert 18 and others): 187 right (93.5%), 9
+wrong, 4 at a doubtful landmark or too fine.
+- 5 at a town of the name in another county: the battle of Aughrim (Galway) four times at
+  Aughrim in Wicklow, once at an SMR site there; the Shannon at Shannon town. Across the
+  map, 10 stories are at Aughrim, Wicklow, and 7 at Shannon, Clare.
+- 2 abroad, put at a namesake in the book's county: Whitehall (London) at a Meath
+  townland, the battle of Shrewsbury on Shrewsbury Road.
+- 2 at the larger place, whose circle misses them: Lord Ely's lodge on Mont Pelier, 5 km
+  from Tallaght village; Kingstown Harbour at Blackrock, the chapter's place, because
+  "Harbour" is not taken off the name as "Castle" or "Bridge" are, so the old name
+  Kingstown (Dún Laoghaire) was never asked.
+- Doubtful: Castledermot's abbey, pillaged in 1040, at the Franciscan friary (founded 1302);
+  Synge's chapel at Killorglin at an SMR site; the five-mile stone "on Donnybrook-road" on
+  today's short Donnybrook Road; Talbot's Leap at the church it lies below.
+Of 154 published stories on a Logainm street, 22 have a book's name with no street word
+and are not about a street. Most are right (the Theatre Royal in Crow Street, the Hoges as
+College Green); some are housing estates named after the place (Luttrellstown Park,
+Castleknock Lodge, Brazeel), the street-name risk seen in the first 50.
+
+## Every published story checked (lookup-v10, choose-v9, 19 December)
+
+All 1,738 published stories, judged by the same standard: the 200 above by hand, the other
+1,538 by ten Claude reviewers of about 154 each, from the passage around the quote, how
+the story was placed and the mark with its circle, without the web. Right means where the
+story happened lies in the circle, or the landmark is the building meant.
+
+| | Stories | Share |
+|---|---|---|
+| Right | 1,553 | 89.4% |
+| Wrong | 115 | 6.6% |
+| Doubtful (a building, a point too fine, a circle's edge) | 68 | 3.9% |
+| An index line; where unknown | 1; 1 | |
+
+The reviewers were a little stricter than the hand checks (91% of 150, 93.5% of 200), most
+often at a circle's edge. By book, the Boyne (81%), Tallaght (76%) and D'Alton (86%) are
+worst; Gilbert, the cemeteries, Booterstown and Powerscourt are 94-98%. By how the story
+was placed: inside the larger place the book gives 96.5%, not a modern area 98.6%, the
+only candidate 89%, a landmark 84%, the book's area 81%, a town elsewhere 84.5%.
+
+The 115 wrong, by cause:
+- 30 at a namesake in another county. A town elsewhere chosen though another town of the
+  name exists (Aughrim, Galway, at Aughrim, Wicklow, 11 times; Ballymore Eustace at
+  Ballymore, Westmeath; Castletown; Carrick); a river at a town (the Shannon, 6); a townland
+  in the book's area chosen over the town everyone means (Cavan, Clonmel, Finglas, Tara,
+  Ballymore in Offaly, Louth or Meath); Kells in Kilkenny for Kells in Meath.
+- 25 at the larger place, whose circle misses them: mostly the Tallaght book (Mont Pelier,
+  Mount Venus, Ballinascorney, Templeogue, Kilvare, at Tallaght village's 1.5 km circle).
+  The larger place chosen as a town or village is right for 55 of 107 stories; as a county
+  49 of 56, as a parish 11 of 11.
+- 13 at a namesake inside the book's area: St Catherine's by Leixlip at St Catherine's
+  parish in the city (4), Baldoyle at "Baldoyle or Curtistown Lower" in Meath, Moydrum,
+  Newtown, Moortown, Abbey Street in Howth.
+- 12 at the wrong landmark: St Mary's, Haddington Road, for St Mary's, Mary Street; the
+  Academy's later house; a pub named Sweetman's; a modern church of St John the Baptist.
+- 9 abroad, put at an Irish namesake: Whitehall (5), Shrewsbury, Richmond, Bond Street,
+  the Skerries off Anglesey.
+- 9 from D'Alton's lost headings (Donnycarney for Swords, Flanders, Arundel,
+  Philadelphia, Portrane) and two stale running heads (Shanganagh for Killiney).
+- 5 on a modern street named after an old house (Luttrellstown Park, Castleknock Lodge,
+  Santry Court).
+- 7 on a stand-in point: Logainm gives a street it cannot place the point of its city (44
+  Dublin streets share 53.3475, -6.2588; Cork, Waterford, Galway, Kilkenny, Sligo and
+  Limerick have their own). Brazeel (near Swords), Dolphin's Barn and Oxmantown Green
+  were put there; College Green (40 stories) is right only because the stand-in lies
+  350 m from it.
+
+Rules measured against these verdicts, before any code:
+- A town elsewhere becomes ambiguous if another settlement of the name exists, and a
+  river, lake, hill, island, coast or valley gets no town elsewhere: 25 stories leave the
+  map, 19 wrong and 6 right (Cashel 2, Dromore, Ballinamore, Glencullen, Tallaght).
+- A townland in the book's area is not chosen when the name is a town only outside it:
+  13 leave the map, 11 wrong (Whitehall 5, Ballymore 2, Baldoyle, Tara, Clonmel, Cavan)
+  and 2 right (Hollywood, Ballyreagh).
+- A street Logainm marks as not accurate has its city's point: pinned at the city's 4 km
+  circle, Dolphin's Barn and Oxmantown Green become right, College Green coarser.
+
+### How it was checked
+
+The aim was a verdict on every story the public map shows, so that a change to a step can
+be scored by the stories it moves, not by a new sample.
+
+**What was checked.** `Story.published` at lookup-v10, choose-v9, pin-v3, landmark-v6:
+1,738 stories from 27 books. The 200 of the spot check above (random, `md5(id ||
+'spot3-19dec')`, excluding the 189 checked before) were judged by hand; the other 1,538
+went to reviewers. The 189 of the earlier checks were judged at older versions, so they
+were judged again.
+
+**What a reviewer saw.** One block per story, written by a script from the database (no
+generated text but the model's own fields, each marked as such):
+- the id, book, passage number and the passage's heading;
+- the book's name for the place, the other names, the larger place the book gives, the
+  kind of place, and the book's own words for where (each only when found in the book);
+- every name asked of Logainm, with how many places it gave, and which were respellings,
+  the larger place, the larger place asked around, or today's name for an old one;
+- the place chosen (name, category, county) and the rules that chose it;
+- the mark: a circle of a given radius at a point, or a landmark (name, SMR or
+  OpenStreetMap reference, kind, metres from the place's point), with its coordinates;
+- the passage around the quote: 260 characters before it and 160 after, from the
+  passage's text where the quote was found (`TextMatch.quote_range`), the quote itself if not.
+
+**Batches.** The 1,538, ordered by book, passage and story, cut into ten batches of about
+154, so that a reviewer reads a book's stories together and sees its headings run on.
+
+**Reviewers.** Ten Claude subagents (Opus 5.5) at once, one batch each, with one brief.
+They could read their batch and write their verdict file, and nothing else: no web, no app,
+no database. Each took about 2½-4½ minutes and about 120,000 tokens; the ten ran in about
+five minutes.
+
+**The brief, in short.**
+- Right: where the story happened, read from the passage, lies in the circle, or the
+  landmark is the building or site the book means. Coarse is right: "in Dublin" at the
+  city's 4 km circle; a church in Finglas in Finglas's circle; a place inside the larger
+  place, put at it, if inside or at the edge of its circle.
+- Wrong: a different place of the name (Aughrim, Galway, at Aughrim, Wicklow; the Shannon at
+  Shannon town; Whitehall, London, in Meath; the battle of Shrewsbury on a Dublin road), or
+  the spot clearly outside the circle (Mont Pelier, 5 km from Tallaght, in its 1.5 km circle).
+- Doubtful: probably the wrong building, a street or point finer than the book supports, or
+  not sure the spot is inside the circle. Index: an index or list line, not a story.
+  Unknown: where it happened cannot be told.
+- A cause for each wrong or doubtful one, from a fixed list: town_elsewhere,
+  abroad_namesake, namesake_in_area, larger_place_misses, wrong_landmark, over_precise,
+  wrong_heading, county_as_town, street_estate, not_a_place_story, other.
+- Use the passage and knowledge of Irish places; 0.01° is about 1.1 km north-south and
+  0.67 km east-west here. Known pitfalls named: D'Alton's lost headings (judge by the
+  passage, not the heading), housing estates named after old houses, a larger place taken
+  from a heading.
+- Output: one line per story, `id, verdict, cause, note`, tab-separated; a reply of under
+  300 words with the counts and every wrong and doubtful story.
+
+**Putting them together.** The hand verdicts were written in the same form. The eleven
+files were joined and checked: 1,738 lines, four fields each, no id twice, none missing,
+none extra. They were then counted by verdict, cause, book, and how the story was placed.
+A proposed rule is scored before it is written: a query picks the stories it would move,
+from the choice's saved candidates (`considered`, with each candidate's category, county
+and the rule that dropped it), and their verdicts say how many wrong and right it moves.
+
+**What to be careful of.**
+- The reviewers judge from the passage and memory; their distances are estimates, and no
+  story was judged by both a reviewer and a hand check, so their agreement is not
+  measured. They were stricter at a circle's edge than the hand checks.
+- Naming the known pitfalls in the brief makes them easier to see and may have made them
+  more often found.
+- Doubtful is a judgement; the count of wrong is the firmer figure.
+- The verdicts belong to these versions. After a change, the stories it moves keep no
+  verdict: those still published at a new place must be judged again.
+
+The batches, verdicts and scripts are kept in `tmp/census-19dec/` (not committed): the
+dump (`census_dump.rb`), the summary (`census_sum.rb`) and the rule scoring
+(`census_rules.rb`), with `all.tsv` holding every verdict.
+
+### The three rules made (choose-v10, pin-v4, 19 December)
+
+- A town elsewhere is not chosen when towns of the name lie in two counties, nor for a river,
+  lake, hill, island or coast. A valley was in the list at first, and the rolled-back run took
+  four right stories off the map with it (Glencullen Village, Tallaght, Ballymore Eustace
+  twice): the model had called those villages valleys. It was taken out.
+- A townland in the book's counties is not chosen when the name is a town outside them, but
+  only when the book gives no larger place: after the near rule it took off one right
+  Newtown and one wrong one, as the census, which scored it only without a larger place,
+  had not counted.
+- A street Logainm marks as approximate is pinned in a city's circle (4.3 km, approximate).
+
+The rolled-back run of steps 6-8, scored against the verdicts, then matched what was
+applied: 35 stories left the map, 30 wrong (Aughrim 11, Whitehall 5, Ballymore 5, the
+Shannon 4, Baldoyle, Tara, Clonmel, Cavan, Carrick, Castletown) and 5 right (Cashel twice,
+Dromore, Ballyreagh, Ballinamore). 48 stayed on the map in a city's circle: College Green
+(40) right but coarser, Dolphin's Barn and Oxmantown Green now right, Brazeel (4) still
+wrong. None came newly on the map; 17 unpublished stories changed.
+
+| Published | Stories | Right | Wrong | Doubtful |
+|---|---|---|---|---|
+| Before (choose-v9, pin-v3) | 1,738 | 89.4% | 6.6% | 3.9% |
+| After (choose-v10, pin-v4) | 1,703 | 91.1% | 4.8% | 3.9% |
+
+The 82 wrong left: 25 at a larger place whose circle misses them (Tallaght's book most), 12
+at the wrong landmark, 11 at a namesake in the book's area, 9 from D'Alton's lost headings,
+7 at a town elsewhere (the Shannon 3, Kells, Killeigh, Finglas, Old Kilcullen), 5 on modern
+estate streets, 4 abroad, 8 other (Brazeel 4). The verdicts carried forward are in
+`tmp/census-19dec/all_v10.tsv`. College Green's stories could have their point back from
+OpenStreetMap by the street's own name, a FindLandmark change not yet made.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:
