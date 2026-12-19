@@ -804,6 +804,104 @@ Trim), Tara and Mellifont (also townlands in another county), Jamestown (four Du
 townlands), Newtown (13 Meath townlands), Lucan Road ×2, Leeson Street (Upper and Lower), and
 Hyde Park (the book's is in London).
 
+## Fifty more books lined up (18 December)
+
+The shortlisted books RankBooks judged very high or high in place yield, less two that
+failed the gate on 14 December (Gilbert's *History of the City of Dublin* vol. 1, the
+*Statistical Survey of Meath*), plus the next two Meath books by rank: 24 Dublin, 12
+Kildare, 7 Meath, 7 Wicklow; 49 Internet Archive scans and one Gutenberg text, 27.6 MB.
+30 are public_release (published by 1855, or every author's death by 1955 in the
+catalogue); 20 are internal_research until a death year is found.
+
+Loaded, measured and split. **24 passed the gate.** 8 failed narrowly and are read anyway,
+each reason recorded in `config/books.yml`: footnotes and abbreviation keys counted as
+broken paragraphs (Taney 3.09%, Booterstown 3.03%, Castledermot, the Boyne diaries,
+*Temair Breg*), stray `^ < >` marks counted as garble (Ball 1902, the Bray guide), Latin and
+Irish counted as unknown words (the Curragh). **18 stay out:** the two *Chartularies of St
+Mary's Abbey* (56% and 68% unknown words: Latin charters); garbled scans (the *Statistical
+Survey of Kildare* 38 per 1,000 words, the *Hand-book to Wicklow* 19, Ball 1903 18, Gilbert
+vol. 3 14, the 1919 Ward Lock guide 13, *Fingal and its Churches* 12, Fitzpatrick's
+*Dublin* 10, both Kildare journals 9, Sherlock's *St Brigid*, Tottenham's *Maynooth*,
+Alexander's *Rebellion*, the 1908 *Handbook*); and unknown words with broken paragraphs
+(Gilbert's *Viceroys* 12%, Comerford's *Kildare and Leighlin* vols. 1 and 3, 5%). The
+gate's ranking by the model did not foresee the scans' state: 6 of the 18 were "very high".
+
+32 cleared, 4,143 prose passages: $13.77 to $20.90 to read in full (GLM 5.2, DeepInfra),
+about 18 hours at 16 seconds a passage one at a time; a 20-passage sample of each, 622
+passages, $2.11 to $3.11, about 3 hours. The first nine books still have 1,202 passages
+unread ($4.00 to $6.06): they were read in samples.
+
+## The fifty sampled (extract-v3, lookup-v6, choose-v8, pin-v3, landmark-v4, 19 December)
+
+20 prose passages from each of the 32 cleared books, spread through each (the whole book
+where it has fewer: the Boyne diaries 16, the Curragh 10, *The Boyne Valley* 17): 622
+passages, $2.82 with GLM 5.2 on DeepInfra, about 23 seconds a passage. Two failed, the
+output running past 32,000 tokens.
+
+**907 stories, 483 placed: 0.78 a passage** (the first nine books: 0.96). 166 of them at
+a site, a street or a landmark the book names. Meath books place best (0.91), then Dublin
+(0.84), Kildare (0.77), Wicklow (0.50). By book, from 2.00 a passage (the Boyne diaries)
+to 0.10 (the 1884 Bray guide); 22 of the 32 place 0.6 or more. The best are mostly
+internal_research: 13 books placed 237 stories that cannot be published yet, among them
+Chart's *Story of Dublin* (1.60), Peter's *Sketches of Old Dublin* (1.35) and Collins's
+*Life in Old Dublin* (1.30), all strong on streets and buildings. The 19 public books
+placed 246, 237 published. The map went from 170 placed stories to 653.
+
+Lost, by cause: not found in Logainm 126 (foreign places, from Powerscourt's German
+pictures to Flanders; "Boyne" ×12, a river; old spellings: Hillsbourrow, Naule, Rapho,
+Annagassen), placed only at a county 84, outside the book's area 65, no place named 52,
+several places fit 45, the name not in the book's text 29.
+
+Wrong or missing, seen while reading the results:
+- *Historical Reminiscences of Dublin Castle*: about 20 stories are about "Dublin Castle"
+  but the text says "the Castle"; the name is in the title and running heads only, so it
+  is not looked up (name_not_in_text). Not changed: it would need a rule that the title
+  is the book's text.
+- Logainm has Christ Church Cathedral as a site with no point, so 7 stories from Wright's
+  guide have no pin. Looking for the book's name in the county instead, as for a county,
+  was tried and dropped: "Christ-church" finds Christ Church in Sandymount, a Methodist
+  church, because the cathedral's record is "Christ Church Cathedral".
+- Places that moved or were renamed: the Royal Hibernian Academy went to today's
+  building in Ely Place, not Abbey Street; "Mary's Lane" to a namesake near Pearse Street.
+  Not changed.
+- Fixed (lookup-v7, landmark-v5), each checked first on a run of steps 5 to 8 over all
+  1,193 stories, rolled back:
+  - The search by name took shops: "Crow's Nest" (the Dublin Society's house in Crow
+    Street) went to a barber's of that name, twice. About 7,200 named buildings are shops,
+    pubs or cafés. Now one found only by its name counts only if it is heritage-listed,
+    historic or under an old name (J.W. Sweetman, now J.R. Mahon's, still counts; the
+    Brazen Head is in as an attraction).
+  - "Royal Hospital", less "Royal", matched a building named "Hospital 1" at St James's.
+    Now a record named only by what it is names nothing. A first version took the words
+    of the book's name too, and lost "the City Hall" (Dublin City Hall): dropped.
+  - "conducted him from church to the Cornmarket" went to a church 85 m from Cornmarket.
+    Now words after "from" do not count for a kind.
+  Six stories changed and no others: the three above, now unplaced or at their street,
+  and three "from" phrases that had found nothing. 650 placed, 385 published.
+
+## The twelve read in full (lookup-v8, landmark-v6, 19 December)
+
+Reading the first finished books' landmarks by hand:
+- Fixed (lookup-v8, landmark-v6), checked first on a run of steps 5 to 8 over all 1,849
+  stories, rolled back:
+  - Two words were one when their first five letters matched and their lengths were within
+    two. That joined Curragh and "Curran's" (a building), Kilmacrinan and Kilmahuddrick,
+    Ballysonan Castle and Ballyteague Castle, Peter's Church and "Peterson of Dublin" (a
+    tobacconist), and Knocktow and Knockbrack (which put the story in County Dublin). Now
+    the first five letters must match and the words be a letter apart, two in words of
+    eight or more. Measured on every landmark found by name: it loses those five and keeps
+    every right one (Bulloch and Bullock, Dunsoughly and Dunsoghly, Clonmacnois, Houses,
+    Sweetman's).
+  - "in Abbey-street" went to St Mary's Abbey. Now a kind in a street's name (Abbey,
+    Church, Castle, Bridge Street and so on) names no landmark.
+  Six stories changed and no others: the six above, now unplaced, at no landmark, or at
+  their pin.
+- Not changed: Logainm's only Abbey Street in County Dublin is Howth's, so the city's Abbey
+  Street (Gilbert's printing office) is pinned at Howth. Artane's and Beaumont's castles
+  both went to one unnamed SMR castle, so one is likely wrong. Brian Boru's body "conveyed
+  to their cathedral" in Armagh went to the Catholic cathedral's cemetery, not the old
+  cathedral.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

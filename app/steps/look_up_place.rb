@@ -22,7 +22,7 @@
 # A name the book does not contain is not looked up: the model supplied it,
 # and that is not evidence of where anything is.
 class LookUpPlace
-  VERSION = "lookup-v6"
+  VERSION = "lookup-v8"
   GENERIC = %w[castle abbey church churchyard priory friary cathedral monastery house demesne lands fair barrack barracks
                bridge island lake well fort county city].freeze
   SIDES = %w[lower upper middle north south east west].freeze

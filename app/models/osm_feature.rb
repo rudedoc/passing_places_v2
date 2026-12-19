@@ -19,6 +19,10 @@ class OsmFeature < ApplicationRecord
   # called Delville in Lucan is not Delany's, in Glasnevin, long gone.
   def old? = tags.keys.any? { |key| key.match?(/\A(historic|heritage|old_name|ref:IE:(smr|niah))/) }
 
+  # A shop, pub, café or restaurant in only by its name: as likely today's trade as the place a
+  # book means ("Crows Nest", a barber's, is not the Dublin Society's house in Crow Street).
+  def trade? = kind.start_with?("named:") && (tags.key?("shop") || tags["amenity"].in?(%w[pub bar cafe restaurant fast_food]))
+
   # "Maryborough;Maryboro'" is two old names; old_name:source is none.
   def old_names = tags.select { |key, _| key.start_with?("old_name") && !key.match?(/source|note|wiki/) }.values.flat_map { |value| value.split(";").map(&:strip) }
 

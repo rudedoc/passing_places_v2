@@ -7,6 +7,9 @@ module LandmarkName
   # Words of a name that say what a place is, not which: a name of these alone names nothing.
   GENERIC = %w[the of at in a an and saint st s old county city castle keep abbey church churchyard graveyard cemetery
                bridge well holy cross high round tower gate priory friary monastery cathedral chapel ruins ruin].freeze
+  # Words for a kind of building: a record named by these alone, and by GENERIC words, names
+  # nothing ("Hospital 1" is not the Royal Hospital; "Dublin City Hall" is the City Hall).
+  BUILDINGS = %w[hospital house hall school college library theatre hotel academy barracks prison gaol market].freeze
   # Words a book may leave out of a name: the Royal College of Surgeons in Ireland, Upper Sackville Street.
   PASSED = %w[the of at in on a an and co ltd limited royal ireland irish upper lower].freeze
   # OpenStreetMap's other names for a feature: in English, old ("old_name:1750-1921"), alternative, official.
@@ -26,7 +29,7 @@ module LandmarkName
     end
     passed = PASSED + around.flat_map { |place| tokens(place) }
     wanted, said = tokens(given) - passed, tokens(name) - passed
-    return 0 if (wanted - GENERIC).empty?
+    return 0 if (wanted - GENERIC).empty? || (tokens(given) - GENERIC - BUILDINGS).empty?
 
     both = within?(wanted, said) && within?(said - GENERIC, wanted)
     both ? wanted.size : 0
@@ -58,6 +61,13 @@ module LandmarkName
 
   def tokens(text) = text.to_s.downcase.delete("'’").scan(/[[:alpha:]]{2,}/)
 
-  # The same word, spelt within two letters: the first five letters alike, in words of five or more.
-  def same_word?(one, other) = one == other || (one.size >= 5 && other.size >= 5 && one[0, 5] == other[0, 5] && (one.size - other.size).abs <= 2)
+  # The same word, spelt a letter apart, or two in words of eight or more, the first five letters
+  # alike (Bulloch and Bullock, Dunsoughly and Dunsoghly; not Curragh and Curran's, Peter's and
+  # Peterson, Ballysonan and Ballyteague).
+  def same_word?(one, other)
+    return true if one == other
+    return false unless one.size >= 5 && other.size >= 5 && one[0, 5] == other[0, 5]
+
+    DidYouMean::Levenshtein.distance(one, other) <= ([ one.size, other.size ].min >= 8 ? 2 : 1)
+  end
 end

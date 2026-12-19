@@ -15,11 +15,15 @@
 # church counts only where no old one is found. Records within 150 m of each other are one
 # site, mapped twice. A site is found when the book's words name it, every word of its name
 # ("his own Castle of Trim" names Trim Castle; Dunsoughly and Dunsoghly are one word), or when
-# it is the only site of that kind there. A pin at a site, or wider than a parish, is not looked in.
+# it is the only site of that kind there. Words after "from" say where a story is not ("from
+# church to the Cornmarket"), and a kind in a street's name names no landmark ("Abbey-street").
+# A pin at a site, or wider than a parish, is not looked in.
 class FindLandmark
-  VERSION = "landmark-v4"
+  VERSION = "landmark-v6"
   LOOKED = %w[street townland settlement city feature parish].freeze
   SITE = 150 # metres
+  FROM = /\bfrom\b[^,;.]*?(?=\bto\b|[,;.]|\z)/i # "from church to the Cornmarket", "a mile from the abbey"
+  STREET = /\b(church|chapel|abbey|castle|bridge|well|cross|gate)[- ]?(street|lane|road|avenue|row|quay|square|terrace|place|hill)\b/i # "in Abbey-street"
 
   # Each kind: the book's words for it, the SMR's classes, and OpenStreetMap's kinds and names.
   KINDS = {
@@ -64,7 +68,7 @@ class FindLandmark
     return found if found
     return { outcome: name ? "none" : "unnamed", words: name, reason: "No building or street named “#{name}” is recorded in County #{@place.name}." } if county
 
-    words = [ (@story.place_name if @story.place_name_found), (@story.place_words if @story.place_words_found) ].compact.join(" ")
+    words = [ (@story.place_name if @story.place_name_found), (@story.place_words if @story.place_words_found) ].compact.join(" ").gsub(FROM, "").gsub(STREET, "").squish
     return { outcome: "unnamed", reason: "None of the words for where were found in the book." } if words.blank?
 
     kind, (_, classes, osm_kinds, osm_names) = KINDS.find { |_, (pattern)| words.match?(pattern) }

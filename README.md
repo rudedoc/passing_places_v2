@@ -77,8 +77,11 @@ again). FindBooks updates its rows in place, so searching again keeps the verdic
 
 The verdict is a guess from a title, so it only orders; how densely a text names places
 does not predict its yield either (FINDINGS.md, 17 December). What will decide is a
-20-passage sample of each shortlisted book, through steps 1–7: pins per passage read. That
-stage is not built yet.
+20-passage sample of each shortlisted book, through steps 1–8: stories placed per passage
+read. `PASSAGES=20` on `pipeline:price` and `pipeline:extract` reads such a sample, spread
+through the book, and `/admin/books` shows each book's passages read and stories pinned.
+On 19 December the sample of 32 books placed from 0.10 to 2.00 stories a passage
+(FINDINGS.md).
 
 ## The gate
 
@@ -207,7 +210,8 @@ found only by name (kind `named:`), buildings, amenities, offices, hotels and pa
 name or an old name (70,545), and streets with an old name (1,703: O'Connell Street, once
 Sackville Street). Places are left out (Logainm says where places are), but for the towns,
 villages and suburbs with an old name (kind `place:`, 43), kept only for that name:
-"Kingstown" is Dún Laoghaire. Left out too: shops, pubs and cafes, and old ward boundaries. Under ODbL, a point taken from it onto the
+"Kingstown" is Dún Laoghaire. Left out too: shops, pubs and cafes (those in a named building get in, and count only if
+old: below), and old ward boundaries. Under ODbL, a point taken from it onto the
 public map must be credited, and a database made from it shared alike. The public story
 page names whose point a landmark is: the National Monuments Service's SMR record, or the
 OpenStreetMap object.
@@ -221,8 +225,12 @@ Hibernian Hotel); words of the place it lies in, of rank and of side are passed 
 in the pin's circle, or where Logainm gives only a county, in the county, where a name of
 one word counts only for a record that is heritage-listed, historic or under an old name (a
 viewpoint called Boyne is not the river; a ruined house called Delville in Lucan is not
-Delany's in Glasnevin). An old record is preferred, then the most fully named. A street's
-stretches are one site, and the story is put in a circle holding the whole street.
+Delany's in Glasnevin). A shop, pub or café found by its name counts only if it is old too
+(a barber's called Crows Nest is not the Dublin Society's house), and a record named only by
+what it is ("Hospital 1") names nothing. An old record is preferred, then the most fully
+named. A street's stretches are one site, and the story is put in a circle holding the whole
+street. By kind, words after "from" say where a story is not ("from church to the
+Cornmarket"), and a kind in a street's name names no landmark ("in Abbey-street").
 
 Else it reads the book's words for where (its place name and the words around it, only
 where found in the book; the kind of place the model gave is not evidence) for a castle,
@@ -230,7 +238,8 @@ abbey, church, churchyard, bridge, well, cross, round tower or town gate. It loo
 for one within the pin's circle, and for a townland among the SMR's records in that
 townland, in both tables. Records within 150 m of each other are one site. A site is found
 when the book's words name it, every word of its name (Trim Castle for "his own Castle of
-Trim"; one spelling may differ by two letters, Dunsoughly for Dunsoghly), or when it is the
+Trim"; a word may be spelt a letter apart, two in words of eight letters or more, the first
+five alike: Dunsoughly for Dunsoghly, not Peterson for Peter's), or when it is the
 only site of that kind there; a modern church counts only where no old one is found.
 Several, or none, leave the story at its pin. The point is the SMR's where the site has an
 SMR record, else OpenStreetMap's. A found landmark moves the story's mark from its circle
@@ -306,12 +315,19 @@ kept a city, town or county outside the book's counties (a parliament in Dublin,
 about Meath) and read old county names ("King's County"): 14 more placed and published.
 On 18 December, old town names: "Kingstown" is Dún Laoghaire, by OpenStreetMap's old name
 and Logainm's town (lookup-v6, choose-v8): 5 more placed and published (170 and 151).
+On 18 and 19 December, 50 more books lined up from the shortlist: 32 cleared, a 20-passage
+sample of each read for $2.82, 483 more stories placed. Reading the results, shops, names
+that are only a kind ("Hospital 1") and kinds after "from" were taken out of FindLandmark
+(lookup-v7, landmark-v5): 650 placed, 385 published. The 12 public books that placed 0.6
+or more a passage are being read in full; reading their results, a stricter spelling rule
+and street names were taken out of FindLandmark too (lookup-v8, landmark-v6).
 
 Not in scope until the findings ask for it: the encounter engine, narration, mobile.
 
 ## Books
 
-`config/books.yml` lists the nine books: three proofread Gutenberg texts and six Internet
-Archive scans, about Dublin and Meath. Texts are kept in `storage/books` (not in Git) and
+`config/books.yml` lists 59 books: the first nine, three proofread Gutenberg texts and six
+Internet Archive scans about Dublin and Meath, and 50 more lined up on 18 December from the
+shortlist (49 scans and a Gutenberg text, across the four counties; FINDINGS.md). Texts are kept in `storage/books` (not in Git) and
 checked against the SHA-256 in the list. A book whose
 author or editor has no known death year is `internal_research` until checked.

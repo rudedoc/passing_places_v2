@@ -116,6 +116,23 @@ class FindLandmarkTest < ActiveSupport::TestCase
     assert_not_includes Story.published, Story.last
   end
 
+  test "a shop or pub in by its name counts only if old, and a record named only by what it is names nothing" do
+    dublin(50, "named:building", "Crows Nest", tags: { "shop" => "hairdresser", "building" => "retail" })
+    assert_equal "none", FindLandmark.call(in_dublin("Crow's Nest")).outcome, "a barber's is not the Dublin Society's house"
+    dublin(51, "named:building", "J.R. Mahon's", metres_north: 300, tags: { "amenity" => "bar", "old_name" => "J.W. Sweetman" })
+    assert_equal [ "found", "J.W. Sweetman" ], FindLandmark.call(in_dublin("Sweetman's")).then { |landmark| [ landmark.outcome, landmark.name ] }
+    dublin(52, "heritage", "Hospital 1", metres_north: -600, tags: { "heritage" => "4", "building" => "hospital" })
+    assert_equal "none", FindLandmark.call(in_dublin("Royal Hospital")).outcome
+  end
+
+  test "a kind the book's words go from is not where the story is" do
+    osm(11, "historic:church", 300, name: "St Patrick's")
+    assert_equal "found", FindLandmark.call(pin_at("at the church")).outcome
+    assert_equal "unnamed", FindLandmark.call(pin_at("conducted him from church to the Market House, there to pay homage")).outcome
+    assert_equal "unnamed", FindLandmark.call(pin_at("a mile from the old church")).outcome
+    assert_equal "unnamed", FindLandmark.call(pin_at("at the rere of whose house in Church-street was the printing-office")).outcome, "a street's name is no landmark"
+  end
+
   test "a renamed street's stretches are one street, in a circle holding them all" do
     dublin(40, "named:street", "O'Connell Street Lower", tags: { "old_name" => "Lower Sackville Street" })
     dublin(41, "named:street", "O'Connell Street Lower", metres_north: 120, tags: { "old_name" => "Lower Sackville Street" })
@@ -128,11 +145,17 @@ class FindLandmarkTest < ActiveSupport::TestCase
     assert_match "On Sackville Street (now O'Connell Street Lower and O'Connell Street Upper)", street.reason
   end
 
-  test "a name spelt two letters apart is the same name" do
+  test "a name spelt a letter apart is the same name, but not one alike only in its first letters" do
     osm(8, "historic:castle", 300, name: "Dunsoughly Castle")
     osm(9, "historic:castle", 1_000, name: "Ward Castle")
     landmark = FindLandmark.call(pin_at("Within the castle walls", name: "Dunsoghly Castle", category: "townland"))
     assert_equal [ "found", "named", "Dunsoughly Castle", "osm", "way/8" ], [ landmark.outcome, landmark.rule, landmark.name, landmark.source, landmark.ref ]
     assert_match "OpenStreetMap", landmark.credit
+
+    osm(10, "historic:castle", 600, name: "Ballyteague Castle")
+    assert_equal "several", FindLandmark.call(pin_at("at Ballysonan Castle", name: "Ballysonan")).outcome, "Ballyteague Castle is not Ballysonan's"
+    assert LandmarkName.same_word?("bulloch", "bullock")
+    assert_not LandmarkName.same_word?("curragh", "currans")
+    assert_not LandmarkName.same_word?("peters", "peterson")
   end
 end

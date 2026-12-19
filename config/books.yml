@@ -121,3 +121,578 @@
   counties: [Louth, Meath]
   text_url: https://aleph.pglaf.org/3/8/9/9/38999/38999-8.txt
   sha256: de4cfd416f9c671b298251bac4328c3664d4b59691da2383eba6ffb7476c4b1c
+
+# --- 50 more, lined up 18 December 2026 --------------------------------------
+# The shortlisted books RankBooks judged very high or high in place yield, less the
+# two that failed the gate on 14 December, plus the next two Meath books by rank.
+# rights_status: public_release when published by 1855 or the catalogue gives every
+# author's death by 1955; else internal_research, with why, until a death year is found.
+
+- provider: internet_archive
+  provider_id: "parishoftaneyhis00balliala"
+  slug: parish-of-taney
+  title: "The parish of Taney: a history of Dundrum, near Dublin, and its neighbourhood"
+  author: "F. Elrington Ball"
+  published_year: 1895
+  counties: [Dublin]
+  rights_status: public_release
+  text_url: https://archive.org/download/parishoftaneyhis00balliala/parishoftaneyhis00balliala_djvu.txt
+  sha256: 232a1b36c9acaf6e50bad3fc4e92afc7b9c61f03526b02a7ed6b259a41ed9c1d
+  read_despite_gate: >-
+    Fails on broken paragraphs (3.09%), just over. They are the key to its abbreviations (b.
+    = born) and footnotes; the prose reads clean (18 December).
+
+- provider: internet_archive
+  provider_id: "dublinhistorical00fitz"
+  slug: dublin-fitzpatrick
+  title: "Dublin, a historical and topographical account of the city"
+  author: "Samuel A. Ossory Fitzpatrick"
+  published_year: 1907
+  counties: [Dublin]
+  rights_status: internal_research # author's death year not in the catalogue
+  text_url: https://archive.org/download/dublinhistorical00fitz/dublinhistorical00fitz_djvu.txt
+  sha256: 100fe49c6e607a55aa9c020eecba35f0912ef5b8bf0b424282e556a42aba852e
+
+- provider: internet_archive
+  provider_id: "historyofcountyd01ball"
+  slug: county-dublin-1902
+  title: "A history of the County Dublin; the people, parishes and antiquities from the earliest times to the close of the eighteenth century"
+  author: "F. Elrington Ball"
+  published_year: 1902
+  counties: [Dublin]
+  rights_status: public_release
+  text_url: https://archive.org/download/historyofcountyd01ball/historyofcountyd01ball_djvu.txt
+  sha256: 4849ddd693ad52def181d6635dec53cb337a324fef99ff37660c5e19ebab339a
+  read_despite_gate: >-
+    Fails on garbled text (4.54), from stray ^ < > \ marks and "tlie" for "the", as in
+    Butler's Trim; the prose reads clean (18 December).
+
+- provider: internet_archive
+  provider_id: "ahistorycountyd01ballgoog"
+  slug: county-dublin-1906
+  title: "A History of the County Dublin:: The People, Parishes and Antiquities from the Earliest Times to"
+  author: "F. Elrington Ball"
+  published_year: 1906
+  counties: [Dublin]
+  rights_status: public_release
+  text_url: https://archive.org/download/ahistorycountyd01ballgoog/ahistorycountyd01ballgoog_djvu.txt
+  sha256: ebebb6336cdfd4a04a48c9bed40b3e7b20a575197d1202488c6cb4b54564619a
+
+- provider: internet_archive
+  provider_id: "bub_gb_ThwwAAAAMAAJ"
+  slug: county-dublin-1903
+  title: "A History of the County Dublin Donnybrook, Booterstown, St. Bartholomew, St. Mark, Taney, St. Peter, and Rathfarnham"
+  author: "F. Elrington Ball"
+  published_year: 1903
+  counties: [Dublin]
+  rights_status: public_release
+  text_url: https://archive.org/download/bub_gb_ThwwAAAAMAAJ/bub_gb_ThwwAAAAMAAJ_djvu.txt
+  sha256: 7eb7c7ba2ed5b9ba0b6cdf3c7237ea161eb6cbc1b3b9ccfcbd2d7637309c9ec7
+
+- provider: internet_archive
+  provider_id: "historyofcityofd03gilb"
+  slug: city-of-dublin-3
+  title: "A history of the city of Dublin"
+  author: "John T. Gilbert"
+  published_year: 1854
+  counties: [Dublin]
+  rights_status: public_release
+  text_url: https://archive.org/download/historyofcityofd03gilb/historyofcityofd03gilb_djvu.txt
+  sha256: 391d4512ebfe7b5686c0c4f767cefb11d998d38412df2fd77da39157caeaaf90
+
+- provider: internet_archive
+  provider_id: "historyofdublin00gilb"
+  slug: history-of-dublin-gilbert
+  title: "History of Dublin"
+  author: "John T. Gilbert"
+  published_year: 1903
+  counties: [Dublin]
+  rights_status: public_release
+  text_url: https://archive.org/download/historyofdublin00gilb/historyofdublin00gilb_djvu.txt
+  sha256: c2fd7cfe7e24919fab7474bc05f636901eaee35632f7180a8cde793151c7a194
+
+- provider: internet_archive
+  provider_id: "historyofviceroy00gilbiala"
+  slug: viceroys-of-ireland
+  title: "History of the viceroys of Ireland; with notices of the castle of Dublin and its chief occupants in former times"
+  author: "John T. Gilbert"
+  published_year: 1865
+  counties: [Dublin]
+  rights_status: public_release
+  text_url: https://archive.org/download/historyofviceroy00gilbiala/historyofviceroy00gilbiala_djvu.txt
+  sha256: 70909002f36752c9f46cf52711f143061ae3ea3c284f07197ed397cb497a05fb
+
+- provider: internet_archive
+  provider_id: "chartulariesofst0001john"
+  slug: st-marys-abbey-1
+  title: "Chartularies of St. Mary's Abbey, Dublin: with The Register of its House at Dunbrody, and Annals of Ireland"
+  author: "John T. Gilbert"
+  published_year: 1884
+  counties: [Dublin]
+  rights_status: public_release
+  text_url: https://archive.org/download/chartulariesofst0001john/chartulariesofst0001john_djvu.txt
+  sha256: b5d50af99058d8259d7ea4d3b4f0d0e29f2f5c6604396f013228970455c3ca1a
+
+- provider: internet_archive
+  provider_id: "chartulariesofst0002john"
+  slug: st-marys-abbey-2
+  title: "Chartularies of St. Mary's Abbey, Dublin: with The Register of its House at Dunbrody, and Annals of Ireland"
+  author: "John T. Gilbert"
+  published_year: 1884
+  counties: [Dublin]
+  rights_status: public_release
+  text_url: https://archive.org/download/chartulariesofst0002john/chartulariesofst0002john_djvu.txt
+  sha256: 005cd48f7485d1d1914d9a4f4eafa06c463b46bc03d63ffcfe5063012cb211d5
+
+- provider: internet_archive
+  provider_id: "historyofcountyo00dalt"
+  slug: county-of-dublin-dalton
+  title: "The history of the county of Dublin"
+  author: "John D'Alton"
+  published_year: 1838
+  counties: [Dublin]
+  rights_status: public_release
+  text_url: https://archive.org/download/historyofcountyo00dalt/historyofcountyo00dalt_djvu.txt
+  sha256: d0025f2f20c9a375f5f022d74f4e41fd03c534256a93c3270fad3c6c7a003bfd
+
+- provider: internet_archive
+  provider_id: "historyandantiq00handgoog"
+  slug: tallaght
+  title: "The history and antiquities of Tallaght in the county of Dublin"
+  author: "William Domville Handcock"
+  published_year: 1899
+  counties: [Dublin]
+  rights_status: public_release
+  text_url: https://archive.org/download/historyandantiq00handgoog/historyandantiq00handgoog_djvu.txt
+  sha256: 57fea3c5866fbffbfcb56aeabbc4f2457d97646e1d6938121da98df947819704
+
+- provider: internet_archive
+  provider_id: "handbooktocityof00brit"
+  slug: dublin-handbook-1908
+  title: "Handbook to the city of Dublin and the surrounding district"
+  author: "British Association for the Advancement of Science"
+  published_year: 1908
+  counties: [Dublin, Wicklow]
+  rights_status: internal_research # contributors' death years unknown
+  text_url: https://archive.org/download/handbooktocityof00brit/handbooktocityof00brit_djvu.txt
+  sha256: a91b8aeaad47db0107036d8ec2cf561b2dfbf5a169a3d4e4070ab98cebc30827
+
+- provider: internet_archive
+  provider_id: "bwb_P6-BQY-927"
+  slug: story-of-dublin
+  title: "The story of Dublin"
+  author: "D. A. Chart"
+  published_year: 1907
+  counties: [Dublin]
+  rights_status: internal_research # the author died in 1960
+  text_url: https://archive.org/download/bwb_P6-BQY-927/bwb_P6-BQY-927_djvu.txt
+  sha256: 4a1f58f097b43a2a3c345f7a28b6df56742ca51da5672644d14c138c2d329956
+
+- provider: internet_archive
+  provider_id: "briefsketchesofp00blac"
+  slug: booterstown-donnybrook
+  title: "Brief sketches of the parishes of Booterstown and Donnybrook"
+  author: "Beaver H. Blacker"
+  published_year: 1874
+  counties: [Dublin]
+  rights_status: public_release
+  text_url: https://archive.org/download/briefsketchesofp00blac/briefsketchesofp00blac_djvu.txt
+  sha256: 967a87c8b220eaa8d478cde8fbc5d870c72e5347dbb8bb1413a4745109135cfe
+  read_despite_gate: >-
+    Fails on broken paragraphs (3.03%), just over. They are OCR of tables, plates and
+    black-letter inscriptions; the prose reads clean (18 December).
+
+- provider: internet_archive
+  provider_id: "fingalanditschu00walsgoog"
+  slug: fingal-churches
+  title: "Fingal and Its Churches: A Historical Sketch of the Foundation and Struggles of the Church of"
+  author: "Robert Walsh"
+  published_year: 1888
+  counties: [Dublin]
+  rights_status: internal_research # author's death year not in the catalogue
+  text_url: https://archive.org/download/fingalanditschu00walsgoog/fingalanditschu00walsgoog_djvu.txt
+  sha256: 6b11b7fda5483f546619c72daaef87f68aeb79e8b162433652b075b863ba6157
+
+- provider: internet_archive
+  provider_id: "historyofthedubl00fitzuoft"
+  slug: dublin-catholic-cemeteries
+  title: "History of the Dublin Catholic cemeteries"
+  author: "William John Fitzpatrick"
+  published_year: 1900
+  counties: [Dublin]
+  rights_status: public_release
+  text_url: https://archive.org/download/historyofthedubl00fitzuoft/historyofthedubl00fitzuoft_djvu.txt
+  sha256: 14ca4154289ba8c2968d17693d34557cfa0943d17ef240d6b550dbc16a0bc2a1
+
+- provider: internet_archive
+  provider_id: "lifeinolddublinh00colliala"
+  slug: life-in-old-dublin
+  title: "Life in old Dublin, historical associations of Cook street, three centuries of Dublin printing, reminiscences of a great tribune"
+  author: "James Collins"
+  published_year: 1913
+  counties: [Dublin]
+  rights_status: internal_research # author's death year not in the catalogue
+  text_url: https://archive.org/download/lifeinolddublinh00colliala/lifeinolddublinh00colliala_djvu.txt
+  sha256: fd21b6f8d5c3856616716c86833fd1b55b38ffd434785434eff7adaf1764ae92
+
+- provider: internet_archive
+  provider_id: "pictorialdescrip19ward"
+  slug: dublin-wicklow-guide-1919
+  title: "A pictorial and descriptive guide to Dublin and the Wicklow tours"
+  author: "Ward, Lock and Company"
+  published_year: 1919
+  counties: [Dublin, Wicklow]
+  rights_status: internal_research # contributors' death years unknown
+  text_url: https://archive.org/download/pictorialdescrip19ward/pictorialdescrip19ward_djvu.txt
+  sha256: 88bcc336ae466e4ad531bc09235adddeffcb0da9e976f84264e32771d06dff67
+
+- provider: internet_archive
+  provider_id: "dictionaryofdubl00cosgiala"
+  slug: dictionary-of-dublin
+  title: "The dictionary of Dublin : being a comprehensive guide to the city and its neighbourhood"
+  author: "E. MacDowel Cosgrave"
+  published_year: 1895
+  counties: [Dublin]
+  rights_status: public_release
+  text_url: https://archive.org/download/dictionaryofdubl00cosgiala/dictionaryofdubl00cosgiala_djvu.txt
+  sha256: 61de52cace63f3321faf7d88b475bf9366348b3e9c897c1bf6333a9bd5740e30
+
+- provider: internet_archive
+  provider_id: "historicalremini00ferruoft"
+  slug: dublin-castle-reminiscences
+  title: "Historical reminiscences of Dublin Castle"
+  author: "F. E. R."
+  published_year: 1904
+  counties: [Dublin]
+  rights_status: internal_research # the author is known only by initials
+  text_url: https://archive.org/download/historicalremini00ferruoft/historicalremini00ferruoft_djvu.txt
+  sha256: 3e8f900b8a25c3010a08d1377b232fbd1595998e2c0fd5a6f463a19a55b94647
+
+- provider: internet_archive
+  provider_id: "sketchesofolddub00pete"
+  slug: sketches-of-old-dublin
+  title: "Sketches of old Dublin"
+  author: "Ada Peter"
+  published_year: 1907
+  counties: [Dublin]
+  rights_status: internal_research # author's death year not in the catalogue
+  text_url: https://archive.org/download/sketchesofolddub00pete/sketchesofolddub00pete_djvu.txt
+  sha256: ce813c3e1027fd50c7c7dfaf1d9778f9cf7b5006d51fb3ca683251a18064901f
+
+- provider: internet_archive
+  provider_id: "historicalguidet00wri"
+  slug: dublin-guide-1825
+  title: "An historical guide to the city of Dublin"
+  author: "G. N. Wright"
+  published_year: 1825
+  counties: [Dublin]
+  rights_status: public_release
+  text_url: https://archive.org/download/historicalguidet00wri/historicalguidet00wri_djvu.txt
+  sha256: 390255188612735ac92d0542b1cd53d28966d0576165dd343f6c7e4330d26ef0
+
+- provider: internet_archive
+  provider_id: "historicalguidet00wrig"
+  slug: dublin-guide-1821
+  title: "An historical guide to ancient and modern Dublin. : Illustrated by engravings, after drawings by George Petrie, Esq. To which is annexed a plan of the city"
+  author: "G. N. Wright"
+  published_year: 1821
+  counties: [Dublin]
+  rights_status: public_release
+  text_url: https://archive.org/download/historicalguidet00wrig/historicalguidet00wrig_djvu.txt
+  sha256: a03a64258d5b8e4d72e854eb04b1f869de90123b8b20e803af8c56ba9444787a
+
+- provider: internet_archive
+  provider_id: "collectionsrelat01come"
+  slug: kildare-leighlin-1
+  title: "Collections relating to the dioceses of Kildare and Leighlin"
+  author: "M. Comerford"
+  published_year: 1883
+  counties: [Kildare, Carlow, Laois, Offaly]
+  rights_status: public_release
+  text_url: https://archive.org/download/collectionsrelat01come/collectionsrelat01come_djvu.txt
+  sha256: 99938341933b0c78f5cc06ddf48eac5a7afce56c4144e7bed77711ffef6c86bb
+
+- provider: internet_archive
+  provider_id: "collectionsrelat03come"
+  slug: kildare-leighlin-3
+  title: "Collections relating to the dioceses of Kildare and Leighlin"
+  author: "M. Comerford"
+  published_year: 1883
+  counties: [Kildare, Carlow, Laois, Offaly]
+  rights_status: public_release
+  text_url: https://archive.org/download/collectionsrelat03come/collectionsrelat03come_djvu.txt
+  sha256: 51e4386cb468987d5e99ea8eba91d49a75cd071506d2a7af2b2d4b15f0c3884e
+
+- provider: internet_archive
+  provider_id: "journalcokildar01socigoog"
+  slug: kildare-journal-a
+  title: "Journal of the Co. Kildare archaeological society and surrounding districts"
+  author: "County Kildare Archaeological Society"
+  published_year: 1891
+  counties: [Kildare]
+  rights_status: internal_research # contributors' death years unknown
+  text_url: https://archive.org/download/journalcokildar01socigoog/journalcokildar01socigoog_djvu.txt
+  sha256: e0e7549f13cb601a7fb23efc7731b0003db57bd5256b9eb7d67a445f2e89836e
+
+- provider: internet_archive
+  provider_id: "journalcountyki00socigoog"
+  slug: kildare-journal-b
+  title: "Journal of the County Kildare Archaeological Society"
+  author: "County Kildare Archaeological Society"
+  published_year: 1891
+  counties: [Kildare]
+  rights_status: internal_research # contributors' death years unknown
+  text_url: https://archive.org/download/journalcountyki00socigoog/journalcountyki00socigoog_djvu.txt
+  sha256: acd3e6f6d6f64c60d07ba191bb9b623f9b2f5bf8a329a901fa651336f7b77776
+
+- provider: internet_archive
+  provider_id: "statisticalsurv00rawsgoog"
+  slug: survey-of-kildare
+  title: "Statistical Survey of the County of Kildare: With Observations on the Means of Improvement"
+  author: "Thomas James Rawson"
+  published_year: 1807
+  counties: [Kildare]
+  rights_status: public_release
+  text_url: https://archive.org/download/statisticalsurv00rawsgoog/statisticalsurv00rawsgoog_djvu.txt
+  sha256: 7952049f6e44b2cb3dea045bdfb0cf25deb29431588254027c13dd55892a1629
+
+- provider: internet_archive
+  provider_id: "someaccountstbr00shergoog"
+  slug: st-brigid-kildare
+  title: "Some Account of St. Brigid, and of the See of Kildare, with Its Bishops, and of the Cathedral"
+  author: "William Sherlock"
+  published_year: 1896
+  counties: [Kildare]
+  rights_status: internal_research # author's death year not in the catalogue
+  text_url: https://archive.org/download/someaccountstbr00shergoog/someaccountstbr00shergoog_djvu.txt
+  sha256: 5438cc21721cfe0052b7d3e335a85c7a77842039d209c7366be1701b79bd55db
+
+- provider: internet_archive
+  provider_id: "HighCrossesOfCastledermot"
+  slug: castledermot-crosses
+  title: "The high crosses of Castledermot and Durrow"
+  author: "Margaret Stokes"
+  published_year: 1898
+  counties: [Kildare, Offaly]
+  rights_status: public_release
+  text_url: https://archive.org/download/HighCrossesOfCastledermot/HighCrossesOfCastledermot_djvu.txt
+  sha256: 601af2e4caabe07e6578fd4b265e3b9d0e387880aca1124d06c92b15f1edfb9a
+  read_despite_gate: >-
+    Fails on broken paragraphs (3.83%): footnotes and figure captions; the prose reads clean
+    (18 December).
+
+- provider: internet_archive
+  provider_id: "storyofclongowes00corc"
+  slug: clongowes-wood
+  title: "The story of Clongowes Wood, A.D. 1450-1900"
+  author: "T. Corcoran"
+  published_year: 1900
+  counties: [Kildare]
+  rights_status: internal_research # author's death year not in the catalogue
+  text_url: https://archive.org/download/storyofclongowes00corc/storyofclongowes00corc_djvu.txt
+  sha256: e522db10f827738ea1d0748517c8fc187a1871c2301558000ed98a6d07ff83d3
+
+- provider: internet_archive
+  provider_id: "memoirslettersof00shac"
+  slug: shackleton-memoirs
+  title: "Memoirs and letters of Richard and Elizabeth Shackleton, late of Ballitore, Ireland"
+  author: "Richard and Elizabeth Shackleton"
+  published_year: 1822
+  counties: [Kildare]
+  rights_status: public_release
+  text_url: https://archive.org/download/memoirslettersof00shac/memoirslettersof00shac_djvu.txt
+  sha256: da4cf514079361fc16a16893539c17a20c9e0cb8f52e96f2890be15fe789130b
+
+- provider: internet_archive
+  provider_id: "jstor-20488923"
+  slug: curragh-of-kildare
+  title: "On the Curragh of Kildare"
+  author: "W. M. Hennessy"
+  published_year: 1864
+  counties: [Kildare]
+  rights_status: internal_research # author's death year not in the catalogue
+  text_url: https://archive.org/download/jstor-20488923/20488923_djvu.txt
+  sha256: 7c49ba6334bbd2391ffdc54f8a694a00138312969c6c91e615a1c0fe10202bdc
+  read_despite_gate: >-
+    Fails on unknown words (6.73%): the Latin and Irish it quotes (curribus, equis,
+    sheskin); the English reads clean (18 December).
+
+- provider: internet_archive
+  provider_id: "maynoothitshist00tottgoog"
+  slug: maynooth-tottenham
+  title: "Maynooth: its history, teaching & results, a lect"
+  author: "Edward Tottenham"
+  published_year: 1852
+  counties: [Kildare]
+  rights_status: public_release
+  text_url: https://archive.org/download/maynoothitshist00tottgoog/maynoothitshist00tottgoog_djvu.txt
+  sha256: a2a277ff83c39d7b252e0a7a87050fdfc1b870bd2be5a523f0716e97c4b5cf39
+
+- provider: internet_archive
+  provider_id: "bim_eighteenth-century_some-account-of-the-firs_alexander-james_1800"
+  slug: kildare-rebellion-alexander
+  title: "Some account of the first apparent symptoms of the late rebellion in the county of Kildare, ... with a succinct narrative of some of the most remarkable passages ... of the rebellion in the county of Wexford, ... 1800"
+  author: "James Alexander"
+  published_year: 1800
+  counties: [Kildare]
+  rights_status: public_release
+  text_url: https://archive.org/download/bim_eighteenth-century_some-account-of-the-firs_alexander-james_1800/bim_eighteenth-century_some-account-of-the-firs_alexander-james_1800_djvu.txt
+  sha256: ef764acbe5d7a107f059dcc6bcf2f15658ca2ff09df76983ee74e28d576fff49
+
+- provider: internet_archive
+  provider_id: "historyofdiocese02healiala"
+  slug: diocese-of-meath-2
+  title: "History of the diocese of Meath"
+  author: "John Healy"
+  published_year: 1908
+  counties: [Meath, Westmeath, Offaly]
+  rights_status: public_release
+  text_url: https://archive.org/download/historyofdiocese02healiala/historyofdiocese02healiala_djvu.txt
+  sha256: af4c56b051532dcdbb6d4098eaba0d03508b439d218a956a91ac1fc7f7af825d
+
+- provider: internet_archive
+  provider_id: "temairbregstudyo00macauoft"
+  slug: temair-breg
+  title: "Temair Breg : a study of the remains and traditions of Tara"
+  author: "R. A. S. Macalister"
+  published_year: 1919
+  counties: [Meath]
+  rights_status: public_release
+  text_url: https://archive.org/download/temairbregstudyo00macauoft/temairbregstudyo00macauoft_djvu.txt
+  sha256: 5421065033beda77bfe35c6a8299ffc07ad0a478466258ec1017430f615e650f
+  read_despite_gate: >-
+    Fails on garbled text (3.59), stray < > ^ marks, and broken paragraphs (5.75%):
+    footnotes and sentences carried over a page, so a passage may begin mid-sentence; the
+    prose reads clean (18 December).
+
+- provider: internet_archive
+  provider_id: "irishshrineofmad00cull"
+  slug: bective-abbey
+  title: "An Irish shrine of the Madonna and Bective Abbey"
+  author: "John B. Cullen"
+  published_year: 1909
+  counties: [Meath]
+  rights_status: internal_research # author's death year not in the catalogue
+  text_url: https://archive.org/download/irishshrineofmad00cull/irishshrineofmad00cull_djvu.txt
+  sha256: 951ca53e3a5ccc96090b17831ee481666d3107a09cab14cb69ef5e123e989e78
+
+- provider: internet_archive
+  provider_id: "battleofboynetog00boul"
+  slug: battle-of-the-boyne-boulger
+  title: "The battle of the Boyne, together with an account based on French and other unpublished records of the war in Ireland"
+  author: "Demetrius C. Boulger"
+  published_year: 1911
+  counties: [Meath, Louth]
+  rights_status: public_release
+  text_url: https://archive.org/download/battleofboynetog00boul/battleofboynetog00boul_djvu.txt
+  sha256: edcace4286d2905a80bdbd2a23ad6076a6aa535989ce7720dc871ea1f5ad1299
+
+- provider: internet_archive
+  provider_id: "boynevalley00mcgo"
+  slug: boyne-valley
+  title: "The Boyne Valley"
+  author: "Kenneth McGowan"
+  counties: [Meath, Louth]
+  rights_status: internal_research # the author died in 1963
+  text_url: https://archive.org/download/boynevalley00mcgo/boynevalley00mcgo_djvu.txt
+  sha256: 18c6e58bce29f83f0065384deb2a4a02ddd0d1251ceb3c9684e78092cb26c5b8
+
+- provider: internet_archive
+  provider_id: "battleofboyne00phil"
+  slug: battle-of-the-boyne-1870
+  title: "Battle of the Boyne"
+  published_year: 1870
+  counties: [Meath, Louth]
+  rights_status: internal_research # no author named
+  text_url: https://archive.org/download/battleofboyne00phil/battleofboyne00phil_djvu.txt
+  sha256: 8e682e7a18cdbdbf4c4766d92264610a29b5e1d7d041e83330d653ac1c0c1f27
+
+- provider: internet_archive
+  provider_id: "jstor-20608795"
+  slug: boyne-diaries
+  title: "Two Unpublished Diaries, Connected with the Battle of the Boyne"
+  author: "G. S."
+  published_year: 1856
+  counties: [Meath, Louth]
+  rights_status: internal_research # the editor is known only by initials
+  text_url: https://archive.org/download/jstor-20608795/20608795_djvu.txt
+  sha256: b4c3940643c46257b760d8465aabd1b0f6d4cd5d4bb56a7805eb808906135489
+  read_despite_gate: >-
+    Fails on broken paragraphs (4.0%): four in a short text, footnotes and a line carried
+    over a page; the diaries read clean (18 December).
+
+- provider: internet_archive
+  provider_id: "guidetocountyofw00wrig"
+  slug: county-wicklow-guide
+  title: "A guide to the county of Wicklow : illustrated by engravings, with a large map of the county, from actual survey"
+  author: "G. N. Wright"
+  published_year: 1827
+  counties: [Wicklow]
+  rights_status: public_release
+  text_url: https://archive.org/download/guidetocountyofw00wrig/guidetocountyofw00wrig_djvu.txt
+  sha256: d15e2166e74138ab0aa839aab1f926302791a75dec136b52a3d30c12f03dc192
+
+- provider: internet_archive
+  provider_id: "illustratedhand00irwigoog"
+  slug: wicklow-handbook
+  title: "The illustrated hand-book to the county of Wicklow"
+  author: "George O'Malley Irwin"
+  published_year: 1844
+  counties: [Wicklow]
+  rights_status: public_release
+  text_url: https://archive.org/download/illustratedhand00irwigoog/illustratedhand00irwigoog_djvu.txt
+  sha256: ebadfb77b7dc869f637b639a4ccdde6c134cb428b48aaf34580f0cded10eacff
+
+- provider: internet_archive
+  provider_id: "guidetobraypictu00unse"
+  slug: bray-guide-1884
+  title: "A guide to Bray and the picturesque scenery in its vicinity, Co. Wicklow"
+  published_year: 1884
+  counties: [Wicklow, Dublin]
+  rights_status: internal_research # no author named
+  text_url: https://archive.org/download/guidetobraypictu00unse/guidetobraypictu00unse_djvu.txt
+  sha256: ba204637541297b197f0ad33fb625de1d270a3c2c7745553793f9825d32a6ba3
+  read_despite_gate: >-
+    Fails on garbled text (3.45), from stray ^ marks; the prose reads clean (18 December).
+
+- provider: internet_archive
+  provider_id: "descriptionhisto00powe"
+  slug: powerscourt
+  title: "A description and history of Powerscourt"
+  author: "Viscount Powerscourt"
+  published_year: 1903
+  counties: [Wicklow]
+  rights_status: public_release
+  text_url: https://archive.org/download/descriptionhisto00powe/descriptionhisto00powe_djvu.txt
+  sha256: 65baf218d07566865a39de5ac249546c17e2a672ead6c6a671495c97a955b155
+
+- provider: internet_archive
+  provider_id: "avocahistoryofva00demp"
+  slug: avoca
+  title: "Avoca : a history of the vale"
+  author: "P. Dempsey"
+  published_year: 1912
+  counties: [Wicklow]
+  rights_status: internal_research # author's death year not in the catalogue
+  text_url: https://archive.org/download/avocahistoryofva00demp/avocahistoryofva00demp_djvu.txt
+  sha256: 7ccb639a131226cf7e3520bab85619ede01b438c56902f7c6413e4b4ac04ee15
+
+- provider: internet_archive
+  provider_id: "brayenvirons00unse"
+  slug: bray-environs
+  title: "Bray & environs"
+  published_year: 1903
+  counties: [Wicklow, Dublin]
+  rights_status: internal_research # no author named
+  text_url: https://archive.org/download/brayenvirons00unse/brayenvirons00unse_djvu.txt
+  sha256: 8d9cd682ae8a21c0198469cc2b615141f4213290ec2999e191ab0e4d0c9ec9c1
+
+- provider: gutenberg
+  provider_id: "4395"
+  slug: in-wicklow-west-kerry
+  title: "In Wicklow and West Kerry"
+  author: "J. M. Synge"
+  counties: [Wicklow, Kerry]
+  rights_status: public_release
+  text_url: https://www.gutenberg.org/cache/epub/4395/pg4395.txt
+  sha256: 3fe6c6b045837ceaba56f6b889a092cb5d6a616605a6825a4bc3803b1b440617
