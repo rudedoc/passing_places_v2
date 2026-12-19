@@ -4,7 +4,10 @@
 #
 #   within     keep those that Logainm puts inside the larger place the book
 #              names for the story ("near Killarney", "Co. Kerry"; an old county
-#              name is read as today's: "King's County" is Offaly).
+#              name is read as today's: "King's County" is Offaly), less the
+#              story's own name ("Clondalkin parish" for Clondalkin). If any is
+#              inside it, the book's counties are not asked: Thomond Bridge is in
+#              Limerick, whatever counties the book is about.
 #   near       if none is inside it, drop those more than NEAR_KM from every place
 #              Logainm has by the larger place's name in the book's counties, or
 #              with no point to measure, but not a town by the book's own name
@@ -19,12 +22,12 @@
 #              Dublin, in a book about Meath): a townland elsewhere is a namesake
 #              (the Pigeonhouse in Offaly), so with none of those, choose none.
 #              Nor is a town elsewhere chosen when towns of the name lie in two
-#              counties (Aughrim, Galway or Wicklow), or for a river, lake, hill,
-#              island or coast (the Shannon is not Shannon town); nor, when the
-#              book gives no larger place, only townlands in the book's counties
-#              where the name is a town outside them (Baldoyle, Cavan, Clonmel):
-#              the book does not say which. (A valley is not among them: the
-#              model has called villages valleys.)
+#              counties (Aughrim, Galway or Wicklow), or where the book's words
+#              make the name a river, lake, hill or island ("the Shannon" is not
+#              Shannon town: the model's kind of place is not evidence); nor, when
+#              the book gives no larger place, only townlands in the book's
+#              counties where the name is a town outside them (Baldoyle, Cavan,
+#              Clonmel): the book does not say which.
 #   old name   keep the town the book's name is an old name of (LookUpPlace):
 #              "Kingstown" is Dún Laoghaire, not a townland called Kingstown.
 #   county word if the book's name says County ("the County Wicklow"), keep the county.
@@ -50,8 +53,11 @@
 # book gives, or the book's county where OpenStreetMap holds the name), within is
 # skipped, type keeps a town, parish, barony or county, and a county beats its
 # namesakes: "Dublin" may be the city or the county, and the county holds both.
+# A town is chosen so only when the book's words for where, or the quote, name
+# it: a town taken from a heading is not where a story in its hills happened
+# (Mount Venus is 5 km from Tallaght).
 class ChoosePlace
-  VERSION = "choose-v10"
+  VERSION = "choose-v13"
 
   TYPE_CATEGORIES = {
     "town or village" => [ "town", "village", "city", "population centre", "locality" ],
@@ -75,7 +81,7 @@ class ChoosePlace
 
   LARGER_CATEGORIES = [ *TYPE_CATEGORIES["town or village"], "civil parish", "barony", "county", "administrative county" ].freeze
   ELSEWHERE = [ "city", "town", "county" ].freeze
-  NATURAL = [ "river", "lake", "mountain or hill", "island", "coast or bay" ].freeze
+  NATURAL = /\b(?:rivers?|stream|lough|lake|mountains?|hills?|island|isle|bay)\b/i
   OLD_COUNTIES = { /\bKing[’']?s County\b/i => "Offaly", /\bQueen[’']?s County\b/i => "Laois", /\bLeix\b/i => "Laois" }.freeze
   STREETS = [ "street", "road" ].freeze
   MODERN_AREAS = [ "electoral division", "municipal district", "borough district" ].freeze
@@ -114,6 +120,7 @@ class ChoosePlace
     larger = @lookup.larger_place?
     @considered = places.map { |place| { "logainm_id" => place.logainm_id, "name" => place.name, "category" => place.category, "county" => place.county } }
     rules = []
+    inside = []
 
     if !larger && @story.within_found
       inside = places.select { |place| inside?(place, @story.within) }
@@ -121,9 +128,9 @@ class ChoosePlace
       places, rules, larger = near(places, rules) if inside.empty? && around.any?
     end
 
-    if rules.exclude?("within") && (named = places.select { |place| county_named?(place) }).any?
+    if inside.empty? && (named = places.select { |place| county_named?(place) }).any?
       places, rules = narrow(places, named, rules, "county_named", "not in the county the book's words name")
-    elsif rules.exclude?("within") && @book.counties.any?
+    elsif inside.empty? && @book.counties.any?
       area = @book.counties.to_sentence(two_words_connector: " or ", last_word_connector: " or ")
       in_area = places.select { |place| @book.counties.include?(county_of(place)) }
       towns = (places - in_area).select { |place| TYPE_CATEGORIES["town or village"].include?(place.category) }
@@ -176,6 +183,11 @@ class ChoosePlace
     return none("ambiguous", "#{places.size} candidates remain: #{places.map { |place| describe(place) }.join('; ')}.") unless places.one?
 
     chosen = places.first
+    if larger && UNITS.first.include?(chosen.category) && !larger_said?
+      return none("larger_unsaid", "Logainm has no “#{@story.place_name}”#{' near the larger place' if @far}, and the book's words for where do not name the town “#{@story.within}”: " \
+                                   "the story happened somewhere near it, not at its point.")
+    end
+
     if (namesake = named_after(chosen, candidates))
       @considered.find { |entry| entry["logainm_id"] == chosen.logainm_id }.merge!("dropped_by" => "named_after", "why" => "a street named after #{describe(namesake)}")
       return none("named_after", "Only a street is left, and #{describe(namesake)} bears its name: the street is named after it, and the story is not about a street.")
@@ -191,17 +203,31 @@ class ChoosePlace
   end
 
   # A reason to choose none at the book's area, or nil: a town outside it is not
-  # certain when towns of the name lie in two counties, or for a natural feature;
-  # nor is a townland inside it when the book gives no larger place.
+  # certain when towns of the name lie in two counties, or when the book's words
+  # make the story's own name a natural feature (the larger place's town may still
+  # be chosen); nor is a townland inside it when the book gives no larger place.
   def elsewhere(in_area, towns, area, unplaced)
     name = "“#{@story.place_name}”"
-    if in_area.empty? && NATURAL.include?(@story.place_type)
-      [ "outside_book_area", "No candidate lies in #{area}, and a #{@story.place_type} is no town elsewhere." ]
+    if in_area.empty? && !@lookup.larger_place? && natural?
+      [ "outside_book_area", "No candidate lies in #{area}, and the book's words make #{name} a river, lake, hill or island, no town elsewhere." ]
     elsif in_area.empty? && (counties = towns.filter_map(&:county).uniq).size > 1
       [ "ambiguous", "No candidate lies in #{area}, and towns named #{name} lie in #{counties.to_sentence}: the book does not say which." ]
     elsif unplaced && in_area.any? && in_area.all? { |place| UNITS.last.include?(place.category) } && towns.any?
       [ "ambiguous", "Logainm's #{name} in #{area} is a townland, and #{describe(towns.first)} is a town: the book does not say which." ]
     end
+  end
+
+  # The book's words make the name a river, lake, hill or island: a kind in the name or beside it
+  # ("the river Shannon", "Lough Dan"), or a name of one word written with "the" before it each time.
+  def natural?
+    name = @story.place_name.to_s
+    words = name.scan(/[\p{L}\p{N}]+/).map { |word| Regexp.escape(word) }.join("[^[:alnum:]]+")
+    text = @story.extraction.passage.text.to_s
+    return true if name.match?(NATURAL) || text.match?(/#{NATURAL}\s+(?:the\s+)?#{words}\b|\b#{words}\s+#{NATURAL}/i)
+    return false unless name.match?(/\A\p{Lu}[\p{L}'’-]+\z/)
+
+    before = text.scan(/(\b\w+\W+)?\b#{words}\b/i).flatten
+    before.any? && before.all? { |word| word.to_s.match?(/\Athe\W+\z/i) }
   end
 
   # Logainm's places by the larger place the book gives (LookUpPlace), that have a
@@ -232,6 +258,9 @@ class ChoosePlace
     LookUpPlace::TOWNS.include?(place.category) && [ @story.place_name, *@story.other_names ].compact.any? { |name| name.casecmp?(place.name) }
   end
 
+  # The book's words for where, or the quote, name the larger place.
+  def larger_said? = [ (@story.place_words if @story.place_words_found), (@story.quote if @story.quote_found) ].any? { |words| TextMatch.words_in?(@story.within, words) }
+
   # The book's words say the parish of the name Logainm answered ("in the parish of Donnybrook").
   def parish_named?
     asked = @lookup.queries.reject { |query| query["around"] || query["old_name"] || query["count"].to_i.zero? }.last
@@ -257,16 +286,19 @@ class ChoosePlace
   def county_named?(place)
     return false unless @story.place_words_found && (county = county_of(place))
 
-    @around ||= [ @story.place_name, *@story.other_names ].compact_blank.reduce(modern(@story.place_words)) { |words, name| words.gsub(/\b#{Regexp.escape(name)}\b/i, " ") }
-    TextMatch.words_in?(county, @around)
+    TextMatch.words_in?(county, @where ||= not_own(@story.place_words))
   end
+
+  # Words for where, less the story's own names: “Clondalkin parish” does not put Clondalkin inside itself.
+  def not_own(words) = [ @story.place_name, *@story.other_names ].compact_blank.reduce(modern(words)) { |text, name| text.gsub(/\b#{Regexp.escape(name)}\b/i, " ") }
 
   # A county lies in itself: Logainm gives a county no county.
   def county_of(place) = place.category == "county" ? place.name : place.county
 
   # Logainm puts the place inside one whose name the book's words contain.
   def inside?(place, words)
-    [ place.county, *place.containers.map { |container| container["name"] } ].compact.any? { |name| TextMatch.words_in?(name, modern(words)) }
+    words = not_own(words)
+    [ place.county, *place.containers.map { |container| container["name"] } ].compact.any? { |name| TextMatch.words_in?(name, words) }
   end
 
   def modern(words) = OLD_COUNTIES.reduce(words.to_s) { |text, (old, now)| text.gsub(old, now) }

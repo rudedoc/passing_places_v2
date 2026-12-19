@@ -69,6 +69,7 @@ class FindLandmarkTest < ActiveSupport::TestCase
     osm(5, "worship", 900, name: "Church of the Holy Name", tags: { "religion" => "christian" })
     assert_equal "several", FindLandmark.call(pin_at("in the church of Trim")).outcome
     osm(6, "historic:church", 950, name: "Yellow Steeple")
+    smr("ME036-048030-", "Church", 950)
     osm(7, "worship", 120, name: "Our Lady's Well")
     landmark = FindLandmark.call(pin_at("in the church of Trim"))
     assert_equal [ "found", "Yellow Steeple" ], [ landmark.outcome, landmark.name ], "old before modern; a well is no church"
@@ -126,11 +127,37 @@ class FindLandmarkTest < ActiveSupport::TestCase
   end
 
   test "a kind the book's words go from is not where the story is" do
-    osm(11, "historic:church", 300, name: "St Patrick's")
+    smr("ME036-048020-", "Church", 300)
     assert_equal "found", FindLandmark.call(pin_at("at the church")).outcome
     assert_equal "unnamed", FindLandmark.call(pin_at("conducted him from church to the Market House, there to pay homage")).outcome
     assert_equal "unnamed", FindLandmark.call(pin_at("a mile from the old church")).outcome
     assert_equal "unnamed", FindLandmark.call(pin_at("at the rere of whose house in Church-street was the printing-office")).outcome, "a street's name is no landmark"
+  end
+
+  test "the only one of its kind is not taken when only OpenStreetMap has it, the words put the story near it, or the pin is the larger place" do
+    osm(12, "historic:church", 300, name: "St Patrick's")
+    landmark = FindLandmark.call(pin_at("at the church"))
+    assert_equal "none", landmark.outcome
+    assert_match "only OpenStreetMap records it", landmark.reason
+
+    smr("ME036-048021-", "Church", 300)
+    assert_equal "found", FindLandmark.call(pin_at("at the church")).outcome
+    near = FindLandmark.call(pin_at("in a small house past the chapel"))
+    assert_equal [ "none", "chapel" ], [ near.outcome, near.words[/chapel/] ]
+    assert_match "near the church, not at it", near.reason
+
+    story = create_story(place_name: "Killsantan", place_name_found: true, place_words: "the ruined church of Killsantan", place_words_found: true,
+                         within: "Trim", within_found: true)
+    Place.record!(logainm(1, "Trim", category: "town", county: "Meath", lat: TRIM[0], lng: TRIM[1]))
+    lookup = Lookup.create!(story:, status: "found", logainm_ids: [ 1 ], lookup_version: "test",
+                            queries: [ { "query" => "Killsantan", "count" => 0 }, { "query" => "Trim", "count" => 1, "larger" => true } ])
+    larger = FindLandmark.call(PinPlace.call(Choice.create!(lookup:, logainm_id: 1, rule: "type", reason: "test", choose_version: "test")))
+    assert_match "pinned at the larger place", larger.reason
+  end
+
+  test "a burial ground is no church by its name" do
+    osm(13, "burial", 300, name: "St Patrick's Cathedral Cemetery")
+    assert_equal "none", FindLandmark.call(pin_at("buried in the cathedral")).outcome
   end
 
   test "a renamed street's stretches are one street, in a circle holding them all" do

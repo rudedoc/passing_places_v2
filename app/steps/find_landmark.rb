@@ -17,13 +17,19 @@
 # ("his own Castle of Trim" names Trim Castle; Dunsoughly and Dunsoghly are one word), or when
 # it is the only site of that kind there. Words after "from" say where a story is not ("from
 # church to the Cornmarket"), and a kind in a street's name names no landmark ("Abbey-street").
-# A pin at a site, or wider than a parish, is not looked in.
+# The only one is not taken when the pin is the larger place, not the story's own (the only
+# church near Tallaght is not Killsantan's), when only OpenStreetMap records it (it misses old
+# sites), or when the words put the story near it ("past the chapel"). A burial ground is no
+# church or castle by its name ("Cathedral Cemetery"). A pin at a site, or wider than a parish,
+# is not looked in.
 class FindLandmark
-  VERSION = "landmark-v6"
+  VERSION = "landmark-v7"
   LOOKED = %w[street townland settlement city feature parish].freeze
   SITE = 150 # metres
   FROM = /\bfrom\b[^,;.]*?(?=\bto\b|[,;.]|\z)/i # "from church to the Cornmarket", "a mile from the abbey"
   STREET = /\b(church|chapel|abbey|castle|bridge|well|cross|gate)[- ]?(street|lane|road|avenue|row|quay|square|terrace|place|hill)\b/i # "in Abbey-street"
+  NEAR = /\b(?:near|nigh|opposite|past|beside|close to|adjoining|in the vicinity of|by the side of|yards (?:of|from)|as you go up to)\b[^,;.]*/i
+  BURIAL = /\A(burial|historic:(grave_yard|cemetery|memorial))\z/
 
   # Each kind: the book's words for it, the SMR's classes, and OpenStreetMap's kinds and names.
   KINDS = {
@@ -83,6 +89,9 @@ class FindLandmark
     return base.merge(outcome: "none", reason: "The book's words name #{kind.start_with?(/[aeiou]/) ? "an" : "a"} #{kind} (“#{words}”), but none is recorded within #{area}.") if sites.empty?
     return base.merge(outcome: "several", reason: several(kind, sites, rule, area)) if sites.many?
 
+    doubt = unsure(sites.first, candidates, kind, words) if rule == "only_one"
+    return base.merge(outcome: "none", reason: "One #{kind} is recorded within #{area}, and the book's words (“#{words}”) do not name it: #{doubt}.") if doubt
+
     base.merge(found(sites.first, candidates, rule, kind, area))
   end
 
@@ -100,7 +109,8 @@ class FindLandmark
     others = KINDS.except(kind, *(CHURCHES if CHURCHES.include?(kind))).values.map(&:last)
     features = OsmFeature.landmarks.near(@pin.latitude, @pin.longitude, @pin.radius).where.not("kind LIKE 'named:%'").select do |feature|
       name = feature.name.to_s
-      (feature.kind.match?(kinds) || name.match?(names)) && (name.match?(names) || others.none? { |other| name.match?(other) })
+      by_name = name.match?(names) && (kind == "churchyard" || !feature.kind.match?(BURIAL))
+      (feature.kind.match?(kinds) || by_name) && (name.match?(names) || others.none? { |other| name.match?(other) })
     end
     features.reject { |feature| feature.kind == "worship" && !feature.tags["religion"].in?([ nil, "christian" ]) }.map do |feature|
       old = feature.tags.keys.intersect?(%w[historic ruins heritage]) || !%w[worship church].include?(feature.kind)
@@ -157,6 +167,18 @@ class FindLandmark
     why = rule == "named" ? "the book's words name it" : "the only #{kind} recorded within #{area}"
     { outcome: "found", rule:, name:, **point.slice("source", "ref", "url", "latitude", "longitude", "metres").symbolize_keys,
       reason: "At #{name || "the #{kind}"} (#{point['source'] == 'smr' ? 'SMR' : 'OpenStreetMap'} #{point['ref']}), #{point['metres']} m from #{@place.name}'s point: #{why}." }
+  end
+
+  # Why the only site of its kind may not be the one the book means, or nil.
+  def unsure(site, candidates, kind, words)
+    choice = @pin.choice
+    if choice.lookup.larger_place? || choice.rule.to_s.split("+").include?("far")
+      "the story is pinned at the larger place the book gives, not at its own"
+    elsif candidates.none? { |candidate| candidate["source"] == "smr" && site.any? { |record| apart(record, candidate) <= SITE } }
+      "only OpenStreetMap records it, and it does not record every old #{kind}"
+    elsif words.scan(NEAR).any? { |clause| clause.match?(KINDS[kind][0]) }
+      "they put the story near the #{kind}, not at it"
+    end
   end
 
   def several(kind, sites, rule, area)

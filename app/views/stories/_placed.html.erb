@@ -9,7 +9,7 @@
       <span class="font-semibold text-ink">The book's words.</span>
       <% if story.place_name_found %>It names the place “<%= story.place_name %>”<%= ", and calls it #{story.other_names.map { |name| "“#{name}”" }.to_sentence} too" if story.other_names.any? %>.<% end %>
       <% if story.place_words_found %>Its words for where: “<%= story.place_words %>”.<% end %>
-      <% if story.within_found %>It puts the story in <%= story.within %>.<% end %>
+      <% if story.within_found %><%= within_note(story) %><% end %>
     </li>
     <% if lookup.queries.any? %>
       <li>
@@ -34,7 +34,7 @@
       <% if spot.is_a?(Landmark) %>
         <%= spot.reason %> Its point is from <%= spot.credit %>.
       <% else %>
-        <%= spot.precision == "site" ? "At Logainm's point for it" : "Within #{number_with_delimiter(spot.radius)} m of Logainm's point for #{ApplicationHelper::CIRCLE.fetch(spot.precision, 'the place')}" %><%= ": Logainm marks the point as approximate, so 300 m more" if spot.approximate %>.
+        <%= spot.precision == "site" ? "At Logainm's point for it" : "Within #{number_with_delimiter(spot.radius)} m of Logainm's point for #{ApplicationHelper::CIRCLE.fetch(spot.precision, 'the place')}" %><%= ": Logainm marks the point as approximate, so #{spot.extra} m more" if spot.approximate %>.
         <% if (landmark = spot.landmark) && landmark.outcome.in?(%w[none several]) %><%= landmark.reason %> So the story stays in the circle.<% end %>
       <% end %>
     </li>

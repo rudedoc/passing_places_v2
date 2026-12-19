@@ -27,28 +27,54 @@ module ApplicationHelper
     name = link ? link_to(text, place_path(place.logainm_id), class: "underline decoration-hairline underline-offset-4 hover:text-sign") : text
     return safe_join([ "#{spot.precision == 'street' ? 'On' : 'At'} #{spot.label} in ", name ]) if spot.is_a?(Landmark)
 
-    before, after = WHERE.fetch(spot.precision, "At %s").split("%s", 2)
+    before, after = WHERE.fetch(spot.stand_in? ? PinPlace.precision_of(place.category) : spot.precision, "At %s").split("%s", 2)
     safe_join([ before, name, after ])
   end
 
   # What the mark on the map says about how sure the place is, and whose point it is.
   def mark_note(spot)
-    if spot.is_a?(Landmark)
-      return "The circle holds #{spot.label}, which the book names, from end to end. Its stretches are from #{spot.credit}." if spot.precision == "street"
-
-      return "The dot marks #{spot.label}, which the book names. Its point is from #{spot.credit}."
-    end
+    return landmark_note(spot) if spot.is_a?(Landmark)
 
     pin = spot
+    choice = pin.choice
+    story = choice.lookup.story
+    circle = CIRCLE.fetch(pin.precision, "the place")
     if pin.precision == "site"
       return "The book names the spot, but Logainm gives its point only roughly, so the map shows a small circle." if pin.approximate
 
       return "The dot marks the spot the book names."
     end
-    if pin.precision == "city" && PinPlace.precision_of(pin.choice.place&.category) == "street"
-      return "The book names the street, but Logainm gives it only its city's point, so the map shows the city's circle: it happened somewhere within it."
+    if pin.stand_in?
+      return "The book names #{choice.place.name}, but Logainm's point for it is a stand-in, shared with other places of its #{pin.precision}, " \
+             "so the map shows the #{pin.precision}'s circle: it lies somewhere within it."
     end
-    "The book places it no closer than #{CIRCLE.fetch(pin.precision, 'the place')}, so the map shows a circle, not a point: it happened somewhere within it."
+    far = choice.rule.to_s.split("+").include?("far")
+    if choice.lookup.larger_place? || far
+      return "The book names “#{story.place_name}”, which Logainm #{far ? 'has only far from here' : 'does not have'}, " \
+             "so the map shows #{choice.place.name}, the larger place the book gives: it happened in or near this circle."
+    end
+    if (landmark = pin.landmark) && landmark.outcome.in?(%w[none several]) && landmark.kind
+      found = { "several" => "several are recorded", "none" => landmark.reason.to_s.start_with?("One ") ? "the one recorded may not be it" : "none is recorded" }
+      return "The book speaks of #{landmark.kind.start_with?(/[aeiou]/) ? 'an' : 'a'} #{landmark.kind} here, but #{found.fetch(landmark.outcome)}, " \
+             "so the map shows #{circle}: it happened somewhere within it."
+    end
+    "The book places it no closer than #{circle}, so the map shows a circle, not a point: it happened somewhere within it."
+  end
+
+  def landmark_note(landmark)
+    return "The circle holds #{landmark.label}, which the book names, from end to end. Its stretches are from #{landmark.credit}." if landmark.precision == "street"
+    return "The dot marks #{landmark.label}, which the book names. Its point is from #{landmark.credit}." unless landmark.rule == "only_one"
+
+    "The dot marks the only #{landmark.kind} recorded here: the book speaks of #{landmark.label} and does not name it. Its point is from #{landmark.credit}."
+  end
+
+  # Where the book puts the story: its own words, the heading over them, or its title.
+  def within_note(story)
+    passage = story.extraction.passage
+    return "It puts the story in #{story.within}." if TextMatch.words_in?(story.within, passage.text)
+    return "The heading over the passage puts it in #{story.within}." if TextMatch.words_in?(story.within, passage.chapter)
+
+    "The book's title puts it in #{story.within}."
   end
 
   # "Townland, County Louth".

@@ -23,9 +23,20 @@ class PinPlaceTest < ActiveSupport::TestCase
     assert_not pin_for(logainm(4, "Flesk", category: "river")).pinned?
   end
 
-  test "gives a street whose point is approximate a city's circle: Logainm gives it its city's point" do
-    pin = pin_for(logainm(9, "Dolphin's Barn", category: "street", accurate: false, lat: 53.3475, lng: -6.2588))
-    assert_equal [ "city", 4_300, true ], [ pin.precision, pin.radius, pin.approximate ], "a city's circle, widened as approximate"
+  test "gives a stand-in point the circle of its city, else of a parish: Logainm shares it among their places" do
+    stand_in = ->(data, city) { data.merge("geography" => data["geography"].merge("source" => "extrapolation")).tap { |place| place["includedIn"] << { "nameEN" => "Dublin", "category" => { "nameEN" => "city" } } if city } }
+    street = pin_for(stand_in.(logainm(9, "Dolphin's Barn", category: "street", county: "Dublin", accurate: false, lat: 53.3475, lng: -6.2588), true))
+    assert_equal [ "city", 4_700, true ], [ street.precision, street.radius, street.approximate ], "a city's circle, widened as approximate"
+    assert street.stand_in?
+    townland = pin_for(stand_in.(logainm(10, "Portobello", county: "Dublin", accurate: false, lat: 53.33, lng: -6.26), false))
+    assert_equal [ "parish", 3_700 ], [ townland.precision, townland.radius ]
+    assert_equal [ "settlement", false ], pin_for(stand_in.(logainm(11, "Rush", category: "town", accurate: false), false)).then { [ _1.precision, _1.stand_in? ] }
+  end
+
+  test "widens a point to the nearest kilometre by 700 m, a site's by 300 m; a street's circle is 300 m, a townland's 1,000 m" do
+    assert_equal 1_900, pin_for(logainm(12, "Tallaght", category: "town", accurate: false)).radius
+    assert_equal 300, pin_for(logainm(13, "Powerscourt Waterfall", category: "waterfall", accurate: false)).radius
+    assert_equal [ 300, 1_000 ], [ pin_for(logainm(14, "Grafton Street", category: "street")).radius, pin_for(logainm(15, "Mellifont")).radius ]
   end
 
   test "marks an approximate point, and pins nothing without a place" do

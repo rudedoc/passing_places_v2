@@ -23,8 +23,8 @@ class ChoosePlaceTest < ActiveSupport::TestCase
   end
 
   test "chooses none when no candidate is in the book's counties" do
-    story = create_story(passage: create_passage(book: create_book(counties: [ "Sligo" ])), place_name: "Lough Gill")
-    choice = ChoosePlace.call(lookup_with(story, logainm(1, "Lough Gill")))
+    story = create_story(passage: create_passage(book: create_book(counties: [ "Sligo" ])), place_name: "Ross")
+    choice = ChoosePlace.call(lookup_with(story, logainm(1, "Ross")))
 
     assert_nil choice.logainm_id
     assert_equal "outside_book_area", choice.rule
@@ -128,9 +128,20 @@ class ChoosePlaceTest < ActiveSupport::TestCase
     assert_equal [ 2, "book_area+type+county" ], [ choice.logainm_id, choice.rule ], "the county lies in itself, so in the book's area"
     assert_match "the larger place the book gives, “Dublin”", choice.reason
 
-    town = ChoosePlace.call(larger_lookup(create_story(place_name: "St. Tateick's", within: "Trim", within_found: true), "Trim",
-                                          [ logainm(4, "Trim", category: "town", county: "Dublin") ]))
+    town = ChoosePlace.call(larger_lookup(create_story(place_name: "St. Tateick's", within: "Trim", within_found: true, place_words: "St. Tateick's in Trim",
+                                                       place_words_found: true), "Trim", [ logainm(4, "Trim", category: "town", county: "Dublin") ]))
     assert_equal 4, town.logainm_id
+  end
+
+  test "chooses no town for the larger place unless the book's words for where or the quote name it" do
+    trim = logainm(4, "Trim", category: "town", county: "Meath")
+    unsaid = ChoosePlace.call(larger_lookup(create_story(place_name: "Mount Venus", within: "Trim", within_found: true, place_words: "at Mount Venus",
+                                                         place_words_found: true), "Trim", [ trim ]))
+    assert_equal [ nil, "larger_unsaid" ], [ unsaid.logainm_id, unsaid.rule ]
+
+    quoted = ChoosePlace.call(larger_lookup(create_story(place_name: "Mount Venus", within: "Trim", within_found: true, quote: "the road out of Trim to the hill"),
+                                            "Trim", [ trim ]))
+    assert_equal 4, quoted.logainm_id
   end
 
   test "chooses none when the larger place is no town, parish, barony or county" do
@@ -227,7 +238,7 @@ class ChoosePlaceTest < ActiveSupport::TestCase
     assert_equal [ 1, "type" ], [ choice.logainm_id, choice.rule ]
   end
 
-  test "chooses no town elsewhere when towns of the name lie in two counties, nor for a river" do
+  test "chooses no town elsewhere when towns of the name lie in two counties, nor where the book's words make it a river" do
     dublin = create_book(counties: [ "Dublin" ])
     aughrim = create_story(passage: create_passage(book: dublin), place_name: "Aughrim")
     choice = ChoosePlace.call(lookup_with(aughrim, logainm(1, "Aughrim", category: "town", county: "Wicklow"),
@@ -235,9 +246,15 @@ class ChoosePlaceTest < ActiveSupport::TestCase
     assert_equal [ nil, "ambiguous" ], [ choice.logainm_id, choice.rule ]
     assert_match "lie in Wicklow and Galway", choice.reason
 
-    shannon = create_story(passage: create_passage(book: dublin), place_name: "Shannon", place_type: "river")
+    shannon = create_story(passage: create_passage(book: dublin, text: "They crossed the Shannon at Athlone, and the Shannon was in flood."), place_name: "Shannon")
     choice = ChoosePlace.call(lookup_with(shannon, logainm(3, "Shannon", category: "town", county: "Clare")))
     assert_equal [ nil, "outside_book_area" ], [ choice.logainm_id, choice.rule ]
+    river = create_story(passage: create_passage(book: dublin, text: "He drowned in the river Shannon."), place_name: "Shannon")
+    assert_equal "outside_book_area", ChoosePlace.call(lookup_with(river, logainm(3, "Shannon", category: "town", county: "Clare"))).rule
+    black = create_story(passage: create_passage(book: dublin, text: "They forded the river Black Water by night."), place_name: "Black Water")
+    assert_equal "outside_book_area", ChoosePlace.call(lookup_with(black, logainm(5, "Black Water", category: "town", county: "Clare"))).rule
+    town = create_story(passage: create_passage(book: dublin, text: "He landed at Shannon and drove to Ennis."), place_name: "Shannon", place_type: "river")
+    assert_equal 3, ChoosePlace.call(lookup_with(town, logainm(3, "Shannon", category: "town", county: "Clare"))).logainm_id, "the model's kind is not evidence"
 
     village = create_story(passage: create_passage(book: dublin), place_name: "Glencullen", place_type: "valley or pass")
     choice = ChoosePlace.call(lookup_with(village, logainm(4, "Glencullen", category: "town", county: "Wicklow")))
@@ -259,6 +276,20 @@ class ChoosePlaceTest < ActiveSupport::TestCase
     Lookup.create!(story:, status: "found", logainm_ids: places.map { |data| data["id"] }, lookup_version: "test",
                    queries: [ { "query" => story.place_name, "count" => places.size },
                               { "query" => name, "count" => around.size, "around" => true, "logainm_ids" => around.map { |data| data["id"] } } ])
+  end
+
+  test "a larger place that holds the candidate decides, whatever counties the book is about" do
+    story = create_story(passage: create_passage(book: create_book(counties: [ "Clare" ])), place_name: "Thomond Bridge", within: "Limerick", within_found: true)
+    choice = ChoosePlace.call(lookup_with(story, logainm(1, "Thomond Bridge", category: "bridge", county: "Limerick")))
+    assert_equal 1, choice.logainm_id
+  end
+
+  test "does not read the story's own name in the larger place as a place it lies in" do
+    book = create_book(counties: [ "Dublin" ])
+    town = logainm(1, "Clondalkin", category: "population centre", county: "Dublin", lat: 53.32, lng: -6.39)
+    townland = logainm(2, "Clondalkin", county: "Dublin", within: [ "Clondalkin" ], lat: 53.33, lng: -6.40)
+    story = create_story(passage: create_passage(book:), place_name: "Clondalkin", within: "Clondalkin parish", within_found: true)
+    assert_equal [ 1, "same_place" ], ChoosePlace.call(lookup_with(story, town, townland)).then { [ _1.logainm_id, _1.rule ] }
   end
 
   def larger_lookup(story, name, places)

@@ -37,7 +37,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     assert_includes placed, "It names the place “Muckross”."
     assert_includes placed, "was asked for “Muckross”: 1 place."
     assert_includes placed, "The place chosen was Muckross (townland, County Kerry), the only place Logainm gave."
-    assert_includes placed, "Within 700 m of Logainm's point for the townland."
+    assert_includes placed, "Within 1,000 m of Logainm's point for the townland."
 
     [ story_path(held_back), story_path(misquoted), book_path(research), place_path(8) ].each do |path|
       get path

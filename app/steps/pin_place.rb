@@ -3,11 +3,13 @@
 # street a street, a town a settlement, a city a city (its circle four times a
 # town's: Logainm's point for Dublin is by the docks, 2.9 km from Dublin Castle).
 # A county or a river gets no point, because one point would claim more than is
-# known. Neither does a place Logainm holds no point for. A street whose point
-# Logainm marks as approximate gets a city's circle: Logainm gives such a street
-# the point of its city or town (44 Dublin streets share one point).
+# known. Neither does a place Logainm holds no point for. A street, townland,
+# site or feature whose point Logainm extrapolated has a stand-in, shared with the
+# other places of its city or parish (44 Dublin streets share one point;
+# Cullenswood, Portobello and Milltown another), so it gets the circle of its
+# city, if Logainm puts it in one, else of a parish.
 class PinPlace
-  VERSION = "pin-v4"
+  VERSION = "pin-v5"
 
   PRECISION = {
     "site" => [ "castle", "monument", "ecclesiastical site", "house", "bridge", "well", "tomb", "cairn", "enclosure",
@@ -23,6 +25,7 @@ class PinPlace
     "line" => [ "river", "canal" ]
   }.freeze
   NOT_PINNED = %w[county line].freeze
+  STAND_IN = %w[street townland site feature].freeze
 
   def self.call(choice) = new(choice).call
 
@@ -51,9 +54,10 @@ class PinPlace
     return { precision:, reason: "Logainm holds no point in Ireland for #{place.name}." } unless place.located?
 
     approximate = place.accurate == false
-    if approximate && precision == "street"
-      return { precision: "city", latitude: place.latitude, longitude: place.longitude, approximate:,
-               reason: "In a city's circle around #{place.name} (#{place.category}): Logainm marks the street's point as approximate, and gives such a street the point of its city or town." }
+    if approximate && place.raw.dig("geography", "source") == "extrapolation" && STAND_IN.include?(precision)
+      wider = place.containers.any? { |container| container["category"] == "city" } ? "city" : "parish"
+      return { precision: wider, latitude: place.latitude, longitude: place.longitude, approximate:,
+               reason: "In a #{wider}'s circle around #{place.name} (#{place.category}): Logainm's point for it is extrapolated, a stand-in shared with other places of its #{wider}." }
     end
     { precision:, latitude: place.latitude, longitude: place.longitude, approximate:,
       reason: "At #{place.name} (#{place.category}), as a #{precision}#{'; Logainm marks its point as approximate' if approximate}." }

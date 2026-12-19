@@ -37,10 +37,10 @@ its own admin page. Every output row points at the row it was made from.
 | 2 | `MeasureBook` | `books.text` | `measurements`: how clean the text is, and the gate's verdict | Measure |
 | 3 | `SplitBook` | `books.text` | `passages`: whole paragraphs, about 4,000 characters, never across a heading | Passages |
 | 4 | `ExtractStories` | a passage | `extractions`, `stories`: quote, place name, words for where, kind of place, larger place, each checked against the book | Stories |
-| 5 | `LookUpPlace` | a story's place name | `lookups`: every name asked of Logainm and every place answered (the place name, and other names the book gives it with a capital letter). If none is found: the names respelt (a doubled letter single, "-agh" as "-a"), then the larger place the book gives, then the book's county where OpenStreetMap holds a building or street of the name in it, each marked so. If one is found and the book gives a larger place, that too, kept apart, to measure by. Whatever is found, a town by today's name if OpenStreetMap gives the book's name as its old name (Kingstown, Dún Laoghaire). A story read from an index is not looked up | Lookups |
-| 6 | `ChoosePlace` | a lookup | `choices`: one place or none, the rule that decided, why each candidate was dropped (a namesake far from the larger place the book gives is dropped, and the larger place chosen if none is left; a town elsewhere only when it is the one town of the name, and never for a river) | Choices |
-| 7 | `PinPlace` | a choice | `pins`: a point and its precision, or why there is none (a street whose point Logainm marks approximate gets a city's circle) | Map |
-| 8 | `FindLandmark` | a pin, and the landmark tables | `landmarks`: the building or street the book names (by name, old name or initials), else the castle, church, bridge or other landmark its words name, inside the pinned place or its county, at its SMR or OpenStreetMap point, or why there is none | Landmarks |
+| 5 | `LookUpPlace` | a story's place name | `lookups`: every name asked of Logainm and every place answered (the place name, and other names the book gives it with a capital letter). If none is found: the names respelt (a doubled letter single, "-agh" as "-a"), then the larger place the book gives, then the book's county where OpenStreetMap holds a building or street of the name in it, each marked so. If one is found and the book gives a larger place, that too, kept apart, to measure by ("the parish of Lucan" asked as Lucan). Whatever is found, a town by today's name if OpenStreetMap gives the book's name as its old name (Kingstown, Dún Laoghaire). A story read from an index is not looked up | Lookups |
+| 6 | `ChoosePlace` | a lookup | `choices`: one place or none, the rule that decided, why each candidate was dropped (a namesake far from the larger place the book gives is dropped, and the larger place chosen if none is left, a town only if the book's words for where or the quote name it; a larger place that holds the candidates decides over the book's counties; a town elsewhere only when it is the one town of the name, and never where the book's words make the name a river, lake, hill or island) | Choices |
+| 7 | `PinPlace` | a choice | `pins`: a point and its precision, or why there is none (a street 300 m, a townland 1,000 m; an approximate point, mostly the nearest kilometre, 700 m more; a street, townland or site whose point Logainm extrapolated, a stand-in shared with others, gets its city's circle, else a parish's) | Map |
+| 8 | `FindLandmark` | a pin, and the landmark tables | `landmarks`: the building or street the book names (by name, old name or initials), else the castle, church, bridge or other landmark its words name, inside the pinned place or its county, at its SMR or OpenStreetMap point, or why there is none. The only one of its kind is not taken at the larger place, from OpenStreetMap alone, or "near" it | Landmarks |
 | 9 | `DescribePlace` | a chosen place | `wikidata_entries`: the Wikidata entry giving its Logainm id (description, kinds, Irish name, picture, Wikipedia article), or why there is none. Context for telling a story, never evidence of where | Wikidata |
 
 ## Finding books (step 0)
@@ -111,6 +111,13 @@ A person may mark each placed story right or wrong (`reviews`, 17 December). The
 kept with the place and precision it judged, so a re-run that moves the story asks for it
 again. The marks measure the steps; they never change a pin.
 
+`db/verdicts.tsv` keeps the checks of every published story (FINDINGS.md, "Every published
+story checked"): right, wrong, doubtful, index or unknown, a cause and a note, who judged and
+when, and the mark judged. `bin/rails verdicts:report` counts them, by story and by name, and
+writes the stories whose mark has moved since, or never judged, with the judge's brief, to
+`tmp/verdicts/to_judge.txt`; `bin/rails "verdicts:record[file,judge]"` keeps a judge's
+answers. A right verdict holds when only its circle grows. The steps never read it.
+
 A story is what ExtractStories asks for: something that happened, or is told as having
 happened, at a place, where one can say who did what there. A bare record of an event
 counts ("Malchus died at Mellifont", decided 14 December, for now); scenery, ownership,
@@ -148,6 +155,8 @@ FORCE=1 bin/rails pipeline:clear    # delete step 4's output and all after it, t
 bin/rails pipeline:lookup           # steps 5–8 (pipeline:choose re-runs 6–8)
 bin/rails pipeline:landmarks        # step 8 alone, from the local landmark tables (a second)
 bin/rails pipeline:describe         # step 9: Wikidata, for every chosen place; no key needed
+bin/rails verdicts:report           # the checks of published stories (db/verdicts.tsv), and those left to judge
+bin/rails "verdicts:record[tmp/verdicts/judged.tsv,reviewer]"   # keep a judge's verdicts with each story's mark
 bin/rails sources:monuments         # the National Monuments Service's records → monuments (40 s)
 bin/rails sources:osm               # OpenStreetMap's landmarks, buildings, renamed streets → osm_features (30 s; osm2pgsql, PostGIS)
 bin/dev                             # http://localhost:3000
@@ -331,7 +340,14 @@ from the book's larger place are read better (lookup-v10, choose-v9). Every one 
 wrong, a town elsewhere is not chosen when towns of the name lie in two counties or for a
 river, nor a townland in the book's counties over a town of the name outside them, and a
 street Logainm gives only its city's point is pinned in the city's circle (choose-v10,
-pin-v4): 1,703 published, 91% right, 4.8% wrong.
+pin-v4): 1,703 published, 91% right, 4.8% wrong. Four reviews of the code by a stronger
+model led to six changes, each scored by a rolled-back run against the verdicts, now kept in
+`db/verdicts.tsv`: a larger place is the story's town only when the book's words name it;
+the larger place is read better; "the only church here" is guarded; circles are as wide as
+the places they stand for; the story page says what is true of its mark; and the river guard
+reads the book's words, not the model's kind of place (lookup-v11, choose-v13, pin-v5,
+landmark-v7). With the 101 stories that moved or arrived judged again, blind: 1,632
+published, 94.7% right, 2.6% wrong, 2.6% doubtful (FINDINGS.md).
 
 Not in scope until the findings ask for it: the encounter engine, narration, mobile.
 

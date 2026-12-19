@@ -14,7 +14,8 @@ class Landmark < ApplicationRecord
   def precision = radius.zero? ? "site" : "street"
 
   # "Trim Castle", or "the churchyard" when no record names it.
-  def label = name || "the #{kind}"
+  # The only one of its kind keeps its record's name off the page: the book does not give it.
+  def label = (name unless rule == "only_one") || "the #{kind}"
 
   # Whose point it is, as their licences ask.
   def credit

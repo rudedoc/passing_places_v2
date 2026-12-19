@@ -22,19 +22,20 @@
 # When the name is found and the book gives a larger place too, Logainm is
 # asked for the larger place, apart from the candidates: the choice measures how
 # far each candidate lies from it (Saint Anne's in the city, for a monastery in
-# Tallaght), and may fall back on it.
+# Tallaght), and may fall back on it. "The parish of Lucan" is asked as Lucan.
 #
 # A name the book does not contain is not looked up: the model supplied it,
 # and that is not evidence of where anything is. Nor is an other name with no
 # capital letter: "the island" describes Rhodes, and does not name it. Nor is
 # a name read from an index (Passage#index?): "Mullingar ... Wesley at, ii., 81".
 class LookUpPlace
-  VERSION = "lookup-v10"
+  VERSION = "lookup-v11"
   GENERIC = %w[castle abbey church churchyard priory friary cathedral monastery house demesne lands fair barrack barracks
                bridge island lake well fort county city].freeze
   SIDES = %w[lower upper middle north south east west].freeze
   TOWNS = [ "city", "town", "village", "population centre", "locality" ].freeze
   TODAY_KM = 2
+  UNIT_OF = /\A(the\s+)?(parish|barony)\s+of\s+|\s+(parish|barony)\z/i
 
   def self.call(story, client: Logainm.new) = new(story, client).call
 
@@ -86,7 +87,7 @@ class LookUpPlace
 
   # Logainm's places by the larger place the book gives, saved apart from the candidates.
   def around(queries)
-    self.class.variants(@story.within).each do |query|
+    self.class.variants(@story.within.sub(UNIT_OF, "")).each do |query|
       ids = PlaceSearch.logainm_ids_for(query, client: @client)
       return queries << { "query" => query, "count" => ids.size, "around" => true, "logainm_ids" => ids } if ids.any?
     end

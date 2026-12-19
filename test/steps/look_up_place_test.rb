@@ -111,6 +111,10 @@ class LookUpPlaceTest < ActiveSupport::TestCase
     assert_equal [ 1 ], lookup.logainm_ids
     assert_equal({ "query" => "Howth", "count" => 1, "around" => true, "logainm_ids" => [ 2 ] }, lookup.queries.last)
     assert_not lookup.larger_place?
+
+    parish = create_story(place_name: "Kill", place_name_found: true, within: "the parish of Howth", within_found: true)
+    asked = LookUpPlace.call(parish, client: FakeLogainm.new("kill" => [ logainm(1, "Kill") ], "howth" => [ logainm(2, "Howth") ])).queries.last
+    assert_equal [ "Howth", true ], [ asked["query"], asked["around"] ], "the parish of Howth is asked as Howth"
   end
 
   test "does not look up a name read from an index" do

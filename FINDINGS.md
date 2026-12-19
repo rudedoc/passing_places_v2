@@ -1185,6 +1185,98 @@ estate streets, 4 abroad, 8 other (Brazeel 4). The verdicts carried forward are 
 `tmp/census-19dec/all_v10.tsv`. College Green's stories could have their point back from
 OpenStreetMap by the street's own name, a FindLandmark change not yet made.
 
+## Four reviews, and six changes (lookup-v11, choose-v13, pin-v5, landmark-v7, 19 December)
+
+Four reviewers (Claude Fable 5.2, one question each) read the code and the census's verdicts:
+how the stories are read (extraction), how a place is chosen, how precisely it is pinned, and
+how far the census can be trusted. Their reports and scripts are in `tmp/fable-review/` (not
+committed). Every finding acted on was run again here, rolled back, before it was made; the
+counts below are those reruns.
+
+**The measure.** The census's verdicts are now kept in `db/verdicts.tsv`, each with the mark it
+judged (place, precision, landmark, radius), the judge and the date (README). A change is
+scored by running it inside a transaction that is rolled back and comparing each story's
+mark before and after with its verdict (`tmp/verdicts/rollback.rb`). Seeded from the census
+carried to choose-v10: 1,703 published, 91.1% right, 4.8% wrong; by distinct name and mark,
+80.8% of 639.
+
+**The six changes, in order, each applied before the next was measured.**
+
+1. *A larger place is the story's town only when the book's words for where, or the quote,
+   name it* (choose-v11; reviews 1 and 2 found it apart). A town taken from a heading or the
+   book's title is not where a story in its hills happened: Mount Venus and Mount Pelier are
+   5 km from Tallaght. 78 left the map: 27 wrong, 17 doubtful, 1 unknown and 33 right (Old
+   Bawn 3, Donnybrook 7, Glendalough 5, Tara 4). Three of the right are the book's own old
+   spellings of the town ("Donnybrooke", "Donabrook"), which a respelling in LookUpPlace
+   could find under their own name; not made.
+2. *The larger place read better* (choose-v12, lookup-v11). A larger place that holds every
+   candidate is no longer overridden by the book's counties; the story's own name is taken
+   out of the larger place's words ("Clondalkin parish"); "the parish of Lucan" is asked as
+   Lucan. 12 came on the map, all judged right (St Patrick's Cathedral twice, Thomond Bridge
+   twice, Puck's Castle, Spike Island, Leperstown at Tully); Kells moved from Kilkenny to
+   Meath, now right; Clondalkin twice from the townland to the town, still right; 3 wrong
+   left (St Catherine's by Lucan, put at the city's parish).
+3. *The only one of its kind, guarded* (landmark-v7; reviews 1 and 3). Not taken when the pin
+   is the larger place, when only OpenStreetMap records it, or when the book's words put the
+   story near it ("past the chapel"); a burial ground or memorial is no church by its name.
+   13 dots went back to their circles: 8 wrong or doubtful now right in the circle (Glasmore
+   Abbey for Swords, Armagh's cemetery for its cathedral, Corr Bridge for Howth's), the
+   Circular Road turnpike doubtful, Benburb still right. Kells church gained a dot (3, right):
+   without a memorial node named "Kells Presbyterian Church" its old records are one site.
+4. *Honest circles* (pin-v5; review 3). Logainm's approximate points are mostly the nearest
+   crossing of the kilometre grid (635 of 818 "grid" points, against 11 of 7,917 surveyed;
+   Tallaght is ITM 708000, 727000), so they add 700 m, not 300; a street's circle is 300 m
+   (24 of 37 measured streets run past 150 m), a townland's 1,000 m (a third of a townland's
+   own monuments lie past 700 m; Mellifont Abbey is 908 m out). A street, townland, site or
+   field whose point Logainm extrapolated, a stand-in shared with others, gets its city's
+   circle, else a parish's (Cullenswood, Portobello and Milltown share one point). 686
+   published circles grew by 400 m and none left the map; 9 "only church" dots became
+   circles in the wider look (all right, still right); Portobello Bridge and the Cabbage
+   Garden, wrong only for their circles, are right; St Stephen's Green, Townsend Street and
+   Donnybrook Castle are right in 300 m.
+5. *The story page says what is true* (no step changed). The note under the map says when the
+   story is at the larger place because Logainm lacks the book's name (40), when the book
+   speaks of a church but several or none are recorded (98), when a point is a
+   stand-in (64), and that an only-one dot is "the only church recorded here", without a
+   nearby record's name the book never gives (27). "It puts the story in X" is said only
+   when the passage says X; otherwise the heading (74) or the book's title (258) does.
+6. *The river guard reads the book's words* (choose-v13; review 1). A town elsewhere is not
+   chosen when the name holds river, lough, hill or island, has one beside it in the
+   passage, or is one word always written "the Shannon"; not the model's kind of place,
+   which had missed the Shannon where it said "other". Only for candidates by the story's
+   own name: "the Rotunda" says nothing of its larger place. 2 left, both wrong (the
+   Shannon); "hill of Bray" is a hill named after the town, so "kind of X" is not read.
+
+**Judged again.** The 101 published stories whose mark changed, or that were new, were judged
+by two fresh reviewers, blind (the brief in `Verdicts::BRIEF`; files in `tmp/verdicts/`).
+None of the 30 right before turned wrong; 15 wrong or doubtful became right; all 12 new were
+right. Two moved by the second judge alone: Dublin Bay (doubtful to wrong, the wrecks 5 km
+from the circle) and Athgoe (doubtful to right).
+
+| Published | Stories | Right | Wrong | Doubtful | By name |
+|---|---|---|---|---|---|
+| Census (choose-v9, pin-v3) | 1,738 | 89.4% | 6.6% | 3.9% | |
+| Three rules (choose-v10, pin-v4) | 1,703 | 91.1% | 4.8% | 3.9% | 80.8% |
+| Six changes (choose-v13, pin-v5, landmark-v7) | 1,632 | 94.7% | 2.6% | 2.6% | 86.9% |
+
+The 42 wrong left: 7 a namesake in the book's area, 6 the wrong landmark, 6 a modern estate
+street (Brazeel 4), 5 from running heads (D'Alton's), 5 a larger place whose circle misses,
+4 a town elsewhere, 4 abroad, 4 other, 1 a county as a town. The 43 doubtful are mostly a
+spot at a circle's edge or a book that hedges.
+
+**What to be careful of.**
+- The rules were found on the same verdicts that score them; the 101 re-judged are the only
+  fresh judgements. The other 1,531 are the census's, carried because their marks have not
+  moved.
+- Recall is not measured: review 4 estimates about 860 unplaced stories a person could place.
+- 198 verdicts are the hand-judged ones of the spot checks (judge "hand"), which review 4
+  found kinder than the reviewers'; they have not been judged again.
+- Not made: names found only in a heading (8 right lost for 5 wrong), an estate-street word
+  list (4 stories), matching dedications across a county (4 cases), a restructured
+  ChoosePlace (the same choices, no shorter). The model's kind of place still decides the
+  unit chosen ("townland" over the town); reading it from the book's words moves 55 and
+  loses 4 right, and is not decided.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:
