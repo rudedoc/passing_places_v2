@@ -1348,7 +1348,7 @@ The 9 wrong and 14 doubtful among the 247 new stories:
 - Not made yet: Temair and New Grange as respellings; "Meath" as the diocese in books about
   it; and the model's kind of place, still deciding the unit chosen.
 
-## Old spellings, Meath as the diocese, and a town's own chapel (lookup-v12, choose-v14, landmark-v8, 20 December)
+## Old spellings, Meath as the diocese, and a town's own chapel (lookup-v12, choose-v14, landmark-v8 and v9, 20 December)
 
 Three causes the held-out test found, each scored by a rolled-back run against the verdicts
 before it was made (`tmp/verdicts/rollback.rb`), then applied to all 11,026 stories.
@@ -1424,8 +1424,6 @@ Kilskyre and Donnybrook stay right. The 12 not right:
 - Fore at the Meath barony of Fore, the abbey in Westmeath at its edge; Diamor's church at
   Kilskyre; a confirmation perhaps held at Drumraney, 5 km off (3 doubtful).
 
-All verdicts on current marks: 2,073 judged, 93.8% right, 2.7% wrong, 3.4% doubtful.
-
 **The front page.** It took 92 seconds. `includes`, joined to the books by the published
 scope, became one query joining seven tables and all their columns, Logainm's whole record of
 each place among them, once per story: 34 s in the database, the rest making the records.
@@ -1433,12 +1431,27 @@ Loaded table by table (`preload`), only the columns the map shows: 1.4 s, with t
 marks for the same 5,103 stories (compared in one snapshot). The place, book and story pages
 load their stories the same way: 0.1 to 0.2 s.
 
+**Then (landmark-v9).** A town's later chapel is no longer named by a ruin or old record
+named only by the town: "the new chapel of Kilskyre" is not Kilskyre Church (ruins). A church
+in use may be the chapel, so it still counts (Ringsend Church, for "St. Patrick's Roman
+Catholic Chapel, Ringsend", judged right; a first version on every such record lost it, and
+one on SMR records only missed Kilskyre, whose name is OpenStreetMap's). Rolled back and run:
+the two Kilskyre chapels moved to the town's circle, both judged right blind.
+
+Tara named in passing was measured and left: of the five, two are titles ("kings of Temair",
+"the house of Temur") and one a direction ("to Temur"). Across the published stories, words
+of direction are where the story happened 38 times of 41 judged ("to Ringsend", "to
+Luttrelstown"), and only 5 are a title, 2 of them judged right ("the people of Navan"): no
+rule the measurement supports. The model put these stories at the place they only name.
+
+All verdicts on current marks: 2,073 judged, 93.9% right, 2.7% wrong, 3.3% doubtful.
+
 **What to be careful of.**
-- The 197 are the stories the fixes touched, not a sample: 94% of them is not the pipeline's
+- The 199 are the stories the fixes touched, not a sample: 94% of them is not the pipeline's
   accuracy on books it has not seen (91%, the held-out test).
 - One reviewer judged each story.
-- Not made: a town's later chapel matched to its medieval church by name; the electoral
-  division kept by the within rule; the model's kind of place, still deciding the unit.
+- Not made: the electoral division kept by the within rule; the model's kind of place, still
+  deciding the unit; a story the model put at a place it only names.
 
 ## Step by step
 

@@ -160,6 +160,14 @@ class FindLandmarkTest < ActiveSupport::TestCase
     assert_match "pinned at the larger place", larger.reason
   end
 
+  test "a church named only by the town is its old church, not the chapel of the town the book names" do
+    smr("ME036-048099-", "Church", 300, name: "Trim Church (ruins)")
+    chapel = FindLandmark.call(pin_at("at the opening of the new chapel of Trim"))
+    assert_equal "none", chapel.outcome
+    assert_match "the place's own chapel", chapel.reason
+    assert_equal [ "found", "named" ], FindLandmark.call(pin_at("in the old church of Trim")).then { [ _1.outcome, _1.rule ] }
+  end
+
   test "a burial ground is no church by its name" do
     osm(13, "burial", 300, name: "St Patrick's Cathedral Cemetery")
     assert_equal "none", FindLandmark.call(pin_at("buried in the cathedral")).outcome

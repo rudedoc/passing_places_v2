@@ -353,7 +353,7 @@ them in County Meath. A held-out test of 200 new stories, judged blind, found 91
 wrong and 5% doubtful (FINDINGS.md). Three fixes it found followed, each scored rolled back:
 old spellings looked up as Logainm writes them (Temair, Teamhair; Skryne, Skreen), "Meath"
 read as the diocese in books about it, and a town's own chapel not put at its medieval church
-(lookup-v12, choose-v14, landmark-v8): 5,127 published, 1,615 in County Meath, and of the 197
+(lookup-v12, choose-v14, landmark-v9): 5,127 published, 1,615 in County Meath, and of the 197
 stories they placed or moved, judged blind, 94% right.
 
 Not in scope until the findings ask for it: the encounter engine, narration, mobile.

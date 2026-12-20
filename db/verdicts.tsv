@@ -2001,7 +2001,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 9328	right	-	Dunshaughlin	reviewer	2026-12-20	1416707/settlement/-	1200
 9331	right	-	-	reviewer	2026-12-20	1416698/settlement/-	1200
 9339	doubtful	other	church is Diamor (Demor, St Finian), not Kilskyre	reviewer	2026-12-20	1414667/settlement/-	1900
-9340	doubtful	wrong_landmark	penal-era Catholic chapel, not medieval church ruin	reviewer	2026-12-20	1414667/settlement/ME016-043----	0
+9340	right	-	Kilskyre chapel, Meath, near Kells	reviewer	2026-12-20	1414667/settlement/-	1900
 9366	right	-	Gortloney townland, one of two Mass sites	reviewer	2026-12-20	38794/townland/-	1000
 9375	right	-	Fraine, Meath	reviewer	2026-12-20	39018/townland/-	1000
 9378	right	-	chapel of Oldcastle	reviewer	2026-12-20	1416747/settlement/-	1200
@@ -2103,7 +2103,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 10512	right	-	-	reviewer	2026-12-20	38591/townland/-	1000
 10531	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
 10591	right	-	Newgrange 1699 discovery	reviewer	2026-12-20	38473/townland/-	1000
-10596	doubtful	wrong_landmark	new 1850s chapel, not medieval church ruin	reviewer	2026-12-20	1414667/settlement/ME016-043----	0
+10596	right	-	new chapel of Kilskyre village, Meath	reviewer	2026-12-20	1414667/settlement/-	1900
 10597	right	-	went to Dublin to declare contractor	reviewer	2026-12-20	1375542/city/-	4000
 10599	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
 10633	right	-	Drogheda	reviewer	2026-12-20	167/settlement/-	1200

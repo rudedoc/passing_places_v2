@@ -22,11 +22,14 @@
 # sites), when the words put the story near it ("past the chapel"), or when they name the
 # place's own chapel, not a church ("the chapel of Navan", "the new chapel"): that was mostly
 # its Catholic chapel, built after the Penal Laws, and the SMR records sites before 1700. A
-# saint's chapel or an antiquarian's is old (St. Catherine's of Fieldstown). A burial ground is no
+# saint's chapel or an antiquarian's is old (St. Catherine's of Fieldstown). Nor is the town's
+# own chapel named by a ruin or old record named only by the town ("Kilskyre Church (ruins)"
+# for "the new chapel of Kilskyre"): that is its old church; a church in use may be the chapel
+# (Ringsend Church, for "St. Patrick's Roman Catholic Chapel, Ringsend"). A burial ground is no
 # church or castle by its name ("Cathedral Cemetery"). A pin at a site, or wider than a parish,
 # is not looked in.
 class FindLandmark
-  VERSION = "landmark-v8"
+  VERSION = "landmark-v9"
   LOOKED = %w[street townland settlement city feature parish].freeze
   SITE = 150 # metres
   FROM = /\bfrom\b[^,;.]*?(?=\bto\b|[,;.]|\z)/i # "from church to the Cornmarket", "a mile from the abbey"
@@ -85,7 +88,8 @@ class FindLandmark
     return { outcome: "unnamed", words:, reason: "The book's words for where (“#{words}”) name no landmark." } unless kind
 
     candidates = old_first(smr(classes) + osm(kind, osm_kinds, osm_names))
-    named = candidates.select { |candidate| LandmarkName.named?(candidate["name"], words) }
+    later = kind == "church" && later_chapel?(words)
+    named = candidates.select { |candidate| LandmarkName.named?(candidate["name"], words) && !(later && town_church?(candidate)) }
     pool, rule = named.any? ? [ named, "named" ] : [ candidates, "only_one" ]
     sites = Sites.around_first(pool, SITE)
     base = { kind:, words:, considered: candidates.map { |candidate| candidate.merge("named" => named.include?(candidate)) } }
@@ -182,9 +186,16 @@ class FindLandmark
       "only OpenStreetMap records it, and it does not record every old #{kind}"
     elsif words.scan(NEAR).any? { |clause| clause.match?(KINDS[kind][0]) }
       "they put the story near the #{kind}, not at it"
-    elsif kind == "church" && !words.match?(/\bchurch/i) && (words.match?(LATER_CHAPEL) || own_chapel?(words))
+    elsif kind == "church" && later_chapel?(words)
       "they name the place's own chapel, mostly a Catholic chapel built after the Penal Laws, and the SMR records churches before 1700"
     end
+  end
+
+  def later_chapel?(words) = !words.match?(/\bchurch/i) && (words.match?(LATER_CHAPEL) || own_chapel?(words))
+
+  # A ruin or old record, no church in use, named by the story's own place and no more: “Kilskyre Church (ruins)”.
+  def town_church?(candidate)
+    !%w[worship church].include?(candidate["kind"]) && candidate["name"].to_s.gsub(/\(.*?\)|\b(?:the|old|church|chapel|ruins?)\b/i, " ").squish.casecmp?(@story.place_name.to_s.squish)
   end
 
   def own_chapel?(words)
