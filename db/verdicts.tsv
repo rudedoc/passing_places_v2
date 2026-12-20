@@ -3371,3 +3371,571 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 11414	right	-	-	reviewer	2026-12-20	38591/townland/-	1000
 11421	unknown	-	road found on way to Tara; spot not given	reviewer	2026-12-20	1411753/settlement/-	1900
 11424	doubtful	other	road found on the way to Tara, not at it	reviewer	2026-12-20	1411753/settlement/-	1900
+11435	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+11440	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+11443	right	-	-	reviewer	2026-12-20	25220/townland/-	1000
+11444	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+11460	right	-	Athy	reviewer	2026-12-20	1416257/settlement/-	1200
+11461	right	-	approaching Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+11486	right	-	siege of Dublin 1171	reviewer	2026-12-20	1375542/city/-	4000
+11487	right	-	Youghal South Abbey	reviewer	2026-12-20	13715/settlement/-	1200
+11489	right	-	-	reviewer	2026-12-20	50734/settlement/-	1200
+11491	right	-	Elphin, Co Roscommon burnt	reviewer	2026-12-20	1416766/settlement/-	1200
+11492	right	-	Sligo Abbey in Sligo town	reviewer	2026-12-20	1390502/settlement/-	1200
+11514	right	-	-	reviewer	2026-12-20	1416489/settlement/-	1200
+11517	right	-	Kilkenny	reviewer	2026-12-20	1399926/city/-	4000
+11518	doubtful	other	Bruce fell at Faughart, ~6 km N of town circle	reviewer	2026-12-20	1411629/settlement/-	1200
+11519	right	-	-	reviewer	2026-12-20	1399926/city/-	4000
+11520	right	-	parade at Newtownmountkennedy	reviewer	2026-12-20	1413975/settlement/-	1200
+11521	right	-	garrison at Newtownmountkennedy	reviewer	2026-12-20	1413975/settlement/-	1200
+11525	right	-	Jeffers of Narraghmore, near his own house	reviewer	2026-12-20	1412377/settlement/-	1200
+11526	right	-	-	reviewer	2026-12-20	1416257/settlement/-	1200
+11527	right	-	court and prisoners at Naas	reviewer	2026-12-20	1166521/settlement/-	1200
+11528	wrong	namesake_in_area	Prospect is beside Ballitore (Boake's neighbour); circle near Naas	reviewer	2026-12-20	25684/townland/-	1000
+11529	right	-	-	reviewer	2026-12-20	1416257/settlement/-	1200
+11530	right	-	Baltinglass	reviewer	2026-12-20	1416543/settlement/-	1200
+11551	right	-	-	reviewer	2026-12-20	55959/settlement/-	1200
+11554	right	-	-	reviewer	2026-12-20	52128/settlement/-	1200
+11559	right	-	Ballitore school	reviewer	2026-12-20	1416334/settlement/-	1200
+11560	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+11565	right	-	-	reviewer	2026-12-20	52128/settlement/-	1200
+11566	right	-	Wexford	reviewer	2026-12-20	52128/settlement/-	1200
+11577	right	-	Mass in Christ Church Cathedral	reviewer	2026-12-20	1410859/site/-	0
+11578	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+11579	right	-	coronation in Christ Church Cathedral	reviewer	2026-12-20	1410859/site/-	0
+11580	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+11583	right	-	-	reviewer	2026-12-20	1246/parish/-	3000
+11584	doubtful	other	premiums judged in Ballitore village, ~5 km from Ballybarney	reviewer	2026-12-20	25220/townland/-	1000
+11585	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+11599	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+11601	right	-	-	reviewer	2026-12-20	1416257/settlement/-	1200
+11602	right	-	-	reviewer	2026-12-20	1416336/settlement/-	1200
+11606	right	-	letter dated from Castledermot castle	reviewer	2026-12-20	1416336/settlement/-	1200
+11607	right	-	-	reviewer	2026-12-20	55825/townland/-	1000
+11610	right	-	Ballyellis near Carnew, 1798 ambush	reviewer	2026-12-20	52835/townland/-	1000
+11611	wrong	other	ambush on the road to Carnew (Ballyellis, ~4-5 km SE), not in Carnew	reviewer	2026-12-20	55825/townland/-	1000
+11619	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+11621	right	-	near Lucan on the Maynooth road	reviewer	2026-12-20	17131/settlement/-	1900
+11622	right	-	-	reviewer	2026-12-20	25775/settlement/-	1200
+11625	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+11641	right	-	Brickeen Bridge, Killarney	reviewer	2026-12-20	23713/townland/-	1000
+11648	right	-	Dunmore near Kilkenny	reviewer	2026-12-20	1387/parish/-	3000
+11649	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+11652	right	-	Dublin	reviewer	2026-12-20	1375542/city/-	4000
+11657	wrong	namesake_in_area	Holt near Luggelaw, Ballylow, Whelp Rock in west Wicklow; this Ballydaniel is in north Wexford	reviewer	2026-12-20	52793/townland/-	1000
+11658	right	-	Harney's house in Glenmalure valley	reviewer	2026-12-20	1166193/feature/-	2200
+11659	right	-	Longwood, Meath, on Holt's Meath march	reviewer	2026-12-20	1416712/settlement/-	1200
+11660	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+11662	doubtful	over_precise	vast bog; 2.2 km circle may miss surrender spot in Offaly	reviewer	2026-12-20	109015/feature/-	2200
+11668	right	-	-	reviewer	2026-12-20	25759/townland/-	1000
+11681	right	-	Shelton Abbey near Arklow	reviewer	2026-12-20	55511/townland/-	1000
+11689	doubtful	other	mansion near the bridge at the vale's entrance (Laragh), likely >1 km from townland point	reviewer	2026-12-20	55322/townland/-	1000
+11690	right	-	-	reviewer	2026-12-20	113128/feature/-	2200
+11691	wrong	abroad_namesake	Sydney Cove, New South Wales, not a Wicklow street	reviewer	2026-12-20	1430314/feature/-	1500
+11692	wrong	abroad_namesake	Sydney Cove, New South Wales, put at a Wicklow street	reviewer	2026-12-20	1430314/feature/-	1500
+11694	right	-	Lough Ouler on Tonelagee	reviewer	2026-12-20	113128/feature/-	2200
+11697	right	-	-	reviewer	2026-12-20	125000/settlement/OF035-012009-	0
+11703	right	-	-	reviewer	2026-12-20	1411804/settlement/relation/7660288	0
+11704	doubtful	other	march through Tyrone, Tyrconnell to Athlone; Drogheda only the start	reviewer	2026-12-20	167/settlement/-	1200
+11705	right	-	-	reviewer	2026-12-20	1416333/settlement/-	1200
+11707	right	-	Hollywood, Co. Wicklow	reviewer	2026-12-20	1411697/settlement/-	1900
+11716	right	-	-	reviewer	2026-12-20	1385574/city/-	4000
+11718	right	-	shoal just SW of Carrickfergus	reviewer	2026-12-20	61738/settlement/-	1900
+11720	right	-	Woodburn by Carrickfergus	reviewer	2026-12-20	135871/settlement/-	1900
+11721	right	-	Woodburn abbey by Carrickfergus	reviewer	2026-12-20	135871/settlement/-	1900
+11726	right	-	-	reviewer	2026-12-20	1167396/settlement/-	1900
+11728	right	-	-	reviewer	2026-12-20	1411659/settlement/-	1900
+11730	right	-	confined in Dublin Castle	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+11733	right	-	died at Newry, Co Down	reviewer	2026-12-20	1166280/settlement/-	1900
+11734	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+11739	right	-	Maynooth Castle, coarse	reviewer	2026-12-20	1416489/settlement/-	1200
+11741	right	-	-	reviewer	2026-12-20	61859/townland/-	1000
+11746	right	-	-	reviewer	2026-12-20	55213/settlement/-	1200
+11755	right	-	-	reviewer	2026-12-20	128821/settlement/-	1900
+11781	right	-	Ballyellis, Co. Wexford, 1798	reviewer	2026-12-20	52835/townland/-	1000
+11790	right	-	-	reviewer	2026-12-20	11513/settlement/CO071-049----	0
+11791	index	-	chapter contents list	reviewer	2026-12-20	1412377/settlement/-	1200
+11792	index	-	chapter contents list	reviewer	2026-12-20	1416334/settlement/-	1200
+11795	index	-	contents list of chapter headings	reviewer	2026-12-20	1416334/settlement/-	1200
+11796	index	-	contents line	reviewer	2026-12-20	1246/parish/-	3000
+11797	index	-	contents list	reviewer	2026-12-20	1412377/settlement/-	1200
+11798	wrong	town_elsewhere	Crookstown, Co. Kildare, near Ballitore, not Cork; also a contents line	reviewer	2026-12-20	129496/settlement/-	1200
+11799	index	-	contents list of chapter headings	reviewer	2026-12-20	1412920/settlement/-	1200
+11800	index	-	contents line	reviewer	2026-12-20	1416334/settlement/-	1200
+11802	index	-	contents list	reviewer	2026-12-20	1416543/settlement/-	1200
+11807	right	-	away from Holt's home; only Ballycrystal is in Wexford	reviewer	2026-12-20	52651/townland/-	1000
+11808	right	-	Ballycrystal near Newtownbarry	reviewer	2026-12-20	52651/townland/-	1000
+11810	wrong	namesake_in_area	Chamney's Ballyraheen is near Shillelagh, Wicklow	reviewer	2026-12-20	53017/townland/-	1000
+11811	right	-	night at Tinahely	reviewer	2026-12-20	1416553/settlement/-	1200
+11816	right	-	-	reviewer	2026-12-20	52128/settlement/-	1200
+11817	right	-	-	reviewer	2026-12-20	1383828/city/-	4000
+11818	right	-	-	reviewer	2026-12-20	1383828/city/-	4000
+11819	doubtful	larger_place_misses	council in Dublin inside; rout at Finglas ~6 km out	reviewer	2026-12-20	1375542/city/-	4000
+11822	right	-	Hill of Ward near Athboy	reviewer	2026-12-20	106058/feature/-	1500
+11824	index	-	contents line	reviewer	2026-12-20	1416334/settlement/-	1200
+11825	index	-	contents list	reviewer	2026-12-20	1416334/settlement/-	1200
+11826	index	-	contents list	reviewer	2026-12-20	1416334/settlement/-	1200
+11827	index	-	contents line	reviewer	2026-12-20	1416334/settlement/-	1200
+11828	index	-	chapter contents list	reviewer	2026-12-20	1416334/settlement/-	1200
+11831	index	-	contents list	reviewer	2026-12-20	25124/townland/-	1000
+11833	index	-	contents line	reviewer	2026-12-20	1416334/settlement/-	1200
+11842	wrong	namesake_in_area	Holt's house was near Roundwood; this White Rock is a crag near Lugnaquilla	reviewer	2026-12-20	1411193/site/-	300
+11843	right	-	-	reviewer	2026-12-20	1411561/settlement/-	1900
+11844	right	-	Sligo castle site	reviewer	2026-12-20	1390502/settlement/SL014-065006-	0
+11848	right	-	-	reviewer	2026-12-20	13715/settlement/-	1200
+11849	right	-	-	reviewer	2026-12-20	1241/parish/-	3000
+11850	right	-	-	reviewer	2026-12-20	1416336/settlement/-	1200
+11851	right	-	Devil's Glen	reviewer	2026-12-20	113066/feature/-	2200
+11855	right	-	Kilcullen	reviewer	2026-12-20	25711/settlement/-	1200
+11867	right	-	Ballinalea near Ashford	reviewer	2026-12-20	55476/townland/-	1000
+11874	right	-	-	reviewer	2026-12-20	24803/settlement/-	1200
+11876	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+11878	right	-	-	reviewer	2026-12-20	1416336/settlement/-	1200
+11879	right	-	Adare, Limerick	reviewer	2026-12-20	30472/settlement/-	1200
+11880	right	-	-	reviewer	2026-12-20	1416832/settlement/OF026-005002-	0
+11882	right	-	-	reviewer	2026-12-20	24803/settlement/-	1200
+11883	right	-	-	reviewer	2026-12-20	1416336/settlement/-	1200
+11884	right	-	amethysts found near Kerry Head; ED circle covers the head	reviewer	2026-12-20	1373202/parish/-	3000
+11892	right	-	Fancy Mountain (Luggala)	reviewer	2026-12-20	113131/feature/-	2200
+11896	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+11898	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+11900	right	-	at Ballitore school	reviewer	2026-12-20	1416334/settlement/-	1200
+11906	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+11907	right	-	Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+11909	right	-	Burke's apartments at Dublin Castle	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+11914	right	-	procession at Athy	reviewer	2026-12-20	1416257/settlement/-	1200
+11917	right	-	castle of Blarney is the building meant	reviewer	2026-12-20	1416561/settlement/CO062-177----	0
+11918	doubtful	other	happens on the road to Limerick, place not given	reviewer	2026-12-20	1167042/city/-	4000
+11919	right	-	-	reviewer	2026-12-20	23713/townland/KE074-033----	0
+11921	right	-	siege of Limerick	reviewer	2026-12-20	1167042/city/-	4000
+11927	right	-	-	reviewer	2026-12-20	1399926/city/-	4000
+11931	right	-	-	reviewer	2026-12-20	30472/settlement/-	1200
+11932	right	-	-	reviewer	2026-12-20	24976/townland/-	1000
+11933	right	-	Dominican friary at Athy	reviewer	2026-12-20	1416257/settlement/-	1200
+11934	right	-	Augustinian friary founded 1315	reviewer	2026-12-20	30472/settlement/LI021-032006-	0
+11935	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+11939	wrong	namesake_in_area	Newpark eight miles from Wexford, not Wicklow townland	reviewer	2026-12-20	54828/townland/-	1000
+11941	right	-	sent from Wexford to rebels at Enniscorthy	reviewer	2026-12-20	52445/settlement/-	1200
+11942	right	-	-	reviewer	2026-12-20	1165832/feature/-	2200
+11944	right	-	Castledermot friary	reviewer	2026-12-20	1416336/settlement/-	1200
+11945	right	-	-	reviewer	2026-12-20	1416489/settlement/-	1200
+11946	right	-	-	reviewer	2026-12-20	1416489/settlement/-	1200
+11947	right	-	-	reviewer	2026-12-20	25588/settlement/-	1200
+11949	right	-	-	reviewer	2026-12-20	1399926/city/-	4000
+11950	right	-	-	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+11953	right	-	held in prison at Gorey	reviewer	2026-12-20	53072/settlement/-	1200
+11954	wrong	larger_place_misses	Arklow town in Wicklow, not Wexford townland	reviewer	2026-12-20	53583/townland/-	1000
+11956	right	-	-	reviewer	2026-12-20	41694/townland/-	1000
+11957	right	-	Wexford	reviewer	2026-12-20	52128/settlement/-	1200
+11958	right	-	Naas	reviewer	2026-12-20	1166521/settlement/-	1200
+11960	right	-	battle at Callan, Kilkenny	reviewer	2026-12-20	26222/settlement/-	1200
+11961	right	-	arrested on meeting Lancaster at Carlingford	reviewer	2026-12-20	1411628/settlement/-	1200
+11962	right	-	Clane	reviewer	2026-12-20	1416337/settlement/-	1200
+11979	right	-	Mangerton's Punch Bowl	reviewer	2026-12-20	1165218/feature/-	1500
+11980	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+11983	wrong	wrong_landmark	point ~4 km east of Christ Church Cathedral	reviewer	2026-12-20	100002/county/way/609490258	0
+11984	right	-	-	reviewer	2026-12-20	30472/settlement/-	1200
+11985	right	-	parliament at Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+11986	right	-	within a mile of the town	reviewer	2026-12-20	1416336/settlement/-	1200
+11988	right	-	Aghadoe church inside 3 km circle	reviewer	2026-12-20	1373114/parish/-	3000
+11989	right	-	army at Aghadoe, within circle	reviewer	2026-12-20	1373114/parish/-	3000
+11991	right	-	-	reviewer	2026-12-20	198/barony/-	8000
+11992	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+11993	right	-	-	reviewer	2026-12-20	1166521/settlement/-	1200
+11994	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+11996	right	-	-	reviewer	2026-12-20	30472/settlement/-	1200
+12001	right	-	-	reviewer	2026-12-20	1416540/settlement/-	1200
+12004	right	-	taken near Wexford, executed there	reviewer	2026-12-20	52128/settlement/-	1200
+12006	right	-	narrow pass and dark lake within the Gap	reviewer	2026-12-20	101202/feature/-	2200
+12007	right	-	Naas	reviewer	2026-12-20	1166521/settlement/-	1200
+12008	right	-	-	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+12009	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+12010	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+12013	right	-	Parliament at Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+12016	right	-	Abraham Shackleton's orchard at his Ballitore home	reviewer	2026-12-20	1416334/settlement/-	1200
+12017	right	-	Ballitore meeting-house, annalist's own	reviewer	2026-12-20	1416334/settlement/-	1200
+12029	right	-	field beside their Ballitore home	reviewer	2026-12-20	1416334/settlement/-	1200
+12031	right	-	-	reviewer	2026-12-20	1165832/feature/-	2200
+12033	right	-	landed at Waterford	reviewer	2026-12-20	1383828/city/-	4000
+12034	right	-	St Thomas' Abbey, Thomas Court	reviewer	2026-12-20	1381768/feature/-	1500
+12035	right	-	-	reviewer	2026-12-20	1410859/site/-	0
+12036	right	-	-	reviewer	2026-12-20	1416489/settlement/KD005-015----	0
+12037	right	-	St Thomas's Abbey at Thomas Court	reviewer	2026-12-20	1381768/feature/-	1500
+12038	right	-	St Thomas's Abbey stood at Thomas Court, Dublin	reviewer	2026-12-20	1381768/feature/-	1500
+12041	right	-	streets of Wexford town	reviewer	2026-12-20	52128/settlement/-	1200
+12042	right	-	Wexford bridge	reviewer	2026-12-20	52128/settlement/way/4878615	0
+12063	right	-	Wexford	reviewer	2026-12-20	52128/settlement/-	1200
+12064	right	-	-	reviewer	2026-12-20	52835/townland/-	1000
+12065	right	-	Ballyellis, Co. Wexford	reviewer	2026-12-20	52835/townland/-	1000
+12066	right	-	Powerscourt House within parish circle	reviewer	2026-12-20	2713/parish/-	3000
+12067	right	-	field behind Powerscourt House, in the parish	reviewer	2026-12-20	2713/parish/-	3000
+12068	right	-	Glenmalure valley, coarse	reviewer	2026-12-20	1166193/feature/-	2200
+12069	right	-	camp at Raphoe as book says	reviewer	2026-12-20	16498/settlement/-	1200
+12070	right	-	Powerscourt House ~2.8 km from centre, inside 3 km	reviewer	2026-12-20	2713/parish/-	3000
+12073	right	-	-	reviewer	2026-12-20	1416539/settlement/-	1900
+12074	right	-	-	reviewer	2026-12-20	1436517/site/-	300
+12076	right	-	Thomas Court, Dublin, in circle	reviewer	2026-12-20	1381768/feature/-	1500
+12078	right	-	Oxmantown Green inside Dublin city circle	reviewer	2026-12-20	1381870/city/-	4700
+12081	right	-	Kildare town in circle	reviewer	2026-12-20	25860/townland/-	1000
+12082	right	-	abbey lands of Thomas Court, Dublin, in the circle	reviewer	2026-12-20	1381768/feature/-	1500
+12084	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12085	right	-	superstition of Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12088	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12089	right	-	Ballitore school	reviewer	2026-12-20	1416334/settlement/-	1200
+12092	right	-	Ballitore school	reviewer	2026-12-20	1416334/settlement/-	1200
+12093	right	-	Mount Kennedy demesne by the town	reviewer	2026-12-20	1413975/settlement/-	1200
+12094	wrong	other	ambush at Ballyellis ~4 km SE; survivors only passed through Carnew	reviewer	2026-12-20	55825/townland/-	1000
+12095	doubtful	other	where Gowan met the rebels is not stated; Carnew only on the route	reviewer	2026-12-20	55825/townland/-	1000
+12096	right	-	-	reviewer	2026-12-20	55825/townland/-	1000
+12097	wrong	town_elsewhere	Hacketstown town is in Co. Carlow, ~4.5 km W of the Wicklow parish circle	reviewer	2026-12-20	2693/parish/-	3000
+12098	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12099	right	-	returned to Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12107	right	-	-	reviewer	2026-12-20	1436517/site/-	300
+12108	right	-	-	reviewer	2026-12-20	1411922/settlement/-	1200
+12109	right	-	-	reviewer	2026-12-20	1411922/settlement/-	1200
+12110	right	-	Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+12111	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+12113	right	-	-	reviewer	2026-12-20	67189/settlement/-	1200
+12114	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12115	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12117	right	-	-	reviewer	2026-12-20	52835/townland/-	1000
+12119	right	-	-	reviewer	2026-12-20	55959/settlement/-	1200
+12121	right	-	-	reviewer	2026-12-20	55959/settlement/-	1200
+12125	right	-	died in Clonmel	reviewer	2026-12-20	67189/settlement/-	1200
+12126	right	-	Cox seat at Dunmanway, Cork	reviewer	2026-12-20	9852/settlement/-	1200
+12127	right	-	-	reviewer	2026-12-20	113135/settlement/-	1200
+12130	right	-	castle in Arklow town	reviewer	2026-12-20	1416540/settlement/-	1200
+12131	right	-	-	reviewer	2026-12-20	1416540/settlement/-	1200
+12132	right	-	castle ruins in Arklow town	reviewer	2026-12-20	1416540/settlement/-	1200
+12133	right	-	Arklow Castle in town	reviewer	2026-12-20	1416540/settlement/-	1200
+12134	right	-	-	reviewer	2026-12-20	1416540/settlement/-	1200
+12135	right	-	Arklow castle	reviewer	2026-12-20	1416540/settlement/WI040-029002-	0
+12139	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12142	right	-	Croghan Kinsella gold mines	reviewer	2026-12-20	1165924/feature/-	2200
+12151	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+12153	doubtful	other	overtaken on the retreat from Gorey; spot not given	reviewer	2026-12-20	53072/settlement/-	1200
+12154	right	-	-	reviewer	2026-12-20	1416544/settlement/WI047-009----	0
+12155	right	-	siege of Tyrrell's house at Clonard, Meath	reviewer	2026-12-20	1411631/settlement/-	1200
+12156	right	-	churchyard in Clonmel	reviewer	2026-12-20	67189/settlement/-	1200
+12159	doubtful	other	scene is Ballitore receiving the news; death at Kilkenny only implied	reviewer	2026-12-20	1399926/city/-	4000
+12160	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+12163	right	-	parliament at Castledermot	reviewer	2026-12-20	1416336/settlement/-	1200
+12166	right	-	-	reviewer	2026-12-20	1167042/city/-	4000
+12167	right	-	-	reviewer	2026-12-20	1385574/city/-	4000
+12168	right	-	-	reviewer	2026-12-20	63962/settlement/-	1900
+12169	right	-	Omagh taken	reviewer	2026-12-20	1166552/settlement/-	1900
+12170	right	-	garrison at Cork	reviewer	2026-12-20	1385574/city/-	4000
+12171	right	-	garrison at Kinsale	reviewer	2026-12-20	11081/settlement/-	1200
+12174	right	-	-	reviewer	2026-12-20	1416336/settlement/-	1200
+12177	right	-	-	reviewer	2026-12-20	25711/settlement/KD028-040----	0
+12178	right	-	-	reviewer	2026-12-20	1412377/settlement/-	1200
+12189	wrong	wrong_landmark	modern Belfast Castle on Cave Hill; the 1503 castle stood in the town centre	reviewer	2026-12-20	118005/city/way/14926876	0
+12190	right	-	-	reviewer	2026-12-20	61738/settlement/relation/7660311	0
+12191	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+12193	right	-	Galway surrendered	reviewer	2026-12-20	1384607/city/-	4000
+12194	right	-	-	reviewer	2026-12-20	19599/settlement/-	1200
+12195	right	-	upper lake vale about 1.5 km from point	reviewer	2026-12-20	128821/settlement/-	1900
+12197	right	-	lodger left Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12200	right	-	runaway from Ballitore school, end of village	reviewer	2026-12-20	1416334/settlement/-	1200
+12205	right	-	-	reviewer	2026-12-20	1436517/site/-	300
+12206	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+12207	right	-	-	reviewer	2026-12-20	1166552/settlement/-	1900
+12209	wrong	wrong_landmark	1870 castle on Cave Hill; the 1512 castle stood in the town centre (Castle Place)	reviewer	2026-12-20	118005/city/way/14926876	0
+12216	right	-	-	reviewer	2026-12-20	1414072/settlement/-	1200
+12217	right	-	Ballyboghill	reviewer	2026-12-20	16737/settlement/-	1200
+12219	right	-	-	reviewer	2026-12-20	1416752/settlement/-	1200
+12230	right	-	-	reviewer	2026-12-20	113188/site/-	300
+12231	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12232	right	-	Griesebank, neighbouring house at Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12233	right	-	Quaker burial ground, Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12238	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12245	right	-	Kennedy's house at Navan	reviewer	2026-12-20	37598/settlement/-	1200
+12246	right	-	Kennedy's house at Navan	reviewer	2026-12-20	37598/settlement/-	1200
+12248	doubtful	other	a bog, not the town; only a false rumour	reviewer	2026-12-20	33297/settlement/-	1200
+12250	right	-	O'Reilly castle above Cavan town	reviewer	2026-12-20	1165586/settlement/CV020-055004-	0
+12251	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+12254	right	-	-	reviewer	2026-12-20	67189/settlement/-	1200
+12255	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+12257	right	-	Dungannon Castle, Tyrone	reviewer	2026-12-20	63962/settlement/node/8818124003	0
+12258	right	-	-	reviewer	2026-12-20	17131/settlement/-	1900
+12259	right	-	New Abbey friary by Kilcullen	reviewer	2026-12-20	25711/settlement/-	1200
+12261	right	-	college at Maynooth	reviewer	2026-12-20	1416489/settlement/-	1200
+12268	right	-	-	reviewer	2026-12-20	57057/settlement/-	1900
+12269	wrong	street_estate	Montpelier Hill in Dublin mountains, not city street	reviewer	2026-12-20	1381457/street/-	300
+12270	wrong	street_estate	Hellfire Club hill, south Co. Dublin, not the city street	reviewer	2026-12-20	1381457/street/-	300
+12276	right	-	castle of Belfast broken	reviewer	2026-12-20	118005/city/-	4700
+12281	right	-	parlour at Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12282	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12283	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+12284	right	-	Dublin	reviewer	2026-12-20	1375542/city/-	4000
+12285	right	-	near Ballymore Eustace; town circle is as fine as the book goes	reviewer	2026-12-20	1416333/settlement/-	1200
+12286	right	-	-	reviewer	2026-12-20	1410859/site/-	0
+12289	doubtful	wrong_landmark	'the abbey' likely St Saviour's Priory, ~0.9 km E of the main monastic site point	reviewer	2026-12-20	128821/settlement/way/1523041047	0
+12290	right	-	-	reviewer	2026-12-20	128821/settlement/-	1900
+12291	right	-	upper lake about 1.2 km from the point	reviewer	2026-12-20	128821/settlement/-	1900
+12292	right	-	-	reviewer	2026-12-20	113184/site/-	300
+12294	right	-	-	reviewer	2026-12-20	28556/settlement/-	1200
+12301	right	-	-	reviewer	2026-12-20	54882/townland/-	1000
+12307	doubtful	larger_place_misses	St Kevin's Bed over the Upper Lake about 3 km from Lugduff point	reviewer	2026-12-20	1411201/feature/-	2200
+12312	right	-	-	reviewer	2026-12-20	1416336/settlement/-	1200
+12313	doubtful	county_as_town	invaded Ossory's county, not the city	reviewer	2026-12-20	1399926/city/-	4000
+12314	right	-	-	reviewer	2026-12-20	125000/settlement/-	1200
+12319	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12320	right	-	Haughtons of Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12322	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+12326	right	-	executed in Dublin	reviewer	2026-12-20	1375542/city/-	4000
+12329	right	-	Whaley's house, south side of the Green, near edge of circle	reviewer	2026-12-20	1381917/street/-	300
+12338	right	-	visit to the Shackletons at Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12339	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12341	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12344	right	-	died at Lucan	reviewer	2026-12-20	17131/settlement/-	1900
+12350	right	-	Aldborough's seat at Belan	reviewer	2026-12-20	1145/parish/-	3000
+12353	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+12356	right	-	-	reviewer	2026-12-20	128824/settlement/WI029-006002-	0
+12357	right	-	Glenmalure	reviewer	2026-12-20	1166193/feature/-	2200
+12358	right	-	Greenan, Co. Wicklow	reviewer	2026-12-20	128824/settlement/-	1900
+12361	right	-	Puck's Castle, Rathmichael	reviewer	2026-12-20	137256/site/-	0
+12363	right	-	slept in Wicklow town	reviewer	2026-12-20	1411706/townland/-	1000
+12364	right	-	-	reviewer	2026-12-20	16629/settlement/-	1900
+12372	right	-	chapel and well on Church Mountain summit	reviewer	2026-12-20	113048/site/-	300
+12373	right	-	-	reviewer	2026-12-20	1416545/settlement/WI021-005001-	0
+12374	right	-	old church at Donard	reviewer	2026-12-20	1416545/settlement/WI021-005001-	0
+12383	right	-	Aughrim, Co. Wicklow	reviewer	2026-12-20	55213/settlement/-	1200
+12384	right	-	-	reviewer	2026-12-20	53072/settlement/-	1200
+12385	right	-	brought to Wexford town	reviewer	2026-12-20	52128/settlement/-	1200
+12386	right	-	Baltinglass Abbey	reviewer	2026-12-20	1416543/settlement/WI027-024001-	0
+12387	right	-	monk of Baltinglass Abbey	reviewer	2026-12-20	1416543/settlement/WI027-024001-	0
+12388	right	-	-	reviewer	2026-12-20	1416543/settlement/-	1200
+12392	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+12393	doubtful	wrong_landmark	market high cross stood in town centre; this cross ~750 m east, outside walls	reviewer	2026-12-20	167/settlement/LH024-030004-	0
+12394	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12395	right	-	-	reviewer	2026-12-20	28556/settlement/-	1200
+12396	right	-	Kilkea Castle is the castle taken	reviewer	2026-12-20	1189/parish/KD037-017002-	0
+12398	right	-	near Trim, coarse	reviewer	2026-12-20	1416699/settlement/-	1200
+12400	right	-	Trim retaken	reviewer	2026-12-20	1416699/settlement/-	1200
+12401	right	-	landing at Wexford town	reviewer	2026-12-20	52128/settlement/-	1200
+12405	right	-	-	reviewer	2026-12-20	52128/settlement/-	1200
+12408	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12409	right	-	-	reviewer	2026-12-20	1246/parish/-	3000
+12410	wrong	town_elsewhere	Crookstown near Ballitore, Co. Kildare, not Cork	reviewer	2026-12-20	129496/settlement/-	1200
+12411	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12412	right	-	Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12413	right	-	-	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+12414	right	-	Maynooth burnt	reviewer	2026-12-20	25432/townland/-	1000
+12418	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+12419	right	-	siege of Maynooth Castle	reviewer	2026-12-20	1416489/settlement/KD005-015----	0
+12420	right	-	-	reviewer	2026-12-20	1416337/settlement/-	1200
+12423	right	-	-	reviewer	2026-12-20	118005/city/-	4700
+12424	right	-	Belfast castle, in the city	reviewer	2026-12-20	118005/city/-	4700
+12425	right	-	-	reviewer	2026-12-20	118005/city/-	4700
+12426	right	-	-	reviewer	2026-12-20	118005/city/-	4700
+12431	right	-	Aughrim, Wicklow	reviewer	2026-12-20	55213/settlement/-	1200
+12433	wrong	wrong_landmark	1708 castle stood in town centre, not Cave Hill castle	reviewer	2026-12-20	118005/city/way/14926876	0
+12434	right	-	-	reviewer	2026-12-20	118005/city/-	4700
+12435	right	-	-	reviewer	2026-12-20	1416489/settlement/-	1200
+12436	right	-	-	reviewer	2026-12-20	25588/settlement/-	1200
+12437	right	-	near Rathangan	reviewer	2026-12-20	25588/settlement/-	1200
+12438	doubtful	other	ambush at an unnamed burning village the Trim garrison rode to	reviewer	2026-12-20	1416699/settlement/-	1200
+12439	doubtful	other	interception on the road from Naas to Rathangan, not at Naas	reviewer	2026-12-20	1166521/settlement/-	1200
+12440	doubtful	over_precise	Allen a district/bog; fight on the plain, not the village	reviewer	2026-12-20	1418009/settlement/-	1900
+12441	right	-	strong house at Rathangan	reviewer	2026-12-20	25588/settlement/-	1200
+12443	doubtful	other	ambush somewhere on road to Tinahely; distance from town unknown	reviewer	2026-12-20	1416553/settlement/-	1200
+12444	right	-	-	reviewer	2026-12-20	1411859/townland/-	1000
+12445	right	-	Carrickfergus town and castle	reviewer	2026-12-20	1411859/townland/-	1000
+12446	right	-	-	reviewer	2026-12-20	1411859/townland/-	1000
+12447	right	-	-	reviewer	2026-12-20	1411859/townland/-	1000
+12448	right	-	Thurot's raid on the town	reviewer	2026-12-20	1411859/townland/-	1000
+12455	right	-	-	reviewer	2026-12-20	1416549/settlement/-	1200
+12456	right	-	-	reviewer	2026-12-20	55959/settlement/-	1200
+12461	right	-	-	reviewer	2026-12-20	1383828/city/-	4000
+12463	right	-	Fay came to Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12464	right	-	quarterly meeting in Carlow	reviewer	2026-12-20	1411922/settlement/-	1200
+12465	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12471	right	-	Woodburn by Carrickfergus	reviewer	2026-12-20	135871/settlement/-	1900
+12472	right	-	Ballitore postmaster	reviewer	2026-12-20	1416334/settlement/-	1200
+12480	right	-	-	reviewer	2026-12-20	1411922/settlement/-	1200
+12483	right	-	Chancery court in Dublin	reviewer	2026-12-20	1375542/city/-	4000
+12487	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12489	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12490	right	-	farewell at Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12493	right	-	-	reviewer	2026-12-20	1416257/settlement/-	1200
+12494	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+12496	right	-	Ballitore fair	reviewer	2026-12-20	1416334/settlement/-	1200
+12504	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12505	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12512	index	-	chapter summary list line	reviewer	2026-12-20	1411922/settlement/-	1200
+12514	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12516	right	-	-	reviewer	2026-12-20	1411922/settlement/-	1200
+12519	right	-	schools at Abbeyleix	reviewer	2026-12-20	1411621/settlement/-	1200
+12522	right	-	-	reviewer	2026-12-20	1411922/settlement/-	1200
+12526	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12527	right	-	illuminations at Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12529	right	-	near Glynn, Co. Antrim	reviewer	2026-12-20	1411797/settlement/-	1900
+12531	right	-	Carrickfergus garrison and fishery	reviewer	2026-12-20	61738/settlement/-	1900
+12533	doubtful	other	shown passage does not say where he was hanged	reviewer	2026-12-20	17019/settlement/-	1200
+12538	right	-	Curran point, Larne	reviewer	2026-12-20	62585/townland/-	1000
+12541	doubtful	county_as_town	into Galway = Clanricarde country, not the city	reviewer	2026-12-20	1384607/city/-	4000
+12542	doubtful	county_as_town	journey to a lordship 'of Sligo' (MacWilliam Iochtar, Mayo), not Sligo town	reviewer	2026-12-20	1390502/settlement/-	1200
+12545	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12546	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12547	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12548	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12549	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12550	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12553	wrong	larger_place_misses	Carrickbradagh is some km north of Dundalk, outside the town circle	reviewer	2026-12-20	1411629/settlement/-	1200
+12554	doubtful	county_as_town	marched into Armagh country, not the town	reviewer	2026-12-20	1411561/settlement/-	1900
+12559	right	-	Hollywood Glen adjoins the village	reviewer	2026-12-20	1411697/settlement/-	1900
+12561	right	-	Islandmagee witches tried at Carrickfergus 1711	reviewer	2026-12-20	61738/settlement/-	1900
+12562	right	-	-	reviewer	2026-12-20	1411650/settlement/-	1900
+12572	doubtful	other	precipice likely the Gobbins, ~3.5 km from circle on long peninsula	reviewer	2026-12-20	1411650/settlement/-	1900
+12573	wrong	town_elsewhere	Cairn Castle off Ballygally Head, Co. Antrim, not Cairn in Kerry	reviewer	2026-12-20	1414931/parish/-	3700
+12576	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12577	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12578	right	-	-	reviewer	2026-12-20	1416546/settlement/-	1200
+12580	right	-	-	reviewer	2026-12-20	1412377/settlement/-	1200
+12581	right	-	-	reviewer	2026-12-20	1412377/settlement/-	1200
+12582	right	-	Ballitore's bridge	reviewer	2026-12-20	1416334/settlement/way/265619166	0
+12583	right	-	-	reviewer	2026-12-20	24917/townland/-	1000
+12584	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12587	right	-	Oakwood, Wicklow, Holt's country	reviewer	2026-12-20	54893/townland/-	1000
+12591	right	-	shot near Arklow, head in the town	reviewer	2026-12-20	1416540/settlement/-	1200
+12593	right	-	-	reviewer	2026-12-20	1167396/settlement/-	1900
+12594	right	-	-	reviewer	2026-12-20	1167396/settlement/-	1900
+12595	doubtful	larger_place_misses	Dunluce Castle ~3.9 km from parish centre, at or past 3.7 km edge	reviewer	2026-12-20	61303/parish/-	3700
+12596	right	-	castle in the town	reviewer	2026-12-20	61738/settlement/-	1900
+12597	right	-	-	reviewer	2026-12-20	61738/settlement/-	1900
+12598	right	-	-	reviewer	2026-12-20	1167396/settlement/-	1900
+12599	right	-	O'Neill buried at Glenarm friary	reviewer	2026-12-20	1167396/settlement/-	1900
+12605	right	-	-	reviewer	2026-12-20	30472/settlement/-	1200
+12606	right	-	-	reviewer	2026-12-20	1166521/settlement/-	1200
+12607	right	-	caves north of Waterfoot	reviewer	2026-12-20	62464/townland/-	1000
+12608	right	-	Red Bay Castle caves	reviewer	2026-12-20	62464/townland/node/2621909433	0
+12609	right	-	-	reviewer	2026-12-20	1416336/settlement/-	1200
+12617	right	-	field near the inn, Cushendall	reviewer	2026-12-20	1411790/settlement/-	1900
+12621	right	-	Drumcaw/Mountlucas, Offaly	reviewer	2026-12-20	41701/townland/-	1000
+12624	right	-	-	reviewer	2026-12-20	54882/townland/-	1000
+12626	right	-	Quin's house near Glenbride, by Russborough and Black Ditches	reviewer	2026-12-20	54882/townland/-	1000
+12629	right	-	-	reviewer	2026-12-20	1167042/city/-	4000
+12633	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12634	doubtful	other	two places; Naas outside circle, Kilcullen green may be Old Kilcullen	reviewer	2026-12-20	25711/settlement/-	1200
+12635	right	-	-	reviewer	2026-12-20	1411922/settlement/-	1200
+12636	right	-	fate of Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12643	right	-	Ballitore bridge beside the Leadbeater house	reviewer	2026-12-20	1416334/settlement/way/265619166	0
+12644	right	-	Keatinge's house at Narraghmore	reviewer	2026-12-20	1412377/settlement/-	1200
+12645	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12647	right	-	editor places him in county Dublin; Three Rock	reviewer	2026-12-20	1165539/feature/-	2200
+12650	right	-	Waterford	reviewer	2026-12-20	1383828/city/-	4000
+12651	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+12659	right	-	-	reviewer	2026-12-20	31022/settlement/-	1200
+12660	right	-	-	reviewer	2026-12-20	30472/settlement/-	1200
+12661	right	-	entrance of Glenmalure	reviewer	2026-12-20	1166193/feature/-	2200
+12663	right	-	-	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+12666	right	-	-	reviewer	2026-12-20	2713/parish/-	3000
+12669	right	-	feast near Trostan over Cushendall	reviewer	2026-12-20	118083/feature/-	2200
+12675	right	-	-	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+12676	right	-	-	reviewer	2026-12-20	1416489/settlement/KD005-015----	0
+12689	right	-	-	reviewer	2026-12-20	118027/feature/-	2200
+12690	right	-	Ballycastle collieries, coarse	reviewer	2026-12-20	135717/settlement/-	1900
+12691	right	-	-	reviewer	2026-12-20	1416832/settlement/-	1200
+12693	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+12694	doubtful	larger_place_misses	colliery cliffs run 1-3 km east of town	reviewer	2026-12-20	135717/settlement/-	1900
+12699	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12702	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12704	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12713	right	-	Armoy fairs	reviewer	2026-12-20	1411648/settlement/-	1900
+12714	right	-	-	reviewer	2026-12-20	113096/feature/-	2200
+12715	right	-	Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12717	right	-	-	reviewer	2026-12-20	1246/parish/-	3000
+12720	right	-	-	reviewer	2026-12-20	61769/settlement/-	1900
+12721	right	-	near Ballintoy, coarse	reviewer	2026-12-20	61769/settlement/-	1900
+12722	right	-	-	reviewer	2026-12-20	1413975/settlement/-	1200
+12723	right	-	Maynooth	reviewer	2026-12-20	1416489/settlement/-	1200
+12725	right	-	Maynooth	reviewer	2026-12-20	1416489/settlement/-	1200
+12728	right	-	-	reviewer	2026-12-20	24847/townland/-	1000
+12729	right	-	-	reviewer	2026-12-20	1411922/settlement/-	1200
+12730	wrong	town_elsewhere	Giant's Causeway, Antrim, not Causeway, Kerry	reviewer	2026-12-20	101093/settlement/-	1200
+12732	right	-	-	reviewer	2026-12-20	1416489/settlement/KD005-015----	0
+12736	right	-	Dublin Castle	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+12741	right	-	-	reviewer	2026-12-20	1412920/settlement/-	1200
+12745	right	-	-	reviewer	2026-12-20	1412377/settlement/-	1200
+12746	right	-	Glassealy House near Narraghmore	reviewer	2026-12-20	100007/county/way/337871370	0
+12748	right	-	Dublin Castle	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+12750	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12755	right	-	-	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+12756	right	-	-	reviewer	2026-12-20	1166521/settlement/-	1200
+12757	right	-	-	reviewer	2026-12-20	1416336/settlement/-	1200
+12758	right	-	-	reviewer	2026-12-20	1399926/city/-	4000
+12759	right	-	Maynooth Castle seized	reviewer	2026-12-20	1416489/settlement/KD005-015----	0
+12762	doubtful	larger_place_misses	castle on the coast about 3.9 km from parish point, edge of 3.7 km circle	reviewer	2026-12-20	61303/parish/-	3700
+12763	doubtful	other	castle ~3.8 km from parish point, at circle's edge	reviewer	2026-12-20	61303/parish/-	3700
+12764	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+12765	doubtful	other	three castles; Kilkea and Castledermot outside Athy circle	reviewer	2026-12-20	1416257/settlement/-	1200
+12766	right	-	command of the city of Dublin	reviewer	2026-12-20	1375542/city/-	4000
+12767	right	-	high road by Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12768	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12769	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12772	right	-	buried in Christ Church Cathedral	reviewer	2026-12-20	1410859/site/-	0
+12776	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12777	doubtful	other	skirmish in open country; Rathdrum only where prizes went	reviewer	2026-12-20	55703/townland/-	1000
+12779	right	-	near Humewood	reviewer	2026-12-20	54795/townland/-	1000
+12780	right	-	-	reviewer	2026-12-20	1166199/feature/-	2200
+12781	right	-	raid round Blessington town	reviewer	2026-12-20	1411759/townland/-	1000
+12782	right	-	-	reviewer	2026-12-20	1411759/townland/-	1000
+12791	right	-	Skinners' Row is Christ Church Place	reviewer	2026-12-20	100002/county/way/52881222	356
+12793	right	-	Kevin Street, Dublin, named by book	reviewer	2026-12-20	100002/county/node/2902734878	300
+12797	doubtful	larger_place_misses	Dunluce Castle ~3.85 km from parish centre, at or just past 3.7 km edge	reviewer	2026-12-20	61303/parish/-	3700
+12799	right	-	-	reviewer	2026-12-20	1416543/settlement/-	1200
+12801	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12803	doubtful	larger_place_misses	Dunluce Castle ~3.9 km from parish point, edge of 3.7 km circle	reviewer	2026-12-20	61303/parish/-	3700
+12804	right	-	letter from Dublin, the town at His Majesty's service	reviewer	2026-12-20	1375542/city/-	4000
+12805	right	-	governor of city and castle; castle point is in the city	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+12808	right	-	-	reviewer	2026-12-20	1436517/site/-	300
+12809	right	-	-	reviewer	2026-12-20	25011/townland/-	1000
+12817	right	-	-	reviewer	2026-12-20	1416257/settlement/-	1200
+12818	doubtful	larger_place_misses	Dunluce Castle ~3.9 km from parish centre, at or past 3.7 km edge	reviewer	2026-12-20	61303/parish/-	3700
+12819	doubtful	larger_place_misses	Dunluce Castle ~3.9 km from parish centre, at circle edge; oath sworn in Dublin	reviewer	2026-12-20	61303/parish/-	3700
+12820	doubtful	larger_place_misses	Dunluce Castle ~3.9 km from parish centre, at circle edge	reviewer	2026-12-20	61303/parish/-	3700
+12821	right	-	-	reviewer	2026-12-20	61738/settlement/-	1900
+12823	right	-	-	reviewer	2026-12-20	1416661/settlement/-	1900
+12824	right	-	-	reviewer	2026-12-20	1416661/settlement/-	1900
+12825	right	-	-	reviewer	2026-12-20	1416661/settlement/-	1900
+12829	right	-	-	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+12834	right	-	-	reviewer	2026-12-20	63033/townland/way/471507983	0
+12836	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+12839	right	-	-	reviewer	2026-12-20	1411922/settlement/-	1200
+12840	right	-	Timolin area by Ballitore	reviewer	2026-12-20	1246/parish/-	3000
+12847	right	-	Antrim town burned	reviewer	2026-12-20	1411588/settlement/-	1900
+12848	right	-	-	reviewer	2026-12-20	1411588/settlement/-	1900
+12854	right	-	Ballitore trees	reviewer	2026-12-20	1416334/settlement/-	1200
+12857	right	-	Dublin Castle in city circle	reviewer	2026-12-20	1375542/city/-	4000
+12859	right	-	book names the castle of Dublin	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+12864	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12868	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12869	right	-	-	reviewer	2026-12-20	1145/parish/-	3000
+12870	right	-	Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12872	right	-	Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12876	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12878	right	-	-	reviewer	2026-12-20	25220/townland/-	1000
+12887	right	-	Ballitore inn and village	reviewer	2026-12-20	1416334/settlement/-	1200
+12888	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12890	right	-	-	reviewer	2026-12-20	1166521/settlement/-	1200
+12891	right	-	-	reviewer	2026-12-20	1412377/settlement/-	1200
+12894	doubtful	larger_place_misses	Max's Hill east of Ballitore may lie outside the 1.2 km circle	reviewer	2026-12-20	1416334/settlement/-	1200
+12896	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12898	right	-	annalist ill at home in Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12899	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12906	right	-	schools in Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12909	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12912	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12914	right	-	burial ground at Timolin	reviewer	2026-12-20	1246/parish/-	3000
+12915	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12916	right	-	-	reviewer	2026-12-20	1411922/settlement/-	1200
+12920	right	-	-	reviewer	2026-12-20	25683/settlement/-	1200
+12921	right	-	Athy	reviewer	2026-12-20	1416257/settlement/-	1200
+12922	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12923	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12924	right	-	storm at Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12925	right	-	Ballitore school garden	reviewer	2026-12-20	1416334/settlement/-	1200
+12929	right	-	balloon launched in Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+12930	right	-	-	reviewer	2026-12-20	1167042/city/-	4000
+12933	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200

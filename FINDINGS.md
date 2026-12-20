@@ -1680,6 +1680,39 @@ The map went from 5,208 published to 5,695; Kildare from 70 at the start of the 
 Wicklow from 122 to 206. The samples' rates held: 1.60 to 1.50, 0.80 to 1.00, 0.90 to 0.76,
 0.60 to 0.58. None of the 487 new stories is judged yet.
 
+**Judged blind**: all 568 published from the ten books (12 fresh reviewers, the brief of
+`Verdicts::BRIEF`, seed 20261224): **86.8% right** (83.8% to 89.3%), 3.9% wrong (22), 6.5%
+doubtful (37), 16 index, below the map's 92.6%.
+
+| | Stories | Right | Wrong | Doubtful | Index |
+|---|---|---|---|---|---|
+| *The Earls of Kildare* | 184 | 90.8% | 4 | 13 | 0 |
+| *Leadbeater Papers* vol. I | 178 | 86.5% | 3 | 5 | 16 |
+| Wright, *Tours in Ireland* | 108 | 85.2% | 3 | 13 | 0 |
+| Holt's *Memoirs* vol. I | 90 | 82.2% | 10 | 6 | 0 |
+| By the county of the place: Kildare | 198 | 89.4% | 1 | 7 | 13 |
+| Wicklow | 84 | 83.3% | 7 | 6 | 1 |
+| Antrim | 55 | 76.4% | 3 | 10 | 0 |
+
+- **Contents lines** (16 index, 9 of them at Ballitore): *Leadbeater*'s chapters open with a
+  run of short heads between dashes ("A rejoicing household. — Mysterious disappearances —
+  Free quarters"), and each place in them was read as a story. `Passage#index?` counts page
+  references, and caught none of them.
+- **Holt's Wicklow and Wexford** (10 of the 22 wrong): townland namesakes in the book's two
+  counties (White Rock, Ballydaniel, Newpark, Ballyrahin; Arklow at a Wexford townland;
+  Hacketstown, in Carlow, at a Wicklow parish), an ambush on the road to Carnew put at
+  Carnew (2), and Montpelier Hill, the Hellfire Club's, at a Dublin street (2).
+- **Elsewhere** (12): the castle of Belfast that burned in 1708 at the castle on Cave Hill,
+  built in 1870 (3); Sydney Cove at a Wicklow street called The Cove (2); Crookstown, by
+  Ballitore, at the one in Cork (2); the Giant's Causeway and Cairn Castle at Kerry
+  namesakes, Kerry being one of Wright's counties (2); Christ's Church, Prospect and
+  Carrickbradagh outside their circles.
+- **Doubtful**: Dunluce Castle at the edge of its parish's circle (8), and a country, not its
+  town ("into Galway", Clanricarde's; "into Armagh"; the road from Naas).
+
+All verdicts on current marks: 3,856 judged of 5,695 published, 92.6% right, 2.9% wrong,
+4.0% doubtful.
+
 Not looked for yet: books of all Ireland with chapters on a county (Brewer's *Beauties of
 Ireland*, Cromwell's *Excursions*, Hall's *Ireland*), which no county search finds.
 
