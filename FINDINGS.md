@@ -1661,10 +1661,27 @@ Toronto's and the Internet Archive's own.
   Hunt's meets and coverts, Dunstown, Giltown, Nine Tree Hill; New South Wales), then no
   place named (32) and places outside the book's counties (30). Not looked into.
 
-Next by the rule of 19 December (public, 0.6 or more a passage): *The Earls of Kildare*, Holt's
-first volume, the *Leadbeater Papers* vol. I and Wright's *Tours*, 577 passages, $1.97 to $2.94
-to read in full. Not looked for yet: books of all Ireland with chapters on a county (Brewer's
-*Beauties of Ireland*, Cromwell's *Excursions*, Hall's *Ireland*), which no county search finds.
+**Read in full**, by the rule of 19 December (public, 0.6 or more a passage): the 577
+passages left of *The Earls of Kildare*, Holt's first volume, the *Leadbeater Papers* vol. I
+and Wright's *Tours*, $3.35 against $1.97 to $2.94 priced (*The Earls* tells more stories a
+passage, and so writes more). For an hour openrouter.ai could not be reached (170 passages
+failed, none paid for), and the daily budget ($10) then stopped the run; the failed passages
+were read again with the budget at $12.
+
+| Book | Passages | Stories | Pinned | A passage | Published |
+|---|---|---|---|---|---|
+| *The Earls of Kildare* | 123 | 377 | 185 | 1.50 | 184 (Kildare 52, Dublin 49, Louth 13; 31 at a landmark) |
+| *Leadbeater Papers* vol. I | 213 | 421 | 213 | 1.00 | 178 (Kildare 141) |
+| Holt's *Memoirs* vol. I | 128 | 266 | 97 | 0.76 | 90 (Wicklow 41, Wexford 26) |
+| Wright, *Tours in Ireland* | 193 | 278 | 111 | 0.58 | 108 (Antrim 51, Wicklow 36) |
+| All | 657 | 1,342 | 606 | 0.92 | 560 |
+
+The map went from 5,208 published to 5,695; Kildare from 70 at the start of the day to 268,
+Wicklow from 122 to 206. The samples' rates held: 1.60 to 1.50, 0.80 to 1.00, 0.90 to 0.76,
+0.60 to 0.58. None of the 487 new stories is judged yet.
+
+Not looked for yet: books of all Ireland with chapters on a county (Brewer's *Beauties of
+Ireland*, Cromwell's *Excursions*, Hall's *Ireland*), which no county search finds.
 
 ## Step by step
 

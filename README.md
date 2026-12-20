@@ -368,8 +368,9 @@ street whose name is no street's (Santry Court) is pinned as the place it is nam
 (choose-v15, pin-v6, landmark-v10): of the 42 stories moved, judged blind, 33 right, from 8;
 of the 139 judged that are still pinned as streets, 90.6% right. A wider search for Kildare
 and Wicklow, the county's own name and its towns unguarded, found books the guard had hidden:
-10 lined up, and a 20-passage sample of each placed 130 stories, 81 published ($0.92); *The
-Earls of Kildare* (1858) placed 1.60 a passage (FINDINGS.md).
+10 lined up, and a 20-passage sample of each placed 130 stories, 81 published ($0.92). The
+four public books that placed 0.6 or more a passage were read in full ($3.35): 5,695
+published, Kildare 268 and Wicklow 206 (FINDINGS.md).
 
 Not in scope until the findings ask for it: the encounter engine, narration, mobile.
 
