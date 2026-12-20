@@ -156,7 +156,7 @@
 - provider: internet_archive
   provider_id: "historyofcountyd01ball"
   slug: county-dublin-1902
-  title: "A history of the County Dublin; the people, parishes and antiquities from the earliest times to the close of the eighteenth century"
+  title: "A History of the County Dublin, part 1"
   author: "F. Elrington Ball"
   published_year: 1902
   counties: [Dublin]
@@ -170,7 +170,7 @@
 - provider: internet_archive
   provider_id: "ahistorycountyd01ballgoog"
   slug: county-dublin-1906
-  title: "A History of the County Dublin:: The People, Parishes and Antiquities from the Earliest Times to"
+  title: "A History of the County Dublin, part 4"
   author: "F. Elrington Ball"
   published_year: 1906
   counties: [Dublin]
@@ -181,7 +181,7 @@
 - provider: internet_archive
   provider_id: "bub_gb_ThwwAAAAMAAJ"
   slug: county-dublin-1903
-  title: "A History of the County Dublin Donnybrook, Booterstown, St. Bartholomew, St. Mark, Taney, St. Peter, and Rathfarnham"
+  title: "A History of the County Dublin, part 2: Donnybrook, Booterstown, St. Bartholomew, St. Mark, Taney, St. Peter, and Rathfarnham"
   author: "F. Elrington Ball"
   published_year: 1903
   counties: [Dublin]
@@ -225,7 +225,7 @@
 - provider: internet_archive
   provider_id: "chartulariesofst0001john"
   slug: st-marys-abbey-1
-  title: "Chartularies of St. Mary's Abbey, Dublin: with The Register of its House at Dunbrody, and Annals of Ireland"
+  title: "Chartularies of St. Mary's Abbey, Dublin: with The Register of its House at Dunbrody, and Annals of Ireland, vol. 1"
   author: "John T. Gilbert"
   published_year: 1884
   counties: [Dublin]
@@ -236,7 +236,7 @@
 - provider: internet_archive
   provider_id: "chartulariesofst0002john"
   slug: st-marys-abbey-2
-  title: "Chartularies of St. Mary's Abbey, Dublin: with The Register of its House at Dunbrody, and Annals of Ireland"
+  title: "Chartularies of St. Mary's Abbey, Dublin: with The Register of its House at Dunbrody, and Annals of Ireland, vol. 2"
   author: "John T. Gilbert"
   published_year: 1884
   counties: [Dublin]

@@ -354,7 +354,9 @@ wrong and 5% doubtful (FINDINGS.md). Three fixes it found followed, each scored 
 old spellings looked up as Logainm writes them (Temair, Teamhair; Skryne, Skreen), "Meath"
 read as the diocese in books about it, and a town's own chapel not put at its medieval church
 (lookup-v12, choose-v14, landmark-v9): 5,127 published, 1,615 in County Meath, and of the 197
-stories they placed or moved, judged blind, 94% right.
+stories they placed or moved, judged blind, 94% right. 2,000 of the 5,127 drawn at random and
+judged blind found 92.6% right (91.4% to 93.7%), 3.0% wrong and 4.2% doubtful: towns and
+cities 96 to 97% right, streets 79%, parishes 85.5%, landmarks 87% (FINDINGS.md).
 
 Not in scope until the findings ask for it: the encounter engine, narration, mobile.
 

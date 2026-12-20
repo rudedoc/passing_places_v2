@@ -1453,6 +1453,84 @@ All verdicts on current marks: 2,073 judged, 93.9% right, 2.7% wrong, 3.3% doubt
 - Not made: the electoral division kept by the within rule; the model's kind of place, still
   deciding the unit; a story the model put at a place it only names.
 
+## 2,000 published stories at random, judged blind (rules unchanged, 20 December)
+
+**How.** 2,000 of the 5,127 published stories, drawn at random (seed 20261222; files in
+`tmp/verdicts/sample2000/`, `build.rb` and `score.rb`), in 40 batches of 50, each judged by
+a fresh reviewer by `Verdicts::BRIEF` alone. 1,200 had never been judged; 800 had, and were
+judged again without the reviewer being told. Every story on the map was as likely to be
+drawn, so this is the map as a reader meets it.
+
+| Judged blind | Stories | Right | Wrong | Doubtful | Index or unknown |
+|---|---|---|---|---|---|
+| All | 2,000 | 92.6% (91.4–93.7) | 3.0% | 4.2% | 4 |
+| Never judged | 1,200 | 92.1% | 3.3% | 4.2% | 4 |
+| Judged before | 800 | 93.5% | 2.4% | 4.1% | 0 |
+
+The interval is 95% (Wilson). On the 800 the two reviewers agreed 773 times (96.6%); the 27
+differences go both ways (11 doubtful to right, 10 right to doubtful, 4 wrong to doubtful, 1
+doubtful to wrong, 1 index to right), and none turns right to wrong or wrong to right: the
+soft line is doubtful. The 800 keep their earlier verdicts; the 1,200 are kept in
+`db/verdicts.tsv`. All verdicts on current marks: 3,273 of 5,127 judged, 93.2% right, 2.9%
+wrong, 3.6% doubtful.
+
+| By mark | Stories | Right | Wrong | Doubtful |
+|---|---|---|---|---|
+| A town or village | 1,067 | 96.6% | 0.8% | 2.3% |
+| A city | 149 | 96.0% | 1.3% | 2.7% |
+| A site (a house, a church) in Logainm | 50 | 94.0% | 4.0% | 2.0% |
+| A feature (a hill, a valley) | 27 | 92.6% | 0 | 7.4% |
+| A townland | 176 | 91.5% | 5.7% | 2.8% |
+| A landmark's point (SMR, OpenStreetMap) | 185 | 87.0% | 7.0% | 5.9% |
+| A parish or electoral division | 249 | 85.5% | 5.6% | 8.4% |
+| A street | 91 | 79.1% | 9.9% | 11.0% |
+| A barony | 6 | 0 | 0 | 5 of 6 |
+
+Towns, villages and cities are 61% of the map and 96 to 97% right; the finer marks are worse.
+By county of the place: Meath 95.0% of 635, Louth 95.7% of 141, Westmeath 96.1% of 128,
+Dublin 92.5% of 749, Offaly 80.6% of 67. The worst books are Dublin's: the 1825 and 1821
+guides (74% of 35, 84% of 45) and *The Police Magistrate* (83% of 59).
+
+The 59 wrong:
+- **Dublin's streets at a namesake in another town** (9). Logainm writes the city's streets
+  with their part, Dominick Street Lower and Upper; plain "Dominick Street" in County Dublin is
+  Dún Laoghaire's, and the only plain "Abbey Street" is Howth's. So the book's "Abbey-street"
+  went to Howth (3), North Strand to Skerries (2), Dominick Street to Dún Laoghaire, New Row to
+  Chapelizod, The Mills, Santry Court. On the whole map: 11 stories at those streets.
+- **A landmark by the wrong record of its name** (12, 11 of them in Dublin): OpenStreetMap's
+  "Christ Church" at Sandymount for the cathedral, "The Haven" for Dublin harbour, the Salmon
+  Pool weir for the anchorage, St. Begnet's on the mainland for the ruin on Dalkey Island, and
+  buildings of a name later than the story (St. Andrew's at Westland Row, St. Paul's on Arran
+  Quay, the Royal Irish Academy in Dawson Street in 1791). Landmarks whose place is only a
+  county: 131 on the map in County Dublin; in the sample 61 (59 in Dublin), 82% right.
+- **A namesake in the book's area** (12): St. Catherine's (the priory by Leixlip) at the city
+  parish (3), Richmond Bridge at the Richmond townland (2), Moydrum, Newtown, Glassmore,
+  Killagh, Kilcullen, Trinity Hall, "the Castle" (Dublin Castle) at Castle in Westmeath.
+- **A town in another county** (8): Balliver (Ballivor) at a townland in Offaly, Cavan at a
+  townland in Longford, Charleville (by Tullamore) in Cork, Finglas, Killeigh (Killeek by
+  Swords), Moylough (Moylagh by Oldcastle), Strokestown, Castle Durrow.
+- **Abroad** (7): Gibraltar at a townland in Dublin (5; 9 on the map, all from *The Police
+  Magistrate*), Charleville-Mézières, Richmond in Surrey.
+- The circle misses (4): Monasterboice's electoral division (2), Dunbrody, Usney (Uisneach).
+  And 7 others: Louth the county at its village, Ferns the diocese, Tara for the battle of Cúl
+  Dreimne, Brazeel at the city's point (2), Donnycarney by its heading, Clonabreny (by
+  Crossakeel) at Russagh parish in Westmeath.
+
+The 84 doubtful are mostly a spot at a circle's edge: Clonmacnoise at its civil parish's
+point, about 3 km from the monastery (10; 21 on the map), Oldbridge's ford and camp 1.3 km from
+the townland's point (4; 22 on the map), Fore at Meath's barony of Fore with the abbey in
+Westmeath (5; all 6 barony marks in the sample are Fore), a long road at a 300 m street circle
+(Rock Road, Donnybrook Road), a story at the place it only names (the Boyne campaign at Dublin
+and Slane).
+
+**What to be careful of.**
+- One reviewer judged each story; on the 800 judged twice they agreed 97% of the time, so a
+  single verdict is good to about that. Doubtful is the uncertain line.
+- The sample is of published stories: recall is not measured (6,102 of 11,026 placed).
+- The worst units by measurement are streets (79%), parishes (85.5%) and landmarks (87%).
+  Not made: a city's street over a town's of the same name, the circle of Clonmacnoise and
+  Oldbridge, Gibraltar.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

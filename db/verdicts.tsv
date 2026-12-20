@@ -1724,286 +1724,1113 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 4102	right	-	Swords, Co. Dublin	reviewer	2026-12-20	1411595/settlement/-	1200
 4103	right	-	demesne, circle edge	reviewer	2026-12-19	2713/parish/-	3000
 4104	right	-	book says probably Benburb; scene in a painting at Powerscourt	reviewer	2026-12-19	1414360/settlement/-	1900
+4106	right	-	Mellifont Abbey chapter-house, near edge of townland circle	reviewer	2026-12-20	34029/townland/-	1000
+4108	right	-	Mellifont Abbey within townland circle	reviewer	2026-12-20	34029/townland/-	1000
+4111	right	-	abbey within ~0.9 km of townland point	reviewer	2026-12-20	34029/townland/-	1000
+4116	right	-	Emly, Co. Tipperary	reviewer	2026-12-20	1416483/settlement/-	1200
+4117	right	-	Abbeydorney abbey	reviewer	2026-12-20	1120/parish/KE021-053001-	0
 4118	right	-	abbey near west edge of circle	reviewer	2026-12-20	34029/townland/-	1000
+4121	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+4125	right	-	Mellifont abbey within townland circle	reviewer	2026-12-20	34029/townland/-	1000
+4132	right	-	abbey in Mellifont townland, near circle edge	reviewer	2026-12-20	34029/townland/-	1000
+4135	right	-	abbey near edge of townland circle	reviewer	2026-12-20	34029/townland/-	1000
+4136	right	-	Mellifont timber, abbey within circle	reviewer	2026-12-20	34030/townland/-	1000
+4138	right	-	Mellifont, Moore's house at the abbey	reviewer	2026-12-20	34029/townland/-	1000
+4139	right	-	Mellifont abbey/mansion near edge of circle	reviewer	2026-12-20	34029/townland/-	1000
+4142	right	-	Moore's house was the abbey	reviewer	2026-12-20	34029/townland/LH023-007002-	0
+4146	right	-	-	reviewer	2026-12-20	1411629/settlement/-	1200
+4147	right	-	abbey house near edge of townland circle	reviewer	2026-12-20	34029/townland/-	1000
+4155	right	-	-	reviewer	2026-12-20	100002/county/node/13894872988	0
+4160	right	-	-	reviewer	2026-12-20	100002/county/node/13894872988	0
 4165	right	-	-	reviewer	2026-12-20	1166922/settlement/-	1900
+4168	right	-	-	reviewer	2026-12-20	100002/county/way/229316757	0
+4172	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+4173	right	-	Baggot Street named by book	reviewer	2026-12-20	100002/county/way/529166766	589
+4175	right	-	Skinner Row, now Christchurch Place	reviewer	2026-12-20	100002/county/way/52881222	356
 4186	right	-	-	reviewer	2026-12-20	137040/site/-	300
+4187	right	-	-	reviewer	2026-12-20	1165484/settlement/-	1900
+4195	right	-	Cork Hill	reviewer	2026-12-20	1381451/street/-	300
+4196	right	-	street named in book	reviewer	2026-12-20	1383264/street/-	300
+4197	right	-	wager in Eustace St, theatre nearby	reviewer	2026-12-20	1383264/street/-	300
 4202	right	-	Skinner Row (Christchurch Place), street named in book	reviewer	2026-12-20	100002/county/way/52881222	356
 4208	right	-	-	reviewer	2026-12-20	1411659/settlement/-	1900
+4217	right	-	-	reviewer	2026-12-20	1383589/street/-	300
+4222	right	-	father's home on Lower Ormond Quay	reviewer	2026-12-20	1381061/street/-	300
+4227	right	-	Killiney quarries near circle's north edge	reviewer	2026-12-20	1412139/settlement/-	1900
+4230	right	-	Humewood, Kiltegan	reviewer	2026-12-20	54795/townland/-	1000
 4240	right	-	-	reviewer	2026-12-20	1166922/settlement/-	1900
+4242	right	-	-	reviewer	2026-12-20	1165616/settlement/-	1900
+4245	right	-	Portobello harbour inside circle	reviewer	2026-12-20	57228/parish/-	3700
+4246	right	-	Shelbourne Hotel, St Stephen's Green	reviewer	2026-12-20	100002/county/relation/17816371	0
+4256	right	-	-	reviewer	2026-12-20	57123/settlement/-	1900
+4259	right	-	-	reviewer	2026-12-20	1381037/street/-	300
+4262	right	-	-	reviewer	2026-12-20	1371590/settlement/-	1200
+4266	right	-	Loreto Abbey in Rathfarnham circle	reviewer	2026-12-20	1412154/settlement/-	1900
+4269	right	-	-	reviewer	2026-12-20	1166922/settlement/-	1900
 4283	right	-	-	reviewer	2026-12-20	1383248/street/-	300
+4288	right	-	-	reviewer	2026-12-20	16606/townland/-	1000
+4291	right	-	-	reviewer	2026-12-20	1166557/feature/-	2200
 4292	right	-	east pier inner end inside circle	reviewer	2026-12-20	1166922/settlement/-	1900
+4296	right	-	Rathfarnham bridge inside circle	reviewer	2026-12-20	1412154/settlement/-	1900
+4298	right	-	lane close by Upper Baggot Street	reviewer	2026-12-20	1383328/street/-	300
+4305	right	-	vicinity of Bandon	reviewer	2026-12-20	8191/settlement/-	1200
+4307	right	-	-	reviewer	2026-12-20	1166221/settlement/-	1900
+4312	doubtful	other	Mahon shot at Doorty, several km outside town circle	reviewer	2026-12-20	44407/settlement/-	1200
+4317	right	-	Great Ship Street, named by book	reviewer	2026-12-20	100002/county/way/264876950	300
+4320	wrong	abroad_namesake	Gibraltar the fortress abroad, not the Dublin townland	reviewer	2026-12-20	17378/townland/-	1000
+4335	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 4341	doubtful	wrong_landmark	book means the Capel St street corner, not the abbey ruins	reviewer	2026-12-20	1382443/street/DU018-020048-	0
+4343	right	-	Dublin police court	reviewer	2026-12-20	1375542/city/-	4000
+4351	right	-	-	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+4369	right	-	Dean Street	reviewer	2026-12-20	1383249/street/-	300
+4413	right	-	-	reviewer	2026-12-20	1166922/settlement/-	1900
+4414	right	-	barracks at Waterford	reviewer	2026-12-20	1383828/city/-	4000
+4415	right	-	Stoneybatter locality	reviewer	2026-12-20	1380781/street/-	300
+4417	doubtful	street_estate	SCR point ~1 km west of Portobello	reviewer	2026-12-20	1379353/street/-	300
+4421	right	-	-	reviewer	2026-12-20	1411659/settlement/-	1900
+4423	right	-	-	reviewer	2026-12-20	1411659/settlement/-	1900
 4426	right	-	-	reviewer	2026-12-20	1411659/settlement/-	1900
+4427	right	-	street named by book	reviewer	2026-12-20	1380663/street/-	300
+4429	right	-	printer in Cook Street, Dublin	reviewer	2026-12-20	1383258/street/-	300
+4430	right	-	Dame Street	reviewer	2026-12-20	1383248/street/-	300
+4436	wrong	abroad_namesake	Rock of Gibraltar, not Dublin townland	reviewer	2026-12-20	17378/townland/-	1000
+4440	wrong	abroad_namesake	Sunday market at Gibraltar in Spain, not the Dublin townland	reviewer	2026-12-20	17378/townland/-	1000
+4444	wrong	abroad_namesake	story is in Gibraltar itself, not Dublin townland	reviewer	2026-12-20	17378/townland/-	1000
+4446	wrong	abroad_namesake	Rock of Gibraltar, not Dublin townland	reviewer	2026-12-20	17378/townland/-	1000
+4450	doubtful	over_precise	excerpt places dinner only at Brophy's in Dublin; Dawson St not shown	reviewer	2026-12-20	1383382/street/-	300
+4451	right	-	-	reviewer	2026-12-20	1412154/settlement/-	1900
+4452	right	-	-	reviewer	2026-12-20	1384607/city/-	4000
+4457	unknown	-	allegorical poem with no setting	reviewer	2026-12-20	1412159/settlement/-	1900
+4499	right	-	Wexford Record Court	reviewer	2026-12-20	52128/settlement/-	1200
+4506	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+4513	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+4514	doubtful	other	capture of Matildis de Hay was by Duncan of Carrick (Galloway); only John's taking of the castle is at Carrickfergus	reviewer	2026-12-20	61738/settlement/relation/7660311	0
 4517	doubtful	namesake_in_area	Fore Abbey is in Westmeath; Meath barony of Fore chosen, abbey ~7.6 km from centre near 8 km edge	reviewer	2026-12-20	194/barony/-	8000
+4519	right	-	-	reviewer	2026-12-20	1416699/settlement/ME036-048004-	0
 4520	right	-	Dominican friary in Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+4524	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+4527	right	-	Kenlys = Kells, Meath	reviewer	2026-12-20	1167115/settlement/-	1200
+4533	right	-	Dundalk	reviewer	2026-12-20	1411629/settlement/-	1200
 4539	right	-	Trim Castle in town circle	reviewer	2026-12-20	1416699/settlement/-	1200
+4542	right	-	Trim Castle	reviewer	2026-12-20	1416699/settlement/ME036-048004-	0
 4544	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+4547	right	-	died at Cork	reviewer	2026-12-20	1385574/city/-	4000
+4555	right	-	Dangan Castle near Summerhill	reviewer	2026-12-20	39120/townland/-	1000
+4563	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+4568	right	-	St Mary's abbey in Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+4576	right	-	Drogheda parliament 1460	reviewer	2026-12-20	167/settlement/-	1200
 4580	right	-	-	reviewer	2026-12-20	39220/townland/-	1700
 4582	right	-	Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+4586	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+4587	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+4596	right	-	Sheep Street in Dublin	reviewer	2026-12-20	1375542/city/-	4000
+4598	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+4599	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
 4602	right	-	-	reviewer	2026-12-20	1411753/settlement/-	1900
+4607	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+4612	right	-	editor's note places the looms in Trim	reviewer	2026-12-20	39220/townland/-	1700
+4614	right	-	Surrey's household died in Dublin	reviewer	2026-12-20	1375542/city/-	4000
+4616	right	-	Castlejordan castle, SW Meath	reviewer	2026-12-20	100024/county/way/1214806186	0
+4617	right	-	Coote takes Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+4618	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+4621	right	-	-	reviewer	2026-12-20	1416699/settlement/ME036-048004-	0
+4622	right	-	Athboy	reviewer	2026-12-20	38892/settlement/-	1200
+4625	right	-	Dungan's Hill in Drumlargan parish, near Summerhill	reviewer	2026-12-20	1856/parish/-	3000
+4629	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+4630	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+4631	right	-	Dundalk	reviewer	2026-12-20	1411629/settlement/-	1200
+4632	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
 4634	right	-	Trubley castle on the Boyne in parish circle	reviewer	2026-12-20	1931/parish/-	3000
+4637	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+4642	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+4644	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+4647	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+4652	right	-	Newhaggard townland by Trim	reviewer	2026-12-20	39215/townland/-	1000
+4653	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+4655	wrong	wrong_landmark	modern RC church south of river, not medieval St Patrick's (cathedral)	reviewer	2026-12-20	1416699/settlement/way/311085587	0
+4664	right	-	-	reviewer	2026-12-20	39070/townland/-	1000
+4674	right	-	sessions at Trim	reviewer	2026-12-20	1416699/settlement/-	1200
 4675	right	-	St Mary's Abbey in Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+4691	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+4696	right	-	Newtown Trim cathedral	reviewer	2026-12-20	1416699/settlement/ME036-049002-	0
+4701	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+4704	right	-	grand jury sat at Trim	reviewer	2026-12-20	1416699/settlement/-	1200
 4705	right	-	assizes at Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+4717	right	-	-	reviewer	2026-12-20	1411753/settlement/-	1900
+4741	right	-	-	reviewer	2026-12-20	25521/townland/-	1000
+4753	right	-	Dublin	reviewer	2026-12-20	1375542/city/-	4000
+4755	right	-	Leinster Bridge within circle	reviewer	2026-12-20	1411631/settlement/-	1200
+4759	right	-	Clonard, Meath	reviewer	2026-12-20	1411631/settlement/-	1200
+4761	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+4763	right	-	-	reviewer	2026-12-20	1411631/settlement/way/518542974	0
+4764	right	-	-	reviewer	2026-12-20	1937/parish/-	3000
+4774	right	-	-	reviewer	2026-12-20	39220/townland/-	1700
+4775	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
 4777	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+4781	right	-	-	reviewer	2026-12-20	50734/settlement/-	1200
+4786	right	-	Trim Castle	reviewer	2026-12-20	1416699/settlement/ME036-048004-	0
+4788	wrong	town_elsewhere	de Lacy slain at Durrow, Offaly (Norbury's Durrow Abbey), not Castle Durrow, Laois	reviewer	2026-12-20	1416674/settlement/way/157958350	0
+4793	right	-	Trim castle in circle	reviewer	2026-12-20	39220/townland/-	1700
+4797	right	-	Wellington column, Trim fair-green within circle	reviewer	2026-12-20	39220/townland/-	1700
 4806	right	-	Trubley castle on Boyne within parish circle	reviewer	2026-12-20	1931/parish/-	3000
+4807	right	-	-	reviewer	2026-12-20	106012/site/-	0
+4808	right	-	Bective Abbey cloister	reviewer	2026-12-20	106012/site/-	0
+4814	right	-	-	reviewer	2026-12-20	1411753/settlement/-	1900
+4815	right	-	Hill of Tara inside circle	reviewer	2026-12-20	1411753/settlement/-	1900
+4816	right	-	-	reviewer	2026-12-20	1411753/settlement/-	1900
 4817	right	-	Hill of Skreen	reviewer	2026-12-20	1166665/settlement/-	1900
+4818	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+4820	right	-	-	reviewer	2026-12-20	1411753/settlement/-	1900
+4823	right	-	stones on the Hill of Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+4827	right	-	-	reviewer	2026-12-20	1402708/street/ME025-032001-	0
+4828	right	-	Nuachongbhail is Navan	reviewer	2026-12-20	37598/settlement/-	1200
+4838	right	-	Kells	reviewer	2026-12-20	1167115/settlement/-	1200
+4843	right	-	abbey of Kells	reviewer	2026-12-20	1167115/settlement/-	1200
+4848	right	-	fair of Tailtean at Teltown	reviewer	2026-12-20	1928/parish/-	3000
+4862	right	-	-	reviewer	2026-12-20	1934/parish/-	3000
+4864	right	-	-	reviewer	2026-12-20	1934/parish/-	3000
+4866	right	-	-	reviewer	2026-12-20	1859/parish/-	3000
+4867	right	-	-	reviewer	2026-12-20	1859/parish/-	3000
+4868	right	-	Dunmoe Castle in parish circle	reviewer	2026-12-20	1859/parish/-	3000
+4876	right	-	Hill of Slane within town circle	reviewer	2026-12-20	1416750/settlement/-	1200
+4877	right	-	Hill of Slane within circle	reviewer	2026-12-20	1416750/settlement/-	1200
 4885	right	-	Newgrange	reviewer	2026-12-20	38473/townland/-	1000
 4888	right	-	Millmount, Drogheda	reviewer	2026-12-20	167/settlement/-	1200
 4889	right	-	beside Newgrange mound	reviewer	2026-12-20	38473/townland/-	1000
+4890	right	-	-	reviewer	2026-12-20	1414648/settlement/-	1900
+4891	right	-	-	reviewer	2026-12-20	1414648/settlement/-	1900
+4892	right	-	-	reviewer	2026-12-20	1414648/settlement/-	1900
+4895	right	-	-	reviewer	2026-12-20	38470/townland/-	1000
+4896	right	-	-	reviewer	2026-12-20	1414648/settlement/-	1900
 4903	right	-	Newgrange tomb	reviewer	2026-12-20	38473/townland/-	1000
+4908	right	-	Rock of Dunamase within circle	reviewer	2026-12-20	28296/townland/-	1000
+4930	doubtful	other	ford/north bank ~1.3-1.5 km from townland point, outside 1 km	reviewer	2026-12-20	38491/townland/-	1000
+4931	doubtful	other	events at William's camp near Oldbridge; Slane bridge only the party's destination	reviewer	2026-12-20	1416750/settlement/-	1200
+4951	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+4952	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+4956	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+4957	right	-	-	reviewer	2026-12-20	1416750/settlement/-	1200
+4959	right	-	-	reviewer	2026-12-20	1411753/settlement/-	1900
 4960	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+4964	right	-	Ardbraccan	reviewer	2026-12-20	1824/parish/-	3000
 4967	right	-	Clonard, Meath	reviewer	2026-12-20	1411631/settlement/-	1200
 4968	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+4971	right	-	Clonard round tower	reviewer	2026-12-20	1411631/settlement/-	1200
+4974	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+4975	doubtful	other	monastic site ~3 km from parish centre, at circle's edge	reviewer	2026-12-20	2012/parish/-	3000
+4977	doubtful	other	monastery ~3 km from parish centre, at circle edge	reviewer	2026-12-20	2012/parish/-	3000
+4978	doubtful	other	monastery ~3 km from parish centre, on circle edge	reviewer	2026-12-20	2012/parish/-	3000
+4979	right	-	-	reviewer	2026-12-20	1868/parish/-	3000
 4981	right	-	flight set out from Kells	reviewer	2026-12-20	1167115/settlement/-	1200
+4983	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+4988	right	-	Rahan church within circle	reviewer	2026-12-20	1411779/settlement/-	1900
+4989	right	-	Lynally, Offaly	reviewer	2026-12-20	2051/parish/-	3000
+4994	right	-	Kells	reviewer	2026-12-20	1167115/settlement/-	1200
+4996	right	-	Clonguffin within Rathcore parish	reviewer	2026-12-20	1913/parish/-	3000
 4997	right	-	Kilskeer	reviewer	2026-12-20	1414667/settlement/-	1900
+5009	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+5011	right	-	Ardbraccan among churches plundered	reviewer	2026-12-20	1824/parish/-	3000
 5012	right	-	Dulane church north of Kells	reviewer	2026-12-20	1857/parish/-	3000
 5014	right	-	Kilskeer church plundered	reviewer	2026-12-20	1414667/settlement/-	1900
+5015	doubtful	other	monastic site ~3 km from parish centre, at circle's edge	reviewer	2026-12-20	2012/parish/-	3000
+5024	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+5027	right	-	-	reviewer	2026-12-20	1414648/settlement/-	1900
+5028	right	-	-	reviewer	2026-12-20	1416750/settlement/-	1200
 5030	right	-	Kilskyre burned; Kilskeer village	reviewer	2026-12-20	1414667/settlement/-	1900
+5034	right	-	siege of Dublin	reviewer	2026-12-20	1375542/city/-	4000
+5039	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+5045	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+5068	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
 5072	right	-	Multyfarnham friary	reviewer	2026-12-20	1411307/settlement/WM006-058----	0
+5082	right	-	Black Death near Dublin, coarse	reviewer	2026-12-20	1375542/city/-	4000
+5090	right	-	Clonmacnoise castle ~2.9 km, just inside	reviewer	2026-12-20	2012/parish/-	3000
 5094	right	-	-	reviewer	2026-12-20	1411655/settlement/-	1900
+5096	right	-	Dunshaughlin, Meath	reviewer	2026-12-20	1416707/settlement/-	1200
+5104	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+5111	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+5115	right	-	-	reviewer	2026-12-20	1411658/settlement/-	1900
+5117	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+5128	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+5133	right	-	Henry II landed at Waterford	reviewer	2026-12-20	1383828/city/-	4000
+5134	wrong	wrong_landmark	St Andrew's Westland Row (1830s), not old St Andrew's by Suffolk St	reviewer	2026-12-20	1375542/city/way/229577991	0
+5135	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+5141	right	-	coarse city circle	reviewer	2026-12-20	1382456/city/-	4700
+5162	right	-	Deanery rebuilt on same site	reviewer	2026-12-20	100002/county/way/229658265	0
+5164	right	-	Mansion House, Dawson Street	reviewer	2026-12-20	100002/county/way/230613106	0
+5168	right	-	-	reviewer	2026-12-20	1412157/settlement/-	1900
+5169	right	-	Rotunda Hospital	reviewer	2026-12-20	100002/county/way/79498864	0
+5175	wrong	namesake_in_area	Malet's mills by Royal Canal at Phibsborough, not The Mills street ~7 km east	reviewer	2026-12-20	1425739/street/-	300
+5185	right	-	Dublin city	reviewer	2026-12-20	1375542/city/-	4000
+5187	right	-	Parliament House, College Green	reviewer	2026-12-20	1381858/city/-	4700
+5190	right	-	-	reviewer	2026-12-20	1166193/feature/-	2200
+5193	right	-	-	reviewer	2026-12-20	1412159/settlement/-	1900
+5204	right	-	-	reviewer	2026-12-20	1436517/site/-	300
+5210	right	-	National Museum, Kildare Street	reviewer	2026-12-20	1383359/street/-	300
+5212	right	-	Parliament House, College Green	reviewer	2026-12-20	100002/county/relation/3676582	0
 5218	right	-	the book names Dame Street	reviewer	2026-12-20	1383248/street/-	300
+5231	right	-	bird killed in Wicklow town	reviewer	2026-12-20	55959/settlement/-	1200
+5233	right	-	-	reviewer	2026-12-20	100002/county/way/229658261	0
+5234	right	-	-	reviewer	2026-12-20	1436517/site/-	300
+5236	right	-	St Patrick's Cathedral	reviewer	2026-12-20	1436517/site/-	300
+5239	right	-	-	reviewer	2026-12-20	1412154/settlement/-	1900
+5247	right	-	-	reviewer	2026-12-20	1436517/site/-	300
+5248	right	-	-	reviewer	2026-12-20	1436517/site/-	300
+5255	right	-	Blackrock Cross	reviewer	2026-12-20	17495/settlement/-	1900
+5263	right	-	Burgh Quay near Carlisle bridge in circle	reviewer	2026-12-20	1381039/street/-	300
 5267	right	-	Boyle monument, St Patrick's Cathedral	reviewer	2026-12-20	100002/county/way/43981182	0
+5269	right	-	tavern in Blackrock	reviewer	2026-12-20	17495/settlement/-	1900
+5271	right	-	-	reviewer	2026-12-20	17495/settlement/-	1900
+5276	right	-	crew sheltered at Blackrock	reviewer	2026-12-20	17495/settlement/-	1900
+5288	right	-	-	reviewer	2026-12-20	1166174/settlement/-	1900
 5289	right	-	Botanic Gardens, Glasnevin, inside circle	reviewer	2026-12-20	1166174/settlement/-	1900
 5292	right	-	wreck off Howth, coarse	reviewer	2026-12-20	17540/settlement/-	1900
 5306	right	-	-	reviewer	2026-12-20	1166922/settlement/-	1900
+5310	wrong	wrong_landmark	St Patrick's Cathedral chapter house; mark is St Mary's Abbey chapter house	reviewer	2026-12-20	100002/county/way/233666292	0
+5311	wrong	wrong_landmark	point on Merrion shore, drowning was off Howth	reviewer	2026-12-20	100002/county/way/239578408	0
+5318	wrong	wrong_landmark	OSM "Christ Church" at Sandymount/Irishtown, not Christ Church Cathedral	reviewer	2026-12-20	100002/county/way/609490258	0
+5321	right	-	Prospect Cemetery, Glasnevin	reviewer	2026-12-20	1166174/settlement/relation/13627061	0
+5324	right	-	Christ Church Cathedral	reviewer	2026-12-20	1410859/site/-	0
 5327	right	-	-	reviewer	2026-12-20	1410859/site/-	0
+5336	right	-	-	reviewer	2026-12-20	1166922/settlement/-	1900
+5340	right	-	-	reviewer	2026-12-20	57095/parish/-	3000
+5344	right	-	church inside parish circle	reviewer	2026-12-20	57096/parish/-	3000
+5348	right	-	village of Bullock	reviewer	2026-12-20	16614/townland/-	1000
+5349	right	-	-	reviewer	2026-12-20	16614/townland/-	1000
+5350	right	-	Skinner Row = Christ Church Place	reviewer	2026-12-20	100002/county/way/52881222	356
+5360	right	-	Royal Exchange = City Hall	reviewer	2026-12-20	100002/county/way/25631284	0
+5361	right	-	Royal Exchange = City Hall	reviewer	2026-12-20	100002/county/way/25631284	0
+5367	right	-	-	reviewer	2026-12-20	17503/settlement/-	1900
+5368	right	-	-	reviewer	2026-12-20	17503/settlement/-	1900
+5371	right	-	-	reviewer	2026-12-20	1411104/site/-	0
+5380	right	-	St Michan's church in circle	reviewer	2026-12-20	57096/parish/-	3000
+5384	doubtful	other	book puts battle site Annesley Bridge to Mountjoy Sq, west of the Clontarf circle	reviewer	2026-12-20	1411658/settlement/-	1900
+5388	right	-	St Michan's church in parish circle	reviewer	2026-12-20	57096/parish/-	3000
+5400	right	-	College Green inside city circle	reviewer	2026-12-20	1381858/city/-	4700
+5401	right	-	St Werburgh's church inside circle	reviewer	2026-12-20	57103/parish/-	3000
+5405	wrong	namesake_in_area	Trinity Hall at Dartry, not the old hall off Dame St	reviewer	2026-12-20	137338/site/-	0
+5406	right	-	Marlborough St church inside parish circle	reviewer	2026-12-20	57102/parish/-	3000
+5414	right	-	Rotunda Hospital	reviewer	2026-12-20	100002/county/way/79498864	0
+5419	wrong	namesake_in_area	Abbey Street in Howth, not Dublin's near Custom House	reviewer	2026-12-20	1393640/street/-	300
+5425	doubtful	over_precise	bay-wide custom; unclear OSM 'The Bay' point on Sandymount Strand	reviewer	2026-12-20	100002/county/way/239578408	0
+5426	right	-	-	reviewer	2026-12-20	100002/county/relation/4547344	0
+5430	wrong	wrong_landmark	point is Arran Quay RC church (1835), not St Paul's North King St	reviewer	2026-12-20	1415881/site/-	0
+5434	right	-	King of Dalkey on Dalkey Island	reviewer	2026-12-20	16606/townland/-	1000
+5437	wrong	wrong_landmark	ruin is on Dalkey Island; point is on mainland in Dalkey	reviewer	2026-12-20	100002/county/way/305759787	0
+5441	right	-	Church Street Capuchin chapel	reviewer	2026-12-20	100002/county/way/1117934547	570
+5451	wrong	namesake_in_area	circle at Chapelizod; New Row is in the inner city	reviewer	2026-12-20	1379386/street/-	300
+5455	right	-	-	reviewer	2026-12-20	1381050/street/-	300
+5456	wrong	namesake_in_area	mark is in Dún Laoghaire, not north-city Dominick St	reviewer	2026-12-20	1407318/street/-	300
+5461	right	-	Hill of Slane	reviewer	2026-12-20	106121/feature/-	1500
+5466	right	-	-	reviewer	2026-12-20	1383339/street/-	300
+5474	right	-	Clonturk Park, Drumcondra	reviewer	2026-12-20	1382607/street/-	300
+5490	right	-	city circle covers South City Markets	reviewer	2026-12-20	1382456/city/-	4700
+5496	wrong	namesake_in_area	Abbey Street in Howth, not the city's near Custom House	reviewer	2026-12-20	1393640/street/-	300
 5501	right	-	Dalkey Hill inside circle	reviewer	2026-12-20	17503/settlement/-	1900
 5507	doubtful	other	harbour at north end of town, ~1.3 km from centre, at circle edge	reviewer	2026-12-20	128825/settlement/-	1200
+5509	right	-	book names Eccles Street; street point supported	reviewer	2026-12-20	100002/county/node/497381658	0
+5526	right	-	-	reviewer	2026-12-20	1383512/street/-	300
+5529	right	-	house in Prussia Street	reviewer	2026-12-20	1383542/street/-	300
 5533	right	-	Gloucester Place within city circle	reviewer	2026-12-20	1382914/city/-	4700
+5539	right	-	Rathfarnham Castle	reviewer	2026-12-20	1412154/settlement/way/23380072	0
+5559	right	-	Lundy Foot's estate at Rosbercon, in parish circle	reviewer	2026-12-20	1351/parish/-	3000
 5565	right	-	Mount Pelier House (Hell Fire Club) landmark	reviewer	2026-12-20	17452/townland/way/186885415	0
+5572	right	-	-	reviewer	2026-12-20	100002/county/way/1297446342	644
+5574	right	-	Dublin	reviewer	2026-12-20	1375542/city/-	4000
+5581	right	-	Kingstown harbour within town circle	reviewer	2026-12-20	1166922/settlement/-	1900
 5584	right	-	house in Prussia Street, street-level supported	reviewer	2026-12-20	1383542/street/-	300
+5585	right	-	Smock Alley theatre	reviewer	2026-12-20	1167214/street/-	300
+5587	right	-	Crow Street theatre, street circle fits	reviewer	2026-12-20	1383376/street/-	300
+5592	right	-	theatre in Fishamble Street	reviewer	2026-12-20	1383601/street/-	300
+5593	right	-	theatre in Capel Street	reviewer	2026-12-20	1383356/street/-	300
+5598	right	-	coarse city circle for Camden St	reviewer	2026-12-20	1383345/city/-	4700
+5601	right	-	successor bridge on near-same crossing, ~100 m	reviewer	2026-12-20	1167151/site/-	0
+5611	right	-	-	reviewer	2026-12-20	1418535/site/-	0
+5616	right	-	-	reviewer	2026-12-20	57130/parish/-	3700
 5622	right	-	King's Inns at top of Henrietta St, inside 300 m	reviewer	2026-12-20	1383444/street/-	300
+5627	right	-	-	reviewer	2026-12-20	57130/parish/-	3700
+5633	right	-	city circle covers College Green	reviewer	2026-12-20	1381858/city/-	4700
+5638	right	-	College Green in city circle	reviewer	2026-12-20	1381858/city/-	4700
+5642	right	-	-	reviewer	2026-12-20	1412155/settlement/-	1900
+5646	right	-	Custom House, Dublin	reviewer	2026-12-20	100002/county/relation/4547344	0
+5648	right	-	Canonbrook, Lucan	reviewer	2026-12-20	1418391/townland/-	1700
+5650	right	-	-	reviewer	2026-12-20	1412163/settlement/-	1900
+5653	right	-	Spawell within Templeogue circle	reviewer	2026-12-20	1412324/settlement/-	1900
+5656	right	-	Smock Alley theatre site	reviewer	2026-12-20	1167214/street/-	300
+5658	right	-	-	reviewer	2026-12-20	1383321/street/-	300
+5660	right	-	Music Hall, Fishamble St	reviewer	2026-12-20	1383601/street/-	300
+5661	right	-	O'Connell Bridge site	reviewer	2026-12-20	100002/county/way/42354218	0
 5667	right	-	Essex (Grattan) Bridge	reviewer	2026-12-20	100002/county/way/1179644970	0
 5681	right	-	Richmond Bridge replaced Ormond Bridge on nearly same spot	reviewer	2026-12-20	1167151/site/-	0
+5682	wrong	namesake_in_area	Richmond townland (Fairview) is not Richmond Bridge on the quays; bridge in circle only by chance	reviewer	2026-12-20	57186/parish/-	3700
+5683	wrong	namesake_in_area	Richmond townland at Drumcondra, not Richmond Bridge on the Liffey (~2.9 km)	reviewer	2026-12-20	57186/parish/-	3700
+5685	right	-	Old Bridge site = Father Mathew Bridge	reviewer	2026-12-20	1167142/site/-	0
+5695	right	-	-	reviewer	2026-12-20	1411561/settlement/-	1900
+5701	right	-	camp near Ranelagh within circle	reviewer	2026-12-20	57184/settlement/-	1900
+5705	right	-	book equates Lowsy Hill with Townsend Street	reviewer	2026-12-20	1383367/street/-	300
+5708	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+5715	right	-	Dublin	reviewer	2026-12-20	1375542/city/-	4000
+5717	doubtful	other	the Old Bridge is ~450 m east of the Usher's Island street mark	reviewer	2026-12-20	1382514/street/-	300
+5718	right	-	-	reviewer	2026-12-20	1418535/site/-	0
+5727	right	-	-	reviewer	2026-12-20	1412157/settlement/-	1900
+5731	right	-	King's Inns at top of Henrietta St	reviewer	2026-12-20	1383444/street/-	300
+5736	right	-	GPO site on Sackville St	reviewer	2026-12-20	100002/county/way/1297446342	644
+5741	right	-	RCSI, St Stephen's Green	reviewer	2026-12-20	100002/county/relation/4203256	0
 5745	right	-	the square itself (Parnell Square)	reviewer	2026-12-20	100002/county/way/1253784192	417
+5748	right	-	-	reviewer	2026-12-20	57057/settlement/-	1900
 5750	right	-	-	reviewer	2026-12-20	17465/settlement/-	1900
+5751	right	-	Cook Street	reviewer	2026-12-20	1383258/street/-	300
+5754	doubtful	wrong_landmark	Kevin Street point, not the Meath Hospital about 200 m south	reviewer	2026-12-20	100002/county/node/2902734878	0
+5759	right	-	Mole starts at Ringsend	reviewer	2026-12-20	1412157/settlement/-	1900
+5766	right	-	manor court of Crumlin	reviewer	2026-12-20	17465/settlement/-	1900
+5768	right	-	William's camp at Crumlin	reviewer	2026-12-20	17465/settlement/-	1900
 5771	wrong	wrong_landmark	Gandon's Custom House is ~2.8 km west; mark is in Dublin Port	reviewer	2026-12-20	100002/county/way/50234846	0
+5787	right	-	-	reviewer	2026-12-20	17457/settlement/-	1900
+5789	right	-	-	reviewer	2026-12-20	17457/settlement/-	1900
 5795	right	-	Commercial Buildings, Dame St	reviewer	2026-12-20	100002/county/way/284857268	0
+5804	right	-	tree in the grounds of Oldbawn	reviewer	2026-12-20	1166671/settlement/-	1900
+5805	right	-	Oldbawn	reviewer	2026-12-20	1166671/settlement/-	1900
+5808	right	-	Templeogue House, Domvile seat	reviewer	2026-12-20	1412324/settlement/way/486623231	0
+5811	right	-	College Green point	reviewer	2026-12-20	1381858/city/way/4476041	409
+5814	right	-	-	reviewer	2026-12-20	1412157/settlement/-	1900
+5816	right	-	Brian laid in state at Swords	reviewer	2026-12-20	1411595/settlement/-	1200
+5822	wrong	namesake_in_area	Abbey Street in Howth, not Dublin city	reviewer	2026-12-20	1393640/street/-	300
+5825	right	-	Ballymount castle, cave nearby	reviewer	2026-12-20	1165424/settlement/node/672265744	0
 5829	right	-	Belgard Castle	reviewer	2026-12-20	17427/townland/DU021-026----	0
 5830	right	-	-	reviewer	2026-12-20	17372/townland/-	1000
+5831	right	-	-	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+5832	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+5834	right	-	Dublin Castle	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+5835	right	-	-	reviewer	2026-12-20	1411658/settlement/-	1900
+5837	right	-	Sarah (Island) Bridge point	reviewer	2026-12-20	100002/county/way/568706635	0
+5840	right	-	Clondalkin powder mills	reviewer	2026-12-20	1411594/settlement/-	1900
+5842	right	-	-	reviewer	2026-12-20	1411594/settlement/-	1900
+5851	right	-	-	reviewer	2026-12-20	17192/settlement/-	1200
+5852	right	-	road near Rathcoole, coarse	reviewer	2026-12-20	17192/settlement/-	1200
+5872	right	-	-	reviewer	2026-12-20	1383248/street/-	300
+5873	right	-	Kingstown = Dún Laoghaire	reviewer	2026-12-20	1166922/settlement/-	1900
+5877	right	-	friary just south of village	reviewer	2026-12-20	1416337/settlement/-	1200
+5878	right	-	raid at Clane, Kildare	reviewer	2026-12-20	1416337/settlement/-	1200
+5881	right	-	book names Cook Street	reviewer	2026-12-20	1383258/street/-	300
 5884	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 5885	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 5886	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 5894	right	-	house of Mairisiu at Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 5895	right	-	house of Mairisiu among Tara monuments	reviewer	2026-12-20	1411753/settlement/-	1900
+5902	right	-	Ballybough bridge within circle	reviewer	2026-12-20	1165437/settlement/-	1900
 5919	right	-	Tara, by the Forrad	reviewer	2026-12-20	1411753/settlement/-	1900
+5927	right	-	-	reviewer	2026-12-20	1412160/settlement/-	1900
+5929	right	-	-	reviewer	2026-12-20	1412160/settlement/-	1900
+5948	right	-	-	reviewer	2026-12-20	1165437/settlement/-	1900
 5949	right	-	-	reviewer	2026-12-20	1380745/street/-	300
+5952	right	-	-	reviewer	2026-12-20	1393736/feature/-	1500
+5968	right	-	-	reviewer	2026-12-20	1371589/settlement/-	1900
+5977	right	-	Adamnan's cross, house close by it	reviewer	2026-12-20	1411753/settlement/ME031-033086-	0
+5983	right	-	Baldoyle	reviewer	2026-12-20	1372564/parish/-	3000
+5989	right	-	Malahide	reviewer	2026-12-20	17019/settlement/-	1200
+5990	right	-	Fagan of Feltrim custody	reviewer	2026-12-20	16955/townland/-	1000
 5994	right	-	dwarf's grave at Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 5995	right	-	beggars' mounds at Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 5997	right	-	wonder of Tara; hill in circle	reviewer	2026-12-20	1411753/settlement/-	1900
+6001	right	-	-	reviewer	2026-12-20	1411595/settlement/-	1200
+6014	right	-	Turvey House	reviewer	2026-12-20	1410773/site/-	0
+6023	right	-	Kilsallaghan castle	reviewer	2026-12-20	1412142/settlement/-	1900
 6036	right	-	Cloenfert is at Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 6048	right	-	-	reviewer	2026-12-20	17019/settlement/-	1200
+6058	right	-	St Patrick's Island off Skerries	reviewer	2026-12-20	17034/feature/-	1500
 6068	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+6071	right	-	Lusk old church	reviewer	2026-12-20	16994/settlement/-	1200
 6072	right	-	Lusk church in village	reviewer	2026-12-20	16994/settlement/-	1200
 6087	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 6088	right	-	Múr Tephi is Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 6097	right	-	Temair as Tea's rampart; coarse	reviewer	2026-12-20	1411753/settlement/-	1900
+6114	right	-	Casana Rock, Howth	reviewer	2026-12-20	137049/site/-	0
 6115	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 6126	right	-	feis of Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 6127	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+6129	right	-	cromlech in Howth demesne within circle	reviewer	2026-12-20	1419150/feature/-	2200
 6134	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+6135	right	-	cave near Drumleck Point, Howth	reviewer	2026-12-20	1410567/feature/-	1500
 6151	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 6161	right	-	-	reviewer	2026-12-20	17542/townland/DU016-001001-	0
+6163	right	-	east side of Ireland's Eye within circle	reviewer	2026-12-20	17542/townland/-	1000
 6179	right	-	Teltown	reviewer	2026-12-20	1928/parish/-	3000
+6181	right	-	legendary battle at Geashill	reviewer	2026-12-20	1416832/settlement/-	1200
+6191	right	-	-	reviewer	2026-12-20	137040/site/-	300
+6216	right	-	Lucan hill within Lucan circle	reviewer	2026-12-20	17131/settlement/-	1900
+6217	right	-	-	reviewer	2026-12-20	17131/settlement/-	1900
+6249	right	-	-	reviewer	2026-12-20	137329/settlement/-	1900
+6252	wrong	namesake_in_area	St Catherine's by Leixlip, not the city parish	reviewer	2026-12-20	2917/parish/-	3000
+6253	wrong	namesake_in_area	St Catherine's priory near Leixlip, not St Catherine's parish in Dublin city	reviewer	2026-12-20	2917/parish/-	3000
 6256	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 6257	right	-	stone of Fál at Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 6258	right	-	stone of Fal at Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+6259	right	-	Leixlip town ~2.7 km from parish point, inside 3 km	reviewer	2026-12-20	893/parish/-	3000
 6261	doubtful	other	circle centred near Lucan; Leixlip and its Liffey crossing at the edge	reviewer	2026-12-20	893/parish/-	3000
 6270	right	-	Teltown site in parish circle	reviewer	2026-12-20	1928/parish/-	3000
+6300	right	-	Glencree valley forest	reviewer	2026-12-20	113083/feature/-	2200
+6307	right	-	Cnamchoill is Cleghile near Tipperary town	reviewer	2026-12-20	48842/townland/-	1000
 6318	wrong	namesake_in_area	Three Castles is by Kilbride near Blessington, Co. Wicklow, not Kilbride Co. Dublin	reviewer	2026-12-20	851/parish/-	3000
 6339	unknown	-	'kings of Temair' is a title; place of Conall's death not given	reviewer	2026-12-20	1411753/settlement/-	1900
 6358	doubtful	other	Paschal fire lit at Slane ~15 km N; passage says only 'in full view of Temair'	reviewer	2026-12-20	1411753/settlement/-	1900
 6359	doubtful	other	passage gives no place; in Muirchú the druid's fall was at Ferta Fer Féic by Slane, not Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+6364	doubtful	other	Easter fire lit at Slane; Tara is where it was seen	reviewer	2026-12-20	1411753/settlement/-	1900
 6380	right	-	Patrick's coming to Temair and the festival there; the fire itself was lit at Slane	reviewer	2026-12-20	1411753/settlement/-	1900
 6390	right	-	festival at Tara; inside circle	reviewer	2026-12-20	1411753/settlement/-	1900
 6392	right	-	feis at Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 6418	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 6424	right	-	Newgrange chamber	reviewer	2026-12-20	38473/townland/-	1000
 6427	right	-	Newgrange	reviewer	2026-12-20	38473/townland/-	1000
+6433	right	-	-	reviewer	2026-12-20	1166557/feature/-	2200
 6435	right	-	Newgrange monument in townland circle	reviewer	2026-12-20	38473/townland/-	1000
+6446	right	-	-	reviewer	2026-12-20	1411657/settlement/DU017-012002-	0
 6457	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+6464	right	-	-	reviewer	2026-12-20	1416698/settlement/-	1200
+6465	right	-	Dunboyne village	reviewer	2026-12-20	1416698/settlement/-	1200
+6475	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+6481	doubtful	larger_place_misses	stone from neighbourhood of Baltinglass (Brash: near Donard); may be outside town circle	reviewer	2026-12-20	1416543/settlement/-	1200
+6498	right	-	-	reviewer	2026-12-20	1382449/street/-	300
+6499	right	-	Talbots of Templeogue	reviewer	2026-12-20	1412324/settlement/-	1900
+6505	right	-	Artane	reviewer	2026-12-20	1411655/settlement/-	1900
+6527	right	-	-	reviewer	2026-12-20	1411659/settlement/-	1900
 6531	right	-	-	reviewer	2026-12-20	100002/county/node/2679048566	0
+6545	right	-	Dalkey atmospheric engine house	reviewer	2026-12-20	17503/settlement/-	1900
+6566	right	-	-	reviewer	2026-12-20	1383426/street/-	300
 6572	doubtful	county_as_town	"in Kildare" may mean the county	reviewer	2026-12-20	1416492/settlement/-	1200
+6592	right	-	Taney Church, Dundrum, in parish circle	reviewer	2026-12-20	882/parish/-	3000
+6602	right	-	Foster's estate at Collon	reviewer	2026-12-20	1412201/settlement/-	1200
 6614	wrong	namesake_in_area	church is on Foster Avenue, Mount Merrion; mark is St Thomas's parish in city centre	reviewer	2026-12-20	57102/parish/-	3000
+6633	right	-	Taney vestry	reviewer	2026-12-20	882/parish/-	3000
 6634	right	-	Taney parish relief fund	reviewer	2026-12-20	882/parish/-	3000
+6635	right	-	-	reviewer	2026-12-20	882/parish/-	3000
 6641	right	-	remains moved from his Kildare Street house	reviewer	2026-12-20	1383359/street/-	300
+6649	right	-	-	reviewer	2026-12-20	1167193/settlement/-	1900
+6655	right	-	-	reviewer	2026-12-20	1165747/settlement/-	1900
+7011	right	-	Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
+7013	right	-	lectures at Trinity, Dublin	reviewer	2026-12-20	1375542/city/-	4000
+7033	right	-	Ballitore school	reviewer	2026-12-20	1416334/settlement/-	1200
+7050	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+7051	right	-	Quaker meeting in Dublin	reviewer	2026-12-20	1375542/city/-	4000
+7077	right	-	-	reviewer	2026-12-20	28556/settlement/-	1200
+7099	right	-	Ballitore meeting	reviewer	2026-12-20	1416334/settlement/-	1200
 7126	right	-	-	reviewer	2026-12-20	28556/settlement/-	1200
 7217	right	-	Multyfarnham friary	reviewer	2026-12-20	1411307/settlement/-	1200
+7220	right	-	Trim town	reviewer	2026-12-20	39220/townland/-	1700
+7222	right	-	Castlecor near Oldcastle, Meath	reviewer	2026-12-20	38817/townland/-	1000
+7224	wrong	town_elsewhere	book's place is near Killary/Drumconrath, Meath, not Roscommon	reviewer	2026-12-20	44407/settlement/-	1200
+7225	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
 7235	right	-	Multyfarnham friary	reviewer	2026-12-20	1411307/settlement/-	1200
 7236	right	-	Multyfarnham friary	reviewer	2026-12-20	1411307/settlement/WM006-058----	0
+7248	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
 7251	right	-	Franciscan abbey of Multyfarnham	reviewer	2026-12-20	1411307/settlement/WM006-058----	0
+7263	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
 7264	right	-	castle of Siddan	reviewer	2026-12-20	1921/parish/-	3000
+7266	right	-	-	reviewer	2026-12-20	33493/settlement/-	1200
+7267	right	-	Galtrim parish	reviewer	2026-12-20	1866/parish/-	3000
+7274	right	-	Hill of Tara within Tara circle	reviewer	2026-12-20	1411753/settlement/-	1900
+7280	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+7283	right	-	-	reviewer	2026-12-20	1411657/settlement/-	1900
+7285	right	-	Cnucha's hill is Castleknock	reviewer	2026-12-20	1411657/settlement/-	1900
+7286	right	-	Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+7287	right	-	Athboy	reviewer	2026-12-20	38892/settlement/-	1200
+7290	right	-	Cnucha is Castleknock	reviewer	2026-12-20	1411657/settlement/-	1900
+7291	right	-	Cnucha = Castleknock	reviewer	2026-12-20	1411657/settlement/-	1900
 7294	right	-	-	reviewer	2026-12-20	1411657/settlement/-	1900
+7295	right	-	-	reviewer	2026-12-20	1411657/settlement/-	1900
 7299	right	-	cauldron taken from Armagh monastery	reviewer	2026-12-20	1411561/settlement/-	1900
+7307	right	-	-	reviewer	2026-12-20	1413963/settlement/-	1200
+7309	right	-	-	reviewer	2026-12-20	39220/townland/-	1700
 7317	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+7319	right	-	Castleknock	reviewer	2026-12-20	1411657/settlement/-	1900
+7320	right	-	Langford's house at Summerhill	reviewer	2026-12-20	1416752/settlement/-	1200
+7321	right	-	Cappoge castle, Finglas area	reviewer	2026-12-20	17226/settlement/-	1900
+7322	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+7323	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+7325	right	-	Loughcrew parish	reviewer	2026-12-20	1896/parish/-	3000
+7326	right	-	-	reviewer	2026-12-20	17103/settlement/-	1200
+7336	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+7351	right	-	-	reviewer	2026-12-20	1411665/settlement/-	1900
+7359	right	-	Tuam, Galway	reviewer	2026-12-20	1411620/settlement/-	1200
+7367	right	-	-	reviewer	2026-12-20	1383828/city/-	4000
+7369	right	-	-	reviewer	2026-12-20	1410859/site/-	0
+7370	right	-	Dunsoghly Castle	reviewer	2026-12-20	17339/townland/-	1000
+7374	right	-	-	reviewer	2026-12-20	1371589/settlement/-	1900
+7376	right	-	-	reviewer	2026-12-20	1371589/settlement/-	1900
+7378	right	-	snowballing happened at Newry	reviewer	2026-12-20	1166280/settlement/-	1900
+7379	right	-	Hill's house at Finglas	reviewer	2026-12-20	1371589/settlement/-	1900
 7380	right	-	Dublin Castle landmark	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+7387	right	-	Dublin	reviewer	2026-12-20	1375542/city/-	4000
+7399	right	-	-	reviewer	2026-12-20	1371589/settlement/-	1900
+7403	right	-	old Finglas parish church	reviewer	2026-12-20	1371589/settlement/DU014-066009-	0
+7404	right	-	-	reviewer	2026-12-20	1371589/settlement/-	1900
+7407	right	-	St Mobhi's church within Glasnevin circle	reviewer	2026-12-20	1166174/settlement/-	1900
+7411	right	-	Delany's house in Stafford Street	reviewer	2026-12-20	100002/county/way/750249501	386
+7419	right	-	old Parliament House, College Green	reviewer	2026-12-20	100002/county/relation/3676582	0
+7425	right	-	-	reviewer	2026-12-20	1166221/settlement/-	1900
 7427	right	-	Clonliffe and St Mary's Abbey site inside the St George's circle	reviewer	2026-12-20	2980/parish/-	3000
+7432	right	-	Ballybough Bridge	reviewer	2026-12-20	57115/parish/-	3700
+7437	right	-	Drumcondra Castle within Drumcondra circle	reviewer	2026-12-20	57142/settlement/-	1900
 7442	right	-	bridge in circle	reviewer	2026-12-20	57115/parish/-	3700
 7443	right	-	-	reviewer	2026-12-20	57142/settlement/-	1900
+7446	right	-	Belvedere, Drumcondra, within Clonturk circle	reviewer	2026-12-20	2973/parish/-	3000
+7447	wrong	wrong_landmark	Lower House is at Grangegorman, not Drumcondra House	reviewer	2026-12-20	57142/settlement/way/307799384	0
+7448	right	-	Casino in Marino circle	reviewer	2026-12-20	1412145/settlement/-	1900
 7450	right	-	Marino Casino ~1 km from point, inside	reviewer	2026-12-20	1412145/settlement/-	1900
+7452	right	-	turnpike near Marino	reviewer	2026-12-20	1412145/settlement/-	1900
+7453	right	-	Belvedere House, Drumcondra	reviewer	2026-12-20	2973/parish/-	3000
+7455	doubtful	other	on the road to Rathdangan, distance unknown	reviewer	2026-12-20	1412689/settlement/-	1900
 7461	right	-	-	reviewer	2026-12-20	1416485/settlement/-	1200
+7469	right	-	field just above Dingle	reviewer	2026-12-20	1416499/settlement/-	1200
+7487	doubtful	other	unnamed West Kerry village pub, likely not Dingle	reviewer	2026-12-20	1416499/settlement/-	1200
+7502	right	-	-	reviewer	2026-12-20	50734/settlement/-	1200
 7507	doubtful	other	passage was cut in Leinster woods beyond Kilkenny, not at Kilkenny	reviewer	2026-12-20	1399926/city/-	4000
+7512	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+7523	right	-	-	reviewer	2026-12-20	17499/townland/-	1000
+7524	right	-	-	reviewer	2026-12-20	17499/townland/-	1000
+7526	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+7551	right	-	Dublin Castle landmark correct	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+7557	wrong	namesake_in_area	Skerries street, not Dublin's North Strand	reviewer	2026-12-20	1390827/street/-	300
+7558	wrong	namesake_in_area	North Strand street in Skerries, not Dublin's North Strand	reviewer	2026-12-20	1390827/street/-	300
 7559	right	-	Kilskeer	reviewer	2026-12-20	1414667/settlement/-	1900
+7564	right	-	-	reviewer	2026-12-20	1416747/settlement/-	1200
+7568	right	-	-	reviewer	2026-12-20	51413/settlement/-	1200
 7572	right	-	Killallon parish	reviewer	2026-12-20	1880/parish/-	3000
 7580	right	-	Meath side of Drogheda in circle	reviewer	2026-12-20	167/settlement/-	1200
+7596	right	-	Clontarf shore	reviewer	2026-12-20	1411658/settlement/-	1900
+7598	right	-	-	reviewer	2026-12-20	1411658/settlement/-	1900
+7599	right	-	Clontarf	reviewer	2026-12-20	1411658/settlement/-	1900
+7609	right	-	-	reviewer	2026-12-20	1410576/feature/ME031-033075-	0
+7616	right	-	Kilkenny city	reviewer	2026-12-20	1399926/city/-	4000
+7621	right	-	-	reviewer	2026-12-20	1167042/city/-	4000
+7625	right	-	-	reviewer	2026-12-20	1383828/city/-	4000
+7633	right	-	Dalkey	reviewer	2026-12-20	17503/settlement/-	1900
+7634	right	-	-	reviewer	2026-12-20	17503/settlement/-	1900
+7635	right	-	-	reviewer	2026-12-20	1411655/settlement/-	1900
 7636	right	-	Artane castle	reviewer	2026-12-20	1411655/settlement/DU014-073003-	0
+7637	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
 7638	right	-	Thurles, Tipperary	reviewer	2026-12-20	2222/settlement/-	1200
 7640	right	-	-	reviewer	2026-12-20	1399926/city/-	4000
+7643	right	-	Callan, Kilkenny, the only Callan	reviewer	2026-12-20	26222/settlement/-	1200
+7645	right	-	hosting at Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+7648	right	-	Tristernagh priory	reviewer	2026-12-20	51787/townland/-	1000
+7649	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+7650	wrong	other	Ferns is the student's diocese; vacancy at Paris college	reviewer	2026-12-20	1416688/settlement/-	1200
+7651	right	-	-	reviewer	2026-12-20	2222/settlement/-	1200
 7654	right	-	Tailtiu within Teltown circle	reviewer	2026-12-20	1928/parish/-	3000
+7656	right	-	hill of Slane within circle	reviewer	2026-12-20	1416750/settlement/-	1200
+7657	right	-	-	reviewer	2026-12-20	1928/parish/-	3000
 7658	right	-	-	reviewer	2026-12-20	1918/parish/-	3000
 7661	right	-	-	reviewer	2026-12-20	1399926/city/-	4000
+7671	right	-	-	reviewer	2026-12-20	1383828/city/-	4000
+7672	doubtful	other	monastic site ~3 km from parish centre, at circle edge	reviewer	2026-12-20	2012/parish/-	3000
 7673	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+7675	right	-	-	reviewer	2026-12-20	1411635/settlement/-	1200
+7676	right	-	Killoughy parish, Offaly, near Frankford	reviewer	2026-12-20	2030/parish/-	3000
+7679	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+7682	doubtful	other	Clonmacnoise ruins ~3.2 km W of parish centre, at circle edge	reviewer	2026-12-20	2012/parish/-	3000
+7683	doubtful	other	Clonmacnoise monastic site ~3 km from parish point, at circle edge	reviewer	2026-12-20	2012/parish/-	3000
+7684	right	-	Jamestown friary, Leitrim	reviewer	2026-12-20	29165/townland/LE031-082006-	0
+7698	right	-	-	reviewer	2026-12-20	1413966/settlement/-	1200
+7703	right	-	Clonard, Meath	reviewer	2026-12-20	1411631/settlement/-	1200
 7711	right	-	-	reviewer	2026-12-20	17540/settlement/-	1900
 7712	right	-	-	reviewer	2026-12-20	17540/settlement/-	1900
+7719	right	-	-	reviewer	2026-12-20	17540/settlement/-	1900
+7721	right	-	-	reviewer	2026-12-20	17540/settlement/-	1900
+7723	right	-	Howth harbour in circle	reviewer	2026-12-20	17540/settlement/-	1900
+7724	right	-	Howth pier	reviewer	2026-12-20	17540/settlement/-	1900
+7725	right	-	-	reviewer	2026-12-20	17542/townland/-	1000
 7726	right	-	Archbishop Butler's conference at Thurles	reviewer	2026-12-20	2222/settlement/-	1200
+7735	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 7740	right	-	-	reviewer	2026-12-20	17019/settlement/-	1200
+7741	right	-	-	reviewer	2026-12-20	1411595/settlement/-	1200
 7742	right	-	-	reviewer	2026-12-20	1411595/settlement/-	1200
+7749	right	-	Waterford city	reviewer	2026-12-20	1383828/city/-	4000
+7752	right	-	-	reviewer	2026-12-20	16994/settlement/-	1200
+7754	right	-	Lusk market place	reviewer	2026-12-20	16994/settlement/-	1200
 7761	doubtful	other	monastic site about 3 km from parish point, at edge of circle	reviewer	2026-12-20	2012/parish/-	3000
 7762	right	-	Clonkeen in King's County as book says	reviewer	2026-12-20	41656/townland/-	1000
+7786	right	-	Kells churchyard	reviewer	2026-12-20	1167115/settlement/-	1200
 7787	right	-	chapel of Kells	reviewer	2026-12-20	1167115/settlement/-	1200
+7790	right	-	Kells	reviewer	2026-12-20	1167115/settlement/-	1200
 7791	right	-	Kells chapel	reviewer	2026-12-20	1167115/settlement/-	1200
+7801	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
 7802	right	-	Clonard	reviewer	2026-12-20	1411631/settlement/-	1200
+7803	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+7806	right	-	Clonard burned	reviewer	2026-12-20	1411631/settlement/-	1200
 7808	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+7813	right	-	Holmpatrick priory site in Skerries	reviewer	2026-12-20	849/parish/DU005-031----	0
+7822	right	-	-	reviewer	2026-12-20	1824/parish/-	3000
 7824	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+7828	right	-	Walsh's house in Dublin	reviewer	2026-12-20	1375542/city/-	4000
 7833	right	-	chapel of Kells	reviewer	2026-12-20	1167115/settlement/-	1200
 7834	right	-	-	reviewer	2026-12-20	1411857/townland/-	1000
 7838	right	-	Girley chapel near Kells	reviewer	2026-12-20	1374115/parish/-	3000
+7845	right	-	Clonard plundered	reviewer	2026-12-20	1411631/settlement/-	1200
 7847	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+7848	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+7850	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+7851	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+7852	right	-	Clonard, Meath	reviewer	2026-12-20	1411631/settlement/-	1200
+7860	right	-	-	reviewer	2026-12-20	1167042/city/-	4000
+7862	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
 7863	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
+7870	right	-	Duleek stone church	reviewer	2026-12-20	1416482/settlement/-	1200
 7872	wrong	namesake_in_area	the Castle is Dublin Castle, not Castle ED in Westmeath	reviewer	2026-12-20	1374852/parish/-	3000
+7874	right	-	-	reviewer	2026-12-20	1165378/settlement/-	1200
 7876	right	-	Thurles chapel	reviewer	2026-12-20	2222/settlement/-	1200
 7877	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+7878	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+7880	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+7885	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
+7888	right	-	Flann of Monasterboice, Louth	reviewer	2026-12-20	1722/parish/-	3000
+7897	doubtful	other	monastic site ~3.1 km from parish point, at circle edge	reviewer	2026-12-20	2012/parish/-	3000
+7901	right	-	-	reviewer	2026-12-20	1824/parish/-	3000
+7911	right	-	names entered in Dublin	reviewer	2026-12-20	1375542/city/-	4000
+7914	right	-	Ardpatrick near Louth village	reviewer	2026-12-20	33875/townland/-	1000
+7938	wrong	namesake_in_area	Daimhliag was at Old Kilcullen, ~3 km S of town	reviewer	2026-12-20	25711/settlement/-	1200
+7942	right	-	Lusk	reviewer	2026-12-20	16994/settlement/-	1200
+7948	right	-	-	reviewer	2026-12-20	16994/settlement/-	1200
 7953	right	-	Kells chapel, Meath	reviewer	2026-12-20	1167115/settlement/-	1200
 7954	right	-	Kells, Meath	reviewer	2026-12-20	1167115/settlement/-	1200
 7958	right	-	Fraine near Athboy	reviewer	2026-12-20	39018/townland/-	1000
 7961	right	-	Kells chapel	reviewer	2026-12-20	1167115/settlement/-	1200
+7962	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
+7963	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
 7964	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+7965	right	-	Duleek	reviewer	2026-12-20	1416482/settlement/-	1200
+7969	right	-	St Kienan's church, Duleek	reviewer	2026-12-20	1416482/settlement/-	1200
+7971	right	-	buried at Duleek	reviewer	2026-12-20	1416482/settlement/-	1200
+7984	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
 7987	right	-	Colp near Boyne mouth	reviewer	2026-12-20	1941/parish/-	3000
+7989	right	-	de Lacy castle in Kells	reviewer	2026-12-20	1167115/settlement/ME017-044003-	0
+8010	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+8017	right	-	Dublin convent, city circle	reviewer	2026-12-20	1375542/city/-	4000
+8022	right	-	St Peter's, Drogheda inside parish circle	reviewer	2026-12-20	1747/parish/-	3000
 8024	right	-	chapel of Ratoath	reviewer	2026-12-20	1416749/settlement/-	1200
 8026	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
 8032	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+8036	right	-	-	reviewer	2026-12-20	1414647/settlement/-	1900
 8038	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+8045	right	-	Clonard, Meath	reviewer	2026-12-20	1411631/settlement/-	1200
 8047	right	-	Dowth plundered 1170	reviewer	2026-12-20	1414648/settlement/-	1900
 8049	right	-	Kilskeer	reviewer	2026-12-20	1414667/settlement/-	1900
 8050	right	-	Castlekeeran site within parish circle	reviewer	2026-12-20	1894/parish/-	3000
 8054	right	-	Trim castle	reviewer	2026-12-20	1416699/settlement/-	1200
+8056	right	-	Dominican abbey of Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+8057	right	-	Dominican friary within Trim circle	reviewer	2026-12-20	1416699/settlement/-	1200
+8061	right	-	Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+8062	right	-	Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+8067	right	-	Presbyterian meeting house, Palace St, Drogheda	reviewer	2026-12-20	1401889/street/-	300
+8068	right	-	church of Trim burned 1127	reviewer	2026-12-20	1416699/settlement/-	1200
+8069	right	-	Dysart, Westmeath, diocese of Meath	reviewer	2026-12-20	2460/parish/-	3000
+8078	right	-	Rahan, Offaly, in Meath diocese	reviewer	2026-12-20	2038/parish/-	3000
 8080	right	-	Ballyboy parish, Offaly, Meath diocese	reviewer	2026-12-20	2002/parish/-	3000
+8081	right	-	Eglish, Offaly, in diocese of Meath	reviewer	2026-12-20	2049/parish/-	3000
+8082	right	-	Tullamore, Offaly	reviewer	2026-12-20	1416810/settlement/-	1200
+8090	right	-	-	reviewer	2026-12-20	1866/parish/-	3000
+8091	right	-	Moyglare parish	reviewer	2026-12-20	1901/parish/-	3000
+8096	right	-	-	reviewer	2026-12-20	1416707/settlement/-	1200
+8097	right	-	-	reviewer	2026-12-20	1416711/settlement/-	1200
+8101	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
+8102	right	-	-	reviewer	2026-12-20	1825/parish/-	3000
+8103	right	-	Stamullin	reviewer	2026-12-20	1416751/settlement/-	1200
 8108	right	-	Siddan, north Meath	reviewer	2026-12-20	1921/parish/-	3000
+8110	right	-	Drumcondra = Drumconrath, Co. Meath	reviewer	2026-12-20	1416706/settlement/-	1200
+8111	right	-	-	reviewer	2026-12-20	1416713/settlement/-	1200
+8113	right	-	-	reviewer	2026-12-20	1414676/settlement/-	1900
+8116	doubtful	other	Ardbraccan RC parish chapel; book elsewhere has it at Cortown, ~7 km out	reviewer	2026-12-20	1824/parish/-	3000
+8118	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+8119	right	-	Navan	reviewer	2026-12-20	37598/settlement/-	1200
+8120	right	-	Skreen parish	reviewer	2026-12-20	1922/parish/-	3000
+8124	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+8128	right	-	-	reviewer	2026-12-20	1416750/settlement/-	1200
+8129	right	-	Lady Dunsany died at Dunsany	reviewer	2026-12-20	1414652/settlement/-	1900
 8132	right	-	Siddan	reviewer	2026-12-20	1921/parish/-	3000
 8134	right	-	Enniskeen parish (Kingscourt) inside circle	reviewer	2026-12-20	1862/parish/-	3000
 8135	right	-	-	reviewer	2026-12-20	1414676/settlement/-	1900
+8137	right	-	Kilbeg parish near Kells	reviewer	2026-12-20	1874/parish/-	3000
+8142	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
+8143	right	-	-	reviewer	2026-12-20	1416751/settlement/-	1200
 8146	right	-	Skreen, Meath	reviewer	2026-12-20	1166665/settlement/-	1900
+8147	right	-	Dunsany	reviewer	2026-12-20	1414652/settlement/-	1900
+8152	right	-	-	reviewer	2026-12-20	1416698/settlement/-	1200
 8156	right	-	Ardbraccan abbey in parish	reviewer	2026-12-20	1824/parish/-	3000
 8163	right	-	Kildalkey	reviewer	2026-12-20	1416710/settlement/-	1200
+8165	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+8166	right	-	-	reviewer	2026-12-20	50734/settlement/-	1200
+8168	doubtful	other	Faughart hill ~3.5-4 km east of parish centre, at or past edge	reviewer	2026-12-20	1707/parish/-	3000
+8171	right	-	-	reviewer	2026-12-20	1413966/settlement/-	1200
+8172	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+8173	right	-	-	reviewer	2026-12-20	1824/parish/-	3000
+8176	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
 8179	right	-	Crossakeel	reviewer	2026-12-20	1374103/parish/-	3000
+8180	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
 8182	right	-	Skreen, Meath	reviewer	2026-12-20	1166665/settlement/-	1900
 8194	right	-	chapel of Navan	reviewer	2026-12-20	37598/settlement/-	1200
 8197	right	-	-	reviewer	2026-12-20	38578/townland/-	1000
 8199	right	-	-	reviewer	2026-12-20	1824/parish/-	3000
+8200	right	-	-	reviewer	2026-12-20	1824/parish/-	3000
+8201	right	-	Ardbraccan plundered	reviewer	2026-12-20	1824/parish/-	3000
+8203	right	-	-	reviewer	2026-12-20	1824/parish/-	3000
 8204	right	-	-	reviewer	2026-12-20	1824/parish/-	3000
+8205	right	-	Ardbraccan church inside parish circle	reviewer	2026-12-20	1824/parish/-	3000
+8206	right	-	-	reviewer	2026-12-20	1824/parish/-	3000
 8207	right	-	-	reviewer	2026-12-20	1824/parish/-	3000
+8215	right	-	Meath diocese Eglish, Offaly	reviewer	2026-12-20	2049/parish/-	3000
+8216	right	-	Frankford is Kilcormac	reviewer	2026-12-20	135326/settlement/-	1200
 8219	right	-	Drumraney, Westmeath	reviewer	2026-12-20	1413766/settlement/-	1900
+8227	right	-	-	reviewer	2026-12-20	51413/settlement/-	1200
+8230	right	-	Oldcastle	reviewer	2026-12-20	1416747/settlement/-	1200
+8234	right	-	Moynalty	reviewer	2026-12-20	1414676/settlement/-	1900
+8239	right	-	Dunshaughlin church	reviewer	2026-12-20	37818/townland/-	1000
+8242	right	-	Hill of Slane within Slane circle	reviewer	2026-12-20	1416750/settlement/-	1200
+8244	right	-	Dunsany, Meath	reviewer	2026-12-20	1414652/settlement/-	1900
+8245	right	-	PP of Siddan nominated	reviewer	2026-12-20	1921/parish/-	3000
+8253	right	-	St Lawrence's priory just outside the gate, inside circle	reviewer	2026-12-20	167/settlement/-	1200
+8257	right	-	-	reviewer	2026-12-20	1899/parish/-	3000
 8261	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
 8262	right	-	Duleek	reviewer	2026-12-20	1416482/settlement/-	1200
+8267	right	-	Dunshaughlin	reviewer	2026-12-20	1416707/settlement/-	1200
+8268	right	-	-	reviewer	2026-12-20	1416749/settlement/-	1200
+8270	right	-	-	reviewer	2026-12-20	1416698/settlement/-	1200
+8274	right	-	Trim	reviewer	2026-12-20	1416699/settlement/-	1200
 8286	right	-	cross on Hill of Slane, the early abbey site	reviewer	2026-12-20	1416750/settlement/node/3378346697	0
+8298	right	-	-	reviewer	2026-12-20	1416750/settlement/-	1200
+8299	right	-	-	reviewer	2026-12-20	1416750/settlement/-	1200
+8301	right	-	-	reviewer	2026-12-20	1416750/settlement/-	1200
+8303	right	-	Slane plundered	reviewer	2026-12-20	1416750/settlement/-	1200
+8304	right	-	-	reviewer	2026-12-20	1416750/settlement/-	1200
 8313	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
 8314	right	-	Moymet parish	reviewer	2026-12-20	1903/parish/-	3000
 8317	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+8324	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+8330	unknown	-	place of the peace not given	reviewer	2026-12-20	194/barony/-	8000
+8331	doubtful	namesake_in_area	Meath barony of Fore; Fore abbey in Westmeath at the circle's edge	reviewer	2026-12-20	194/barony/-	8000
+8338	right	-	priory south of Boyne in Drogheda circle	reviewer	2026-12-20	167/settlement/-	1200
+8343	right	-	Kilberry parish near Navan	reviewer	2026-12-20	1953/parish/-	3000
 8344	right	-	Siddan	reviewer	2026-12-20	1921/parish/-	3000
+8345	right	-	Drumconrath, Meath diocese	reviewer	2026-12-20	1416706/settlement/-	1200
+8346	right	-	-	reviewer	2026-12-20	1416713/settlement/-	1200
+8347	right	-	-	reviewer	2026-12-20	1411636/settlement/-	1200
+8352	right	-	-	reviewer	2026-12-20	1414667/settlement/-	1900
+8355	right	-	-	reviewer	2026-12-20	1416747/settlement/-	1200
+8362	right	-	visitation at Ardbraccan	reviewer	2026-12-20	1824/parish/-	3000
+8367	right	-	Drogheda bridge in town circle	reviewer	2026-12-20	167/settlement/-	1200
+8368	wrong	county_as_town	County Louth's magnates, not Louth village	reviewer	2026-12-20	1410906/settlement/-	1200
+8371	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
 8374	doubtful	other	Rathbreasil site unknown, only near Mountrath/Clonenagh	reviewer	2026-12-20	1416668/settlement/-	1200
 8377	right	-	Synod of Kells 1152	reviewer	2026-12-20	1167115/settlement/-	1200
+8380	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+8383	right	-	-	reviewer	2026-12-20	1167109/settlement/-	1200
 8384	right	-	Castletown Geoghegan	reviewer	2026-12-20	1167109/settlement/-	1200
+8389	right	-	Emper near Ballynacargy, Westmeath	reviewer	2026-12-20	51652/townland/-	1000
+8391	right	-	Newtown Trim	reviewer	2026-12-20	39224/townland/-	1000
 8398	right	-	Delvin parish circle holds Castletown-Delvin	reviewer	2026-12-20	2457/parish/-	3000
 8401	right	-	Mayne parish, Westmeath (Meath diocese)	reviewer	2026-12-20	2482/parish/-	3000
+8403	right	-	Kilbixy, Westmeath	reviewer	2026-12-20	2464/parish/-	3000
+8404	right	-	-	reviewer	2026-12-20	1413966/settlement/-	1200
+8405	right	-	-	reviewer	2026-12-20	1413966/settlement/-	1200
 8407	wrong	namesake_in_area	itinerary with Rathconrath, Moyvore: Churchtown, Co. Westmeath	reviewer	2026-12-20	1839/parish/-	3000
+8411	right	-	Kilkenny West visitation	reviewer	2026-12-20	2469/parish/-	3000
 8412	right	-	Ballymore, Westmeath (Meath diocese)	reviewer	2026-12-20	1413955/settlement/-	1200
 8413	right	-	conference day after Ballymore visitation, there	reviewer	2026-12-20	1413955/settlement/-	1200
 8415	right	-	Clara, Offaly, in Meath diocese round	reviewer	2026-12-20	1165802/settlement/-	1200
+8418	right	-	Frankford = Kilcormac	reviewer	2026-12-20	135326/settlement/-	1200
+8419	right	-	Drogheda mayoralty	reviewer	2026-12-20	167/settlement/-	1200
+8420	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+8422	right	-	Drogheda corporation plate	reviewer	2026-12-20	167/settlement/-	1200
+8424	right	-	Trim	reviewer	2026-12-20	1416699/settlement/-	1200
 8426	right	-	-	reviewer	2026-12-20	1416707/settlement/-	1200
+8428	doubtful	wrong_landmark	"Trim Convent" likely modern convent, not the Black Friary	reviewer	2026-12-20	1416699/settlement/way/1333678453	0
+8431	right	-	-	reviewer	2026-12-20	2457/parish/-	3000
+8432	doubtful	namesake_in_area	Meath barony of Fore, not Fore parish in Westmeath; edge of circle	reviewer	2026-12-20	194/barony/-	8000
+8433	right	-	-	reviewer	2026-12-20	51413/settlement/-	1200
 8436	right	-	-	reviewer	2026-12-20	1416747/settlement/-	1200
 8437	right	-	-	reviewer	2026-12-20	1414667/settlement/-	1900
+8438	right	-	-	reviewer	2026-12-20	38892/settlement/-	1200
+8445	right	-	Nobber	reviewer	2026-12-20	1416713/settlement/-	1200
+8447	right	-	-	reviewer	2026-12-20	1862/parish/-	3000
+8448	right	-	-	reviewer	2026-12-20	1921/parish/-	3000
+8456	right	-	-	reviewer	2026-12-20	1825/parish/-	3000
+8460	right	-	Dunshaughlin	reviewer	2026-12-20	1416707/settlement/-	1200
+8461	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+8463	right	-	-	reviewer	2026-12-20	1416749/settlement/-	1200
 8471	right	-	-	reviewer	2026-12-20	1399926/city/-	4000
 8477	right	-	-	reviewer	2026-12-20	1416710/settlement/-	1200
+8480	right	-	-	reviewer	2026-12-20	1399926/city/-	4000
+8482	right	-	Navan parish	reviewer	2026-12-20	1905/parish/-	3000
 8486	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+8487	right	-	confirmation at Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+8495	right	-	Newtown abbey church near Trim	reviewer	2026-12-20	39224/townland/ME036-049003-	0
+8499	right	-	Tullaghanstown, Meath	reviewer	2026-12-20	38973/townland/-	1000
+8505	right	-	Kells	reviewer	2026-12-20	1167115/settlement/-	1200
+8507	right	-	Carnaross chapel	reviewer	2026-12-20	1414639/settlement/-	1900
 8516	right	-	Moymet parish near Trim	reviewer	2026-12-20	1903/parish/-	3000
+8518	right	-	parish circle; town near edge	reviewer	2026-12-20	1930/parish/-	3000
+8520	right	-	-	reviewer	2026-12-20	38892/settlement/-	1200
+8523	right	-	-	reviewer	2026-12-20	1413962/settlement/-	1200
 8524	right	-	-	reviewer	2026-12-20	1413966/settlement/-	1200
+8529	right	-	-	reviewer	2026-12-20	1416810/settlement/-	1200
+8531	right	-	Eglish, Offaly, Meath diocese	reviewer	2026-12-20	2049/parish/-	3000
+8533	right	-	Clara, Offaly, in Meath diocese visitation round	reviewer	2026-12-20	1165802/settlement/-	1200
 8535	right	-	Drumraney, Westmeath	reviewer	2026-12-20	1413766/settlement/-	1900
+8536	right	-	King's Inns on the Four Courts site	reviewer	2026-12-20	1418535/site/-	0
+8537	right	-	Dominican convent in Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+8540	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+8542	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
 8544	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+8545	right	-	-	reviewer	2026-12-20	1414667/settlement/-	1900
+8548	right	-	-	reviewer	2026-12-20	1416747/settlement/-	1200
 8552	right	-	Moynalty	reviewer	2026-12-20	1414676/settlement/-	1900
+8557	doubtful	other	presentation to Kilskyre; bishop only visiting Kilberry that day	reviewer	2026-12-20	1953/parish/-	3000
+8564	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
 8565	right	-	-	reviewer	2026-12-20	1416643/settlement/-	1900
+8568	right	-	-	reviewer	2026-12-20	1411859/townland/-	1000
+8569	doubtful	over_precise	Schomberg's kitchen in his quarters, not the castle	reviewer	2026-12-20	61738/settlement/relation/7660311	0
 8573	right	-	Kildalkey confirmation	reviewer	2026-12-20	1416710/settlement/-	1200
+8574	right	-	Longwood	reviewer	2026-12-20	1416712/settlement/-	1200
+8576	right	-	Killucan	reviewer	2026-12-20	1413962/settlement/-	1200
+8579	right	-	confirmation at Mullingar	reviewer	2026-12-20	1413966/settlement/-	1200
+8582	right	-	-	reviewer	2026-12-20	1413961/settlement/-	1200
+8587	right	-	-	reviewer	2026-12-20	1165802/settlement/-	1200
 8589	right	-	Drumraney	reviewer	2026-12-20	1413766/settlement/-	1900
+8597	right	-	-	reviewer	2026-12-20	1847/parish/-	3000
 8603	right	-	Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+8608	right	-	-	reviewer	2026-12-20	1414652/settlement/-	1900
+8609	right	-	-	reviewer	2026-12-20	1416707/settlement/-	1200
 8610	right	-	Skreen	reviewer	2026-12-20	1166665/settlement/-	1900
+8619	right	-	Frankford is Kilcormac	reviewer	2026-12-20	135326/settlement/-	1200
+8620	right	-	Frankford is Kilcormac	reviewer	2026-12-20	135326/settlement/-	1200
+8624	right	-	Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+8644	right	-	Athboy	reviewer	2026-12-20	38892/settlement/-	1200
 8645	right	-	Kildalkey parish	reviewer	2026-12-20	1416710/settlement/-	1200
 8647	right	-	Kells chapel	reviewer	2026-12-20	1167115/settlement/-	1200
+8648	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
 8649	right	-	Kilskeer	reviewer	2026-12-20	1414667/settlement/-	1900
+8654	right	-	-	reviewer	2026-12-20	51413/settlement/-	1200
+8657	right	-	-	reviewer	2026-12-20	1416747/settlement/-	1200
+8658	right	-	-	reviewer	2026-12-20	1414667/settlement/-	1900
+8663	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
 8664	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
+8669	right	-	-	reviewer	2026-12-20	1414652/settlement/-	1900
+8670	right	-	-	reviewer	2026-12-20	1416698/settlement/-	1200
+8672	right	-	-	reviewer	2026-12-20	1416749/settlement/-	1200
+8677	right	-	-	reviewer	2026-12-20	1826/parish/-	3000
+8680	right	-	-	reviewer	2026-12-20	1416713/settlement/-	1200
+8681	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+8683	doubtful	other	passage never names where Melfort left from; Dublin likely	reviewer	2026-12-20	1375542/city/-	4000
 8685	right	-	-	reviewer	2026-12-20	1826/parish/ME031-012----	0
+8690	right	-	-	reviewer	2026-12-20	1411629/settlement/-	1200
+8694	right	-	-	reviewer	2026-12-20	1416752/settlement/-	1200
 8697	right	-	-	reviewer	2026-12-20	1903/parish/-	3000
+8698	right	-	-	reviewer	2026-12-20	38892/settlement/-	1200
+8701	right	-	-	reviewer	2026-12-20	1414676/settlement/-	1900
+8703	right	-	Muff near Kingscourt, Enniskeen parish	reviewer	2026-12-20	3769/townland/-	1000
 8704	right	-	Drumconrath, Meath, among north Meath parishes	reviewer	2026-12-20	1416706/settlement/-	1200
 8707	right	-	-	reviewer	2026-12-20	38734/townland/-	1000
+8708	right	-	-	reviewer	2026-12-20	1953/parish/-	3000
+8713	right	-	-	reviewer	2026-12-20	137363/settlement/-	1900
 8717	right	-	chapel of Navan	reviewer	2026-12-20	37598/settlement/-	1200
 8725	right	-	Athboy chapel	reviewer	2026-12-20	38892/settlement/-	1200
+8733	right	-	Dunboyne chapel and town burned	reviewer	2026-12-20	37774/townland/-	1000
 8744	right	-	Moymet parish	reviewer	2026-12-20	1903/parish/-	3000
 8746	right	-	Kildalkey, Meath	reviewer	2026-12-20	1416710/settlement/-	1200
 8750	right	-	Clonard	reviewer	2026-12-20	1411631/settlement/-	1200
 8751	right	-	-	reviewer	2026-12-20	1413962/settlement/-	1200
+8754	right	-	conference at Mullingar	reviewer	2026-12-20	1413966/settlement/-	1200
 8758	right	-	-	reviewer	2026-12-20	33493/settlement/-	1200
+8759	right	-	Ardee	reviewer	2026-12-20	33493/settlement/-	1200
 8761	right	-	hospital in Drogheda	reviewer	2026-12-20	167/settlement/-	1200
 8765	right	-	-	reviewer	2026-12-20	1416489/settlement/-	1200
+8769	right	-	Kells	reviewer	2026-12-20	1167115/settlement/-	1200
 8770	right	-	-	reviewer	2026-12-20	1414644/settlement/-	1900
+8772	right	-	-	reviewer	2026-12-20	1416710/settlement/-	1200
 8781	right	-	Castlekeeran on Blackwater within parish circle	reviewer	2026-12-20	1894/parish/-	3000
 8782	right	-	Castlekeeran	reviewer	2026-12-20	1894/parish/-	3000
 8783	right	-	Castlekeeran monastic site inside the parish circle	reviewer	2026-12-20	1894/parish/-	3000
+8789	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+8797	right	-	Donaghmore church by Navan	reviewer	2026-12-20	38544/townland/ME025-015001-	0
+8799	right	-	Westmeath village, in diocese of Meath	reviewer	2026-12-20	1167109/settlement/-	1200
 8808	doubtful	other	joint confirmation; may have been held at Drumraney, about 5 km west	reviewer	2026-12-20	1413955/settlement/-	1200
 8813	right	-	Multyfarnham, Westmeath	reviewer	2026-12-20	1411307/settlement/-	1200
+8814	right	-	Taghmon, Westmeath	reviewer	2026-12-20	2503/parish/-	3000
+8815	right	-	Castletowndelvin is Delvin	reviewer	2026-12-20	2457/parish/-	3000
+8819	right	-	-	reviewer	2026-12-20	118005/city/-	4700
+8820	doubtful	over_precise	Rosen heard via courtiers about the Castle; not at the Castle itself	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+8821	right	-	-	reviewer	2026-12-20	1385574/city/-	4000
+8823	right	-	embarkation at Cork	reviewer	2026-12-20	1385574/city/-	4000
+8826	right	-	-	reviewer	2026-12-20	1414647/settlement/-	1900
+8830	right	-	Hamilton castle near town	reviewer	2026-12-20	5104/settlement/CV019-037001-	0
 8833	right	-	Crossakeel	reviewer	2026-12-20	1414645/settlement/-	1200
 8835	right	-	chapel of Girley	reviewer	2026-12-20	1868/parish/-	3000
+8836	wrong	wrong_landmark	Salmon Pool anchorage by Ringsend/bay, not the Islandbridge weir pool	reviewer	2026-12-20	100002/county/way/230129078	0
+8838	right	-	-	reviewer	2026-12-20	1412157/settlement/-	1900
+8839	right	-	Dulane	reviewer	2026-12-20	1857/parish/-	3000
+8840	right	-	-	reviewer	2026-12-20	1857/parish/-	3000
+8841	right	-	-	reviewer	2026-12-20	1857/parish/-	3000
+8843	right	-	Duleek priory	reviewer	2026-12-20	1416482/settlement/-	1200
+8854	right	-	-	reviewer	2026-12-20	38892/settlement/-	1200
 8860	right	-	-	reviewer	2026-12-20	1416749/settlement/-	1200
+8865	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
 8866	right	-	Monknewtown parish	reviewer	2026-12-20	1899/parish/-	3000
 8869	right	-	-	reviewer	2026-12-20	1899/parish/-	3000
 8870	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+8871	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
+8872	right	-	-	reviewer	2026-12-20	1416751/settlement/-	1200
+8875	right	-	Athlumney parish	reviewer	2026-12-20	1829/parish/-	3000
+8879	right	-	confirmation at Ratoath	reviewer	2026-12-20	1416749/settlement/-	1200
+8881	right	-	Dunboyne	reviewer	2026-12-20	1416698/settlement/-	1200
 8883	right	-	-	reviewer	2026-12-20	1416752/settlement/-	1200
+8885	right	-	Carrickfergus landing	reviewer	2026-12-20	1411859/townland/-	1000
+8888	right	-	High Street church, Belfast	reviewer	2026-12-20	118005/city/-	4700
+8889	right	-	Belfast	reviewer	2026-12-20	118005/city/-	4700
+8890	right	-	proclamation at Belfast before dining at Lisburn	reviewer	2026-12-20	118005/city/-	4700
+8891	right	-	-	reviewer	2026-12-20	135807/settlement/-	1900
+8896	right	-	-	reviewer	2026-12-20	1923/parish/-	3000
+8903	right	-	-	reviewer	2026-12-20	1411561/settlement/-	1900
+8910	wrong	town_elsewhere	Ballivor, Co. Meath (next Clonard), not Offaly townland	reviewer	2026-12-20	41567/townland/-	1000
+8911	right	-	Clonard visitation	reviewer	2026-12-20	1411631/settlement/-	1200
+8916	right	-	Frankford = Kilcormac	reviewer	2026-12-20	135326/settlement/-	1200
+8919	right	-	-	reviewer	2026-12-20	1413966/settlement/-	1200
+8926	right	-	-	reviewer	2026-12-20	1416698/settlement/-	1200
+8930	right	-	-	reviewer	2026-12-20	1921/parish/-	3000
+8933	doubtful	not_a_place_story	report sent to Rome; Navan only bishop's seat	reviewer	2026-12-20	37598/settlement/-	1200
+8936	right	-	-	reviewer	2026-12-20	1878/parish/-	3000
+8941	doubtful	larger_place_misses	cave at Knockisland, short distance from Duleek, may be outside town circle	reviewer	2026-12-20	1416482/settlement/-	1200
 8944	right	-	-	reviewer	2026-12-20	1374135/parish/-	3000
+8945	right	-	-	reviewer	2026-12-20	1374135/parish/-	3000
+8946	right	-	Kilskyre	reviewer	2026-12-20	1374135/parish/-	3000
 8947	right	-	Duleek chapel	reviewer	2026-12-20	1416482/settlement/-	1200
+8968	right	-	-	reviewer	2026-12-20	1929/parish/-	3000
 8972	right	-	-	reviewer	2026-12-20	1929/parish/-	3000
+8977	right	-	Bailis townland by Navan	reviewer	2026-12-20	38568/townland/-	1000
+8983	right	-	-	reviewer	2026-12-20	1929/parish/-	3000
+8986	right	-	Taghmon, Westmeath	reviewer	2026-12-20	2503/parish/-	3000
 8987	right	-	Mayne parish, Westmeath	reviewer	2026-12-20	2482/parish/-	3000
 8988	right	-	-	reviewer	2026-12-20	51413/settlement/-	1200
+8989	right	-	-	reviewer	2026-12-20	1413958/settlement/-	1200
+8990	right	-	-	reviewer	2026-12-20	2457/parish/-	3000
 8996	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+8997	right	-	Moynalty	reviewer	2026-12-20	1414676/settlement/-	1900
+8999	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+9000	right	-	Kilberry parish, Meath	reviewer	2026-12-20	1953/parish/-	3000
+9002	right	-	Nobber	reviewer	2026-12-20	1416713/settlement/-	1200
 9005	right	-	Siddan	reviewer	2026-12-20	1921/parish/-	3000
+9006	right	-	-	reviewer	2026-12-20	1416750/settlement/-	1200
 9010	right	-	Skreen	reviewer	2026-12-20	1166665/settlement/-	1900
+9012	right	-	-	reviewer	2026-12-20	37937/townland/-	1000
+9013	right	-	-	reviewer	2026-12-20	1416752/settlement/-	1200
+9015	right	-	-	reviewer	2026-12-20	1416698/settlement/-	1200
+9016	right	-	Donnymore chapel in Greenoge parish; coarse parish circle	reviewer	2026-12-20	1951/parish/-	3000
+9018	right	-	-	reviewer	2026-12-20	1416707/settlement/-	1200
 9027	right	-	new chapel in Kells, Meath	reviewer	2026-12-20	1167115/settlement/-	1200
+9029	right	-	-	reviewer	2026-12-20	1937/parish/-	3000
+9034	right	-	hill near Duleek, town is finest supported	reviewer	2026-12-20	1416482/settlement/-	1200
+9039	right	-	-	reviewer	2026-12-20	38892/settlement/-	1200
+9041	right	-	-	reviewer	2026-12-20	106058/feature/-	1500
+9042	right	-	plague at Athboy	reviewer	2026-12-20	38892/settlement/-	1200
+9044	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+9047	right	-	Tullamore in Meath diocese	reviewer	2026-12-20	1416810/settlement/-	1200
+9050	right	-	-	reviewer	2026-12-20	1824/parish/ME025-022001-	0
+9052	right	-	Durhamstown site in Ardbraccan parish	reviewer	2026-12-20	1824/parish/-	3000
+9054	right	-	Dublin	reviewer	2026-12-20	1375542/city/-	4000
+9059	right	-	Schomberg's camp at Dundalk	reviewer	2026-12-20	1411629/settlement/-	1200
 9060	right	-	-	reviewer	2026-12-20	2484/parish/-	3000
+9063	right	-	Athboy Carmelites	reviewer	2026-12-20	38892/settlement/-	1200
+9067	right	-	Athboy abbey churchyard	reviewer	2026-12-20	38892/settlement/-	1200
+9069	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+9074	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+9077	right	-	-	reviewer	2026-12-20	1436517/site/-	300
 9078	right	-	Fraine castle near Athboy	reviewer	2026-12-20	39018/townland/ME029-017----	0
 9079	right	-	Fraine castle near Athboy	reviewer	2026-12-20	39018/townland/ME029-017----	0
+9081	right	-	-	reviewer	2026-12-20	38892/settlement/-	1200
 9083	right	-	Martry parish	reviewer	2026-12-20	1962/parish/-	3000
 9084	right	-	-	reviewer	2026-12-20	1962/parish/-	3000
+9089	right	-	-	reviewer	2026-12-20	1893/parish/-	3000
+9090	right	-	Meath diocese Eglish, Offaly	reviewer	2026-12-20	2049/parish/-	3000
+9095	right	-	-	reviewer	2026-12-20	1962/parish/-	3000
+9097	right	-	Wexford town	reviewer	2026-12-20	52128/settlement/-	1200
 9102	wrong	larger_place_misses	Rathaldron races a few km outside Navan's circle	reviewer	2026-12-20	37598/settlement/-	1200
+9104	right	-	-	reviewer	2026-12-20	1165025/settlement/-	1200
+9105	right	-	-	reviewer	2026-12-20	67177/settlement/-	1200
+9106	right	-	-	reviewer	2026-12-20	57123/settlement/-	1900
+9107	right	-	-	reviewer	2026-12-20	57123/settlement/-	1900
+9113	right	-	Ballyboggan priory within parish circle	reviewer	2026-12-20	1831/parish/-	3000
+9121	right	-	-	reviewer	2026-12-20	1824/parish/ME025-022001-	0
+9129	right	-	Rushwee chapel of Slane union	reviewer	2026-12-20	38734/townland/-	1000
 9130	right	-	Siddan parish, north Meath	reviewer	2026-12-20	1921/parish/-	3000
 9131	right	-	-	reviewer	2026-12-20	1416713/settlement/-	1200
 9133	right	-	Muff near Kingscourt, Enniskeen parish	reviewer	2026-12-20	3769/townland/-	1000
+9139	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+9141	right	-	diary; bishop back at Navan, his residence	reviewer	2026-12-20	37598/settlement/-	1200
+9146	right	-	-	reviewer	2026-12-20	1167042/city/-	4000
+9150	doubtful	other	"this neighbourhood" of unnamed parish; Dulane only the burial place	reviewer	2026-12-20	1857/parish/-	3000
 9158	right	-	Castlekeeran	reviewer	2026-12-20	1894/parish/-	3000
 9162	right	-	-	reviewer	2026-12-20	1887/parish/-	3000
+9164	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+9165	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+9167	right	-	Tholsel of Drogheda	reviewer	2026-12-20	167/settlement/node/11069209881	0
+9175	right	-	monastery at Duleek	reviewer	2026-12-20	1416482/settlement/-	1200
+9178	right	-	Killallon chapel within parish circle	reviewer	2026-12-20	1880/parish/-	3000
+9183	right	-	Ardagh, Co. Meath	reviewer	2026-12-20	1823/parish/-	3000
+9184	right	-	Drumbride, Meath	reviewer	2026-12-20	37612/townland/-	1000
+9188	right	-	-	reviewer	2026-12-20	380/parish/-	3000
+9192	right	-	-	reviewer	2026-12-20	3760/settlement/-	1200
 9195	right	-	-	reviewer	2026-12-20	37774/townland/-	1000
 9198	right	-	-	reviewer	2026-12-20	37801/townland/-	1000
+9200	right	-	-	reviewer	2026-12-20	1165378/settlement/TN020-037001-	0
 9204	right	-	-	reviewer	2026-12-20	1416489/settlement/-	1200
 9207	right	-	-	reviewer	2026-12-20	3760/settlement/-	1200
+9209	right	-	-	reviewer	2026-12-20	1416713/settlement/-	1200
 9210	right	-	visitation at Slane	reviewer	2026-12-20	1416750/settlement/-	1200
+9211	right	-	-	reviewer	2026-12-20	1416751/settlement/-	1200
+9219	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+9220	right	-	Frankford = Kilcormac	reviewer	2026-12-20	135326/settlement/-	1200
+9232	right	-	PP of Kells	reviewer	2026-12-20	1167115/settlement/-	1200
+9234	right	-	-	reviewer	2026-12-20	1385574/city/-	4000
+9236	right	-	-	reviewer	2026-12-20	1385574/city/-	4000
+9237	right	-	Kinsale	reviewer	2026-12-20	11081/settlement/-	1200
 9239	right	-	Teltown fair site in parish	reviewer	2026-12-20	1928/parish/-	3000
+9248	right	-	Dulane parish by Kells	reviewer	2026-12-20	1857/parish/-	3000
 9250	right	-	Kilberry parish near Navan	reviewer	2026-12-20	1953/parish/-	3000
+9252	right	-	-	reviewer	2026-12-20	1899/parish/-	3000
 9253	right	-	St Mary's Drogheda, Meath diocese	reviewer	2026-12-20	167/settlement/-	1200
+9256	right	-	-	reviewer	2026-12-20	1416698/settlement/-	1200
+9257	right	-	-	reviewer	2026-12-20	1416489/settlement/-	1200
+9262	wrong	namesake_in_area	Killeagh by Ballinacree near Oldcastle, Meath, ~20 km N	reviewer	2026-12-20	2470/parish/-	3000
+9265	right	-	Loughsallagh churchyard	reviewer	2026-12-20	37786/townland/ME051-006001-	0
+9280	right	-	old church of Dunboyne	reviewer	2026-12-20	1416698/settlement/ME050-021001-	0
+9286	right	-	officers at Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+9297	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+9305	right	-	Kells	reviewer	2026-12-20	1872/parish/-	3000
 9306	right	-	Girley chapel	reviewer	2026-12-20	1868/parish/-	3000
+9310	right	-	Oct 13 duty at Slane	reviewer	2026-12-20	1416750/settlement/-	1200
 9314	right	-	between Kilskyre and Robinstown, coarse	reviewer	2026-12-20	1374135/parish/-	3000
+9316	wrong	other	Clonabreny is near Crossakeel, Meath; Russagh parish is in Westmeath ~30 km W	reviewer	2026-12-20	2497/parish/-	3000
 9317	right	-	Kilskyre chapel in Kilskeer circle	reviewer	2026-12-20	1374135/parish/-	3000
 9318	right	-	Kilskeer chapel	reviewer	2026-12-20	1374135/parish/-	3000
 9322	wrong	namesake_in_area	Roosk is by Dunboyne/Kilbride, Meath, not Offaly	reviewer	2026-12-20	41616/townland/-	1000
+9323	right	-	Loughsallagh crossroads east of Dunboyne	reviewer	2026-12-20	37786/townland/-	1000
+9324	right	-	-	reviewer	2026-12-20	37774/townland/-	1000
+9325	right	-	-	reviewer	2026-12-20	1416698/settlement/-	1200
 9328	right	-	Dunshaughlin	reviewer	2026-12-20	1416707/settlement/-	1200
 9331	right	-	-	reviewer	2026-12-20	1416698/settlement/-	1200
 9339	doubtful	other	church is Diamor (Demor, St Finian), not Kilskyre	reviewer	2026-12-20	1414667/settlement/-	1900
 9340	right	-	Kilskyre chapel, Meath, near Kells	reviewer	2026-12-20	1414667/settlement/-	1900
+9341	doubtful	larger_place_misses	hill of Cunaghtown only 'near Moynalty'; may be outside circle	reviewer	2026-12-20	1414676/settlement/-	1900
+9342	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+9344	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+9349	right	-	Kells cross	reviewer	2026-12-20	1167115/settlement/-	1200
+9357	right	-	-	reviewer	2026-12-20	51893/townland/-	1000
+9358	right	-	Kells, Meath	reviewer	2026-12-20	1167115/settlement/-	1200
+9360	right	-	Kells, Meath	reviewer	2026-12-20	1167115/settlement/-	1200
+9361	right	-	-	reviewer	2026-12-20	1825/parish/-	3000
+9362	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+9364	wrong	town_elsewhere	Moylagh near Oldcastle, Meath, not Galway	reviewer	2026-12-20	1413948/settlement/GA045-033002-	0
 9366	right	-	Gortloney townland, one of two Mass sites	reviewer	2026-12-20	38794/townland/-	1000
+9368	right	-	-	reviewer	2026-12-20	1413957/settlement/-	1200
+9369	right	-	-	reviewer	2026-12-20	1416489/settlement/-	1200
 9375	right	-	Fraine, Meath	reviewer	2026-12-20	39018/townland/-	1000
+9377	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 9378	right	-	chapel of Oldcastle	reviewer	2026-12-20	1416747/settlement/-	1200
 9379	right	-	Oldcastle chapel	reviewer	2026-12-20	1416747/settlement/-	1200
 9380	right	-	Oldcastle chapel	reviewer	2026-12-20	1416747/settlement/-	1200
@@ -2012,12 +2839,30 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 9385	right	-	chapel of Kells	reviewer	2026-12-20	1167115/settlement/-	1200
 9386	right	-	new chapel of Kells	reviewer	2026-12-20	1167115/settlement/-	1200
 9387	right	-	chapel of Navan	reviewer	2026-12-20	37598/settlement/-	1200
+9390	doubtful	namesake_in_area	Lobinstown context suggests north Meath Parsonstown	reviewer	2026-12-20	37848/townland/-	1000
+9391	right	-	tree near Lobinstown	reviewer	2026-12-20	1414671/settlement/-	1900
 9393	right	-	chapel of Kells	reviewer	2026-12-20	1167115/settlement/-	1200
 9397	right	-	fifty perches from Ballivor	reviewer	2026-12-20	1416703/settlement/-	1200
 9398	right	-	-	reviewer	2026-12-20	1416703/settlement/-	1200
+9412	right	-	Athlone	reviewer	2026-12-20	50734/settlement/-	1200
+9414	right	-	Kilmainhamwood, Meath	reviewer	2026-12-20	1414666/settlement/-	1200
+9419	right	-	-	reviewer	2026-12-20	1416710/settlement/-	1200
+9421	right	-	-	reviewer	2026-12-20	2479/parish/-	3000
+9424	right	-	-	reviewer	2026-12-20	1416810/settlement/-	1200
+9425	right	-	Navan	reviewer	2026-12-20	37598/settlement/-	1200
+9434	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
 9435	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
 9438	right	-	Mass in a barn in Slane town	reviewer	2026-12-20	38735/townland/-	1000
+9440	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+9442	right	-	abbey of Navan	reviewer	2026-12-20	37598/settlement/-	1200
+9447	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+9456	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+9460	right	-	Galtrim one of the named townlands	reviewer	2026-12-20	38998/townland/-	1000
+9462	right	-	Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+9463	right	-	-	reviewer	2026-12-20	1414677/settlement/-	1900
+9464	right	-	Navan burned	reviewer	2026-12-20	37598/settlement/-	1200
 9465	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+9467	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
 9472	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
 9474	right	-	Jordanstown near Rathmolyon	reviewer	2026-12-20	39045/townland/-	1000
 9488	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
@@ -2025,126 +2870,460 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 9490	right	-	Boyne by Blackcastle, Navan	reviewer	2026-12-20	1414635/settlement/-	1900
 9492	right	-	Navan chapel; circle covers town and Trimgate St	reviewer	2026-12-20	106068/feature/-	1500
 9494	right	-	-	reviewer	2026-12-20	1905/parish/-	3000
+9504	right	-	Trim, coarse	reviewer	2026-12-20	1416699/settlement/-	1200
 9506	right	-	Ticroghan townland near Clonard	reviewer	2026-12-20	38890/townland/-	1000
+9515	right	-	-	reviewer	2026-12-20	20174/townland/-	1000
 9518	right	-	-	reviewer	2026-12-20	1384607/city/-	4000
+9521	right	-	attestation dated at Navan	reviewer	2026-12-20	37598/settlement/-	1200
 9523	right	-	chapel of Navan	reviewer	2026-12-20	37598/settlement/-	1200
+9525	right	-	Navan chapel	reviewer	2026-12-20	37598/settlement/-	1200
+9526	right	-	chapel of Navan	reviewer	2026-12-20	37598/settlement/-	1200
+9527	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
 9528	right	-	chapel of Navan	reviewer	2026-12-20	37598/settlement/-	1200
 9535	right	-	chapel of Castlepollard	reviewer	2026-12-20	51413/settlement/-	1200
 9537	right	-	Navan chapel	reviewer	2026-12-20	37598/settlement/-	1200
 9539	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
 9541	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
 9548	right	-	chapel of Athboy	reviewer	2026-12-20	38892/settlement/-	1200
+9550	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+9551	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+9553	right	-	conference the day after Trim, implied at Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+9556	right	-	Rathwire, Westmeath, diocese of Meath	reviewer	2026-12-20	51824/settlement/-	1900
 9561	right	-	Temora near Kilcormac	reviewer	2026-12-20	41407/townland/-	1000
 9565	right	-	Drumraney, Westmeath	reviewer	2026-12-20	1413766/settlement/-	1900
 9566	right	-	Ballymore, Westmeath	reviewer	2026-12-20	1413955/settlement/-	1200
 9572	right	-	Mayne parish, Westmeath	reviewer	2026-12-20	2482/parish/-	3000
+9575	right	-	-	reviewer	2026-12-20	1416747/settlement/-	1200
+9583	right	-	-	reviewer	2026-12-20	1416489/settlement/-	1200
+9593	right	-	Navan church	reviewer	2026-12-20	37598/settlement/-	1200
+9595	right	-	Navan	reviewer	2026-12-20	37598/settlement/-	1200
 9597	right	-	Castlepollard chapel	reviewer	2026-12-20	51413/settlement/-	1200
 9598	right	-	Castlepollard chapel	reviewer	2026-12-20	51413/settlement/-	1200
+9606	doubtful	wrong_landmark	SMR medieval church, not 1859 Catholic parish church	reviewer	2026-12-20	37598/settlement/ME025-031----	0
+9607	right	-	-	reviewer	2026-12-20	1829/parish/-	3000
+9611	right	-	-	reviewer	2026-12-20	1416489/settlement/-	1200
+9612	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+9613	right	-	Maynooth college	reviewer	2026-12-20	1416489/settlement/-	1200
+9619	right	-	Odder convent near Tara	reviewer	2026-12-20	38765/townland/-	1000
 9620	right	-	-	reviewer	2026-12-20	1416749/settlement/-	1200
+9621	doubtful	county_as_town	Donegal likely the county (assizes at Lifford), not the town	reviewer	2026-12-20	1414072/settlement/-	1200
+9633	right	-	-	reviewer	2026-12-20	1416749/settlement/-	1200
+9635	right	-	-	reviewer	2026-12-20	1416749/settlement/-	1200
 9638	wrong	town_elsewhere	siege of Limerick city, not a Wexford townland	reviewer	2026-12-20	53186/townland/-	1000
+9651	doubtful	other	station at Mr O'Brien's house, somewhere in Dunboyne parish	reviewer	2026-12-20	1416698/settlement/-	1200
+9655	right	-	-	reviewer	2026-12-20	1416752/settlement/-	1200
+9657	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+9661	doubtful	larger_place_misses	Hill of Uisneach ~3-4 km E of Killare parish centre	reviewer	2026-12-20	2471/parish/-	3000
+9662	wrong	larger_place_misses	Hill of Uisneach ~4 km east of Killare parish point	reviewer	2026-12-20	2471/parish/-	3000
+9665	right	-	-	reviewer	2026-12-20	22036/townland/-	1000
+9669	right	-	victory of Athboy	reviewer	2026-12-20	38892/settlement/-	1200
+9671	right	-	Rathwire by Killucan	reviewer	2026-12-20	51824/settlement/-	1900
+9673	right	-	Longwood parish	reviewer	2026-12-20	1416712/settlement/-	1200
+9678	right	-	near Tara, coarse	reviewer	2026-12-20	1411753/settlement/-	1900
+9690	right	-	Trim quarter sessions	reviewer	2026-12-20	1416699/settlement/-	1200
+9692	right	-	-	reviewer	2026-12-20	1416750/settlement/-	1200
+9693	right	-	-	reviewer	2026-12-20	1416750/settlement/-	1200
+9694	doubtful	larger_place_misses	Killeagha is near Oldcastle, likely outside the town's 1.2 km circle	reviewer	2026-12-20	1416747/settlement/-	1200
 9695	doubtful	over_precise	the whole barony of Slane plundered, not just the town	reviewer	2026-12-20	1416750/settlement/-	1200
+9701	right	-	Hill of Slane ~1 km, inside	reviewer	2026-12-20	1416750/settlement/-	1200
+9702	right	-	cross at friary site on Hill of Slane	reviewer	2026-12-20	1416750/settlement/node/3378346697	0
 9703	right	-	Newtown Trim	reviewer	2026-12-20	39224/townland/-	1000
+9717	right	-	St Erc's hermitage, Slane demesne	reviewer	2026-12-20	1416750/settlement/-	1200
+9719	right	-	-	reviewer	2026-12-20	1414151/settlement/LI005-017010-	0
+9727	right	-	Hill of Slane churchyard	reviewer	2026-12-20	106121/feature/-	1500
+9728	right	-	-	reviewer	2026-12-20	106121/feature/-	1500
 9729	right	-	the lake itself; book gives no finer spot	reviewer	2026-12-20	1166350/feature/-	2200
+9733	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 9734	right	-	Kilskeer	reviewer	2026-12-20	1414667/settlement/-	1900
 9736	right	-	Girley chapel inside the parish circle	reviewer	2026-12-20	1868/parish/-	3000
+9743	right	-	Slane	reviewer	2026-12-20	1416750/settlement/-	1200
+9747	right	-	-	reviewer	2026-12-20	1414648/settlement/-	1900
+9751	right	-	St Mary's, Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+9766	right	-	Thomond Bridge, Limerick	reviewer	2026-12-20	1427295/street/LI005-017002-	0
+9769	right	-	-	reviewer	2026-12-20	2504/parish/WM017-061001-	0
+9770	right	-	-	reviewer	2026-12-20	2504/parish/-	3000
+9772	right	-	-	reviewer	2026-12-20	1413966/settlement/-	1200
+9774	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+9775	right	-	parish confirmation, parish circle	reviewer	2026-12-20	1824/parish/-	3000
 9776	right	-	Athlumney parish by Navan	reviewer	2026-12-20	1829/parish/-	3000
+9777	right	-	Kilberry	reviewer	2026-12-20	1953/parish/-	3000
+9779	right	-	-	reviewer	2026-12-20	1416713/settlement/-	1200
+9782	right	-	St Mary's, Drogheda, in Meath diocese	reviewer	2026-12-20	167/settlement/-	1200
+9788	right	-	-	reviewer	2026-12-20	1416707/settlement/-	1200
 9789	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+9791	right	-	-	reviewer	2026-12-20	1414639/settlement/-	1900
+9793	right	-	Castlepollard	reviewer	2026-12-20	51413/settlement/-	1200
+9801	right	-	Frankford is Kilcormac	reviewer	2026-12-20	135326/settlement/-	1200
+9803	right	-	-	reviewer	2026-12-20	1413961/settlement/-	1200
 9808	right	-	Moymet parish	reviewer	2026-12-20	1903/parish/-	3000
+9813	right	-	-	reviewer	2026-12-20	1416750/settlement/-	1200
+9819	right	-	-	reviewer	2026-12-20	1413966/settlement/-	1200
+9821	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+9827	right	-	prelates' meeting in Dublin	reviewer	2026-12-20	1375542/city/-	4000
+9829	right	-	-	reviewer	2026-12-20	1410704/site/-	0
+9835	right	-	Trim friary	reviewer	2026-12-20	1416699/settlement/-	1200
+9843	right	-	Dominican friary of Trim	reviewer	2026-12-20	1416699/settlement/-	1200
 9846	right	-	Dublin	reviewer	2026-12-20	1375542/city/-	4000
+9848	right	-	-	reviewer	2026-12-20	1416489/settlement/-	1200
+9852	right	-	-	reviewer	2026-12-20	51893/townland/-	1000
+9854	right	-	-	reviewer	2026-12-20	51893/townland/-	1000
+9858	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+9859	right	-	-	reviewer	2026-12-20	106037/townland/ME030-010----	0
+9870	right	-	cathedral priory of Newtown Trim	reviewer	2026-12-20	39224/townland/ME036-049005-	0
 9876	right	-	visitation at Killucan, Westmeath	reviewer	2026-12-20	1413962/settlement/-	1200
+9878	right	-	Maynooth college	reviewer	2026-12-20	1416489/settlement/-	1200
+9879	right	-	-	reviewer	2026-12-20	1416752/settlement/-	1200
+9880	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
 9886	right	-	-	reviewer	2026-12-20	1413966/settlement/-	1200
+9887	right	-	St John's priory, Newtown Trim	reviewer	2026-12-20	39224/townland/-	1000
+9898	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+9900	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+9908	right	-	funeral at Stamullen	reviewer	2026-12-20	1416751/settlement/-	1200
 9909	right	-	Navan	reviewer	2026-12-20	37598/settlement/-	1200
+9910	right	-	Kilmessan chapel	reviewer	2026-12-20	1416711/settlement/-	1200
 9911	right	-	Ballymore parish, Westmeath, diocese of Meath	reviewer	2026-12-20	1413955/settlement/-	1200
+9913	right	-	Tullabeg college near Rahan, Offaly	reviewer	2026-12-20	42222/townland/-	1000
 9919	right	-	-	reviewer	2026-12-20	100016/county/way/1419481223	0
+9927	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
 9939	right	-	Maynooth college chapel	reviewer	2026-12-20	1416489/settlement/-	1200
+9940	right	-	-	reviewer	2026-12-20	1416747/settlement/-	1200
 9942	right	-	Sonna/Ballynacargy within Kilbixy circle	reviewer	2026-12-20	2464/parish/-	3000
+9944	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
 9945	right	-	Ballynacarrigy, Westmeath	reviewer	2026-12-20	1413956/settlement/-	1200
+9946	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+9956	right	-	Taghmon Castle, Westmeath (Nugents)	reviewer	2026-12-20	2503/parish/WM012-074----	0
+9960	right	-	Mullaghcloe hill near Ballymore, Westmeath	reviewer	2026-12-20	51060/townland/-	1000
+9964	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
 9969	right	-	old chapel of Navan, in town circle	reviewer	2026-12-20	37598/settlement/-	1200
+9970	right	-	St Mary's parish, Drogheda	reviewer	2026-12-20	1373922/parish/-	3000
+9971	right	-	Ardnurcher/Horseleap	reviewer	2026-12-20	2446/parish/-	3000
+9972	right	-	castle at Ardnurcher/Horseleap	reviewer	2026-12-20	2446/parish/-	3000
 9978	right	-	-	reviewer	2026-12-20	52084/townland/-	1000
 9979	right	-	Syonan townland near Horseleap, Westmeath	reviewer	2026-12-20	52082/townland/-	1000
+9981	right	-	Lehinch near Clara, Kilbride parish	reviewer	2026-12-20	41991/townland/-	1000
+9984	right	-	Boyne pool by Ardmulchan within parish circle	reviewer	2026-12-20	1934/parish/-	3000
+9985	right	-	only Faganstown, in Meath	reviewer	2026-12-20	38739/townland/-	1000
+9986	right	-	-	reviewer	2026-12-20	1414648/settlement/-	1900
 9988	doubtful	other	arrest at Mass was elsewhere (Ardnurcher area); only the gaol is Mullingar	reviewer	2026-12-20	1413966/settlement/-	1200
+9999	right	-	Navan	reviewer	2026-12-20	37598/settlement/-	1200
+10000	right	-	-	reviewer	2026-12-20	1953/parish/-	3000
+10004	right	-	Drumconrath, Meath diocese	reviewer	2026-12-20	1416706/settlement/-	1200
+10005	right	-	Kingscourt is in Meath diocese	reviewer	2026-12-20	3760/settlement/-	1200
 10008	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
 10010	right	-	-	reviewer	2026-12-20	1416747/settlement/-	1200
+10012	right	-	-	reviewer	2026-12-20	1413957/settlement/-	1200
+10013	right	-	Dunshaughlin	reviewer	2026-12-20	1416707/settlement/-	1200
 10019	right	-	-	reviewer	2026-12-20	1416749/settlement/-	1200
+10022	right	-	Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+10023	right	-	Ardcath parish	reviewer	2026-12-20	1825/parish/-	3000
 10026	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
+10029	right	-	conference at Dunshaughlin	reviewer	2026-12-20	1416707/settlement/-	1200
+10035	right	-	Turbotstown, Westmeath	reviewer	2026-12-20	51205/townland/-	1000
+10045	doubtful	town_elsewhere	mid-Westmeath visitation; Emo in Laois unlikely	reviewer	2026-12-20	1165048/settlement/-	1200
 10046	right	-	Drumraney, Westmeath	reviewer	2026-12-20	1413766/settlement/-	1900
+10049	right	-	Clara, Offaly, in Meath diocese	reviewer	2026-12-20	1165802/settlement/-	1200
+10051	doubtful	not_a_place_story	passing mention of a trip; letter written from convent elsewhere	reviewer	2026-12-20	1375542/city/-	4000
+10054	right	-	-	reviewer	2026-12-20	2002/parish/-	3000
 10055	right	-	-	reviewer	2026-12-20	135326/settlement/-	1200
 10060	right	-	Yellow Furze chapel	reviewer	2026-12-20	106137/settlement/-	1200
+10061	right	-	-	reviewer	2026-12-20	38657/townland/-	1000
+10062	right	-	visitation of Kilberry	reviewer	2026-12-20	1953/parish/-	3000
 10063	right	-	Mountbolus, Offaly	reviewer	2026-12-20	135331/settlement/-	1900
+10066	right	-	Killina convent, Offaly	reviewer	2026-12-20	42216/townland/-	1000
 10067	right	-	-	reviewer	2026-12-20	1905/parish/-	3000
+10068	right	-	-	reviewer	2026-12-20	1928/parish/-	3000
+10070	right	-	-	reviewer	2026-12-20	1416750/settlement/-	1200
+10081	right	-	Killeen church inside parish circle	reviewer	2026-12-20	1956/parish/-	3000
+10082	unknown	-	two passages run together; where police met the crowd is not said	reviewer	2026-12-20	1956/parish/-	3000
+10084	right	-	-	reviewer	2026-12-20	1956/parish/-	3000
 10085	right	-	Kells, Meath	reviewer	2026-12-20	1167115/settlement/-	1200
 10087	right	-	chapel of Duleek	reviewer	2026-12-20	1416482/settlement/-	1200
+10088	right	-	Belfast	reviewer	2026-12-20	118005/city/-	4700
 10090	right	-	chapel of Navan	reviewer	2026-12-20	37598/settlement/-	1200
 10097	right	-	chapel of Duleek	reviewer	2026-12-20	1416482/settlement/-	1200
+10100	doubtful	wrong_landmark	a castle acquired by chantry priests, not Trim Castle	reviewer	2026-12-20	1416699/settlement/ME036-048004-	0
 10119	right	-	Kilbeggan	reviewer	2026-12-20	1413961/settlement/-	1200
+10134	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+10137	right	-	parliament in Dublin Castle yard	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+10145	wrong	town_elsewhere	Charleville demesne is at Tullamore, Offaly, not Cork	reviewer	2026-12-20	12021/settlement/-	1200
 10148	right	-	chapel of Navan	reviewer	2026-12-20	37598/settlement/-	1200
+10152	right	-	Navan seminary	reviewer	2026-12-20	37598/settlement/-	1200
 10156	right	-	Gernon's home townland near Athboy	reviewer	2026-12-20	39013/townland/-	1000
+10159	right	-	Frankford is Kilcormac	reviewer	2026-12-20	135326/settlement/-	1200
 10162	right	-	Drumraney, Westmeath	reviewer	2026-12-20	1413766/settlement/-	1900
+10168	right	-	clergy conference at Tullamore	reviewer	2026-12-20	1416810/settlement/-	1200
+10172	right	-	Turbotstown near Coole, Westmeath	reviewer	2026-12-20	51205/townland/-	1000
+10186	right	-	-	reviewer	2026-12-20	2019/parish/-	3000
+10187	right	-	-	reviewer	2026-12-20	2019/parish/-	3000
+10196	right	-	Kildangan townland near Durrow, Offaly	reviewer	2026-12-20	42042/townland/-	1000
+10201	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+10203	right	-	papers brought to Tullamore	reviewer	2026-12-20	1416810/settlement/-	1200
+10204	right	-	papers found in Drogheda	reviewer	2026-12-20	167/settlement/-	1200
 10208	right	-	Feis of Tara at Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+10209	right	-	legendary landing at Drogheda	reviewer	2026-12-20	167/settlement/-	1200
 10224	right	-	Feis of Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+10231	right	-	Temur is Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+10232	right	-	-	reviewer	2026-12-20	1411753/settlement/-	1900
+10238	right	-	Frankford = Kilcormac	reviewer	2026-12-20	135326/settlement/-	1200
+10247	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
 10251	right	-	-	reviewer	2026-12-20	1413966/settlement/-	1200
 10259	right	-	-	reviewer	2026-12-20	1416810/settlement/-	1200
+10261	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+10266	right	-	-	reviewer	2026-12-20	1411753/settlement/-	1900
+10276	right	-	Hill of Slane within circle	reviewer	2026-12-20	1416750/settlement/-	1200
 10279	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+10284	right	-	abbey site on Hill of Slane	reviewer	2026-12-20	1416750/settlement/node/3378346697	0
+10294	right	-	schools at Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 10307	right	-	Hill of Tara inside circle	reviewer	2026-12-20	1411753/settlement/-	1900
+10312	right	-	abbey of Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+10313	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10314	right	-	Drogheda taken	reviewer	2026-12-20	167/settlement/-	1200
+10315	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
 10320	right	-	Slane	reviewer	2026-12-20	1416750/settlement/-	1200
+10321	right	-	plunder of Slane; defeat place vague	reviewer	2026-12-20	1416750/settlement/-	1200
+10322	right	-	battle of Tara 980, hill in circle	reviewer	2026-12-20	1411753/settlement/-	1900
+10326	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
 10336	right	-	castle site in Duleek	reviewer	2026-12-20	1416482/settlement/ME027-038017-	0
+10347	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10351	right	-	King John at Carrickfergus	reviewer	2026-12-20	61738/settlement/-	1900
+10352	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
 10353	doubtful	other	ambush on the road to Temur, spot not at Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+10357	right	-	wager of battle in Dublin	reviewer	2026-12-20	1375542/city/-	4000
 10361	right	-	eyre court held at Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+10367	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10370	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10373	right	-	-	reviewer	2026-12-20	1413962/settlement/-	1200
+10374	right	-	Longwood visitation	reviewer	2026-12-20	1416712/settlement/-	1200
 10383	right	-	Kildalkey visitation	reviewer	2026-12-20	1416710/settlement/-	1200
 10384	right	-	-	reviewer	2026-12-20	38591/townland/-	1000
+10387	right	-	-	reviewer	2026-12-20	1416751/settlement/-	1200
 10390	right	-	Ballynacarrigy, Westmeath, Meath diocese visitation	reviewer	2026-12-20	1413956/settlement/-	1200
+10393	right	-	Castlepollard town	reviewer	2026-12-20	51413/settlement/-	1200
+10395	right	-	coarse: Navan	reviewer	2026-12-20	37598/settlement/-	1200
+10399	right	-	visitation at Kinnegad	reviewer	2026-12-20	1413963/settlement/-	1200
 10403	right	-	Clara, Offaly, in Meath diocese	reviewer	2026-12-20	1165802/settlement/-	1200
+10404	right	-	-	reviewer	2026-12-20	1413961/settlement/-	1200
+10405	right	-	-	reviewer	2026-12-20	1413966/settlement/-	1200
+10409	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
+10411	right	-	Rahan in Meath diocese	reviewer	2026-12-20	1411779/settlement/-	1900
+10412	right	-	-	reviewer	2026-12-20	1416810/settlement/-	1200
+10413	right	-	Frankford is Kilcormac	reviewer	2026-12-20	135326/settlement/-	1200
+10414	right	-	Eglish, Offaly, Meath diocese	reviewer	2026-12-20	2049/parish/-	3000
 10416	right	-	-	reviewer	2026-12-20	1413962/settlement/-	1200
+10419	right	-	-	reviewer	2026-12-20	38892/settlement/-	1200
+10421	right	-	-	reviewer	2026-12-20	38591/townland/-	1000
+10428	right	-	-	reviewer	2026-12-20	1416698/settlement/-	1200
 10429	right	-	-	reviewer	2026-12-20	1416749/settlement/-	1200
 10432	right	-	-	reviewer	2026-12-20	1416751/settlement/-	1200
+10434	right	-	one of a list of visitations	reviewer	2026-12-20	1416707/settlement/-	1200
 10436	right	-	Ballynacargy, Westmeath, diocese of Meath	reviewer	2026-12-20	1413956/settlement/-	1200
 10439	right	-	Turbotstown near Coole	reviewer	2026-12-20	51205/townland/-	1000
+10440	right	-	-	reviewer	2026-12-20	51413/settlement/-	1200
+10446	right	-	Eglish parish, Offaly, Meath diocese	reviewer	2026-12-20	2049/parish/-	3000
+10447	right	-	Castletown Geoghegan, Westmeath	reviewer	2026-12-20	1167109/settlement/-	1200
+10456	right	-	-	reviewer	2026-12-20	1416810/settlement/-	1200
+10477	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+10480	right	-	Tang, Westmeath	reviewer	2026-12-20	137368/settlement/-	1900
+10481	right	-	-	reviewer	2026-12-20	1416810/settlement/-	1200
+10483	right	-	-	reviewer	2026-12-20	1831/parish/-	3000
+10484	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+10502	right	-	council at Dublin	reviewer	2026-12-20	1375542/city/-	4000
+10504	right	-	Dublin Castle	reviewer	2026-12-20	1375542/city/DU018-020488-	0
 10505	right	-	Patrick at Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+10509	right	-	-	reviewer	2026-12-20	1374115/parish/-	3000
 10512	right	-	-	reviewer	2026-12-20	38591/townland/-	1000
+10514	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+10521	right	-	battle of Faughart	reviewer	2026-12-20	1707/parish/-	3000
+10527	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
 10531	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+10535	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10546	right	-	-	reviewer	2026-12-20	1411629/settlement/-	1200
+10557	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10567	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10568	right	-	-	reviewer	2026-12-20	1413966/settlement/-	1200
+10569	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+10572	right	-	Mullingar cathedral	reviewer	2026-12-20	1413966/settlement/-	1200
+10574	right	-	Kells Convent of Mercy, Meath	reviewer	2026-12-20	1167115/settlement/-	1200
+10578	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+10581	right	-	Tullamore convent	reviewer	2026-12-20	1416810/settlement/-	1200
+10583	right	-	Navan seminary in town	reviewer	2026-12-20	37598/settlement/-	1200
 10591	right	-	Newgrange 1699 discovery	reviewer	2026-12-20	38473/townland/-	1000
+10593	right	-	-	reviewer	2026-12-20	1411779/settlement/-	1900
+10595	right	-	Convent of Mercy, Kells	reviewer	2026-12-20	1167115/settlement/-	1200
 10596	right	-	new chapel of Kilskyre village, Meath	reviewer	2026-12-20	1414667/settlement/-	1900
 10597	right	-	went to Dublin to declare contractor	reviewer	2026-12-20	1375542/city/-	4000
+10598	right	-	chapel of Tang, Westmeath	reviewer	2026-12-20	137368/settlement/-	1900
 10599	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+10606	right	-	-	reviewer	2026-12-20	130151/settlement/-	1900
+10612	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+10615	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+10617	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+10618	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+10630	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 10633	right	-	Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+10648	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 10650	right	-	Cirb identified as Assey by the book	reviewer	2026-12-20	1827/parish/-	3000
+10655	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10657	right	-	Drogheda	reviewer	2026-12-20	167/settlement/-	1200
 10659	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10661	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 10668	right	-	-	reviewer	2026-12-20	1399926/city/-	4000
+10670	right	-	Dangan Castle landmark	reviewer	2026-12-20	39120/townland/ME042-009----	0
+10671	right	-	-	reviewer	2026-12-20	39120/townland/ME042-009----	0
+10677	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10687	doubtful	namesake_in_area	Meath barony; Fore priory (Westmeath) ~7.5 km, near circle edge	reviewer	2026-12-20	194/barony/-	8000
+10692	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10697	right	-	-	reviewer	2026-12-20	17447/townland/-	1000
+10699	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+10701	doubtful	other	hill of Tallaght lies 2-3 km south of town circle	reviewer	2026-12-20	17457/settlement/-	1900
+10707	right	-	Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+10708	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
 10709	right	-	Hill of Tara inside circle	reviewer	2026-12-20	1411753/settlement/-	1900
+10716	right	-	-	reviewer	2026-12-20	1411753/settlement/-	1900
+10718	right	-	moat by Loughcrew church	reviewer	2026-12-20	1896/parish/-	3000
+10726	right	-	-	reviewer	2026-12-20	1383828/city/-	4000
+10728	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
+10729	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
+10730	right	-	Athcarne Castle	reviewer	2026-12-20	38362/townland/ME033-004----	0
 10731	right	-	Mur-Tephi at Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 10734	right	-	hill of Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+10736	wrong	town_elsewhere	Cavan town in O'Reilly country, not Longford townland	reviewer	2026-12-20	32793/townland/-	1000
 10751	right	-	Kells, Meath	reviewer	2026-12-20	1167115/settlement/-	1200
+10752	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
 10757	right	-	under the height of Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+10763	right	-	Trim Castle	reviewer	2026-12-20	1416699/settlement/ME036-048004-	0
 10766	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
+10767	right	-	-	reviewer	2026-12-20	1416749/settlement/-	1200
+10768	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10769	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10770	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10777	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+10779	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+10789	right	-	parliament at Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+10792	right	-	Hill of Tara meeting 1843	reviewer	2026-12-20	1410576/feature/ME031-033075-	0
+10794	right	-	Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+10801	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10811	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
 10812	right	-	cathedral in Mullingar	reviewer	2026-12-20	1413966/settlement/-	1200
+10815	right	-	Naas one of the two parliaments	reviewer	2026-12-20	1166521/settlement/-	1200
+10816	right	-	parliament held at Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+10820	right	-	-	reviewer	2026-12-20	1411620/settlement/-	1200
 10825	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
 10835	wrong	other	battle was at Cúl Dreimne, Sligo; Tara only Diarmaid's seat	reviewer	2026-12-20	1411753/settlement/-	1900
+10838	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10840	right	-	Drogheda market cross	reviewer	2026-12-20	167/settlement/-	1200
+10843	right	-	Surrey marched to Slane	reviewer	2026-12-20	1416750/settlement/-	1200
+10855	right	-	-	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+10864	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
 10867	right	-	Ardee burned (Navan also; defeat elsewhere)	reviewer	2026-12-20	33493/settlement/-	1200
+10871	doubtful	other	book only says probably Kilshine	reviewer	2026-12-20	1887/parish/-	3000
+10872	right	-	Rathossan just outside Trim, book says near Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+10875	right	-	Inis Mochta in Inishmot parish	reviewer	2026-12-20	1870/parish/-	3000
+10879	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10884	right	-	set out from Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+10886	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
 10893	right	-	-	reviewer	2026-12-20	1413955/settlement/-	1200
+10894	right	-	Clonfad in Farbill	reviewer	2026-12-20	51701/townland/-	1000
+10897	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10906	right	-	Hill of Tara within Tara circle	reviewer	2026-12-20	1411753/settlement/-	1900
+10916	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10920	right	-	-	reviewer	2026-12-20	1411753/settlement/-	1900
+10924	right	-	Dysart west of Lough Ennell	reviewer	2026-12-20	2460/parish/-	3000
+10929	right	-	St Laurence's Gate, Drogheda	reviewer	2026-12-20	1411323/site/-	0
+10931	doubtful	namesake_in_area	Meath barony of Fore; abbey in Westmeath ~7.6 km off, near edge	reviewer	2026-12-20	194/barony/-	8000
+10935	right	-	-	reviewer	2026-12-20	127107/settlement/-	1200
+10947	right	-	the town is Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+10955	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10959	right	-	-	reviewer	2026-12-20	1673/parish/-	3000
+10963	right	-	-	reviewer	2026-12-20	2508/parish/-	3000
 10967	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+10969	right	-	Tullyallen estates	reviewer	2026-12-20	1737/parish/-	3000
+10976	doubtful	other	monastic site ~3 km from parish centre, at circle edge	reviewer	2026-12-20	2012/parish/-	3000
+10983	right	-	coarse: the lake	reviewer	2026-12-20	1166403/feature/-	2200
+10985	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10986	right	-	Slane, Meath	reviewer	2026-12-20	1416750/settlement/-	1200
+10987	right	-	Ardee	reviewer	2026-12-20	33493/settlement/-	1200
+11005	right	-	tried in Dublin 1652	reviewer	2026-12-20	1375542/city/-	4000
+11008	right	-	-	reviewer	2026-12-20	1413961/settlement/-	1200
+11009	right	-	-	reviewer	2026-12-20	1413961/settlement/-	1200
+11012	right	-	-	reviewer	2026-12-20	1413961/settlement/-	1200
+11013	right	-	-	reviewer	2026-12-20	1413961/settlement/-	1200
+11015	right	-	-	reviewer	2026-12-20	2464/parish/-	3000
+11019	right	-	-	reviewer	2026-12-20	1410576/feature/ME031-033075-	0
+11020	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
+11025	right	-	-	reviewer	2026-12-20	25976/townland/-	1000
 11035	right	-	town gates of Drogheda	reviewer	2026-12-20	167/settlement/-	1200
 11037	right	-	circle covers Drogheda	reviewer	2026-12-20	1373922/parish/-	3000
+11053	right	-	Lann-Leire is Dunleer	reviewer	2026-12-20	1412238/settlement/-	1200
+11056	right	-	-	reviewer	2026-12-20	51893/townland/-	1000
+11057	right	-	-	reviewer	2026-12-20	51893/townland/-	1000
 11060	right	-	Mullingar sacked 1597	reviewer	2026-12-20	51893/townland/-	1000
+11068	right	-	beside Rath of the Synods, Tara	reviewer	2026-12-20	106105/site/-	0
 11071	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
 11074	right	-	-	reviewer	2026-12-20	1413966/settlement/-	1200
+11075	right	-	-	reviewer	2026-12-20	1413966/settlement/-	1200
+11077	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+11078	right	-	-	reviewer	2026-12-20	1411753/settlement/-	1900
+11079	right	-	-	reviewer	2026-12-20	1411753/settlement/-	1900
 11081	right	-	Multyfarnham friary churchyard	reviewer	2026-12-20	1411307/settlement/-	1200
 11091	right	-	expelled from Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+11095	right	-	Tara monuments in circle	reviewer	2026-12-20	1411753/settlement/-	1900
+11096	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+11097	right	-	-	reviewer	2026-12-20	11081/settlement/-	1200
 11098	right	-	Cork city	reviewer	2026-12-20	1385574/city/-	4000
 11100	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
 11103	right	-	Multyfarnham friary	reviewer	2026-12-20	1411307/settlement/-	1200
 11104	right	-	friary at Multyfarnham	reviewer	2026-12-20	1411307/settlement/-	1200
 11105	right	-	Multyfarnham friary in the village circle	reviewer	2026-12-20	1411307/settlement/-	1200
+11111	right	-	-	reviewer	2026-12-20	1166280/settlement/-	1900
+11113	right	-	-	reviewer	2026-12-20	61738/settlement/-	1900
 11114	right	-	-	reviewer	2026-12-20	1411629/settlement/-	1200
 11116	right	-	Ballymore castle on Lough Sewdy	reviewer	2026-12-20	1413955/settlement/-	1200
+11117	right	-	prison in Dublin	reviewer	2026-12-20	1375542/city/-	4000
 11119	right	-	Banqueting Hall, Tara	reviewer	2026-12-20	106129/site/-	0
+11122	right	-	Dundalk, coarse	reviewer	2026-12-20	1411629/settlement/-	1200
+11144	right	-	Portloman on west shore of Lough Owel, in circle	reviewer	2026-12-20	2490/parish/-	3000
+11148	right	-	crossing near Slane; coarse	reviewer	2026-12-20	1416750/settlement/-	1200
+11154	right	-	Duleek	reviewer	2026-12-20	1416482/settlement/-	1200
+11155	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
+11158	right	-	-	reviewer	2026-12-20	2492/parish/-	3000
+11169	right	-	Tristernagh priory	reviewer	2026-12-20	51787/townland/-	1000
+11170	right	-	-	reviewer	2026-12-20	51787/townland/-	1000
+11171	doubtful	other	a mile from Oldbridge; 1 km townland circle	reviewer	2026-12-20	38491/townland/-	1000
+11173	right	-	Tristernagh Abbey	reviewer	2026-12-20	51787/townland/-	1000
+11174	right	-	-	reviewer	2026-12-20	1411753/settlement/-	1900
 11176	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+11178	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+11180	right	-	-	reviewer	2026-12-20	1411753/settlement/-	1900
 11186	right	-	Cuchullin's head buried at Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 11189	right	-	battle at Oldbridge ford and fields, Meath bank	reviewer	2026-12-20	38491/townland/-	1000
+11194	right	-	legendary, at Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+11197	right	-	Tyfarnham, Westmeath	reviewer	2026-12-20	2505/parish/-	3000
+11210	right	-	passage says he embarked at Waterford	reviewer	2026-12-20	1383828/city/-	4000
+11214	right	-	Drogheda corporation	reviewer	2026-12-20	167/settlement/-	1200
+11217	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+11228	right	-	Kilcormac (Frankford) friary, Offaly	reviewer	2026-12-20	135326/settlement/-	1200
+11235	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
 11236	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+11238	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+11241	right	-	-	reviewer	2026-12-20	2051/parish/-	3000
+11242	right	-	Lynally, Offaly	reviewer	2026-12-20	2051/parish/-	3000
 11243	right	-	Lynally, Offaly	reviewer	2026-12-20	2051/parish/-	3000
+11250	right	-	retreat just east of Lismore monastery	reviewer	2026-12-20	1416760/settlement/-	1200
+11255	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
 11259	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+11260	right	-	Drogheda franchises	reviewer	2026-12-20	167/settlement/-	1200
+11262	right	-	Drogheda corporation	reviewer	2026-12-20	167/settlement/-	1200
+11265	right	-	-	reviewer	2026-12-20	1685/parish/-	3000
+11271	right	-	-	reviewer	2026-12-20	1416760/settlement/-	1200
+11283	right	-	belfry of Slane	reviewer	2026-12-20	1416750/settlement/-	1200
+11284	right	-	Hill of Tara within circle	reviewer	2026-12-20	1411753/settlement/-	1900
 11290	doubtful	other	weir on the Boyne at townland's north edge, ~1 km from centre	reviewer	2026-12-20	38491/townland/-	1000
+11292	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
 11297	right	-	Dulane near Kells	reviewer	2026-12-20	1857/parish/-	3000
+11298	right	-	Hare Island in Lough Ree	reviewer	2026-12-20	50972/townland/-	1000
+11311	right	-	Termonfeckin	reviewer	2026-12-20	1412242/settlement/-	1200
+11312	right	-	Primate's residence, Termonfeckin	reviewer	2026-12-20	1412242/settlement/-	1200
 11325	wrong	larger_place_misses	Monasterboice ruins ~3.8 km N of ED circle centre	reviewer	2026-12-20	1373916/parish/-	3000
 11326	wrong	larger_place_misses	Monasterboice graveyard ~3.8 km from ED centre, outside 3 km circle	reviewer	2026-12-20	1373916/parish/-	3000
 11327	right	-	Monasterboice	reviewer	2026-12-20	1722/parish/-	3000
@@ -2153,5 +3332,26 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 11330	right	-	Monasterboice monastic site	reviewer	2026-12-20	1722/parish/node/370018308	0
 11331	right	-	Monasterboice monastic site, the round tower	reviewer	2026-12-20	1722/parish/node/370018308	0
 11332	right	-	castle of Ballymore, Westmeath	reviewer	2026-12-20	1413955/settlement/-	1200
+11333	right	-	-	reviewer	2026-12-20	51871/townland/-	1000
+11334	right	-	Athlone Franciscan friary	reviewer	2026-12-20	50734/settlement/WM029-042001-	0
+11335	right	-	Dublin Castle point	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+11340	wrong	abroad_namesake	Charleville(-Mézières), France, not Charleville, Cork	reviewer	2026-12-20	12021/settlement/-	1200
 11350	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+11353	right	-	Mullingar	reviewer	2026-12-20	1413966/settlement/-	1200
+11365	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
 11366	doubtful	other	convent cemetery may be Leek, where she died, not Navan	reviewer	2026-12-20	37598/settlement/-	1200
+11379	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+11380	right	-	Tullamore convent	reviewer	2026-12-20	1416810/settlement/-	1200
+11381	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+11384	right	-	Mercy foundation at Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+11390	right	-	Clara convent, Offaly, in Meath diocese	reviewer	2026-12-20	1165802/settlement/-	1200
+11394	right	-	Damh-liac = Duleek	reviewer	2026-12-20	1416482/settlement/-	1200
+11397	right	-	Duleek abbey	reviewer	2026-12-20	1416482/settlement/-	1200
+11398	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
+11399	right	-	St Mary's Abbey is the old church of Duleek	reviewer	2026-12-20	1416482/settlement/ME027-038001-	0
+11400	right	-	-	reviewer	2026-12-20	1413966/settlement/-	1200
+11408	right	-	-	reviewer	2026-12-20	1416618/settlement/-	1200
+11412	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+11414	right	-	-	reviewer	2026-12-20	38591/townland/-	1000
+11421	unknown	-	road found on way to Tara; spot not given	reviewer	2026-12-20	1411753/settlement/-	1900
+11424	doubtful	other	road found on the way to Tara, not at it	reviewer	2026-12-20	1411753/settlement/-	1900
