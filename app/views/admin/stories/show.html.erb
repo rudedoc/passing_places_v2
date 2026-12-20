@@ -78,6 +78,30 @@
         <dt class="text-ink-3">model call</dt><dd><%= @story.extraction.llm_call ? link_to("#{@story.extraction.extract_version}, #{usd(@story.extraction.llm_call.cost_usd)}", admin_llm_call_path(@story.extraction.llm_call), class: "text-sign") : "—" %></dd>
       </dl>
     </section>
+
+    <section class="mb-6">
+      <h2 class="font-semibold">Records <span class="text-xs font-normal text-ink-3">when each was made (UTC)</span></h2>
+      <% records = { "story" => [ @story, nil ], "passage" => [ @passage, @passage.split_version ], "extraction" => [ @story.extraction, @story.extraction.extract_version ],
+                     "model call" => [ @story.extraction.llm_call, @story.extraction.llm_call&.model ], "lookup" => [ @lookup, @lookup&.lookup_version ],
+                     "choice" => [ @choice, @choice&.choose_version ], "pin" => [ @pin, @pin&.pin_version ], "landmark" => [ @pin&.landmark, @pin&.landmark&.landmark_version ],
+                     "wikidata" => [ @choice&.place&.wikidata_entry, @choice&.place&.wikidata_entry&.describe_version ], "review" => [ @story.review, @story.review&.verdict ] } %>
+      <table class="w-full text-xs bg-card border border-hairline">
+        <tr class="text-left text-ink-3"><th class="p-1">record</th><th class="p-1">id</th><th class="p-1">version</th><th class="p-1">created</th><th class="p-1">updated</th></tr>
+        <% records.each do |label, (record, version)| %>
+          <tr class="border-t border-hairline <%= 'text-ink-3' unless record %>">
+            <td class="p-1"><%= label %></td>
+            <% if record %>
+              <td class="p-1 tabular-nums"><%= record.id %></td>
+              <td class="p-1"><%= version || "—" %></td>
+              <td class="p-1 tabular-nums"><%= record.created_at.utc.strftime("%Y-%m-%d %H:%M:%S") %></td>
+              <td class="p-1 tabular-nums"><%= record.updated_at.utc.strftime("%Y-%m-%d %H:%M:%S") %></td>
+            <% else %>
+              <td class="p-1" colspan="4">none</td>
+            <% end %>
+          </tr>
+        <% end %>
+      </table>
+    </section>
   </div>
 
   <section>

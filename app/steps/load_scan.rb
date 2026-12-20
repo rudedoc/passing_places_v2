@@ -7,13 +7,13 @@
 # - paragraphs cut by a page break, a footnote or a caption, with whatever cut
 #   them moved after;
 # - words broken at a line end: "commu- nicate" becomes "communicate", while
-#   "twenty- four" stays "twenty-four";
+#   "twenty- four" stays "twenty-four"; some scans break them with ¬ ("con¬ tinued");
 # - stray marks standing alone (^ \ ■ •), which cannot be part of a word.
 #
 # Misread words ("tlie", "b\- Edward") are left as they are: MeasureBook counts them.
 # Each count, with examples, is kept in books.load_report for the Text page.
 class LoadScan
-  VERSION = "scan-v2"
+  VERSION = "scan-v3"
   PROVIDER = "internet_archive"
 
   GOOGLE_NOTICE = %r{\A\s*This is a digital copy of a book.*?books\s*\.\s*google\s*\.\s*com/?[^\n]*}m
@@ -128,7 +128,7 @@ class LoadScan
   end
 
   def paragraph(block)
-    block = block.gsub(/(\p{L}+)-\n(\p{L}+)/) { mend(Regexp.last_match(1), Regexp.last_match(2)) }
+    block = block.gsub(/(\p{L}+)(?:-|¬ *)\n(\p{L}+)/) { mend(Regexp.last_match(1), Regexp.last_match(2)) }
     block = block.gsub(MARK) { |mark| @report["marks_removed"] << mark; "" }
     lines = block.lines.map(&:strip).reject(&:empty?)
     keep_lines?(lines) ? lines.join("\n") : lines.join(" ").squeeze(" ")

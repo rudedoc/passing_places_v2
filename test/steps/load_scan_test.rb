@@ -61,6 +61,12 @@ class LoadScanTest < ActiveSupport::TestCase
     assert_equal LoadScan::VERSION, book.load_version
   end
 
+  test "mends a word broken at a line end with ¬, as with a hyphen" do
+    book = LoadScan.call(scan("The  castle  stood  above  the  river,  until  the  Earl  sought  to  com¬ \nmunicate  with  the  Prior.\n"), dictionary: DICTIONARY)
+
+    assert_equal "The castle stood above the river, until the Earl sought to communicate with the Prior.", book.text
+  end
+
   test "reports each change with examples" do
     report = LoadScan.call(scan, dictionary: DICTIONARY).load_report
 

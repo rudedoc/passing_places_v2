@@ -696,3 +696,302 @@
   rights_status: public_release
   text_url: https://www.gutenberg.org/cache/epub/4395/pg4395.txt
   sha256: 3fe6c6b045837ceaba56f6b889a092cb5d6a616605a6825a4bc3803b1b440617
+
+# --- Meath, lined up 19 December 2026 ----------------------------------------
+# Found by hand: the Meath search's guard hid Cogan, Petrie and Conwell, whose records
+# never say Ireland. Witherow and Conwell's 1864 paper RankBooks had shortlisted. The
+# Statistical Survey is the scan that failed the gate on 14 December, measured again.
+# Rights as above. Cogan's dates (1826–1872) are from A. P. Smyth's study of him, as
+# library catalogues give it; Conwell's death year is not yet found.
+
+- provider: internet_archive
+  provider_id: "dioceseofmeathan01cogaiala"
+  slug: cogan-meath-1
+  title: "The diocese of Meath : ancient and modern, vol. 1"
+  author: "Anthony Cogan"
+  published_year: 1862
+  counties: [Meath, Westmeath, Offaly]
+  rights_status: public_release
+  text_url: https://archive.org/download/dioceseofmeathan01cogaiala/dioceseofmeathan01cogaiala_djvu.txt
+  sha256: 59ed6f3834446d4b158592311912f067a39c5e1b03b641a8ff7ae3702e658895
+  read_despite_gate: >-
+    Fails on unknown words (5.37%) and broken paragraphs (3.04%): the unknown words are the
+    old spellings and Latin of the documents Cogan quotes (kingdome, majestie, anno), not
+    misreads, and the prose reads clean (19 December).
+
+- provider: internet_archive
+  provider_id: "dioceseofmeathan02cogaiala"
+  slug: cogan-meath-2
+  title: "The diocese of Meath : ancient and modern, vol. 2"
+  author: "Anthony Cogan"
+  published_year: 1867
+  counties: [Meath, Westmeath, Offaly]
+  rights_status: public_release
+  text_url: https://archive.org/download/dioceseofmeathan02cogaiala/dioceseofmeathan02cogaiala_djvu.txt
+  sha256: ecf2ad556e2bd4be07725e4f2b65ce1785cb0f7f4f8373979b1d745508891321
+  read_despite_gate: >-
+    Fails narrowly on unknown words (3.39%), garbled text (3.41) and broken paragraphs
+    (3.26%): Latin in the quoted documents, stray < > ^ marks, a few "tlie"; the prose reads
+    clean (19 December).
+
+- provider: internet_archive
+  provider_id: "dioceseofmeathan03cogaiala"
+  slug: cogan-meath-3
+  title: "The diocese of Meath : ancient and modern, vol. 3"
+  author: "Anthony Cogan"
+  published_year: 1870
+  counties: [Meath, Westmeath, Offaly]
+  rights_status: public_release
+  text_url: https://archive.org/download/dioceseofmeathan03cogaiala/dioceseofmeathan03cogaiala_djvu.txt
+  sha256: 42b0374647521c7b6e6720c37cf60e72bf3ab7e63c683c62105c4ecc1744977b
+
+- provider: internet_archive
+  provider_id: "statisticalsurv00thomgoog"
+  slug: meath-statistical-survey
+  title: "Statistical survey of the county of Meath : with observations on the means of improvement"
+  author: "Robert Thompson"
+  published_year: 1802
+  counties: [Meath]
+  rights_status: public_release
+  text_url: https://archive.org/download/statisticalsurv00thomgoog/statisticalsurv00thomgoog_djvu.txt
+  sha256: 069502b0b36c837bc81af56238b6581689035b53176070e93c0cb37ec4137d6d
+
+- provider: internet_archive
+  provider_id: "boyneaghrimorsto0000with"
+  slug: boyne-and-aghrim
+  title: "The Boyne and Aghrim : or, The story of some famous battlefields in Ireland"
+  author: "Thomas Witherow"
+  published_year: 1879
+  counties: [] # the whole war of 1689–91: the Boyne is one chapter of fifteen
+  rights_status: public_release
+  text_url: https://archive.org/download/boyneaghrimorsto0000with/boyneaghrimorsto0000with_djvu.txt
+  sha256: 26365dba3fcecc33f856fa0f7ebfadc8928a9785881ec5ad4c37c912190a6078
+
+- provider: internet_archive
+  provider_id: "jstor-30078991"
+  slug: petrie-tara-hill
+  title: "On the History and Antiquities of Tara Hill"
+  author: "George Petrie"
+  published_year: 1839
+  counties: [Meath]
+  rights_status: public_release
+  text_url: https://archive.org/download/jstor-30078991/30078991_djvu.txt
+  sha256: d5c87c6f770464b22c175abfdfa668c64b89e70c896e35b0bceb0d871713038a
+  read_despite_gate: >-
+    Fails on unknown words (22.8%) and garbled text (19.7): the Irish quotations, printed in
+    Gaelic type, are misread ("ocup" for ocus), but Petrie's English, and his translations,
+    read clean (19 December).
+
+- provider: internet_archive
+  provider_id: "discoveryoftombo00conwiala"
+  slug: ollamh-fodhla
+  title: "Discovery of the tomb of Ollamh Fodhla (Ollav Fola), Ireland's famous monarch and law-maker"
+  author: "Eugene Alfred Conwell"
+  published_year: 1873
+  counties: [Meath]
+  rights_status: internal_research # author's death year not in the catalogue
+  text_url: https://archive.org/download/discoveryoftombo00conwiala/discoveryoftombo00conwiala_djvu.txt
+  sha256: 1b59765683f398e665c27236d8d62a5630e16404a227f53b4945212626d0c2ef
+  read_despite_gate: >-
+    Fails on garbled text (14.0) and broken paragraphs (6.4%): a library stamp misread on the
+    endpapers, and Irish quotations in Gaelic type; the English prose reads clean (19 December).
+
+- provider: internet_archive
+  provider_id: "jstor-20488924"
+  slug: loughcrew-cairns
+  title: "On Ancient Sepulchral Cairns on the Loughcrew Hills"
+  author: "Eugene Alfred Conwell"
+  published_year: 1864
+  counties: [Meath]
+  rights_status: internal_research # author's death year not in the catalogue
+  text_url: https://archive.org/download/jstor-20488924/20488924_djvu.txt
+  sha256: 286d454c8048b408ffceb204279d7905d2b353b35cc85ae25225f57bbbad6018
+
+# D'Alton's History of Drogheda (D'Alton died 1867), and 12 short Meath articles from the
+# Dublin Penny Journal and the Royal Irish Academy's Proceedings (19 December). RankBooks
+# turned the articles away as under 40 KB; each is about one Meath site. Not added: "On
+# Revisiting: In the County Meath" (jstor-30064792), a poem. Todd's dates (1805–1869) are
+# the catalogue's; Conwell's death year is not yet found.
+
+- provider: internet_archive
+  provider_id: "historydrogheda00dalgoog"
+  slug: drogheda-1
+  title: "The history of Drogheda, with its environs, and an introductory memoir of the Dublin and Drogheda railway, vol. 1"
+  author: "John D'Alton"
+  published_year: 1844
+  counties: [Louth, Meath, Dublin]
+  rights_status: public_release
+  text_url: https://archive.org/download/historydrogheda00dalgoog/historydrogheda00dalgoog_djvu.txt
+  sha256: 3529884d3efcacc97e2b7638d17b55b7552bb432211911a7ca87b5128cf62dda
+  read_despite_gate: >-
+    Fails narrowly on garbled text (3.03): about 200 stray ^ marks; the prose reads
+    clean (19 December).
+
+- provider: internet_archive
+  provider_id: "historydrogheda01dalgoog"
+  slug: drogheda-2
+  title: "The history of Drogheda, with its environs, vol. 2"
+  author: "John D'Alton"
+  published_year: 1844
+  counties: [Louth, Meath]
+  rights_status: public_release
+  text_url: https://archive.org/download/historydrogheda01dalgoog/historydrogheda01dalgoog_djvu.txt
+  sha256: 42c0481384e801b38a2c17b32c7f2bdeeb32f61679b5980b9020d138c7b0bf63
+
+- provider: internet_archive
+  provider_id: "jstor-30001407"
+  slug: dangan-castle-1841
+  title: "Dangan Castle, County of Meath"
+  author: "J. G. S. P."
+  published_year: 1841
+  counties: [Meath]
+  rights_status: public_release
+  text_url: https://archive.org/download/jstor-30001407/30001407_djvu.txt
+  sha256: e67c93b19fb8b161f2e90297a297dfe0a20b8e14625040efa096b0bfa4d85d1f
+
+- provider: internet_archive
+  provider_id: "jstor-30001183"
+  slug: donaghmore-1840
+  title: "The Church and Round Tower of Donaghmore, County of Meath"
+  author: "P."
+  published_year: 1840
+  counties: [Meath]
+  rights_status: public_release
+  text_url: https://archive.org/download/jstor-30001183/30001183_djvu.txt
+  sha256: 376884efb8e9b9b7d561fd76f6940d781db6cb4f46bb5f036418f684644ea273
+  read_despite_gate: >-
+    Fails on unknown words (3.12%) and garbled text (11.8): scattered misreads
+    ("Btructwre", "th«") in a short article; it reads clean enough to follow (19
+    December).
+
+- provider: internet_archive
+  provider_id: "jstor-30004205"
+  slug: clonard-1834
+  title: "Monastery of Clonard in the County of Meath"
+  author: "B."
+  published_year: 1834
+  counties: [Meath]
+  rights_status: public_release
+  text_url: https://archive.org/download/jstor-30004205/30004205_djvu.txt
+  sha256: 21802f6e249217c9e18a3ac0131077adb7f776a657d616e0809c7bfbb27262f7
+  read_despite_gate: >-
+    Fails on unknown words (4.91%), garbled text (9.2) and broken paragraphs: words run
+    together ("andin", "receiveda") in a short article; it reads clean enough to follow
+    (19 December).
+
+- provider: internet_archive
+  provider_id: "jstor-20488883"
+  slug: meath-remains-1864
+  title: "On Ancient Remains in the County of Meath"
+  author: "Eugene Alfred Conwell"
+  published_year: 1864
+  counties: [Meath]
+  rights_status: internal_research # author's death year not in the catalogue
+  text_url: https://archive.org/download/jstor-20488883/20488883_djvu.txt
+  sha256: 065807d39449c1fb08cb7c89fb1be56e961d30d3ddcc1c91edfb80ec4c6db42d
+  read_despite_gate: >-
+    Fails on split words (1.05): numbers broken at a line end ("forty- two"); the prose
+    reads clean (19 December).
+
+- provider: internet_archive
+  provider_id: "jstor-30003588"
+  slug: loughcrew-1836
+  title: "Loughcrew, County of Meath"
+  author: "Arab Eastforest"
+  published_year: 1836
+  counties: [Meath]
+  rights_status: public_release
+  text_url: https://archive.org/download/jstor-30003588/30003588_djvu.txt
+  sha256: ff1edb0b45dee61f98040648dc612ff1bd875d999d687b0cf93ac696eea12363
+  read_despite_gate: >-
+    Fails on garbled text (4.8): seven stray marks in a short article; the prose reads
+    clean (19 December).
+
+- provider: internet_archive
+  provider_id: "jstor-30004150"
+  slug: duleek-church-1834
+  title: "Duleek Church, County of Meath"
+  published_year: 1834
+  counties: [Meath]
+  rights_status: public_release
+  text_url: https://archive.org/download/jstor-30004150/30004150_djvu.txt
+  sha256: b6b5fb7473901237f554abac2a3b9dd57cc218fc08f6c7b2708d7de26a2500e1
+
+- provider: internet_archive
+  provider_id: "jstor-20520325"
+  slug: kiltale-1847
+  title: "On Certain Antiquities, Presented to the Academy, Found in the Parish of Kiltale, County Meath"
+  author: "J. S. Searanke"
+  published_year: 1847
+  counties: [Meath]
+  rights_status: public_release
+  text_url: https://archive.org/download/jstor-20520325/20520325_djvu.txt
+  sha256: d382df24806a321c4c12c379d864c8952f03f4af8b30c9a1d962b1c118bfe1af
+  read_despite_gate: >-
+    Fails on broken paragraphs (6.25%): a few in 725 words; the prose reads clean (19
+    December).
+
+- provider: internet_archive
+  provider_id: "jstor-20520265"
+  slug: rathmore-1847
+  title: "On an Inscription in the Ruined Church of Rathmore, County Meath"
+  author: "J. Huband Smith"
+  published_year: 1847
+  counties: [Meath]
+  rights_status: public_release
+  text_url: https://archive.org/download/jstor-20520265/20520265_djvu.txt
+  sha256: 1d715e36cc789d3715086c22578dfd54d253ad093a4ec95799fb6fd79fdc7099
+  read_despite_gate: >-
+    Fails on unknown words (7.23%): the Latin of the inscription it reads; the English
+    reads clean (19 December).
+
+- provider: internet_archive
+  provider_id: "jstor-20488944"
+  slug: rathkenny-cromleac-1864
+  title: "On an Inscribed Cromleac near Rathkenny, Co. Meath"
+  author: "Eugene Alfred Conwell"
+  published_year: 1864
+  counties: [Meath]
+  rights_status: internal_research # author's death year not in the catalogue
+  text_url: https://archive.org/download/jstor-20488944/20488944_djvu.txt
+  sha256: 9ca4397ca8bef497963a9d85f88d7b4c081bbfeb382a40dbe6f7630754debb9e
+
+- provider: internet_archive
+  provider_id: "jstor-20488943"
+  slug: lia-fail-1864
+  title: "On the Lia Fail on Tara Hill"
+  author: "Eugene Alfred Conwell"
+  published_year: 1864
+  counties: [Meath]
+  rights_status: internal_research # author's death year not in the catalogue
+  text_url: https://archive.org/download/jstor-20488943/20488943_djvu.txt
+  sha256: a4070ea3eda79fbcee0d8ecb4f770d2ed8ee8b2ac5e9e02ac251cb4242ed8a71
+  read_despite_gate: >-
+    Fails on broken paragraphs (3.57%): a few in a short article; the prose reads clean
+    (19 December).
+
+- provider: internet_archive
+  provider_id: "jstor-30002589"
+  slug: new-grange-1833
+  title: "New Grange"
+  author: "P."
+  published_year: 1833
+  counties: [Meath]
+  rights_status: public_release
+  text_url: https://archive.org/download/jstor-30002589/30002589_djvu.txt
+  sha256: f48cdadc55c7b09c8c9c98389f8ad92e468b9788762ef52a120fb9bd5d108318
+  read_despite_gate: >-
+    Fails on unknown words (3.66%), garbled text (9.3) and split words: scattered
+    misreads ("chhmber") in a short article; it reads clean enough to follow (19
+    December).
+
+- provider: internet_archive
+  provider_id: "jstor-20489893"
+  slug: navan-obits-1857
+  title: "Obits of Eminent Individuals Connected with Navan, &c."
+  author: "James Henthorn Todd"
+  published_year: 1857
+  counties: [Meath]
+  rights_status: public_release
+  text_url: https://archive.org/download/jstor-20489893/20489893_djvu.txt
+  sha256: ee93fc89ff5d31beefa6bd85dea4b2f730550a7b35f2b8d8897b89e408f78bcf
