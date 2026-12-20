@@ -44,9 +44,9 @@ class LookUpPlaceTest < ActiveSupport::TestCase
     lookup = LookUpPlace.call(story, client: FakeLogainm.new("dublin" => [ logainm(4, "Dublin", category: "city", county: "Dublin") ]))
 
     assert_equal [ "found", [ 4 ] ], [ lookup.status, lookup.logainm_ids ]
-    assert_equal [ "Sackville Street", "Sackvile Street", "Sackville Stret", "City of Dublin", "Dublin" ], lookup.queries.map { |query| query["query"] }
-    assert_equal [ nil, nil, nil, true, true ], lookup.queries.map { |query| query["larger"] }
-    assert_equal [ nil, true, true, nil, nil ], lookup.queries.map { |query| query["respelt"] }
+    assert_equal [ "Sackville Street", "Sackvile Street", "Sackville Stret", "Sackvylle Street", "Sackvill Street", "City of Dublin", "Dublin" ], lookup.queries.map { |query| query["query"] }
+    assert_equal [ nil, nil, nil, nil, nil, true, true ], lookup.queries.map { |query| query["larger"] }
+    assert_equal [ nil, true, true, true, true, nil, nil ], lookup.queries.map { |query| query["respelt"] }
     assert lookup.larger_place?
   end
 
@@ -103,6 +103,24 @@ class LookUpPlaceTest < ActiveSupport::TestCase
     lookup = LookUpPlace.call(story, client: FakeLogainm.new("clonsilla" => [ logainm(7, "Clonsilla", county: "Dublin") ]))
     assert_equal [ "found", [ 7 ] ], [ lookup.status, lookup.logainm_ids ]
     assert_equal [ "Clonsillagh", "Clonsilagh", "Clonsilla" ], lookup.queries.map { |query| query["query"] }
+  end
+
+  test "tries the old spellings of a sound, two words as one, and an Old Irish spelling as Logainm writes the Irish name" do
+    assert_includes LookUpPlace.respellings("Skryne"), "Skreen"
+    assert_includes LookUpPlace.respellings("Kilskyre"), "Kilskeer"
+    assert_includes LookUpPlace.respellings("Colpe"), "Colp"
+    assert_includes LookUpPlace.respellings("Monasterboyce"), "Monasterboice"
+    assert_includes LookUpPlace.respellings("Ballimore"), "Ballymore"
+    assert_includes LookUpPlace.respellings("Kildalky"), "Kildalkey"
+    assert_includes LookUpPlace.respellings("Castlekieran"), "Castlekeeran"
+    assert_includes LookUpPlace.respellings("New Grange"), "Newgrange"
+    assert_includes LookUpPlace.respellings("Sliabh-na-Caillighe"), "Sliabh na Caillí"
+
+    story = create_story(place_name: "Temair", place_name_found: true)
+    lookup = LookUpPlace.call(story, client: FakeLogainm.new("teamhair" => [ logainm(7, "Tara", county: "Meath") ]))
+
+    assert_equal [ 7 ], lookup.logainm_ids
+    assert_equal [ "Teamhair", true ], lookup.queries.last.values_at("query", "respelt")
   end
 
   test "asks for the larger place the book gives as well as the name, and keeps it apart from the candidates" do

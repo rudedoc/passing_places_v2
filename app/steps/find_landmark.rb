@@ -19,16 +19,20 @@
 # church to the Cornmarket"), and a kind in a street's name names no landmark ("Abbey-street").
 # The only one is not taken when the pin is the larger place, not the story's own (the only
 # church near Tallaght is not Killsantan's), when only OpenStreetMap records it (it misses old
-# sites), or when the words put the story near it ("past the chapel"). A burial ground is no
+# sites), when the words put the story near it ("past the chapel"), or when they name the
+# place's own chapel, not a church ("the chapel of Navan", "the new chapel"): that was mostly
+# its Catholic chapel, built after the Penal Laws, and the SMR records sites before 1700. A
+# saint's chapel or an antiquarian's is old (St. Catherine's of Fieldstown). A burial ground is no
 # church or castle by its name ("Cathedral Cemetery"). A pin at a site, or wider than a parish,
 # is not looked in.
 class FindLandmark
-  VERSION = "landmark-v7"
+  VERSION = "landmark-v8"
   LOOKED = %w[street townland settlement city feature parish].freeze
   SITE = 150 # metres
   FROM = /\bfrom\b[^,;.]*?(?=\bto\b|[,;.]|\z)/i # "from church to the Cornmarket", "a mile from the abbey"
   STREET = /\b(church|chapel|abbey|castle|bridge|well|cross|gate)[- ]?(street|lane|road|avenue|row|quay|square|terrace|place|hill)\b/i # "in Abbey-street"
   NEAR = /\b(?:near|nigh|opposite|past|beside|close to|adjoining|in the vicinity of|by the side of|yards (?:of|from)|as you go up to)\b[^,;.]*/i
+  LATER_CHAPEL = /\b(?:new|present|late|parochial|parish|catholic|college)\s+chapel\b/i # "the new chapel of Kells"
   BURIAL = /\A(burial|historic:(grave_yard|cemetery|memorial))\z/
 
   # Each kind: the book's words for it, the SMR's classes, and OpenStreetMap's kinds and names.
@@ -178,7 +182,13 @@ class FindLandmark
       "only OpenStreetMap records it, and it does not record every old #{kind}"
     elsif words.scan(NEAR).any? { |clause| clause.match?(KINDS[kind][0]) }
       "they put the story near the #{kind}, not at it"
+    elsif kind == "church" && !words.match?(/\bchurch/i) && (words.match?(LATER_CHAPEL) || own_chapel?(words))
+      "they name the place's own chapel, mostly a Catholic chapel built after the Penal Laws, and the SMR records churches before 1700"
     end
+  end
+
+  def own_chapel?(words)
+    @story.place_name.present? && words.match?(/\bchapel\s+of\s+(?:the\s+)?#{Regexp.escape(@story.place_name)}\b/i)
   end
 
   def several(kind, sites, rule, area)

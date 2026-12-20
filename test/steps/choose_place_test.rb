@@ -12,6 +12,16 @@ class ChoosePlaceTest < ActiveSupport::TestCase
     assert_equal "within", choice.considered.find { |entry| entry["logainm_id"] == 2 }["dropped_by"]
   end
 
+  test "in a book about the diocese of Meath, Meath is the diocese: the county of it with a parish of the name, else County Meath" do
+    book = create_book(title: "The Diocese of Meath", counties: [ "Meath", "Westmeath", "Offaly" ])
+    townland, parish = logainm(1, "Mayne", category: "townland", county: "Meath"), logainm(2, "Mayne", category: "civil parish", county: "Westmeath")
+    choose = ->(within, *places) { ChoosePlace.call(lookup_with(create_story(passage: create_passage(book:), place_name: "Mayne", within:, within_found: true), *places)) }
+
+    assert_equal [ 2, "diocese" ], choose.("Meath", townland, parish).then { [ _1.logainm_id, _1.rule ] }
+    assert_equal [ 1, "diocese" ], choose.("the diocese of Meath", townland, logainm(3, "Mayne", category: "townland", county: "Westmeath")).then { [ _1.logainm_id, _1.rule ] }
+    assert_equal [ 1, "within" ], choose.("County Meath", townland, parish).then { [ _1.logainm_id, _1.rule ] }
+  end
+
   test "keeps the book's counties, then the kind of place" do
     story = create_story(passage: create_passage(book: create_book(counties: [ "Kerry" ])), place_name: "Ross", place_type: "castle")
     lookup = lookup_with(story, logainm(1, "Ross"), logainm(2, "Ross", category: "castle"), logainm(3, "Ross", category: "castle", county: "Meath"))

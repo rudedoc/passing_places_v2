@@ -134,7 +134,7 @@ class FindLandmarkTest < ActiveSupport::TestCase
     assert_equal "unnamed", FindLandmark.call(pin_at("at the rere of whose house in Church-street was the printing-office")).outcome, "a street's name is no landmark"
   end
 
-  test "the only one of its kind is not taken when only OpenStreetMap has it, the words put the story near it, or the pin is the larger place" do
+  test "the only one of its kind is not taken when only OpenStreetMap has it, the words put the story near it, say chapel, or the pin is the larger place" do
     osm(12, "historic:church", 300, name: "St Patrick's")
     landmark = FindLandmark.call(pin_at("at the church"))
     assert_equal "none", landmark.outcome
@@ -145,6 +145,11 @@ class FindLandmarkTest < ActiveSupport::TestCase
     near = FindLandmark.call(pin_at("in a small house past the chapel"))
     assert_equal [ "none", "chapel" ], [ near.outcome, near.words[/chapel/] ]
     assert_match "near the church, not at it", near.reason
+    chapel = FindLandmark.call(pin_at("in the new chapel"))
+    assert_equal "none", chapel.outcome
+    assert_match "the place's own chapel", chapel.reason
+    assert_equal "none", FindLandmark.call(pin_at("buried in the chapel of Trim")).outcome
+    assert_equal "found", FindLandmark.call(pin_at("the chapel of St. Catherine")).outcome
 
     story = create_story(place_name: "Killsantan", place_name_found: true, place_words: "the ruined church of Killsantan", place_words_found: true,
                          within: "Trim", within_found: true)

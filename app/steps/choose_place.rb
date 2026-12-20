@@ -8,6 +8,12 @@
 #              story's own name ("Clondalkin parish" for Clondalkin). If any is
 #              inside it, the book's counties are not asked: Thomond Bridge is in
 #              Limerick, whatever counties the book is about.
+#   diocese    in a book about the diocese of Meath, "Meath" is the diocese, which
+#              takes in Westmeath and part of Offaly; "County Meath" is the county.
+#              A diocese is made of parishes, so of the candidates in the book's
+#              counties keep those in a county with a parish of the name (Mayne, a
+#              parish in Westmeath, not a townland in Meath; Tara, not a townland
+#              in Offaly), else those in County Meath.
 #   near       if none is inside it, drop those more than NEAR_KM from every place
 #              Logainm has by the larger place's name in the book's counties, or
 #              with no point to measure, but not a town by the book's own name
@@ -57,7 +63,7 @@
 # it: a town taken from a heading is not where a story in its hills happened
 # (Mount Venus is 5 km from Tallaght).
 class ChoosePlace
-  VERSION = "choose-v13"
+  VERSION = "choose-v14"
 
   TYPE_CATEGORIES = {
     "town or village" => [ "town", "village", "city", "population centre", "locality" ],
@@ -122,10 +128,18 @@ class ChoosePlace
     rules = []
     inside = []
 
-    if !larger && @story.within_found
+    diocese = !larger && @story.within_found && diocese?(@story.within)
+    if !larger && @story.within_found && !diocese
       inside = places.select { |place| inside?(place, @story.within) }
       places, rules = narrow(places, inside, rules, "within", "not inside “#{@story.within}”") if inside.any?
       places, rules, larger = near(places, rules) if inside.empty? && around.any?
+    end
+
+    if diocese
+      in_see = places.select { |place| @book.counties.include?(county_of(place)) }
+      counties = in_see.select { |place| place.category == "civil parish" }.filter_map(&:county).uniq.presence || [ see_name ]
+      kept = in_see.select { |place| counties.include?(county_of(place)) }
+      places, rules, inside = *narrow(places, kept, rules, "diocese", "not in a county of the diocese with a parish of the name"), kept if kept.any?
     end
 
     if inside.empty? && (named = places.select { |place| county_named?(place) }).any?
@@ -286,8 +300,14 @@ class ChoosePlace
   def county_named?(place)
     return false unless @story.place_words_found && (county = county_of(place))
 
-    TextMatch.words_in?(county, @where ||= not_own(@story.place_words))
+    words = @where ||= not_own(@story.place_words)
+    see?(county) ? words.match?(/\b(?:county|co\.)\s+(?:of\s+)?#{county}\b/i) : TextMatch.words_in?(county, words)
   end
+
+  # A book about a diocese means it by the county's name: “Meath” in a history of the diocese of Meath.
+  def diocese?(words) = (see = see_name) && words.to_s.squish.match?(/\A(?:the\s+)?(?:diocese\s+of\s+)?#{see}\z/i)
+  def see?(county) = see_name&.casecmp?(county)
+  def see_name = @book.title[/\bdiocese of (\p{L}+)/i, 1]
 
   # Words for where, less the story's own names: “Clondalkin parish” does not put Clondalkin inside itself.
   def not_own(words) = [ @story.place_name, *@story.other_names ].compact_blank.reduce(modern(words)) { |text, name| text.gsub(/\b#{Regexp.escape(name)}\b/i, " ") }
