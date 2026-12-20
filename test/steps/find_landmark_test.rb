@@ -32,6 +32,13 @@ class FindLandmarkTest < ActiveSupport::TestCase
     assert_equal "site", Story.last.spot.precision
   end
 
+  test "not the only church around a street named after a place: the place may stand elsewhere" do
+    smr("DU015-029001-", "Church", 800)
+    landmark = FindLandmark.call(pin_at("St. Nessan's Church on Ireland's Eye", category: "street", name: "Saint Nessan's"))
+    assert_equal [ "feature", "none" ], [ landmark.pin.precision, landmark.outcome ]
+    assert_match "a street named after a place", landmark.reason
+  end
+
   test "the only one of its kind, its records within 150 m one site; several sites leave the story at its pin" do
     smr("DU014-066017-", "Graveyard", 200)
     osm(3, "burial", 260, name: "Saint Canice's Graveyard")
@@ -122,6 +129,14 @@ class FindLandmarkTest < ActiveSupport::TestCase
     assert_equal "none", FindLandmark.call(in_dublin("Crow's Nest")).outcome, "a barber's is not the Dublin Society's house"
     dublin(51, "named:building", "J.R. Mahon's", metres_north: 300, tags: { "amenity" => "bar", "old_name" => "J.W. Sweetman" })
     assert_equal [ "found", "J.W. Sweetman" ], FindLandmark.call(in_dublin("Sweetman's")).then { |landmark| [ landmark.outcome, landmark.name ] }
+    dublin(53, "named:amenity:post_box", "Lower Abbey Street", metres_north: 600, tags: { "amenity" => "post_box" })
+    dublin(54, "named:tourism:artwork", "On the Street", metres_north: 2_000, tags: { "tourism" => "artwork" })
+    story = create_story(place_name: "Abbey-street", place_name_found: true)
+    abbey = FindLandmark.call(PinPlace.call(ChoosePlace.call(lookup_with(story, logainm(21, "Dublin", category: "city", county: "Dublin", lat: 53.3498, lng: -6.2603)))))
+    assert_equal [ "found", "street", "Abbey-street", 300, "way/53" ], [ abbey.outcome, abbey.kind, abbey.name, abbey.radius, abbey.ref ],
+                 "a post box named for its street marks a stretch of it, and a mural “On the Street” is not Abbey Street"
+    dublin(55, "named:amenity:post_box", "Ballast Office", metres_north: -2_000, tags: { "amenity" => "post_box" })
+    assert_equal "none", FindLandmark.call(in_dublin("Ballast Office")).outcome, "nor is a post box ever a building"
     dublin(52, "heritage", "Hospital 1", metres_north: -600, tags: { "heritage" => "4", "building" => "hospital" })
     assert_equal "none", FindLandmark.call(in_dublin("Royal Hospital")).outcome
   end

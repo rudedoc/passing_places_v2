@@ -37,6 +37,13 @@ module LandmarkName
 
   def within?(words, others) = words.all? { |word| others.any? { |other| same_word?(word, other) } }
 
+  # Every word of the book's name, a kind's too, is in the record's: a street says which it is by
+  # all its words ("Abbey-street" is not a mural "On the Street", nor "O'Connell Bridge" a pub).
+  def every_word?(given, name, around: [])
+    passed = PASSED + around.flat_map { |place| tokens(place) }
+    within?(tokens(name) - passed, tokens(given) - passed)
+  end
+
   # The book's words name a landmark: every word of its name that says which it is
   # ("his own Castle of Trim" names Trim Castle).
   def named?(name, words)

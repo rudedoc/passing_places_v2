@@ -4,6 +4,10 @@ class Place < ApplicationRecord
   # kept, so it is not asked for again, but with no point.
   IRELAND_LAT = 51.3..55.5
   IRELAND_LNG = -10.7..-5.3
+  # The last word of a street's own name, less a side ("Mount Street Upper"). A street with
+  # none ("Santry Court", "Crinken") is mostly a modern one named after a house or place.
+  STREET_WORDS = %w[street lane row road avenue alley quay green place square terrace parade hill strand bridge walk way crescent mall].freeze
+  SIDE = /[\s-]+(?:upper|lower|middle|north|south|east|west)\z/i
 
   has_one :wikidata_entry, primary_key: :logainm_id, foreign_key: :logainm_id
 
@@ -30,6 +34,15 @@ class Place < ApplicationRecord
       longitude: (point["longitude"] if in_ireland),
       raw: data
     }
+  end
+
+  # A name a street has: "Abbey-street", "North Strand", "Mount Street Upper".
+  def self.street_name?(name) = name.to_s.squish.sub(SIDE, "").match?(/(?:\A|[\s-])(?:#{STREET_WORDS.join('|')})\z/i)
+
+  # The city the words are the bare name of ("Dublin", "the city of Dublin"), not its county.
+  def self.city_named(words)
+    name = words.to_s.squish.sub(/\A(?:the\s+)?(?:city\s+of\s+)?/i, "").sub(/\s+city\z/i, "")
+    where(category: "city").where("lower(name_en) = ?", name.downcase).first if name.present?
   end
 
   def name = name_en || name_ga

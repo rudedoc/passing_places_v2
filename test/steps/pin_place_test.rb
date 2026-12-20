@@ -18,6 +18,14 @@ class PinPlaceTest < ActiveSupport::TestCase
     assert_equal [ "city", 4_000 ], pin_for(logainm(8, "Dublin", category: "city")).then { |pin| [ pin.precision, pin.radius ] }
   end
 
+  test "pins a street whose name is no street's as the place it is named after, not a street" do
+    santry = pin_for(logainm(16, "Santry Court", category: "street", county: "Dublin", lat: 53.395, lng: -6.243))
+    assert_equal [ "feature", 1_500, false ], [ santry.precision, santry.radius, santry.stand_in? ]
+    assert_match "named after a place", santry.reason
+    assert_equal %w[street street street], [ "Mount Street Upper", "College Green", "Ormond Quay Lower" ].map { |name| pin_for(logainm(17, name, category: "street")).precision }
+    assert_equal [ true, true, false ], [ "Abbey-street", "North Strand", "Crinken" ].map { |name| Place.street_name?(name) }
+  end
+
   test "gives a county or a river no point" do
     assert_not pin_for(logainm(3, "Kerry", category: "county")).pinned?
     assert_not pin_for(logainm(4, "Flesk", category: "river")).pinned?

@@ -1531,6 +1531,65 @@ and Slane).
   Not made: a city's street over a town's of the same name, the circle of Clonmacnoise and
   Oldbridge, Gibraltar.
 
+## Streets (choose-v15, pin-v6, landmark-v10, 20 December)
+
+The street rules were reviewed by a stronger model (Claude Fable 5.2), read-only, its options
+scored by rolled-back runs; its report is `tmp/verdicts/streets/REPORT.md`. Of the 220
+published stories pinned as a street, those Logainm puts in a city were 130 right, 11 doubtful
+and 5 wrong of 146 judged; those it does not, 3 right, 4 doubtful and 9 wrong of 16.
+
+**Why.** Logainm's search is exact, and it writes a city's streets with their part (Dominick
+Street Lower and Upper; Abbey Street only as Lower, Middle and Upper; North Strand Road). The
+book's plain "Dominick-street" finds Dún Laoghaire's, its "Abbey-street" Howth's, its "North
+Strand" Skerries', and "Dublin", the larger place, holds them all as a county. And a street
+whose name is no street's (Santry Court, Crinken, Portrane) is mostly a modern one named after
+a house or place near it: at 300 m the circle misses the place.
+
+**What was made.**
+- A street's name ("Abbey-street", "Kennedy's Lane") in a city the book's words name ("Dublin",
+  not "County Dublin"), whose only street of the name lies outside that city, is the city, in
+  its 4 km circle (choose-v15). Choosing none when the name is no street's took Portrane and
+  Crinken off the map; they are left to the next rule.
+- A street whose name ends in no street word (street, lane, row, road, quay, green, place,
+  square and the like, less a side: Mount Street Upper) is pinned as a feature, 1,500 m
+  (pin-v6). FindLandmark does not take the only church around it: Saint Nessan's, a street in
+  Howth, is not St. Nessan's Church on Ireland's Eye.
+- A post box, car park, bike or taxi stand named for its street is a stretch of the street,
+  never a building; and a street's name counts only by all its words, a kind's too
+  ("Abbey-street" is not a mural called "On the Street", nor "O'Connell Bridge" a record
+  named "O'Connell's") (landmark-v10). First tried as never a landmark: 3 stories judged right
+  (64 Eccles Street, Sandwith Street, by their bike stands) left the map.
+- Not made: asking Logainm for a street's parts (Abbey Street Lower, Middle, Upper), names
+  the book does not contain, about 580 lookups for the published stories, 1,600 for all; a 1 km
+  circle for roads, which would not hold Donnybrook Road or Stillorgan Road (they run for
+  miles; 2 of the 5 roads judged doubtful) and would blur Haddington Road and Jones's Road,
+  judged right.
+
+Applied to all 11,026 stories, the run matched the rolled-back runs: 44 moved, 1 arrived
+(Kennedy's Lane, at the city), 1 left (St. John the Baptist's Bridge, judged wrong).
+
+| Judged blind (seed 20261223) | Stories | Before | Now |
+|---|---|---|---|
+| A street's name to the city | 10 | 7 wrong, 3 unjudged | 10 right |
+| A street named after a place, 1,500 m | 25 | 7 right, 5 doubtful, 4 wrong, 9 unjudged | 18 right, 2 doubtful, 5 wrong |
+| At a landmark still, the pin under it a feature; or a stand as its street | 7 | 1 right, 2 doubtful, 4 unjudged | 5 right, 2 doubtful |
+| All | 42 | 8 right, 7 doubtful, 11 wrong, 16 unjudged | 33 right, 4 doubtful, 5 wrong |
+
+No story judged right got worse; 3 more (the bike stands) keep their verdicts, a right one
+holding when only its circle grows. The 5 wrong were wrong or unjudged before: St. Nessan's
+Church (2), Leinster Lawn (Logainm's street of the name is in Clonskeagh, not Merrion Square),
+the battle of Shrewsbury at a street in Ballsbridge, and The Mills. Stories pinned as a street
+now: 186, of 139 judged 90.6% right and 2.2% wrong (were 82.1% and 8.6%). All verdicts on
+current marks: 3,288 judged, 93.6% right, 2.7% wrong, 3.5% doubtful.
+
+**What to be careful of.**
+- 42 stories, the ones the change moved: not a sample. The 2,000-story estimate above is of
+  the map before this change.
+- A city's 4 km circle is right but coarse for a street; only Logainm's parts of the street
+  would make it finer.
+- Logainm's own namesakes are still taken where the book gives no city (Leinster Lawn, The
+  Mills, New Row).
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

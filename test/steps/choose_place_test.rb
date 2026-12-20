@@ -171,6 +171,25 @@ class ChoosePlaceTest < ActiveSupport::TestCase
     assert_equal [ 2, "type" ], [ street.logainm_id, street.rule ]
   end
 
+  test "chooses the city the book names over a street of the name outside it, when the book's name is a street's" do
+    city = ->(data) { data.tap { |place| place["includedIn"] << { "nameEN" => "Dublin", "category" => { "nameEN" => "city" } } } }
+    Place.record!(logainm(9, "Dublin", category: "city", county: "Dublin", lat: 53.35, lng: -6.24))
+    book = create_book(counties: [ "Dublin" ])
+    story = ->(name) { create_story(passage: create_passage(book:), place_name: name, within: "Dublin", within_found: true) }
+
+    howth = ChoosePlace.call(lookup_with(story.("Abbey-street"), logainm(1, "Abbey Street", category: "street", county: "Dublin", within: [ "Howth" ], lat: 53.387, lng: -6.065)))
+    assert_equal [ 9, "city_street" ], [ howth.logainm_id, howth.rule ]
+    assert_match "is not in the city", howth.reason
+    assert_equal "city_street", howth.considered.find { |entry| entry["logainm_id"] == 1 }["dropped_by"]
+
+    grafton = ChoosePlace.call(lookup_with(story.("Grafton Street"), city.(logainm(2, "Grafton Street", category: "street", county: "Dublin", lat: 53.341, lng: -6.261))))
+    assert_equal 2, grafton.logainm_id, "a street in the city is kept"
+    crinken = ChoosePlace.call(lookup_with(story.("Crinken"), logainm(3, "Crinken", category: "street", county: "Dublin", lat: 53.24, lng: -6.13)))
+    assert_equal 3, crinken.logainm_id, "a name that is no street's is left to its street (PinPlace widens it)"
+    county = create_story(passage: create_passage(book:), place_name: "Abbey-street", within: "County Dublin", within_found: true)
+    assert_equal 4, ChoosePlace.call(lookup_with(county, logainm(4, "Abbey Street", category: "street", county: "Dublin", lat: 53.387, lng: -6.065))).logainm_id, "the county is not the city"
+  end
+
   test "chooses the settlement among one place's units" do
     story = create_story(place_name: "Finglas", place_type: "other")
     choice = ChoosePlace.call(lookup_with(story, logainm(1, "Finglas", category: "civil parish", county: "Dublin", lat: 53.419, lng: -6.313),

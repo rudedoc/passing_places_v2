@@ -7,9 +7,11 @@
 # site or feature whose point Logainm extrapolated has a stand-in, shared with the
 # other places of its city or parish (44 Dublin streets share one point;
 # Cullenswood, Portobello and Milltown another), so it gets the circle of its
-# city, if Logainm puts it in one, else of a parish.
+# city, if Logainm puts it in one, else of a parish. A street whose name is no
+# street's (Santry Court, Crinken) is mostly a modern one, named after a house or
+# place that stood near: it gets a feature's circle, not a street's.
 class PinPlace
-  VERSION = "pin-v5"
+  VERSION = "pin-v6"
 
   PRECISION = {
     "site" => [ "castle", "monument", "ecclesiastical site", "house", "bridge", "well", "tomb", "cairn", "enclosure",
@@ -32,6 +34,12 @@ class PinPlace
   # Natural features (lakes, mountains, islands, bays) and anything unlisted.
   def self.precision_of(category) = PRECISION.find { |_, categories| categories.include?(category) }&.first || "feature"
 
+  # A street named after a place is pinned as that place: a feature.
+  def self.precision_for(place)
+    precision = precision_of(place&.category)
+    precision == "street" && !Place.street_name?(place.name) ? "feature" : precision
+  end
+
   def initialize(choice)
     @choice = choice
   end
@@ -47,7 +55,7 @@ class PinPlace
     place = @choice.place
     return { precision: "none", reason: "No place was chosen (#{@choice.rule})." } unless place
 
-    precision = self.class.precision_of(place.category)
+    precision = self.class.precision_for(place)
     if NOT_PINNED.include?(precision)
       return { precision:, reason: "#{place.name} is a #{place.category}: one point would claim more than is known." }
     end
@@ -59,7 +67,8 @@ class PinPlace
       return { precision: wider, latitude: place.latitude, longitude: place.longitude, approximate:,
                reason: "In a #{wider}'s circle around #{place.name} (#{place.category}): Logainm's point for it is extrapolated, a stand-in shared with other places of its #{wider}." }
     end
+    named_after = (" named after a place: its name is no street's" if precision != self.class.precision_of(place.category))
     { precision:, latitude: place.latitude, longitude: place.longitude, approximate:,
-      reason: "At #{place.name} (#{place.category}), as a #{precision}#{'; Logainm marks its point as approximate' if approximate}." }
+      reason: "At #{place.name} (#{place.category}#{named_after}), as a #{precision}#{'; Logainm marks its point as approximate' if approximate}." }
   end
 end

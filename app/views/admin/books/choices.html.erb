@@ -6,6 +6,7 @@
   else by the book's counties (<i>book_area</i>), or, with none in them, to a city, town or county elsewhere (<i>city_elsewhere</i>), then by the kind of place
   (<i>type</i>). One left is chosen; more than one is <i>ambiguous</i>. A lone street is not chosen for a story
   that is not about a street when a place of its name was a candidate (<i>named_after</i>): it is named after that place.
+  A street's name in a city the book names, whose only street of the name lies outside it, is the city (<i>city_street</i>).
 </p>
 <%= filter_links(@rules, :rule, params[:rule]) %>
 

@@ -55,6 +55,10 @@
 # Nor is a lone street chosen for a story not about a street when a place of
 # the same name was a candidate: the street is named after that place, dropped
 # by a rule above (Knockmaroon, near Dublin, was put on a street in Meath).
+# Nor is a street outside the city the book names, when the book's name is a
+# street's: Logainm writes the city's streets with their part (Dominick Street
+# Lower and Upper), so the book's "Dominick-street" finds only Dún Laoghaire's,
+# and its "Abbey-street" Howth's. The city is chosen: the street is in it.
 # For the larger place (Logainm has none by the story's own name: the one the
 # book gives, or the book's county where OpenStreetMap holds the name), within is
 # skipped, type keeps a town, parish, barony or county, and a county beats its
@@ -63,7 +67,7 @@
 # it: a town taken from a heading is not where a story in its hills happened
 # (Mount Venus is 5 km from Tallaght).
 class ChoosePlace
-  VERSION = "choose-v14"
+  VERSION = "choose-v15"
 
   TYPE_CATEGORIES = {
     "town or village" => [ "town", "village", "city", "population centre", "locality" ],
@@ -207,6 +211,13 @@ class ChoosePlace
       return none("named_after", "Only a street is left, and #{describe(namesake)} bears its name: the street is named after it, and the story is not about a street.")
     end
 
+    if (city = city_missed(chosen))
+      @considered.find { |entry| entry["logainm_id"] == chosen.logainm_id }.merge!("dropped_by" => "city_street", "why" => "not in the city the book names")
+      @considered << { "logainm_id" => city.logainm_id, "name" => city.name, "category" => city.category, "county" => city.county }
+      return { logainm_id: city.logainm_id, rule: [ *rules, "city_street" ].join("+"), considered: @considered,
+               reason: "Chose #{describe(city)}: the book's “#{@story.place_name}” is a street in “#{@story.within}”, and Logainm's one left, #{describe(chosen)}, is not in the city." }
+    end
+
     why = rules.any? ? "the one candidate left after #{rules.join(', then ')}" : "the only candidate"
     old = today.find { |query| query["logainm_ids"].include?(chosen.logainm_id) }
     why = "#{old['via']}; #{why}" if old
@@ -287,6 +298,15 @@ class ChoosePlace
 
     dropped.each { |place| @considered.find { |entry| entry["logainm_id"] == place.logainm_id }.merge!("dropped_by" => rule, "why" => why) }
     [ kept, rules + [ rule ] ]
+  end
+
+  # The city the book's words for the larger place name, when the book's name is a street's and the
+  # street chosen is not in it.
+  def city_missed(chosen)
+    return if @lookup.larger_place? || !@story.within_found || STREETS.exclude?(chosen.category) || !Place.street_name?(@story.place_name)
+
+    city = Place.city_named(@story.within)
+    city if city && !chosen.containers.include?({ "name" => city.name, "category" => "city" })
   end
 
   # A place, not a street, of the street's own name, when the story is not about a street.

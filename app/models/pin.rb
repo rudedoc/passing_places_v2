@@ -26,5 +26,5 @@ class Pin < ApplicationRecord
 
   # Pinned in a wider circle than its place's own, around a point Logainm shares among the
   # places of a city or parish.
-  def stand_in? = pinned? && precision != PinPlace.precision_of(choice.place&.category)
+  def stand_in? = pinned? && precision != PinPlace.precision_for(choice.place)
 end

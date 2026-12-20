@@ -38,8 +38,8 @@ its own admin page. Every output row points at the row it was made from.
 | 3 | `SplitBook` | `books.text` | `passages`: whole paragraphs, about 4,000 characters, never across a heading | Passages |
 | 4 | `ExtractStories` | a passage | `extractions`, `stories`: quote, place name, words for where, kind of place, larger place, each checked against the book | Stories |
 | 5 | `LookUpPlace` | a story's place name | `lookups`: every name asked of Logainm and every place answered (the place name, and other names the book gives it with a capital letter). If none is found: the names respelt (a doubled letter single, "-agh" as "-a"), then the larger place the book gives, then the book's county where OpenStreetMap holds a building or street of the name in it, each marked so. If one is found and the book gives a larger place, that too, kept apart, to measure by ("the parish of Lucan" asked as Lucan). Whatever is found, a town by today's name if OpenStreetMap gives the book's name as its old name (Kingstown, Dún Laoghaire). A story read from an index is not looked up | Lookups |
-| 6 | `ChoosePlace` | a lookup | `choices`: one place or none, the rule that decided, why each candidate was dropped (a namesake far from the larger place the book gives is dropped, and the larger place chosen if none is left, a town only if the book's words for where or the quote name it; a larger place that holds the candidates decides over the book's counties; a town elsewhere only when it is the one town of the name, and never where the book's words make the name a river, lake, hill or island) | Choices |
-| 7 | `PinPlace` | a choice | `pins`: a point and its precision, or why there is none (a street 300 m, a townland 1,000 m; an approximate point, mostly the nearest kilometre, 700 m more; a street, townland or site whose point Logainm extrapolated, a stand-in shared with others, gets its city's circle, else a parish's) | Map |
+| 6 | `ChoosePlace` | a lookup | `choices`: one place or none, the rule that decided, why each candidate was dropped (a namesake far from the larger place the book gives is dropped, and the larger place chosen if none is left, a town only if the book's words for where or the quote name it; a larger place that holds the candidates decides over the book's counties; a town elsewhere only when it is the one town of the name, and never where the book's words make the name a river, lake, hill or island; a street's name in a city the book names, whose only street of the name lies outside it, is the city) | Choices |
+| 7 | `PinPlace` | a choice | `pins`: a point and its precision, or why there is none (a street 300 m, a townland 1,000 m; an approximate point, mostly the nearest kilometre, 700 m more; a street, townland or site whose point Logainm extrapolated, a stand-in shared with others, gets its city's circle, else a parish's; a street whose name is no street's, named after a place, a feature's 1,500 m) | Map |
 | 8 | `FindLandmark` | a pin, and the landmark tables | `landmarks`: the building or street the book names (by name, old name or initials), else the castle, church, bridge or other landmark its words name, inside the pinned place or its county, at its SMR or OpenStreetMap point, or why there is none. The only one of its kind is not taken at the larger place, from OpenStreetMap alone, or "near" it | Landmarks |
 | 9 | `DescribePlace` | a chosen place | `wikidata_entries`: the Wikidata entry giving its Logainm id (description, kinds, Irish name, picture, Wikipedia article), or why there is none. Context for telling a story, never evidence of where | Wikidata |
 
@@ -240,7 +240,9 @@ Delany's in Glasnevin). A shop, pub or café found by its name counts only if it
 (a barber's called Crows Nest is not the Dublin Society's house), and a record named only by
 what it is ("Hospital 1") names nothing. An old record is preferred, then the most fully
 named. A street's stretches are one site, and the story is put in a circle holding the whole
-street. By kind, words after "from" say where a story is not ("from church to the
+street; a post box, car park or bike stand named for its street is a stretch of it, never a
+building. A street's name counts only by all its words ("Abbey-street" is not a mural called
+"On the Street"). By kind, words after "from" say where a story is not ("from church to the
 Cornmarket"), and a kind in a street's name names no landmark ("in Abbey-street").
 
 Else it reads the book's words for where (its place name and the words around it, only
@@ -356,7 +358,12 @@ read as the diocese in books about it, and a town's own chapel not put at its me
 (lookup-v12, choose-v14, landmark-v9): 5,127 published, 1,615 in County Meath, and of the 197
 stories they placed or moved, judged blind, 94% right. 2,000 of the 5,127 drawn at random and
 judged blind found 92.6% right (91.4% to 93.7%), 3.0% wrong and 4.2% doubtful: towns and
-cities 96 to 97% right, streets 79%, parishes 85.5%, landmarks 87% (FINDINGS.md).
+cities 96 to 97% right, streets 79%, parishes 85.5%, landmarks 87% (FINDINGS.md). From a review
+of the street rules by a stronger model: a street's name in the city the book names is the city
+when Logainm's only street of the name lies in another town (Abbey Street in Howth), and a
+street whose name is no street's (Santry Court) is pinned as the place it is named after
+(choose-v15, pin-v6, landmark-v10): of the 42 stories moved, judged blind, 33 right, from 8;
+of the 139 judged that are still pinned as streets, 90.6% right.
 
 Not in scope until the findings ask for it: the encounter engine, narration, mobile.
 

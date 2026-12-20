@@ -18,7 +18,8 @@
 # it is the only site of that kind there. Words after "from" say where a story is not ("from
 # church to the Cornmarket"), and a kind in a street's name names no landmark ("Abbey-street").
 # The only one is not taken when the pin is the larger place, not the story's own (the only
-# church near Tallaght is not Killsantan's), when only OpenStreetMap records it (it misses old
+# church near Tallaght is not Killsantan's), or a street named after a place (Saint Nessan's, a
+# street in Howth, for St. Nessan's Church on Ireland's Eye), when only OpenStreetMap records it (it misses old
 # sites), when the words put the story near it ("past the chapel"), or when they name the
 # place's own chapel, not a church ("the chapel of Navan", "the new chapel"): that was mostly
 # its Catholic chapel, built after the Penal Laws, and the SMR records sites before 1700. A
@@ -26,10 +27,12 @@
 # own chapel named by a ruin or old record named only by the town ("Kilskyre Church (ruins)"
 # for "the new chapel of Kilskyre"): that is its old church; a church in use may be the chapel
 # (Ringsend Church, for "St. Patrick's Roman Catholic Chapel, Ringsend"). A burial ground is no
-# church or castle by its name ("Cathedral Cemetery"). A pin at a site, or wider than a parish,
-# is not looked in.
+# church or castle by its name ("Cathedral Cemetery"). A post box, car park or bike stand named
+# for its street marks a stretch of the street, never a building. A street's name says which by
+# all its words, a kind's too ("Abbey-street" is not a mural "On the Street"). A pin at a site, or
+# wider than a parish, is not looked in.
 class FindLandmark
-  VERSION = "landmark-v9"
+  VERSION = "landmark-v10"
   LOOKED = %w[street townland settlement city feature parish].freeze
   SITE = 150 # metres
   FROM = /\bfrom\b[^,;.]*?(?=\bto\b|[,;.]|\z)/i # "from church to the Cornmarket", "a mile from the abbey"
@@ -130,10 +133,14 @@ class FindLandmark
   def by_name(name, county)
     osm = county ? OsmFeature.landmarks.where(county: @place.name) : OsmFeature.landmarks.near(@pin.latitude, @pin.longitude, @pin.radius)
     smr = (county ? Monument.where(county: @place.name.upcase) : Monument.near(@pin.latitude, @pin.longitude, @pin.radius)).located.where(source: "smr")
+    street = Place.street_name?(name)
     candidates = { "osm" => osm, "smr" => smr }.flat_map do |source, records|
-      records.named(name, around: [ @place.name ], old_only: county && LandmarkName.one_word?(name)).map do |record, given, score|
+      records.named(name, around: [ @place.name ], old_only: county && LandmarkName.one_word?(name)).filter_map do |record, given, score|
+        next if street && !LandmarkName.every_word?(given, name, around: [ @place.name ])
+        next if (fixture = record.try(:fixture?)) && !street
+
         ref = source == "smr" ? record.ref : "#{record.osm_type}/#{record.osm_id}"
-        candidate(source, ref, given, record.kind, record, record.url, old: record.old?).merge("now" => record.name, "score" => score)
+        candidate(source, ref, given, fixture ? "named:street" : record.kind, record, record.url, old: record.old?).merge("now" => record.name, "score" => score)
       end
     end
     return if candidates.empty?
@@ -182,6 +189,8 @@ class FindLandmark
     choice = @pin.choice
     if choice.lookup.larger_place? || choice.rule.to_s.split("+").include?("far")
       "the story is pinned at the larger place the book gives, not at its own"
+    elsif @pin.precision != PinPlace.precision_of(@place.category) && PinPlace.precision_for(@place) == @pin.precision
+      "the story is pinned at a street named after a place, which may stand elsewhere"
     elsif candidates.none? { |candidate| candidate["source"] == "smr" && site.any? { |record| apart(record, candidate) <= SITE } }
       "only OpenStreetMap records it, and it does not record every old #{kind}"
     elsif words.scan(NEAR).any? { |clause| clause.match?(KINDS[kind][0]) }

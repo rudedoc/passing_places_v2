@@ -62,6 +62,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 218	right	-	-	reviewer	2026-12-19	1166922/settlement/-	1500
 219	right	-	-	reviewer	2026-12-20	1166922/settlement/-	1900
 224	right	-	-	reviewer	2026-12-19	100002/county/way/129211848	361
+225	right	-	Kennedy's Lane within Dublin circle	reviewer	2026-12-20	1375542/city/-	4000
 229	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 230	right	-	parliament at Kilkenny	reviewer	2026-12-20	1399926/city/-	4000
 231	right	-	-	reviewer	2026-12-19	1416699/settlement/-	1200
@@ -219,7 +220,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 791	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 792	right	-	-	reviewer	2026-12-19	1371590/settlement/-	1200
 795	right	-	Magazine Fort inside park circle	reviewer	2026-12-19	1166557/feature/-	1800
-796	wrong	abroad_namesake	Shrewsbury in England, put on Shrewsbury Road, Dublin	reviewer	2026-12-19	1383191/street/-	300
+796	wrong	abroad_namesake	battle of Shrewsbury, England; Ballsbridge road	reviewer	2026-12-20	1383191/feature/-	1500
 799	right	-	-	reviewer	2026-12-19	17019/settlement/DU012-030----	0
 800	right	-	-	reviewer	2026-12-19	17019/settlement/-	1200
 801	right	-	-	reviewer	2026-12-19	17019/settlement/-	1200
@@ -272,7 +273,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 920	right	-	-	reviewer	2026-12-19	100002/county/way/282198105	0
 921	right	-	-	reviewer	2026-12-20	1381917/street/-	300
 924	right	-	-	reviewer	2026-12-19	16609/feature/-	1500
-928	right	-	-	reviewer	2026-12-19	1406589/street/-	300
+928	right	-	Donnybrook convent in circle	reviewer	2026-12-20	1406589/feature/-	1500
 929	right	-	-	reviewer	2026-12-19	17495/settlement/-	1500
 930	right	-	-	reviewer	2026-12-19	2835/parish/DU018-474----	0
 931	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
@@ -482,7 +483,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1725	right	-	-	reviewer	2026-12-19	1391286/settlement/-	1200
 1727	right	-	Stafford St = today's Wolfe Tone St; OSM point fits	reviewer	2026-12-19	100002/county/way/750249501	236
 1729	right	-	-	reviewer	2026-12-19	1412696/settlement/DU013-017002-	0
-1730	doubtful	street_estate	modern estate named for the demesne; race anywhere in the large park	reviewer	2026-12-19	1393158/street/-	300
+1730	doubtful	street_estate	modern Carpenterstown estate; demesne only partly in circle, castle likely outside	reviewer	2026-12-20	1393158/feature/-	1500
 1731	right	-	-	reviewer	2026-12-19	17100/townland/DU013-019001-	0
 1732	right	-	-	reviewer	2026-12-19	1412696/settlement/DU013-017001-	0
 1734	right	-	-	reviewer	2026-12-19	1375542/city/DU018-020488-	0
@@ -566,7 +567,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1848	right	-	-	reviewer	2026-12-19	1166557/feature/-	1800
 1853	right	-	-	reviewer	2026-12-19	1166557/feature/-	1800
 1854	right	-	-	reviewer	2026-12-20	1166557/feature/-	2200
-1855	wrong	street_estate	the lodge is Mountjoy House (Ordnance Survey) in the Phoenix Park, ~1 km east of this Castleknock street	reviewer	2026-12-19	1393034/street/-	300
+1855	doubtful	street_estate	modern Castleknock street; Gardiner's lodge in Phoenix Park may fall outside	reviewer	2026-12-20	1393034/feature/-	1500
 1856	right	-	-	reviewer	2026-12-19	1166557/feature/-	1800
 1857	right	-	Hibernian school ~1.4 km, inside 1.8 km	reviewer	2026-12-19	1166557/feature/-	1800
 1859	right	-	Hoggen Green is College Green	reviewer	2026-12-20	1381858/city/-	4700
@@ -609,7 +610,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1912	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
 1913	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
 1914	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
-1920	wrong	namesake_in_area	Abbey Street in Howth chosen; the Press office was in Abbey Street, Dublin city	reviewer	2026-12-19	1393640/street/-	300
+1920	right	-	Press office in Abbey St; point on Lower Abbey St	reviewer	2026-12-20	1375542/city/node/2528630060	300
 1921	right	-	Kilmainham Gaol landmark	reviewer	2026-12-19	100002/county/DU018-125----	0
 1924	right	-	-	reviewer	2026-12-19	1383376/street/-	150
 1925	right	-	-	reviewer	2026-12-19	1383376/street/-	150
@@ -775,7 +776,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2268	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 2271	right	-	-	reviewer	2026-12-19	167/settlement/-	1200
 2276	wrong	wrong_heading	Chink-well is on the Portrane shore; put at Donnycarney	reviewer	2026-12-19	57138/settlement/-	1500
-2277	doubtful	over_precise	300 m circle on a street named Portrane; smuggling spread over Portrane's shores, barns not located	reviewer	2026-12-19	1393435/street/-	300
+2277	right	-	Portrane shores in circle	reviewer	2026-12-20	1393435/feature/-	1500
 2278	right	-	-	reviewer	2026-12-19	1411595/settlement/-	1200
 2280	wrong	street_estate	Brazeel is by Knocksedan near Swords; mark is the Dublin city circle ~13 km south	reviewer	2026-12-19	1383709/city/-	4700
 2281	wrong	street_estate	Brazeel is by Knocksedan near Swords; mark is the Dublin city circle ~13 km south	reviewer	2026-12-19	1383709/city/-	4700
@@ -846,7 +847,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2388	right	-	-	reviewer	2026-12-19	16737/settlement/-	1200
 2390	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 2413	right	-	-	reviewer	2026-12-19	1411657/settlement/-	1500
-2418	doubtful	other	Old Bridge (Bridge St) about 400 m east of the Usher's Island circle	reviewer	2026-12-20	1382514/street/-	300
+2418	right	-	Usher's Island, Old Bridge nearby	reviewer	2026-12-20	1382514/feature/-	1500
 2426	right	-	-	reviewer	2026-12-19	1375542/city/DU018-020488-	0
 2427	right	-	-	reviewer	2026-12-19	1166557/feature/-	1800
 2428	right	-	-	reviewer	2026-12-19	57081/parish/-	3000
@@ -978,7 +979,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2662	right	-	Dorset monument on Ballybrack, Killiney parish	reviewer	2026-12-19	1412089/townland/-	1000
 2663	wrong	wrong_heading	Shanganagh is a running head; Mapas's obelisk is on Killiney Hill, ~3.5 km north	reviewer	2026-12-19	1166683/settlement/-	1900
 2664	wrong	wrong_heading	the townland is Killiney (running head Shanganagh); the mine is not at Shanganagh	reviewer	2026-12-19	16673/townland/-	1000
-2665	doubtful	street_estate	pillar before Cockburn's house (Shanganagh Castle) in Crinken townland; a street's 300 m circle may miss it	reviewer	2026-12-19	1424426/street/-	300
+2665	right	-	Cockburn's house at Crinken/Shanganagh in circle	reviewer	2026-12-20	1424426/feature/-	1500
 2667	doubtful	other	book only supposes Bray; Inber De usually Wicklow town	reviewer	2026-12-19	16662/settlement/-	1200
 2668	unknown	-	where the chieftain's battle was is not given	reviewer	2026-12-19	16662/settlement/-	1200
 2669	right	-	-	reviewer	2026-12-19	16662/settlement/-	1200
@@ -1057,9 +1058,9 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2768	right	-	-	reviewer	2026-12-19	1351/parish/-	3000
 2769	right	-	-	reviewer	2026-12-19	17486/townland/-	700
 2770	right	-	-	reviewer	2026-12-19	67278/settlement/-	1500
-2771	wrong	street_estate	a modern Santry Court street; the Domvile house stood in Santry Demesne ~1 km west	reviewer	2026-12-19	1381769/street/-	300
-2772	right	-	Spawell named for the spa	reviewer	2026-12-20	1423686/street/-	300
-2773	right	-	-	reviewer	2026-12-19	1423686/street/-	150
+2771	right	-	Santry Court demesne in circle	reviewer	2026-12-20	1381769/feature/-	1500
+2772	right	-	Templeogue Spa at Spawell	reviewer	2026-12-20	1423686/feature/-	1500
+2773	right	-	Templeogue Spa Well at Spawell	reviewer	2026-12-20	1423686/feature/-	1500
 2774	right	-	-	reviewer	2026-12-19	67278/settlement/-	1500
 2775	right	-	-	reviewer	2026-12-19	1412324/settlement/-	1500
 2776	right	-	-	reviewer	2026-12-19	1412324/settlement/-	1500
@@ -1468,7 +1469,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3383	right	-	Mullingar	reviewer	2026-12-19	1413966/settlement/-	1200
 3386	right	-	Navan	reviewer	2026-12-19	37598/settlement/-	1200
 3387	right	-	Mullingar	reviewer	2026-12-19	1413966/settlement/-	1200
-3389	right	-	Synod Hall, Christchurch Place	reviewer	2026-12-19	1415198/street/-	300
+3389	right	-	Synod Hall, Christchurch Place	reviewer	2026-12-20	1415198/feature/-	1500
 3390	right	-	Armagh	reviewer	2026-12-19	1411561/settlement/-	1500
 3394	right	-	Siddan parish	reviewer	2026-12-20	1921/parish/-	3000
 3395	wrong	namesake_in_area	Lord Castlemaine's Moydrum is near Athlone, Co. Westmeath (diocese of Meath); chosen a County Meath townland	reviewer	2026-12-19	38886/townland/-	1000
@@ -1747,6 +1748,8 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 4172	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 4173	right	-	Baggot Street named by book	reviewer	2026-12-20	100002/county/way/529166766	589
 4175	right	-	Skinner Row, now Christchurch Place	reviewer	2026-12-20	100002/county/way/52881222	356
+4177	right	-	old gaol by Mount Brown road, in circle	reviewer	2026-12-20	1383188/feature/-	1500
+4184	right	-	condemned cell in Old Kilmainham gaol, in circle	reviewer	2026-12-20	1383188/feature/-	1500
 4186	right	-	-	reviewer	2026-12-20	137040/site/-	300
 4187	right	-	-	reviewer	2026-12-20	1165484/settlement/-	1900
 4195	right	-	Cork Hill	reviewer	2026-12-20	1381451/street/-	300
@@ -1762,9 +1765,11 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 4242	right	-	-	reviewer	2026-12-20	1165616/settlement/-	1900
 4245	right	-	Portobello harbour inside circle	reviewer	2026-12-20	57228/parish/-	3700
 4246	right	-	Shelbourne Hotel, St Stephen's Green	reviewer	2026-12-20	100002/county/relation/17816371	0
+4254	right	-	Rathmines Rd by the RC chapel	reviewer	2026-12-20	100002/county/node/3623246096	300
 4256	right	-	-	reviewer	2026-12-20	57123/settlement/-	1900
 4259	right	-	-	reviewer	2026-12-20	1381037/street/-	300
 4262	right	-	-	reviewer	2026-12-20	1371590/settlement/-	1200
+4263	right	-	arrest on Rathmines Rd, point on road	reviewer	2026-12-20	100002/county/node/3623246096	300
 4266	right	-	Loreto Abbey in Rathfarnham circle	reviewer	2026-12-20	1412154/settlement/-	1900
 4269	right	-	-	reviewer	2026-12-20	1166922/settlement/-	1900
 4283	right	-	-	reviewer	2026-12-20	1383248/street/-	300
@@ -1779,13 +1784,13 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 4317	right	-	Great Ship Street, named by book	reviewer	2026-12-20	100002/county/way/264876950	300
 4320	wrong	abroad_namesake	Gibraltar the fortress abroad, not the Dublin townland	reviewer	2026-12-20	17378/townland/-	1000
 4335	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
-4341	doubtful	wrong_landmark	book means the Capel St street corner, not the abbey ruins	reviewer	2026-12-20	1382443/street/DU018-020048-	0
+4341	doubtful	wrong_landmark	book means the street corner at Capel St, not the abbey ruin (~100 m)	reviewer	2026-12-20	1382443/feature/DU018-020048-	0
 4343	right	-	Dublin police court	reviewer	2026-12-20	1375542/city/-	4000
 4351	right	-	-	reviewer	2026-12-20	1375542/city/DU018-020488-	0
 4369	right	-	Dean Street	reviewer	2026-12-20	1383249/street/-	300
 4413	right	-	-	reviewer	2026-12-20	1166922/settlement/-	1900
 4414	right	-	barracks at Waterford	reviewer	2026-12-20	1383828/city/-	4000
-4415	right	-	Stoneybatter locality	reviewer	2026-12-20	1380781/street/-	300
+4415	right	-	Stoneybatter circle	reviewer	2026-12-20	1380781/feature/-	1500
 4417	doubtful	street_estate	SCR point ~1 km west of Portobello	reviewer	2026-12-20	1379353/street/-	300
 4421	right	-	-	reviewer	2026-12-20	1411659/settlement/-	1900
 4423	right	-	-	reviewer	2026-12-20	1411659/settlement/-	1900
@@ -1867,6 +1872,8 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 4774	right	-	-	reviewer	2026-12-20	39220/townland/-	1700
 4775	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
 4777	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+4779	right	-	Black Friary, Trim	reviewer	2026-12-20	1402943/feature/-	1500
+4780	right	-	Black Friary, north side of Trim, in circle	reviewer	2026-12-20	1402943/feature/-	1500
 4781	right	-	-	reviewer	2026-12-20	50734/settlement/-	1200
 4786	right	-	Trim Castle	reviewer	2026-12-20	1416699/settlement/ME036-048004-	0
 4788	wrong	town_elsewhere	de Lacy slain at Durrow, Offaly (Norbury's Durrow Abbey), not Castle Durrow, Laois	reviewer	2026-12-20	1416674/settlement/way/157958350	0
@@ -1882,7 +1889,8 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 4818	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 4820	right	-	-	reviewer	2026-12-20	1411753/settlement/-	1900
 4823	right	-	stones on the Hill of Tara	reviewer	2026-12-20	1411753/settlement/-	1900
-4827	right	-	-	reviewer	2026-12-20	1402708/street/ME025-032001-	0
+4826	right	-	Athlumney Castle landmark	reviewer	2026-12-20	1402708/feature/ME025-032001-	0
+4827	right	-	Athlumney Castle landmark	reviewer	2026-12-20	1402708/feature/ME025-032001-	0
 4828	right	-	Nuachongbhail is Navan	reviewer	2026-12-20	37598/settlement/-	1200
 4838	right	-	Kells	reviewer	2026-12-20	1167115/settlement/-	1200
 4843	right	-	abbey of Kells	reviewer	2026-12-20	1167115/settlement/-	1200
@@ -1959,7 +1967,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 5164	right	-	Mansion House, Dawson Street	reviewer	2026-12-20	100002/county/way/230613106	0
 5168	right	-	-	reviewer	2026-12-20	1412157/settlement/-	1900
 5169	right	-	Rotunda Hospital	reviewer	2026-12-20	100002/county/way/79498864	0
-5175	wrong	namesake_in_area	Malet's mills by Royal Canal at Phibsborough, not The Mills street ~7 km east	reviewer	2026-12-20	1425739/street/-	300
+5175	wrong	street_estate	Malet's mills at Cross Guns, Phibsboro; mark in Raheny ~7 km away	reviewer	2026-12-20	1425739/feature/-	1500
 5185	right	-	Dublin city	reviewer	2026-12-20	1375542/city/-	4000
 5187	right	-	Parliament House, College Green	reviewer	2026-12-20	1381858/city/-	4700
 5190	right	-	-	reviewer	2026-12-20	1166193/feature/-	2200
@@ -2010,21 +2018,23 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 5405	wrong	namesake_in_area	Trinity Hall at Dartry, not the old hall off Dame St	reviewer	2026-12-20	137338/site/-	0
 5406	right	-	Marlborough St church inside parish circle	reviewer	2026-12-20	57102/parish/-	3000
 5414	right	-	Rotunda Hospital	reviewer	2026-12-20	100002/county/way/79498864	0
-5419	wrong	namesake_in_area	Abbey Street in Howth, not Dublin's near Custom House	reviewer	2026-12-20	1393640/street/-	300
+5419	right	-	chapel in Lower Abbey St near Custom House	reviewer	2026-12-20	1375542/city/node/2528630060	300
 5425	doubtful	over_precise	bay-wide custom; unclear OSM 'The Bay' point on Sandymount Strand	reviewer	2026-12-20	100002/county/way/239578408	0
 5426	right	-	-	reviewer	2026-12-20	100002/county/relation/4547344	0
 5430	wrong	wrong_landmark	point is Arran Quay RC church (1835), not St Paul's North King St	reviewer	2026-12-20	1415881/site/-	0
 5434	right	-	King of Dalkey on Dalkey Island	reviewer	2026-12-20	16606/townland/-	1000
 5437	wrong	wrong_landmark	ruin is on Dalkey Island; point is on mainland in Dalkey	reviewer	2026-12-20	100002/county/way/305759787	0
 5441	right	-	Church Street Capuchin chapel	reviewer	2026-12-20	100002/county/way/1117934547	570
+5442	right	-	City Assembly House, William Street	reviewer	2026-12-20	1383698/feature/-	1500
 5451	wrong	namesake_in_area	circle at Chapelizod; New Row is in the inner city	reviewer	2026-12-20	1379386/street/-	300
 5455	right	-	-	reviewer	2026-12-20	1381050/street/-	300
-5456	wrong	namesake_in_area	mark is in Dún Laoghaire, not north-city Dominick St	reviewer	2026-12-20	1407318/street/-	300
+5456	right	-	Dominick Street within Dublin circle	reviewer	2026-12-20	1375542/city/-	4000
+5460	doubtful	wrong_landmark	medieval abbey's point, not the Scots Church meeting-house, though adjacent	reviewer	2026-12-20	1382443/feature/DU018-020048-	0
 5461	right	-	Hill of Slane	reviewer	2026-12-20	106121/feature/-	1500
 5466	right	-	-	reviewer	2026-12-20	1383339/street/-	300
-5474	right	-	Clonturk Park, Drumcondra	reviewer	2026-12-20	1382607/street/-	300
+5474	right	-	Clonturk grounds, Drumcondra, in circle	reviewer	2026-12-20	1382607/feature/-	1500
 5490	right	-	city circle covers South City Markets	reviewer	2026-12-20	1382456/city/-	4700
-5496	wrong	namesake_in_area	Abbey Street in Howth, not the city's near Custom House	reviewer	2026-12-20	1393640/street/-	300
+5496	right	-	point on Lower Abbey Street, the street the book names	reviewer	2026-12-20	1375542/city/node/2528630060	300
 5501	right	-	Dalkey Hill inside circle	reviewer	2026-12-20	17503/settlement/-	1900
 5507	doubtful	other	harbour at north end of town, ~1.3 km from centre, at circle edge	reviewer	2026-12-20	128825/settlement/-	1200
 5509	right	-	book names Eccles Street; street point supported	reviewer	2026-12-20	100002/county/node/497381658	0
@@ -2032,6 +2042,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 5529	right	-	house in Prussia Street	reviewer	2026-12-20	1383542/street/-	300
 5533	right	-	Gloucester Place within city circle	reviewer	2026-12-20	1382914/city/-	4700
 5539	right	-	Rathfarnham Castle	reviewer	2026-12-20	1412154/settlement/way/23380072	0
+5543	right	-	North Strand within Dublin circle	reviewer	2026-12-20	1375542/city/-	4000
 5559	right	-	Lundy Foot's estate at Rosbercon, in parish circle	reviewer	2026-12-20	1351/parish/-	3000
 5565	right	-	Mount Pelier House (Hell Fire Club) landmark	reviewer	2026-12-20	17452/townland/way/186885415	0
 5572	right	-	-	reviewer	2026-12-20	100002/county/way/1297446342	644
@@ -2069,17 +2080,18 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 5705	right	-	book equates Lowsy Hill with Townsend Street	reviewer	2026-12-20	1383367/street/-	300
 5708	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 5715	right	-	Dublin	reviewer	2026-12-20	1375542/city/-	4000
-5717	doubtful	other	the Old Bridge is ~450 m east of the Usher's Island street mark	reviewer	2026-12-20	1382514/street/-	300
+5717	right	-	Usher's Island	reviewer	2026-12-20	1382514/feature/-	1500
 5718	right	-	-	reviewer	2026-12-20	1418535/site/-	0
 5727	right	-	-	reviewer	2026-12-20	1412157/settlement/-	1900
 5731	right	-	King's Inns at top of Henrietta St	reviewer	2026-12-20	1383444/street/-	300
 5736	right	-	GPO site on Sackville St	reviewer	2026-12-20	100002/county/way/1297446342	644
 5741	right	-	RCSI, St Stephen's Green	reviewer	2026-12-20	100002/county/relation/4203256	0
+5743	wrong	street_estate	Leinster Lawn is Merrion Sq; mark is Clonskeagh road ~3.7 km S	reviewer	2026-12-20	1407828/feature/-	1500
 5745	right	-	the square itself (Parnell Square)	reviewer	2026-12-20	100002/county/way/1253784192	417
 5748	right	-	-	reviewer	2026-12-20	57057/settlement/-	1900
 5750	right	-	-	reviewer	2026-12-20	17465/settlement/-	1900
 5751	right	-	Cook Street	reviewer	2026-12-20	1383258/street/-	300
-5754	doubtful	wrong_landmark	Kevin Street point, not the Meath Hospital about 200 m south	reviewer	2026-12-20	100002/county/node/2902734878	0
+5754	right	-	Meath Hospital behind Kevin St, point ~250 m off	reviewer	2026-12-20	100002/county/node/2902734878	300
 5759	right	-	Mole starts at Ringsend	reviewer	2026-12-20	1412157/settlement/-	1900
 5766	right	-	manor court of Crumlin	reviewer	2026-12-20	17465/settlement/-	1900
 5768	right	-	William's camp at Crumlin	reviewer	2026-12-20	17465/settlement/-	1900
@@ -2093,7 +2105,8 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 5811	right	-	College Green point	reviewer	2026-12-20	1381858/city/way/4476041	409
 5814	right	-	-	reviewer	2026-12-20	1412157/settlement/-	1900
 5816	right	-	Brian laid in state at Swords	reviewer	2026-12-20	1411595/settlement/-	1200
-5822	wrong	namesake_in_area	Abbey Street in Howth, not Dublin city	reviewer	2026-12-20	1393640/street/-	300
+5822	right	-	RHA in Lower Abbey St; point on the street	reviewer	2026-12-20	1375542/city/node/2528630060	300
+5823	right	-	RHA in Lower Abbey St; point on the street	reviewer	2026-12-20	1375542/city/node/2528630060	300
 5825	right	-	Ballymount castle, cave nearby	reviewer	2026-12-20	1165424/settlement/node/672265744	0
 5829	right	-	Belgard Castle	reviewer	2026-12-20	17427/townland/DU021-026----	0
 5830	right	-	-	reviewer	2026-12-20	17372/townland/-	1000
@@ -2151,6 +2164,8 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 6134	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
 6135	right	-	cave near Drumleck Point, Howth	reviewer	2026-12-20	1410567/feature/-	1500
 6151	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+6158	wrong	street_estate	Howth street; church is on Ireland's Eye ~2.7 km north	reviewer	2026-12-20	1390861/feature/-	1500
+6160	wrong	street_estate	church on Ireland's Eye ~2.8 km N of Howth estate circle	reviewer	2026-12-20	1390861/feature/-	1500
 6161	right	-	-	reviewer	2026-12-20	17542/townland/DU016-001001-	0
 6163	right	-	east side of Ireland's Eye within circle	reviewer	2026-12-20	17542/townland/-	1000
 6179	right	-	Teltown	reviewer	2026-12-20	1928/parish/-	3000
@@ -2188,7 +2203,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 6465	right	-	Dunboyne village	reviewer	2026-12-20	1416698/settlement/-	1200
 6475	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
 6481	doubtful	larger_place_misses	stone from neighbourhood of Baltinglass (Brash: near Donard); may be outside town circle	reviewer	2026-12-20	1416543/settlement/-	1200
-6498	right	-	-	reviewer	2026-12-20	1382449/street/-	300
+6498	right	-	Cornmarket, Dublin	reviewer	2026-12-20	1382449/feature/-	1500
 6499	right	-	Talbots of Templeogue	reviewer	2026-12-20	1412324/settlement/-	1900
 6505	right	-	Artane	reviewer	2026-12-20	1411655/settlement/-	1900
 6527	right	-	-	reviewer	2026-12-20	1411659/settlement/-	1900
@@ -2288,8 +2303,8 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 7524	right	-	-	reviewer	2026-12-20	17499/townland/-	1000
 7526	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
 7551	right	-	Dublin Castle landmark correct	reviewer	2026-12-20	1375542/city/DU018-020488-	0
-7557	wrong	namesake_in_area	Skerries street, not Dublin's North Strand	reviewer	2026-12-20	1390827/street/-	300
-7558	wrong	namesake_in_area	North Strand street in Skerries, not Dublin's North Strand	reviewer	2026-12-20	1390827/street/-	300
+7557	right	-	North Strand inside Dublin circle	reviewer	2026-12-20	1375542/city/-	4000
+7558	right	-	North Strand inside Dublin circle	reviewer	2026-12-20	1375542/city/-	4000
 7559	right	-	Kilskeer	reviewer	2026-12-20	1414667/settlement/-	1900
 7564	right	-	-	reviewer	2026-12-20	1416747/settlement/-	1200
 7568	right	-	-	reviewer	2026-12-20	51413/settlement/-	1200
@@ -2414,6 +2429,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 8047	right	-	Dowth plundered 1170	reviewer	2026-12-20	1414648/settlement/-	1900
 8049	right	-	Kilskeer	reviewer	2026-12-20	1414667/settlement/-	1900
 8050	right	-	Castlekeeran site within parish circle	reviewer	2026-12-20	1894/parish/-	3000
+8052	right	-	Siena convent, Drogheda, in circle	reviewer	2026-12-20	1401930/feature/-	1500
 8054	right	-	Trim castle	reviewer	2026-12-20	1416699/settlement/-	1200
 8056	right	-	Dominican abbey of Trim	reviewer	2026-12-20	1416699/settlement/-	1200
 8057	right	-	Dominican friary within Trim circle	reviewer	2026-12-20	1416699/settlement/-	1200

@@ -27,7 +27,7 @@ module ApplicationHelper
     name = link ? link_to(text, place_path(place.logainm_id), class: "underline decoration-hairline underline-offset-4 hover:text-sign") : text
     return safe_join([ "#{spot.precision == 'street' ? 'On' : 'At'} #{spot.label} in ", name ]) if spot.is_a?(Landmark)
 
-    before, after = WHERE.fetch(spot.stand_in? ? PinPlace.precision_of(place.category) : spot.precision, "At %s").split("%s", 2)
+    before, after = WHERE.fetch(spot.stand_in? ? PinPlace.precision_for(place) : spot.precision, "At %s").split("%s", 2)
     safe_join([ before, name, after ])
   end
 
