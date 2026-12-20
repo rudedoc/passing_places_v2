@@ -10,7 +10,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 132	right	-	circle edge	reviewer	2026-12-19	34029/townland/-	700
 133	right	-	circle edge	reviewer	2026-12-19	34029/townland/-	700
 134	right	-	Mellifont Abbey landmark	reviewer	2026-12-19	34029/townland/LH023-007002-	0
-135	right	-	-	hand	2026-12-19	34029/townland/-	700
+135	right	-	Mellifont abbey within townland circle	reviewer	2026-12-20	34029/townland/-	1000
 139	right	-	-	reviewer	2026-12-19	167/settlement/-	1200
 141	right	-	Moore's house at abbey, circle edge	reviewer	2026-12-19	34029/townland/-	700
 142	right	-	circle edge	reviewer	2026-12-19	34029/townland/-	700
@@ -21,7 +21,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 148	right	-	-	reviewer	2026-12-19	1381917/street/-	150
 149	right	-	-	reviewer	2026-12-19	100002/county/way/1297446342	494
 150	right	-	-	reviewer	2026-12-19	1166922/settlement/-	1500
-151	right	-	-	hand	2026-12-19	1383555/street/-	150
+151	right	-	-	reviewer	2026-12-20	1383555/street/-	300
 153	right	-	-	reviewer	2026-12-19	100002/county/way/42266091	0
 154	right	-	-	reviewer	2026-12-19	1381917/street/-	150
 155	right	-	Mount Street Bridge ~1.2 km, inside Ballsbridge circle	reviewer	2026-12-19	57114/settlement/-	1500
@@ -50,8 +50,8 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 195	right	-	-	reviewer	2026-12-19	128825/settlement/-	1200
 198	right	-	-	reviewer	2026-12-19	1381917/street/-	150
 200	right	-	-	reviewer	2026-12-19	27150/townland/-	700
-202	right	-	-	hand	2026-12-19	100002/county/way/52881222	206
-204	right	-	-	hand	2026-12-19	1408284/street/-	150
+202	right	-	Skinner Row by Christ Church	reviewer	2026-12-20	100002/county/way/52881222	356
+204	doubtful	over_precise	robbery anywhere on a long road; 300 m circle	reviewer	2026-12-20	1408284/street/-	300
 205	right	-	Quarter Sessions at Green St	reviewer	2026-12-19	1383512/street/-	150
 206	right	-	-	reviewer	2026-12-19	1383385/street/-	150
 209	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
@@ -60,10 +60,10 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 212	right	-	Portobello barrack (and Roundtown) in the circle	reviewer	2026-12-19	57228/parish/-	3700
 214	right	-	-	reviewer	2026-12-19	1383539/street/-	150
 218	right	-	-	reviewer	2026-12-19	1166922/settlement/-	1500
-219	right	-	-	hand	2026-12-19	1166922/settlement/-	1500
+219	right	-	-	reviewer	2026-12-20	1166922/settlement/-	1900
 224	right	-	-	reviewer	2026-12-19	100002/county/way/129211848	361
 229	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
-230	right	-	-	hand	2026-12-19	1399926/city/-	4000
+230	right	-	parliament at Kilkenny	reviewer	2026-12-20	1399926/city/-	4000
 231	right	-	-	reviewer	2026-12-19	1416699/settlement/-	1200
 233	right	-	-	reviewer	2026-12-19	1399926/city/-	4000
 234	right	-	-	reviewer	2026-12-19	1416699/settlement/-	1200
@@ -85,7 +85,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 266	right	-	-	reviewer	2026-12-19	1411657/settlement/DU017-012002-	0
 267	right	-	-	reviewer	2026-12-19	1411657/settlement/-	1500
 268	right	-	-	reviewer	2026-12-19	1411657/settlement/-	1500
-270	right	-	-	hand	2026-12-19	17229/townland/-	700
+270	right	-	Dunsink Observatory in Dunsink townland	reviewer	2026-12-20	17229/townland/-	1000
 274	right	-	-	reviewer	2026-12-19	867/parish/-	3000
 275	right	-	-	reviewer	2026-12-19	17103/settlement/DU013-010001-	0
 276	right	-	-	reviewer	2026-12-19	867/parish/-	3000
@@ -94,8 +94,8 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 279	right	-	-	reviewer	2026-12-19	1411631/settlement/-	1200
 280	right	-	-	reviewer	2026-12-19	1411631/settlement/-	1200
 281	right	-	-	reviewer	2026-12-19	1411631/settlement/-	1200
-282	right	-	-	hand	2026-12-19	1411631/settlement/-	1200
-284	right	-	-	hand	2026-12-19	1411665/settlement/-	1500
+282	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+284	right	-	-	reviewer	2026-12-20	1411665/settlement/-	1900
 285	right	-	-	reviewer	2026-12-19	1411665/settlement/-	1500
 286	right	-	-	reviewer	2026-12-19	1412696/settlement/-	1500
 290	doubtful	other	'in Wexford' may mean the county; defeat site unknown	reviewer	2026-12-19	52128/settlement/-	1200
@@ -112,7 +112,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 304	right	-	-	reviewer	2026-12-19	1411753/settlement/-	1500
 305	right	-	-	reviewer	2026-12-19	1411753/settlement/-	1500
 308	right	-	-	reviewer	2026-12-19	1371589/settlement/-	1500
-309	right	-	-	hand	2026-12-19	1371589/settlement/-	1500
+309	right	-	houses burned in Finglas	reviewer	2026-12-20	1371589/settlement/-	1900
 310	right	-	-	reviewer	2026-12-19	17239/townland/-	700
 311	right	-	-	reviewer	2026-12-19	1371589/settlement/-	1500
 312	right	-	-	reviewer	2026-12-19	1371589/settlement/-	1500
@@ -127,14 +127,14 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 326	right	-	-	reviewer	2026-12-19	106076/site/-	0
 327	right	-	Duleek	reviewer	2026-12-19	1416482/settlement/-	1200
 328	right	-	Slane	reviewer	2026-12-19	1416750/settlement/-	1200
-329	right	-	-	hand	2026-12-19	57138/settlement/-	1500
+329	right	-	Marino House site within Donnycarney circle	reviewer	2026-12-20	57138/settlement/-	1900
 330	right	-	-	reviewer	2026-12-19	57138/settlement/-	1500
-331	right	-	-	hand	2026-12-19	57138/settlement/-	1500
+331	doubtful	other	book only believes Domhnach-aithir-Eamhna is Donnycarney	reviewer	2026-12-20	57138/settlement/-	1900
 333	right	-	monastery at edge of parish circle	reviewer	2026-12-19	2012/parish/-	3000
 335	right	-	St Mary's Abbey in Trim	reviewer	2026-12-19	1416699/settlement/-	1200
-336	right	-	-	hand	2026-12-19	1416699/settlement/-	1200
+336	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
 338	right	-	Newtown Trim	reviewer	2026-12-19	39224/townland/-	700
-339	right	-	-	hand	2026-12-19	39224/townland/ME036-049005-	0
+339	right	-	Newtown Trim cathedral	reviewer	2026-12-20	39224/townland/ME036-049005-	0
 342	right	-	Trim	reviewer	2026-12-19	1416699/settlement/-	1200
 343	right	-	Dundalk	reviewer	2026-12-19	1411629/settlement/-	1200
 349	right	-	Council Chamber in Dublin	reviewer	2026-12-19	1375542/city/-	4000
@@ -143,7 +143,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 352	right	-	Dublin	reviewer	2026-12-19	1375542/city/-	4000
 670	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
 671	right	-	-	reviewer	2026-12-19	100002/county/way/230613106	0
-672	right	-	-	hand	2026-12-19	1383426/street/-	150
+672	right	-	-	reviewer	2026-12-20	1383426/street/-	300
 675	right	-	-	reviewer	2026-12-19	1418532/site/-	0
 676	right	-	-	reviewer	2026-12-19	1381917/street/-	150
 677	right	-	-	reviewer	2026-12-19	1418532/site/-	0
@@ -161,7 +161,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 694	right	-	Taney church landmark	reviewer	2026-12-19	882/parish/way/532961531	0
 696	wrong	wrong_landmark	modern J.W. Sweetman pub on Burgh Quay, not Sweetman's 1798 house	reviewer	2026-12-19	100002/county/node/11030599280	0
 698	wrong	namesake_in_area	Newtown Castle Byrne is in Blackrock; chose a Newtown ~8 km south	reviewer	2026-12-19	16653/townland/-	1000
-699	right	-	-	hand	2026-12-19	16653/townland/-	700
+699	wrong	namesake_in_area	Newtown on the Strand is at Blackrock/Seapoint, mark is Newtown near Cabinteely	reviewer	2026-12-20	16653/townland/-	1000
 700	right	-	-	reviewer	2026-12-19	1412096/townland/-	700
 701	right	-	-	reviewer	2026-12-19	1412096/townland/-	700
 702	right	-	-	reviewer	2026-12-19	1412096/townland/-	700
@@ -181,7 +181,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 719	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 722	right	-	-	reviewer	2026-12-19	1167042/city/-	4000
 723	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
-724	right	-	-	hand	2026-12-19	1375542/city/-	4000
+724	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 731	doubtful	not_a_place_story	a 1300 lawsuit over Terenure rent; where it was heard is not said	reviewer	2026-12-19	57055/parish/-	3700
 732	right	-	-	reviewer	2026-12-19	57055/parish/-	3700
 734	right	-	-	reviewer	2026-12-19	57055/parish/-	3700
@@ -204,7 +204,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 756	right	-	-	reviewer	2026-12-19	1383601/street/-	150
 757	right	-	-	reviewer	2026-12-19	1383601/street/-	150
 758	right	-	near Dame's Gate	reviewer	2026-12-19	100002/county/way/846644599	317
-762	right	-	choose-v10/pin-v4: city circle, as approximate street	hand	2026-12-19	1381858/city/-	4300
+762	right	-	College Green within city circle	reviewer	2026-12-20	1381858/city/-	4700
 763	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
 764	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
 765	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
@@ -213,10 +213,10 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 772	right	-	-	reviewer	2026-12-19	1383376/street/-	150
 776	right	-	-	reviewer	2026-12-19	1383376/street/-	150
 777	right	-	-	reviewer	2026-12-19	1383376/street/-	150
-784	right	-	-	hand	2026-12-19	1165498/settlement/-	1500
-786	right	-	choose-v10/pin-v4: city circle, as approximate street	hand	2026-12-19	1381858/city/-	4300
+784	right	-	-	reviewer	2026-12-20	1165498/settlement/-	1900
+786	right	-	-	reviewer	2026-12-20	1381858/city/-	4700
 789	right	-	-	reviewer	2026-12-19	1383264/street/-	150
-791	right	-	-	hand	2026-12-19	1375542/city/-	4000
+791	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 792	right	-	-	reviewer	2026-12-19	1371590/settlement/-	1200
 795	right	-	Magazine Fort inside park circle	reviewer	2026-12-19	1166557/feature/-	1800
 796	wrong	abroad_namesake	Shrewsbury in England, put on Shrewsbury Road, Dublin	reviewer	2026-12-19	1383191/street/-	300
@@ -224,7 +224,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 800	right	-	-	reviewer	2026-12-19	17019/settlement/-	1200
 801	right	-	-	reviewer	2026-12-19	17019/settlement/-	1200
 802	right	-	-	reviewer	2026-12-19	1375542/city/DU018-020488-	0
-804	right	-	-	hand	2026-12-19	1384607/city/-	4000
+804	right	-	-	reviewer	2026-12-20	1384607/city/-	4000
 806	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
 807	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
 808	right	-	-	reviewer	2026-12-19	1412142/settlement/-	1500
@@ -258,19 +258,19 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 844	right	-	Cypress Grove inside Templeogue circle	reviewer	2026-12-19	1412324/settlement/-	1500
 845	right	-	-	reviewer	2026-12-19	1375542/city/DU018-020488-	0
 849	wrong	larger_place_misses	White Quakers place (Newlands/Kilvare) outside Tallaght circle	reviewer	2026-12-19	17457/settlement/-	1500
-850	right	-	-	hand	2026-12-19	1412155/settlement/-	1500
-851	right	-	-	hand	2026-12-19	17457/settlement/-	1500
+850	right	-	-	reviewer	2026-12-20	1412155/settlement/-	1900
+851	right	-	Tallaght barracks	reviewer	2026-12-20	17457/settlement/-	1900
 910	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
-911	right	-	-	hand	2026-12-19	1411659/settlement/-	1500
+911	right	-	buried in Donnybrook chancel	reviewer	2026-12-20	1411659/settlement/-	1900
 912	right	-	-	reviewer	2026-12-19	1412157/settlement/way/287103209	0
 913	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
 914	right	-	-	reviewer	2026-12-19	17491/settlement/-	1500
 915	right	-	-	reviewer	2026-12-19	17491/settlement/-	1500
 916	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
-917	right	-	-	hand	2026-12-19	17491/settlement/-	1500
+917	right	-	St Helen's within Booterstown circle	reviewer	2026-12-20	17491/settlement/-	1900
 918	right	-	-	reviewer	2026-12-19	880/parish/-	3000
 920	right	-	-	reviewer	2026-12-19	100002/county/way/282198105	0
-921	right	-	-	hand	2026-12-19	1381917/street/-	150
+921	right	-	-	reviewer	2026-12-20	1381917/street/-	300
 924	right	-	-	reviewer	2026-12-19	16609/feature/-	1500
 928	right	-	-	reviewer	2026-12-19	1406589/street/-	300
 929	right	-	-	reviewer	2026-12-19	17495/settlement/-	1500
@@ -283,7 +283,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 937	right	-	-	reviewer	2026-12-19	25775/settlement/-	1200
 940	right	-	-	reviewer	2026-12-19	1383248/street/-	150
 942	right	-	-	reviewer	2026-12-19	100002/county/way/1253784192	267
-944	right	-	-	hand	2026-12-19	137122/site/-	300
+944	right	-	burial at Glasnevin Cemetery	reviewer	2026-12-20	137122/site/-	300
 945	right	-	-	reviewer	2026-12-19	137122/site/-	300
 995	right	-	Dublin Castle	reviewer	2026-12-19	1375542/city/DU018-020488-	0
 1000	right	-	Brittas lakes	reviewer	2026-12-19	1165565/settlement/-	1200
@@ -294,28 +294,28 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1116	wrong	wrong_heading	churchyard opposite James's St fair is St James's, not St Thomas's; St Thomas's parish circle only at its edge	reviewer	2026-12-19	57102/parish/-	3000
 1117	doubtful	wrong_landmark	old St Paul's (C of I, North King St) put on the site point at Arran Quay (RC St Paul's)	reviewer	2026-12-19	1415881/site/-	0
 1118	right	-	-	reviewer	2026-12-19	57097/parish/-	3000
-1122	right	-	-	hand	2026-12-19	1383547/street/-	150
+1122	right	-	-	reviewer	2026-12-20	1383547/street/-	300
 1127	right	-	-	reviewer	2026-12-19	1383129/street/-	150
 1128	right	-	-	reviewer	2026-12-19	1383367/street/-	150
 1129	right	-	-	reviewer	2026-12-19	1383367/street/-	150
 1130	wrong	town_elsewhere	ancient Kilcullen church/crosses at Old Kilcullen ~3 km S of town	reviewer	2026-12-19	25711/settlement/-	1200
 1132	right	-	cave at Fenit; coarse	reviewer	2026-12-19	22035/settlement/-	1200
-1136	right	-	-	hand	2026-12-19	269/barony/-	8000
+1136	doubtful	other	Fintan's city is Taghmon, ~15 km W of the Forth circle	reviewer	2026-12-20	269/barony/-	8000
 1137	right	-	-	reviewer	2026-12-19	1411595/settlement/-	1200
 1138	right	-	-	reviewer	2026-12-19	100031/county/OF005-004----	0
-1139	right	-	-	hand	2026-12-19	1411561/settlement/-	1500
+1139	right	-	burning of Armagh 1196	reviewer	2026-12-20	1411561/settlement/-	1900
 1143	right	-	-	reviewer	2026-12-19	2482/parish/-	3000
 1147	doubtful	wrong_landmark	unnamed SMR church; may not be the early monastery (friary?)	reviewer	2026-12-19	1416336/settlement/KD040-002003-	0
 1148	right	-	-	reviewer	2026-12-19	1416336/settlement/-	1200
-1149	doubtful	wrong_landmark	abbey pillaged 1040 at the Franciscan friary of 1302	hand	2026-12-19	1416336/settlement/KD040-002005-	0
+1149	wrong	wrong_landmark	1040 abbey is early monastery at round tower, not the 1302 friary	reviewer	2026-12-20	1416336/settlement/KD040-002005-	0
 1150	right	-	-	reviewer	2026-12-19	1416336/settlement/-	1200
 1151	right	-	-	reviewer	2026-12-19	1416528/settlement/-	1200
 1194	right	-	-	reviewer	2026-12-19	1416334/settlement/-	1200
-1197	right	-	-	hand	2026-12-19	1416334/settlement/-	1200
+1197	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
 1199	right	-	-	reviewer	2026-12-19	28556/settlement/-	1200
 1225	right	-	Athlone	reviewer	2026-12-19	50734/settlement/-	1200
-1228	right	-	-	hand	2026-12-19	1960/parish/-	3000
-1229	right	-	-	hand	2026-12-19	1824/parish/ME025-022001-	0
+1228	right	-	-	reviewer	2026-12-20	1960/parish/-	3000
+1229	right	-	Ardbraccan churchyard	reviewer	2026-12-20	1824/parish/ME025-022001-	0
 1233	right	-	Castlepollard	reviewer	2026-12-19	51413/settlement/-	1200
 1234	right	-	Ardbraccan	reviewer	2026-12-19	1824/parish/-	3000
 1236	right	-	Moynalty	reviewer	2026-12-19	1414676/settlement/-	1500
@@ -329,14 +329,14 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1272	right	-	-	reviewer	2026-12-19	34228/townland/-	700
 1307	right	-	-	reviewer	2026-12-19	1385574/city/-	4000
 1308	right	-	-	reviewer	2026-12-19	1385574/city/-	4000
-1309	right	-	-	hand	2026-12-19	1385574/city/-	4000
+1309	right	-	Cork city	reviewer	2026-12-20	1385574/city/-	4000
 1311	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 1312	right	-	-	reviewer	2026-12-19	1390502/settlement/-	1200
 1316	right	-	-	reviewer	2026-12-19	38491/townland/-	700
 1320	right	-	-	reviewer	2026-12-19	1167042/city/-	4000
 1321	right	-	-	reviewer	2026-12-19	1384607/city/-	4000
 1325	right	-	-	reviewer	2026-12-19	1413945/settlement/-	1200
-1326	right	-	-	hand	2026-12-19	1390502/settlement/-	1200
+1326	right	-	-	reviewer	2026-12-20	1390502/settlement/-	1200
 1329	right	-	-	reviewer	2026-12-19	1385574/city/-	4000
 1330	right	-	-	reviewer	2026-12-19	1385574/city/-	4000
 1460	right	-	house at edge of parish circle	reviewer	2026-12-19	2713/parish/-	3000
@@ -351,12 +351,12 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1473	right	-	Puck's Castle, Rathmichael (tradition)	reviewer	2026-12-19	137256/site/-	0
 1474	right	-	Wicklow town	reviewer	2026-12-19	55959/settlement/-	1200
 1475	right	-	Church Mountain summit	reviewer	2026-12-19	113048/site/-	300
-1476	right	-	-	hand	2026-12-19	1416545/settlement/WI021-005001-	0
+1476	right	-	-	reviewer	2026-12-20	1416545/settlement/WI021-005001-	0
 1477	right	-	Donard church	reviewer	2026-12-19	1416545/settlement/WI021-005001-	0
 1478	right	-	Taughboyne parish, Donegal	reviewer	2026-12-19	814/parish/-	3000
 1479	right	-	Donard	reviewer	2026-12-19	1416545/settlement/-	1200
 1484	right	-	house ~2.9 km from parish point, circle edge	reviewer	2026-12-19	2713/parish/-	3000
-1485	right	-	-	hand	2026-12-19	1166107/settlement/-	1500
+1485	right	-	-	reviewer	2026-12-20	1166107/settlement/-	1900
 1486	right	-	circle edge	reviewer	2026-12-19	2713/parish/-	3000
 1487	right	-	circle edge	reviewer	2026-12-19	2713/parish/-	3000
 1503	right	-	circle edge	reviewer	2026-12-19	2713/parish/-	3000
@@ -370,9 +370,9 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1518	right	-	-	reviewer	2026-12-19	1416547/settlement/-	1200
 1519	right	-	-	reviewer	2026-12-19	1166183/settlement/-	1200
 1520	right	-	-	reviewer	2026-12-19	17457/settlement/-	1500
-1521	right	-	-	hand	2026-12-19	1375542/city/DU018-020488-	0
+1521	right	-	Dublin Castle yard	reviewer	2026-12-20	1375542/city/DU018-020488-	0
 1557	right	-	-	reviewer	2026-12-19	1416547/settlement/-	1200
-1558	right	-	-	hand	2026-12-19	1390502/settlement/-	1200
+1558	right	-	Sligo town	reviewer	2026-12-20	1390502/settlement/-	1200
 1560	right	-	-	reviewer	2026-12-19	55213/settlement/-	1200
 1563	right	-	-	reviewer	2026-12-19	24803/settlement/-	1200
 1565	doubtful	other	night walk from Dingle towards Smerwick; the village reached is probably Ballyferriter, ~3.7 km south	reviewer	2026-12-19	22598/townland/-	1000
@@ -392,11 +392,11 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1615	right	-	-	reviewer	2026-12-19	17499/townland/-	700
 1616	right	-	-	reviewer	2026-12-19	17499/townland/-	700
 1617	right	-	-	reviewer	2026-12-19	17499/townland/-	700
-1618	right	-	-	hand	2026-12-19	17499/townland/-	700
+1618	right	-	-	reviewer	2026-12-20	17499/townland/-	1000
 1619	right	-	-	reviewer	2026-12-19	17499/townland/-	700
 1620	right	-	-	reviewer	2026-12-19	17499/townland/-	700
 1621	right	-	-	reviewer	2026-12-19	17499/townland/-	700
-1622	right	-	-	hand	2026-12-19	17499/townland/-	700
+1622	right	-	-	reviewer	2026-12-20	17499/townland/-	1000
 1623	right	-	-	reviewer	2026-12-19	17499/townland/-	700
 1624	right	-	-	reviewer	2026-12-19	17499/townland/-	700
 1625	right	-	-	reviewer	2026-12-19	17499/townland/-	700
@@ -408,7 +408,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1631	wrong	larger_place_misses	Kingstown Harbour at Blackrock; Harbour not stripped	hand	2026-12-19	17495/settlement/-	1500
 1632	right	-	-	reviewer	2026-12-19	16614/townland/way/115596994	0
 1633	right	-	-	reviewer	2026-12-19	16614/townland/way/115596994	0
-1634	right	-	-	hand	2026-12-19	16614/townland/-	700
+1634	right	-	Bullock grange and castle	reviewer	2026-12-20	16614/townland/-	1000
 1635	right	-	-	reviewer	2026-12-19	16614/townland/-	700
 1636	right	-	-	reviewer	2026-12-19	16614/townland/way/115596994	0
 1638	right	-	-	reviewer	2026-12-19	16614/townland/-	700
@@ -421,7 +421,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1645	right	-	-	reviewer	2026-12-19	1412148/settlement/-	1500
 1647	doubtful	larger_place_misses	Christ Church in Blackrock ~2 km from Monkstown point; edge of circle at best	reviewer	2026-12-19	1412148/settlement/-	1500
 1648	doubtful	larger_place_misses	Christ Church in Blackrock ~2 km from Monkstown point; edge of circle at best	reviewer	2026-12-19	1412148/settlement/-	1500
-1649	right	-	-	hand	2026-12-19	16682/townland/-	700
+1649	right	-	Prior's court at Kill of the Grange	reviewer	2026-12-20	16682/townland/-	1000
 1650	right	-	-	reviewer	2026-12-19	16682/townland/-	700
 1652	right	-	-	reviewer	2026-12-19	853/parish/-	3000
 1659	right	-	-	reviewer	2026-12-19	57113/townland/-	700
@@ -439,10 +439,10 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1672	right	-	-	reviewer	2026-12-19	17503/settlement/-	1500
 1673	right	-	-	reviewer	2026-12-19	16606/townland/-	700
 1674	right	-	-	reviewer	2026-12-19	16606/townland/-	700
-1675	right	-	-	hand	2026-12-19	16606/townland/-	700
+1675	right	-	-	reviewer	2026-12-20	16606/townland/-	1000
 1676	right	-	-	reviewer	2026-12-19	16606/townland/-	700
 1678	right	-	-	reviewer	2026-12-19	16606/townland/-	700
-1680	right	-	-	hand	2026-12-19	16606/townland/-	700
+1680	right	-	-	reviewer	2026-12-20	16606/townland/-	1000
 1681	right	-	-	reviewer	2026-12-19	1412139/settlement/-	1500
 1683	right	-	-	reviewer	2026-12-19	1412139/settlement/DU026-013008-	0
 1685	right	-	-	reviewer	2026-12-19	16662/settlement/-	1200
@@ -451,7 +451,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1688	right	-	-	reviewer	2026-12-19	1165484/settlement/-	1900
 1689	right	-	-	reviewer	2026-12-19	1412139/settlement/DU026-013008-	0
 1690	right	-	-	reviewer	2026-12-19	1412139/settlement/-	1500
-1691	right	-	-	hand	2026-12-19	1371587/settlement/-	1200
+1691	right	-	Carrickmines castle	reviewer	2026-12-20	1371587/settlement/-	1200
 1692	right	-	-	reviewer	2026-12-19	1371587/settlement/-	1200
 1693	right	-	-	reviewer	2026-12-19	1371587/settlement/-	1200
 1694	right	-	-	reviewer	2026-12-19	1371587/settlement/-	1200
@@ -473,8 +473,8 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1717	right	-	-	reviewer	2026-12-19	1166779/settlement/-	1500
 1718	right	-	-	reviewer	2026-12-19	1166779/settlement/-	1500
 1720	right	-	-	reviewer	2026-12-19	1391286/settlement/DU017-004----	0
-1721	right	-	-	hand	2026-12-19	1391286/settlement/-	1200
-1722	right	-	-	hand	2026-12-19	1391286/settlement/-	1200
+1721	right	-	-	reviewer	2026-12-20	1391286/settlement/-	1200
+1722	right	-	-	reviewer	2026-12-20	1391286/settlement/-	1200
 1723	right	-	-	reviewer	2026-12-19	1375542/city/DU018-020488-	0
 1724	right	-	-	reviewer	2026-12-19	1412696/settlement/DU013-017001-	0
 1725	right	-	-	reviewer	2026-12-19	1391286/settlement/-	1200
@@ -499,11 +499,11 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1754	right	-	-	reviewer	2026-12-19	17131/settlement/-	1500
 1757	right	-	-	reviewer	2026-12-19	17131/settlement/-	1500
 1758	doubtful	over_precise	accident in grounds toward Leixlip, not at Lucan House	reviewer	2026-12-19	17131/settlement/way/39580594	0
-1759	right	-	-	hand	2026-12-19	17122/townland/-	700
+1759	right	-	St. Edmondsbury, east of Lucan	reviewer	2026-12-20	17122/townland/-	1000
 1760	right	-	-	reviewer	2026-12-19	17131/settlement/-	1500
 1761	right	-	-	reviewer	2026-12-19	17131/settlement/-	1500
 1765	right	-	-	reviewer	2026-12-19	825/parish/DU017-028001-	0
-1767	right	-	-	hand	2026-12-19	1375542/city/-	4000
+1767	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 1768	right	-	-	reviewer	2026-12-19	17120/townland/-	700
 1769	right	-	-	reviewer	2026-12-19	17120/townland/-	700
 1771	right	-	-	reviewer	2026-12-19	17123/townland/-	700
@@ -511,7 +511,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1773	right	-	-	reviewer	2026-12-19	17402/townland/-	700
 1775	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 1776	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
-1777	right	-	-	hand	2026-12-19	1375542/city/-	4000
+1777	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 1778	right	-	-	reviewer	2026-12-19	1411663/settlement/-	1500
 1780	right	-	-	reviewer	2026-12-19	871/parish/-	3000
 1782	right	-	-	reviewer	2026-12-19	1411656/settlement/-	1900
@@ -521,7 +521,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1786	right	-	-	reviewer	2026-12-19	1411594/settlement/-	1500
 1787	right	-	-	reviewer	2026-12-19	1411594/settlement/-	1900
 1788	right	-	-	reviewer	2026-12-19	17374/townland/-	700
-1789	right	-	-	hand	2026-12-19	1375542/city/DU018-020488-	0
+1789	right	-	kern confined in Dublin Castle	reviewer	2026-12-20	1375542/city/DU018-020488-	0
 1790	right	-	-	reviewer	2026-12-19	1411594/settlement/-	1900
 1791	right	-	-	reviewer	2026-12-19	17374/townland/-	1000
 1792	right	-	-	reviewer	2026-12-19	837/parish/-	3000
@@ -536,15 +536,15 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1806	right	-	-	reviewer	2026-12-19	17465/settlement/-	1500
 1807	right	-	-	reviewer	2026-12-19	17465/settlement/-	1500
 1809	right	-	-	reviewer	2026-12-19	17465/settlement/-	1500
-1810	right	-	-	hand	2026-12-19	17465/settlement/-	1500
+1810	right	-	-	reviewer	2026-12-20	17465/settlement/-	1900
 1811	right	-	-	reviewer	2026-12-19	17465/settlement/-	1500
 1812	right	-	-	reviewer	2026-12-19	17465/settlement/-	1500
 1813	right	-	-	reviewer	2026-12-19	17465/settlement/-	1500
 1814	right	-	-	reviewer	2026-12-19	17465/settlement/-	1500
 1815	right	-	-	reviewer	2026-12-19	890/parish/-	3000
 1816	right	-	-	reviewer	2026-12-19	1436517/site/-	300
-1817	right	-	choose-v10/pin-v4: Dolphin's Barn inside the city circle	hand	2026-12-19	1379329/city/-	4300
-1818	right	-	choose-v10/pin-v4: Dolphin's Barn inside the city circle	hand	2026-12-19	1379329/city/-	4300
+1817	right	-	-	reviewer	2026-12-20	1379329/city/-	4700
+1818	right	-	Dolphin's Barn inside coarse city circle	reviewer	2026-12-20	1379329/city/-	4700
 1822	right	-	-	reviewer	2026-12-19	1166221/settlement/-	1500
 1826	right	-	-	reviewer	2026-12-19	1166557/feature/-	1800
 1834	right	-	-	reviewer	2026-12-19	1383828/city/-	4000
@@ -556,30 +556,30 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1840	right	-	-	reviewer	2026-12-19	57123/settlement/-	1500
 1841	right	-	-	reviewer	2026-12-19	57123/settlement/-	1500
 1842	right	-	-	reviewer	2026-12-19	57123/settlement/-	1500
-1843	right	-	-	hand	2026-12-19	57123/settlement/-	1500
+1843	right	-	-	reviewer	2026-12-20	57123/settlement/-	1900
 1844	right	-	-	reviewer	2026-12-19	57123/settlement/-	1500
 1845	right	-	-	reviewer	2026-12-19	1166557/feature/-	1800
 1846	right	-	-	reviewer	2026-12-19	1166557/feature/-	1800
 1847	right	-	-	reviewer	2026-12-19	1166557/feature/-	1800
 1848	right	-	-	reviewer	2026-12-19	1166557/feature/-	1800
 1853	right	-	-	reviewer	2026-12-19	1166557/feature/-	1800
-1854	right	-	-	hand	2026-12-19	1166557/feature/-	1800
+1854	right	-	-	reviewer	2026-12-20	1166557/feature/-	2200
 1855	wrong	street_estate	the lodge is Mountjoy House (Ordnance Survey) in the Phoenix Park, ~1 km east of this Castleknock street	reviewer	2026-12-19	1393034/street/-	300
 1856	right	-	-	reviewer	2026-12-19	1166557/feature/-	1800
 1857	right	-	Hibernian school ~1.4 km, inside 1.8 km	reviewer	2026-12-19	1166557/feature/-	1800
-1859	right	-	choose-v10/pin-v4: city circle, as approximate street	hand	2026-12-19	1381858/city/-	4300
+1859	right	-	Hoggen Green is College Green	reviewer	2026-12-20	1381858/city/-	4700
 1860	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
 1862	right	-	-	reviewer	2026-12-19	100002/county/way/4476041	259
 1864	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
 1865	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
 1866	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
-1875	right	-	-	hand	2026-12-19	100002/county/relation/3676582	0
+1875	right	-	Parliament House, College Green	reviewer	2026-12-20	100002/county/relation/3676582	0
 1878	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
 1879	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
 1880	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
 1881	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/way/4476041	259
 1882	right	-	-	reviewer	2026-12-19	1375542/city/DU018-020488-	0
-1885	right	-	-	hand	2026-12-19	17502/townland/-	700
+1885	right	-	field by Lord Clonmel's Temple Hill, Blackrock	reviewer	2026-12-20	17502/townland/-	1000
 1886	right	-	Magee's field by Temple Hill, Blackrock	reviewer	2026-12-19	17502/townland/-	700
 1888	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
 1889	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
@@ -591,10 +591,10 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1895	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
 1896	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
 1897	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
-1898	right	-	choose-v10/pin-v4: city circle, as approximate street	hand	2026-12-19	1381858/city/-	4300
-1899	right	-	-	hand	2026-12-19	1381917/street/-	150
+1898	right	-	-	reviewer	2026-12-20	1381858/city/-	4700
+1899	right	-	-	reviewer	2026-12-20	1381917/street/-	300
 1900	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
-1901	right	-	-	hand	2026-12-19	1381917/street/-	150
+1901	right	-	-	reviewer	2026-12-20	1381917/street/-	300
 1902	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
 1903	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
 1904	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
@@ -616,7 +616,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1928	right	-	-	reviewer	2026-12-19	1383376/street/-	150
 1932	right	-	-	reviewer	2026-12-19	1167214/street/-	150
 1933	right	-	Smock Alley Theatre on old theatre site	reviewer	2026-12-19	100002/county/way/230101514	0
-1936	right	-	-	hand	2026-12-19	1383376/street/-	150
+1936	right	-	-	reviewer	2026-12-20	1383376/street/-	300
 1937	right	-	-	reviewer	2026-12-19	1383376/street/-	150
 1938	right	-	-	reviewer	2026-12-19	1383376/street/-	150
 1939	right	-	-	reviewer	2026-12-19	1383376/street/-	150
@@ -625,18 +625,18 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1942	right	-	-	reviewer	2026-12-19	1383376/street/-	150
 1944	doubtful	other	Mrs Crawford played at her own Crow Street theatre, ~350 m east; Smock Alley was Siddons's	reviewer	2026-12-19	1167214/street/-	300
 1945	right	-	-	reviewer	2026-12-19	1383376/street/-	150
-1946	right	-	-	hand	2026-12-19	1383376/street/-	150
+1946	right	-	Crow Street theatre	reviewer	2026-12-20	1383376/street/-	300
 1947	right	-	-	reviewer	2026-12-19	1383376/street/-	150
 1948	right	-	-	reviewer	2026-12-19	1383376/street/-	150
 1952	right	-	Crow-street reopened Jan 1788	reviewer	2026-12-19	1383376/street/-	150
-1953	right	-	-	hand	2026-12-19	1383376/street/-	150
+1953	right	-	Daly's Crow Street theatre	reviewer	2026-12-20	1383376/street/-	300
 1954	doubtful	wrong_heading	theatre unnamed in passage; Kelly's 1787 nights under Rutland were probably at Smock Alley, not Crow Street (reopened 1788)	reviewer	2026-12-19	1383376/street/-	300
 1955	doubtful	wrong_heading	same Kelly season; theatre unnamed, probably Smock Alley	reviewer	2026-12-19	1383376/street/-	300
 1956	right	-	-	reviewer	2026-12-19	1383376/street/-	150
 1958	right	-	-	reviewer	2026-12-19	1383376/street/-	150
 1959	right	-	-	reviewer	2026-12-19	1383601/street/-	150
 1960	right	-	-	reviewer	2026-12-19	1412160/settlement/-	1500
-1964	right	-	-	hand	2026-12-19	1383376/street/-	150
+1964	right	-	-	reviewer	2026-12-20	1383376/street/-	300
 1968	right	-	-	reviewer	2026-12-19	1383376/street/-	150
 1969	right	-	-	reviewer	2026-12-19	1383376/street/-	150
 1970	right	-	-	reviewer	2026-12-19	1383376/street/-	150
@@ -648,11 +648,11 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 1989	right	-	-	reviewer	2026-12-19	1383248/street/-	150
 1990	right	-	-	reviewer	2026-12-19	1383248/street/-	150
 1993	right	-	-	reviewer	2026-12-19	882/parish/-	3000
-2002	right	-	-	hand	2026-12-19	1375542/city/-	4000
+2002	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 2004	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 2005	right	-	Parliament House landmark	reviewer	2026-12-19	100002/county/relation/3676582	0
 2011	right	-	-	reviewer	2026-12-19	1382933/street/-	150
-2012	right	-	-	hand	2026-12-19	1383248/street/-	150
+2012	right	-	tavern on Dame St	reviewer	2026-12-20	1383248/street/-	300
 2013	right	-	-	reviewer	2026-12-19	1383248/street/-	150
 2014	right	-	-	reviewer	2026-12-19	1383248/street/-	150
 2015	right	-	-	reviewer	2026-12-19	1383248/street/-	150
@@ -660,26 +660,26 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2017	right	-	Daly's at College Green end, ~200 m, circle edge	reviewer	2026-12-19	1383248/street/-	150
 2018	right	-	Daly's at College Green end, circle edge	reviewer	2026-12-19	1383248/street/-	150
 2019	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/-	4300
-2020	right	-	-	hand	2026-12-19	1383248/street/-	150
+2020	right	-	-	reviewer	2026-12-20	1383248/street/-	300
 2028	right	-	-	reviewer	2026-12-19	1383248/street/-	150
 2029	wrong	wrong_landmark	RIA was in Grafton St in 1791; Dawson St house only from 1852	reviewer	2026-12-19	100002/county/way/269121322	0
 2030	right	-	Westmoreland St end of quay, circle edge	reviewer	2026-12-19	1381039/street/-	150
-2032	right	-	-	hand	2026-12-19	1165498/settlement/-	1500
+2032	right	-	-	reviewer	2026-12-20	1165498/settlement/-	1900
 2044	right	-	W end of George's Quay at circle edge	reviewer	2026-12-19	1381055/street/-	150
 2045	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
-2048	right	-	-	hand	2026-12-19	1375542/city/-	4000
+2048	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 2049	right	-	choose-v10/pin-v4: city circle, as approximate street	reviewer	2026-12-19	1381858/city/way/4476041	259
 2050	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 2054	right	-	-	reviewer	2026-12-19	1416257/settlement/-	1200
 2056	right	-	-	reviewer	2026-12-19	167/settlement/-	1200
-2057	right	-	-	hand	2026-12-19	16636/townland/-	700
+2057	right	-	Owenstown, Booterstown area (Mount Merrion hill)	reviewer	2026-12-20	16636/townland/-	1000
 2059	wrong	other	'this town' is Ballybough: Decer's bridge crossed the Tolka there, ~3 km west of the Clontarf point	reviewer	2026-12-19	1411658/settlement/-	1900
 2060	right	-	-	reviewer	2026-12-19	1165437/settlement/-	1500
 2062	right	-	-	reviewer	2026-12-19	1412145/settlement/-	1500
 2065	right	-	-	reviewer	2026-12-19	1411658/settlement/-	1500
-2066	right	-	-	hand	2026-12-19	1411658/settlement/-	1500
-2068	right	-	-	hand	2026-12-19	1416528/settlement/-	1200
-2069	right	-	-	hand	2026-12-19	1375542/city/-	4000
+2066	right	-	plains of Clontarf at Clontarf	reviewer	2026-12-20	1411658/settlement/-	1900
+2068	right	-	east end of Killaloe bridge (Ballina), within circle	reviewer	2026-12-20	1416528/settlement/-	1200
+2069	right	-	landing at Dublin before Clontarf	reviewer	2026-12-20	1375542/city/-	4000
 2070	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 2073	right	-	-	reviewer	2026-12-19	1411595/settlement/-	1200
 2074	right	-	Duleek monastic site	reviewer	2026-12-19	1416482/settlement/ME027-038001-	0
@@ -696,7 +696,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2092	right	-	-	reviewer	2026-12-19	1411658/settlement/-	1500
 2094	right	-	-	reviewer	2026-12-19	1411658/settlement/-	1500
 2095	right	-	-	reviewer	2026-12-19	1411658/settlement/-	1500
-2104	right	-	-	hand	2026-12-19	1411658/settlement/-	1500
+2104	right	-	Clontarf one of the three named places	reviewer	2026-12-20	1411658/settlement/-	1900
 2105	right	-	-	reviewer	2026-12-19	1371588/settlement/-	1200
 2106	right	-	-	reviewer	2026-12-19	127001/settlement/-	1500
 2107	right	-	-	reviewer	2026-12-19	17540/settlement/-	1500
@@ -706,19 +706,19 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2113	right	-	-	reviewer	2026-12-19	17540/settlement/-	1500
 2114	right	-	-	reviewer	2026-12-19	137100/site/-	0
 2115	right	-	-	reviewer	2026-12-19	17540/settlement/-	1500
-2116	right	-	-	hand	2026-12-19	17540/settlement/-	1500
+2116	right	-	-	reviewer	2026-12-20	17540/settlement/-	1900
 2118	right	-	-	reviewer	2026-12-19	17540/settlement/-	1500
 2119	right	-	-	reviewer	2026-12-19	17540/settlement/-	1500
-2120	right	-	-	hand	2026-12-19	17540/settlement/-	1500
+2120	right	-	-	reviewer	2026-12-20	17540/settlement/-	1900
 2121	right	-	-	reviewer	2026-12-19	17540/settlement/-	1500
 2122	right	-	-	reviewer	2026-12-19	17540/settlement/-	1500
 2123	right	-	-	reviewer	2026-12-19	17540/settlement/-	1500
-2126	right	-	choose-v10/pin-v4: Oxmantown Green inside the city circle	hand	2026-12-19	1381870/city/-	4300
+2126	right	-	-	reviewer	2026-12-20	1381870/city/-	4700
 2127	right	-	-	reviewer	2026-12-19	1372816/parish/-	3000
 2128	right	-	-	reviewer	2026-12-19	17540/settlement/-	1500
-2129	right	-	-	hand	2026-12-19	1436517/site/-	300
+2129	right	-	-	reviewer	2026-12-20	1436517/site/-	300
 2130	right	-	-	reviewer	2026-12-19	17540/settlement/-	1500
-2131	right	-	-	hand	2026-12-19	17540/settlement/-	1500
+2131	right	-	-	reviewer	2026-12-20	17540/settlement/-	1900
 2132	right	-	-	reviewer	2026-12-19	17540/settlement/-	1500
 2133	right	-	-	reviewer	2026-12-19	17540/settlement/-	1500
 2135	right	-	-	reviewer	2026-12-19	17540/settlement/-	1500
@@ -726,9 +726,9 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2139	right	-	-	reviewer	2026-12-19	17540/settlement/-	1900
 2142	right	-	-	reviewer	2026-12-19	120017/settlement/-	1500
 2144	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
-2147	right	-	-	hand	2026-12-19	1165655/settlement/-	1200
+2147	right	-	Cahir Castle, Tipperary, inside circle	reviewer	2026-12-20	1165655/settlement/-	1200
 2150	right	-	-	reviewer	2026-12-19	1436517/site/-	300
-2152	right	-	-	hand	2026-12-19	1399926/city/-	4000
+2152	right	-	Confederation at Kilkenny	reviewer	2026-12-20	1399926/city/-	4000
 2153	right	-	-	reviewer	2026-12-19	17542/townland/-	700
 2158	right	-	-	reviewer	2026-12-19	17019/settlement/-	1200
 2169	right	-	-	reviewer	2026-12-19	1399926/city/-	4000
@@ -743,7 +743,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2207	right	-	-	reviewer	2026-12-19	16955/townland/-	700
 2208	right	-	-	reviewer	2026-12-19	1411922/settlement/-	1200
 2210	right	-	-	reviewer	2026-12-19	1411922/settlement/-	1200
-2211	right	-	-	hand	2026-12-19	1383828/city/-	4000
+2211	wrong	other	buried at Inislounaght abbey near Clonmel, not Waterford	reviewer	2026-12-20	1383828/city/-	4000
 2214	right	-	-	reviewer	2026-12-19	1167042/city/-	4000
 2221	right	-	-	reviewer	2026-12-19	17276/townland/-	700
 2222	right	-	-	reviewer	2026-12-19	1383594/street/-	150
@@ -780,19 +780,19 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2284	wrong	town_elsewhere	Killeigh = Killeek parish, Co. Dublin; put at Killeigh, Offaly	reviewer	2026-12-19	1416833/settlement/-	1200
 2288	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
 2293	right	-	-	reviewer	2026-12-19	1371589/settlement/-	1500
-2294	right	-	-	hand	2026-12-19	1371589/settlement/-	1500
+2294	right	-	Finglas in 1171 siege	reviewer	2026-12-20	1371589/settlement/-	1900
 2295	right	-	-	reviewer	2026-12-19	1371589/settlement/-	1500
 2297	right	-	-	reviewer	2026-12-19	1371589/settlement/-	1500
 2298	right	-	-	reviewer	2026-12-19	1371589/settlement/-	1500
 2299	right	-	-	reviewer	2026-12-19	1371589/settlement/-	1500
 2300	right	-	-	reviewer	2026-12-19	1371589/settlement/-	1900
-2301	right	-	-	hand	2026-12-19	1371589/settlement/-	1500
+2301	right	-	-	reviewer	2026-12-20	1371589/settlement/-	1900
 2302	right	-	-	reviewer	2026-12-19	1371589/settlement/-	1500
 2303	right	-	-	reviewer	2026-12-19	1371589/settlement/-	1500
 2307	right	-	-	reviewer	2026-12-19	1371589/settlement/-	1500
 2308	right	-	-	reviewer	2026-12-19	1412162/settlement/-	1500
 2309	right	-	-	reviewer	2026-12-19	16781/townland/DU011-002001-	0
-2310	right	-	-	hand	2026-12-19	16781/townland/-	700
+2310	right	-	-	reviewer	2026-12-20	16781/townland/-	1000
 2311	right	-	-	reviewer	2026-12-19	1375542/city/DU018-020488-	0
 2315	right	-	-	reviewer	2026-12-19	847/parish/-	3000
 2317	right	-	-	reviewer	2026-12-19	838/parish/-	3000
@@ -812,38 +812,38 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2333	right	-	-	reviewer	2026-12-19	16994/settlement/-	1200
 2334	right	-	-	reviewer	2026-12-19	16994/settlement/-	1200
 2335	right	-	-	reviewer	2026-12-19	16994/settlement/-	1200
-2340	right	-	-	hand	2026-12-19	17034/feature/-	1500
+2340	right	-	-	reviewer	2026-12-20	17034/feature/-	1500
 2341	right	-	-	reviewer	2026-12-19	17034/feature/DU005-019----	0
 2342	right	-	-	reviewer	2026-12-19	17034/feature/DU005-019----	0
 2343	doubtful	larger_place_misses	St Patrick's Island ~3.4-3.7 km from Holmpatrick parish centre, 3 km circle	reviewer	2026-12-19	849/parish/-	3000
 2344	doubtful	larger_place_misses	synod on St Patrick's Island, just outside Holmpatrick 3 km circle	reviewer	2026-12-19	849/parish/-	3000
 2345	right	-	-	reviewer	2026-12-19	849/parish/-	3000
 2346	right	-	-	reviewer	2026-12-19	849/parish/DU005-031----	0
-2347	right	-	-	hand	2026-12-19	16636/townland/-	700
+2347	right	-	Owenstown in this county	reviewer	2026-12-20	16636/townland/-	1000
 2348	right	-	-	reviewer	2026-12-19	127107/settlement/-	1200
 2349	right	-	-	reviewer	2026-12-19	127107/settlement/-	1200
 2350	right	-	castle at Skerries in Holmpatrick parish	reviewer	2026-12-19	849/parish/-	3000
 2351	right	-	-	reviewer	2026-12-19	127107/settlement/-	1200
 2352	wrong	abroad_namesake	yacht Mary wrecked 1675 on the Skerries off Anglesey, en route to Chester	reviewer	2026-12-19	127107/settlement/-	1200
-2354	right	-	-	hand	2026-12-19	16701/townland/-	700
+2354	right	-	-	reviewer	2026-12-20	16701/townland/-	1000
 2356	right	-	-	reviewer	2026-12-19	1411857/townland/-	700
 2357	right	-	-	reviewer	2026-12-19	1411857/townland/-	700
 2358	right	-	-	reviewer	2026-12-19	1411857/townland/-	700
 2359	right	-	harbour at edge of townland circle	reviewer	2026-12-19	1411857/townland/-	700
-2367	right	-	-	hand	2026-12-19	167/settlement/-	1200
+2367	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
 2375	right	-	-	reviewer	2026-12-19	50734/settlement/-	1200
 2376	right	-	-	reviewer	2026-12-19	1167042/city/-	4000
 2377	right	-	Bremore Castle, Balbriggan	reviewer	2026-12-19	16704/townland/way/293335436	0
 2379	right	-	-	reviewer	2026-12-19	16861/settlement/-	1200
 2381	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 2382	right	-	-	reviewer	2026-12-19	1399926/city/-	4000
-2383	right	-	-	hand	2026-12-19	17248/townland/-	700
+2383	doubtful	namesake_in_area	Dalton's Hollywood may be Holywood parish near Naul, not this townland	reviewer	2026-12-20	17248/townland/-	1000
 2385	right	-	book places Gabhra at Garristown	reviewer	2026-12-19	16828/settlement/-	1200
 2386	right	-	-	reviewer	2026-12-19	1411862/townland/-	700
 2388	right	-	-	reviewer	2026-12-19	16737/settlement/-	1200
 2390	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 2413	right	-	-	reviewer	2026-12-19	1411657/settlement/-	1500
-2418	right	-	-	hand	2026-12-19	1382514/street/-	150
+2418	doubtful	other	Old Bridge (Bridge St) about 400 m east of the Usher's Island circle	reviewer	2026-12-20	1382514/street/-	300
 2426	right	-	-	reviewer	2026-12-19	1375542/city/DU018-020488-	0
 2427	right	-	-	reviewer	2026-12-19	1166557/feature/-	1800
 2428	right	-	-	reviewer	2026-12-19	57081/parish/-	3000
@@ -878,7 +878,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2459	wrong	larger_place_misses	Dolphin's Barn put at Castleknock (stale heading), ~5 km off	reviewer	2026-12-19	1411657/settlement/-	1500
 2472	right	-	-	reviewer	2026-12-19	1375542/city/DU018-020488-	0
 2476	right	-	toll taken and goods sold in Waterford city	reviewer	2026-12-19	1383828/city/-	4000
-2477	right	-	-	hand	2026-12-19	1416699/settlement/-	1200
+2477	right	-	prisoner held at Trim	reviewer	2026-12-20	1416699/settlement/-	1200
 2483	right	-	-	reviewer	2026-12-19	1375542/city/DU018-020488-	0
 2484	right	-	-	reviewer	2026-12-19	1411658/settlement/-	1500
 2486	right	-	-	reviewer	2026-12-19	1375542/city/DU018-020488-	0
@@ -886,11 +886,11 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2495	right	-	Royal Hospital inside park circle edge	reviewer	2026-12-19	1166557/feature/-	1800
 2496	right	-	-	hand	2026-12-19	1412140/settlement/-	1500
 2498	right	-	-	reviewer	2026-12-19	1412140/settlement/-	1500
-2500	right	-	-	hand	2026-12-19	127058/settlement/-	1500
+2500	right	-	Sarah's Bridge at Islandbridge	reviewer	2026-12-20	127058/settlement/-	1900
 2505	right	-	esker ridge at Esker; etymology rather than event	reviewer	2026-12-19	843/parish/-	3000
 2506	right	-	-	reviewer	2026-12-19	17131/settlement/-	1500
 2508	right	-	-	reviewer	2026-12-19	17131/settlement/-	1500
-2509	right	-	-	hand	2026-12-19	17131/settlement/DU017-019006-	0
+2509	right	-	bridge at Lucan	reviewer	2026-12-20	17131/settlement/DU017-019006-	0
 2511	wrong	namesake_in_area	St Catherine's priory by Leixlip (de Peche 1219) put at St Catherine's parish, Dublin city	reviewer	2026-12-19	2917/parish/-	3000
 2512	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 2515	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
@@ -900,7 +900,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2529	right	-	-	reviewer	2026-12-19	17167/settlement/-	1200
 2530	right	-	book doubts the 632 battle was here, but Ath Goan in iarthar Life fits this Athgoe	reviewer	2026-12-19	17151/townland/-	1000
 2531	right	-	Kilmahuddrick church site	reviewer	2026-12-19	100002/county/way/231688854	0
-2532	right	-	-	hand	2026-12-19	17465/settlement/-	1500
+2532	right	-	Crumlin manor court	reviewer	2026-12-20	17465/settlement/-	1900
 2533	right	-	-	reviewer	2026-12-19	17465/settlement/-	1500
 2534	right	-	-	reviewer	2026-12-19	17465/settlement/-	1500
 2535	right	-	-	reviewer	2026-12-19	17465/settlement/-	1500
@@ -920,14 +920,14 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2571	right	-	-	reviewer	2026-12-19	129737/city/-	4300
 2589	right	-	-	reviewer	2026-12-19	1412324/settlement/-	1500
 2590	right	-	-	reviewer	2026-12-19	1412324/settlement/-	1500
-2591	right	-	-	hand	2026-12-19	57184/settlement/-	1500
+2591	right	-	-	reviewer	2026-12-20	57184/settlement/-	1900
 2592	right	-	-	reviewer	2026-12-19	57184/settlement/-	1500
 2593	right	-	-	reviewer	2026-12-19	1412155/settlement/-	1500
 2594	right	-	-	reviewer	2026-12-19	1412154/settlement/-	1500
 2595	right	-	-	reviewer	2026-12-19	1412154/settlement/-	1500
-2596	right	-	-	hand	2026-12-19	1412154/settlement/way/23380072	0
+2596	right	-	-	reviewer	2026-12-20	1412154/settlement/way/23380072	0
 2597	right	-	-	reviewer	2026-12-19	1412154/settlement/-	1500
-2598	right	-	-	hand	2026-12-19	1412154/settlement/-	1500
+2598	right	-	-	reviewer	2026-12-20	1412154/settlement/-	1900
 2600	right	-	author's visit on eclipse day, not an eclipse observation	reviewer	2026-12-19	886/parish/-	3000
 2601	right	-	Cullenswood, Ranelagh, in the circle	reviewer	2026-12-19	57130/parish/-	3700
 2602	right	-	Cullenswood	reviewer	2026-12-19	57130/parish/-	3700
@@ -941,8 +941,8 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2617	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
 2618	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
 2619	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
-2620	right	-	-	hand	2026-12-19	1412157/settlement/-	1500
-2621	right	-	-	hand	2026-12-19	1412157/settlement/-	1500
+2620	right	-	-	reviewer	2026-12-20	1412157/settlement/-	1900
+2621	right	-	-	reviewer	2026-12-20	1412157/settlement/-	1900
 2623	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
 2624	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
 2625	right	-	-	reviewer	2026-12-19	1412157/settlement/way/376339235	0
@@ -953,13 +953,13 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2633	right	-	-	reviewer	2026-12-19	1412148/settlement/DU023-014001-	0
 2634	right	-	-	reviewer	2026-12-19	1412148/settlement/-	1500
 2635	right	-	-	reviewer	2026-12-19	1412148/settlement/-	1500
-2644	right	-	-	hand	2026-12-19	16614/townland/-	700
+2644	right	-	-	reviewer	2026-12-20	16614/townland/-	1000
 2645	right	-	-	reviewer	2026-12-19	16614/townland/-	700
 2646	right	-	-	reviewer	2026-12-19	16608/site/-	0
 2647	right	-	-	hand	2026-12-19	17503/settlement/-	1500
 2648	right	-	-	reviewer	2026-12-19	17503/settlement/-	1500
 2649	right	-	-	reviewer	2026-12-19	17503/settlement/-	1500
-2650	right	-	-	hand	2026-12-19	17503/settlement/-	1500
+2650	right	-	-	reviewer	2026-12-20	17503/settlement/-	1900
 2651	right	-	-	reviewer	2026-12-19	17503/settlement/-	1500
 2652	right	-	-	reviewer	2026-12-19	17503/settlement/-	1500
 2653	right	-	-	reviewer	2026-12-19	1412115/townland/-	700
@@ -967,7 +967,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2655	right	-	-	reviewer	2026-12-19	1412115/townland/-	700
 2656	right	-	-	reviewer	2026-12-19	1412115/townland/-	700
 2657	right	-	-	reviewer	2026-12-19	1412115/townland/-	700
-2658	right	-	-	hand	2026-12-19	16606/townland/-	700
+2658	right	-	Dalkey Island	reviewer	2026-12-20	16606/townland/-	1000
 2659	right	-	-	reviewer	2026-12-19	17503/settlement/-	1500
 2660	right	-	-	reviewer	2026-12-19	17503/settlement/-	1500
 2661	right	-	Dalkey Island at circle edge	reviewer	2026-12-19	17503/settlement/-	1500
@@ -981,7 +981,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2670	right	-	-	reviewer	2026-12-19	16662/settlement/-	1200
 2671	doubtful	other	'hill of Bray' may be Bray Head, ~3 km from circle	reviewer	2026-12-19	16662/settlement/-	1200
 2672	right	-	-	reviewer	2026-12-19	16662/settlement/-	1200
-2675	right	-	-	hand	2026-12-19	137256/site/-	0
+2675	right	-	Puck's Castle, Ballycorus	reviewer	2026-12-20	137256/site/-	0
 2676	right	-	Shankill inside Shanganagh circle	reviewer	2026-12-19	1166683/settlement/-	1500
 2677	right	-	-	reviewer	2026-12-19	1166683/settlement/-	1500
 2678	right	-	Loughlinstown camp near circle edge	reviewer	2026-12-19	1166683/settlement/-	1500
@@ -992,23 +992,23 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2690	right	-	-	reviewer	2026-12-19	17457/settlement/-	1500
 2691	right	-	-	reviewer	2026-12-19	17457/settlement/-	1500
 2692	right	-	-	reviewer	2026-12-19	1928/parish/-	3000
-2693	right	-	-	hand	2026-12-19	17457/settlement/-	1500
+2693	right	-	-	reviewer	2026-12-20	17457/settlement/-	1900
 2694	doubtful	larger_place_misses	the Tochar unlocated; Tallaght is model larger place	reviewer	2026-12-19	17457/settlement/-	1500
-2695	right	-	-	hand	2026-12-19	17457/settlement/-	1500
-2696	right	-	-	hand	2026-12-19	17457/settlement/-	1500
-2698	right	-	-	hand	2026-12-19	17457/settlement/-	1500
+2695	right	-	raid at Tallaght palace gates	reviewer	2026-12-20	17457/settlement/-	1900
+2696	right	-	-	reviewer	2026-12-20	17457/settlement/-	1900
+2698	right	-	-	reviewer	2026-12-20	17457/settlement/-	1900
 2699	right	-	-	reviewer	2026-12-19	17457/settlement/-	1500
 2700	right	-	castle by the church, ~1.3 km, inside	reviewer	2026-12-19	17457/settlement/-	1500
 2701	right	-	St Maelruain's, Tallaght, ~1.7 km inside the 1.9 km circle	reviewer	2026-12-19	17457/settlement/-	1900
 2702	right	-	-	reviewer	2026-12-19	17457/settlement/-	1500
-2703	right	-	-	hand	2026-12-19	896/parish/-	3000
+2703	right	-	-	reviewer	2026-12-20	896/parish/-	3000
 2704	right	-	-	reviewer	2026-12-19	896/parish/-	3000
 2706	right	-	-	reviewer	2026-12-19	17457/settlement/-	1500
-2707	right	-	-	hand	2026-12-19	17457/settlement/-	1500
+2707	right	-	-	reviewer	2026-12-20	17457/settlement/-	1900
 2708	right	-	-	reviewer	2026-12-19	17457/settlement/-	1500
 2709	right	-	-	reviewer	2026-12-19	17457/settlement/-	1500
 2710	right	-	watercourse into Tallaght palace grounds	reviewer	2026-12-19	17457/settlement/-	1500
-2711	right	-	-	hand	2026-12-19	17457/settlement/-	1500
+2711	right	-	field at Tallaght	reviewer	2026-12-20	17457/settlement/-	1900
 2712	right	-	Corkagh powder mills, townland named	reviewer	2026-12-19	17372/townland/-	700
 2713	right	-	-	reviewer	2026-12-19	17457/settlement/-	1500
 2714	right	-	old Tallaght church	reviewer	2026-12-19	17457/settlement/-	1900
@@ -1026,14 +1026,14 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2726	right	-	-	reviewer	2026-12-19	17427/townland/-	700
 2727	right	-	-	reviewer	2026-12-19	17427/townland/-	700
 2728	right	-	-	reviewer	2026-12-19	17384/townland/-	700
-2729	right	-	-	hand	2026-12-19	1165424/settlement/-	1500
+2729	right	-	Ballymount castle	reviewer	2026-12-20	1165424/settlement/-	1900
 2730	right	-	-	reviewer	2026-12-19	1165424/settlement/-	1500
 2731	right	-	Old Bawn inside Tallaght circle	reviewer	2026-12-19	17457/settlement/-	1500
 2732	right	-	Old Bawn inside Tallaght circle	reviewer	2026-12-19	17457/settlement/-	1500
 2733	right	-	-	reviewer	2026-12-19	1412141/settlement/-	1500
 2734	right	-	-	reviewer	2026-12-19	1412141/settlement/-	1500
 2735	right	-	-	reviewer	2026-12-19	1412141/settlement/-	1500
-2736	right	-	-	hand	2026-12-19	17457/settlement/-	1500
+2736	right	-	commons beside Tallaght village	reviewer	2026-12-20	17457/settlement/-	1900
 2737	doubtful	larger_place_misses	Marlfield near Kiltipper ~2 km S	reviewer	2026-12-19	17457/settlement/-	1500
 2738	right	-	-	reviewer	2026-12-19	1165565/settlement/-	1200
 2741	right	-	-	reviewer	2026-12-19	1372566/parish/-	3000
@@ -1042,19 +1042,19 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2746	wrong	wrong_landmark	Killnasantan church put at Tallaght church	reviewer	2026-12-19	17457/settlement/DU021-037002-	0
 2747	right	-	-	reviewer	2026-12-19	1417357/feature/-	1800
 2748	right	-	-	reviewer	2026-12-19	1417357/feature/-	1800
-2749	right	-	-	hand	2026-12-19	17540/settlement/-	1500
+2749	right	-	Hill of Howth within circle	reviewer	2026-12-20	17540/settlement/-	1900
 2751	right	-	-	reviewer	2026-12-19	17540/settlement/-	1500
 2754	wrong	town_elsewhere	river Shannon at Shannon town, Clare	reviewer	2026-12-19	5668/settlement/-	1200
 2758	right	-	-	reviewer	2026-12-19	1417357/feature/-	1800
 2759	right	-	-	reviewer	2026-12-19	1417357/feature/-	1800
-2761	right	-	-	hand	2026-12-19	1166179/settlement/-	1500
+2761	right	-	-	reviewer	2026-12-20	1166179/settlement/-	1900
 2762	doubtful	larger_place_misses	Heathfield Lodge at mountain foot, likely outside	reviewer	2026-12-19	17457/settlement/-	1500
 2763	right	-	-	reviewer	2026-12-19	17457/settlement/-	1500
 2768	right	-	-	reviewer	2026-12-19	1351/parish/-	3000
 2769	right	-	-	reviewer	2026-12-19	17486/townland/-	700
 2770	right	-	-	reviewer	2026-12-19	67278/settlement/-	1500
 2771	wrong	street_estate	a modern Santry Court street; the Domvile house stood in Santry Demesne ~1 km west	reviewer	2026-12-19	1381769/street/-	300
-2772	right	-	-	hand	2026-12-19	1423686/street/-	150
+2772	right	-	Spawell named for the spa	reviewer	2026-12-20	1423686/street/-	300
 2773	right	-	-	reviewer	2026-12-19	1423686/street/-	150
 2774	right	-	-	reviewer	2026-12-19	67278/settlement/-	1500
 2775	right	-	-	reviewer	2026-12-19	1412324/settlement/-	1500
@@ -1065,13 +1065,13 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2780	wrong	larger_place_misses	Kilvare by Templeogue ~4 km E of Tallaght	reviewer	2026-12-19	17457/settlement/-	1500
 2784	doubtful	other	walk down a Dodder headwater from Kippure ridge above Castlekelly, mostly south of the circle	reviewer	2026-12-19	1417357/feature/-	2200
 2785	wrong	larger_place_misses	Sheep-hole on Dodder in Glenasmole, not Tallaght	reviewer	2026-12-19	17457/settlement/-	1500
-2787	right	-	-	hand	2026-12-19	1375542/city/-	4000
+2787	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 2788	wrong	larger_place_misses	Mont Pelier 5 km from Tallaght village	hand	2026-12-19	17457/settlement/-	1500
 2789	right	-	-	reviewer	2026-12-19	17457/settlement/-	1500
 2790	right	-	-	reviewer	2026-12-19	17445/townland/DU022-025001-	0
 2793	right	-	-	reviewer	2026-12-19	17457/settlement/-	1500
 2794	right	-	-	reviewer	2026-12-19	1411173/feature/-	1800
-2795	right	-	-	hand	2026-12-19	17457/settlement/-	1500
+2795	right	-	Tallaght	reviewer	2026-12-20	17457/settlement/-	1900
 2796	right	-	-	reviewer	2026-12-19	17447/townland/-	700
 2797	right	-	-	reviewer	2026-12-19	1166171/settlement/-	1500
 2799	right	-	Lugmore by Mount Seskin	reviewer	2026-12-19	17451/townland/-	700
@@ -1091,7 +1091,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2815	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
 2816	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
 2817	right	-	-	reviewer	2026-12-19	17491/settlement/-	1500
-2818	right	-	-	hand	2026-12-19	17491/settlement/-	1500
+2818	right	-	-	reviewer	2026-12-20	17491/settlement/-	1900
 2820	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
 2821	right	-	-	reviewer	2026-12-19	57130/parish/-	3700
 2822	right	-	Clayton's house was 80 St Stephen's Green (Iveagh House), inside the circle	reviewer	2026-12-19	1381917/street/-	300
@@ -1118,13 +1118,13 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2851	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
 2854	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
 2855	right	-	-	reviewer	2026-12-19	1403777/city/-	4700
-2858	right	-	-	hand	2026-12-19	893/parish/-	3000
+2858	doubtful	other	circle on Dublin part of parish; Leixlip town at its edge	reviewer	2026-12-20	893/parish/-	3000
 2861	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
-2862	right	-	-	hand	2026-12-19	57114/settlement/-	1500
-2863	right	-	-	hand	2026-12-19	1411659/settlement/DU018-060011-	0
+2862	right	-	-	reviewer	2026-12-20	57114/settlement/-	1900
+2863	right	-	Donnybrook old churchyard	reviewer	2026-12-20	1411659/settlement/DU018-060011-	0
 2865	right	-	-	reviewer	2026-12-19	1411659/settlement/DU018-060011-	0
-2866	right	-	-	hand	2026-12-19	1411659/settlement/-	1500
-2867	right	-	-	hand	2026-12-19	1411659/settlement/-	1500
+2866	right	-	Donnybrook parish marriage	reviewer	2026-12-20	1411659/settlement/-	1900
+2867	right	-	-	reviewer	2026-12-20	1411659/settlement/-	1900
 2869	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
 2874	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
 2875	right	-	-	reviewer	2026-12-19	1412157/settlement/way/376339235	0
@@ -1132,10 +1132,10 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2878	right	-	-	reviewer	2026-12-19	57114/settlement/-	1500
 2879	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
 2883	right	-	-	reviewer	2026-12-19	1412159/settlement/-	1500
-2885	right	-	-	hand	2026-12-19	17491/settlement/-	1500
+2885	right	-	Booterstown strand in circle	reviewer	2026-12-20	17491/settlement/-	1900
 2887	right	-	-	reviewer	2026-12-19	1412159/settlement/-	1500
 2888	right	-	-	reviewer	2026-12-19	1410913/parish/-	3700
-2889	right	-	-	hand	2026-12-19	1411659/settlement/-	1500
+2889	right	-	Donnybrook Fair	reviewer	2026-12-20	1411659/settlement/-	1900
 2892	right	-	-	reviewer	2026-12-19	1412157/settlement/way/376339235	0
 2894	right	-	-	reviewer	2026-12-19	1412159/settlement/-	1500
 2895	right	-	-	reviewer	2026-12-19	17499/townland/-	700
@@ -1164,22 +1164,22 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2924	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
 2926	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 2927	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
-2928	right	-	-	hand	2026-12-19	1411659/settlement/-	1500
+2928	right	-	-	reviewer	2026-12-20	1411659/settlement/-	1900
 2929	wrong	wrong_landmark	King John's fair bridge put at Clontarf's 19th-c. St John the Baptist church	reviewer	2026-12-19	100002/county/way/233515733	0
 2930	right	-	-	reviewer	2026-12-19	1383828/city/-	4000
-2931	right	-	-	hand	2026-12-19	1167042/city/-	4000
+2931	right	-	fair at Limerick	reviewer	2026-12-20	1167042/city/-	4000
 2932	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
 2933	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
-2934	right	-	-	hand	2026-12-19	1412157/settlement/-	1500
+2934	right	-	-	reviewer	2026-12-20	1412157/settlement/-	1900
 2935	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
 2936	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
 2937	right	-	-	reviewer	2026-12-19	1165449/settlement/-	1500
-2939	right	-	-	hand	2026-12-19	1412157/settlement/-	1500
-2940	right	-	-	hand	2026-12-19	1411659/settlement/-	1500
+2939	right	-	shipped from Ringsend	reviewer	2026-12-20	1412157/settlement/-	1900
+2940	right	-	buried at Donnybrook churchyard	reviewer	2026-12-20	1411659/settlement/-	1900
 2941	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
 2945	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
 2946	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
-2947	right	-	-	hand	2026-12-19	57114/settlement/-	1500
+2947	right	-	-	reviewer	2026-12-20	57114/settlement/-	1900
 2949	doubtful	larger_place_misses	turnpike on the Circular Road (Leeson St/canal line) is ~1.8-1.9 km from the Donnybrook point, at the circle's edge	reviewer	2026-12-19	1411659/settlement/-	1900
 2950	right	-	-	reviewer	2026-12-19	57086/parish/-	3000
 2951	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
@@ -1187,7 +1187,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2953	right	-	-	reviewer	2026-12-19	17495/settlement/-	1500
 2954	right	-	-	reviewer	2026-12-19	17495/settlement/-	1500
 2955	right	-	-	reviewer	2026-12-19	17495/settlement/-	1500
-2956	right	-	-	hand	2026-12-19	1375542/city/-	4000
+2956	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 2957	right	-	-	reviewer	2026-12-19	17495/settlement/-	1500
 2958	doubtful	over_precise	footpads along a road several km long; 300 m street circle	reviewer	2026-12-19	1380949/street/-	300
 2960	right	-	-	reviewer	2026-12-19	57111/parish/-	3700
@@ -1198,7 +1198,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2966	right	-	-	reviewer	2026-12-19	1165420/settlement/-	1500
 2967	doubtful	other	book says the house is Bellevue, Cross Avenue; may lie outside the 300 m circle on the avenue	reviewer	2026-12-19	1406962/street/-	300
 2968	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
-2969	right	-	-	hand	2026-12-19	1371614/settlement/-	1500
+2969	right	-	Mount Merrion House	reviewer	2026-12-20	1371614/settlement/-	1900
 2970	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
 2971	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
 2973	right	-	-	reviewer	2026-12-19	57114/settlement/-	1500
@@ -1211,11 +1211,11 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 2983	right	-	-	reviewer	2026-12-19	1412159/settlement/-	1500
 2984	right	-	-	reviewer	2026-12-19	17495/settlement/-	1500
 2987	right	-	-	reviewer	2026-12-19	17491/settlement/-	1500
-2988	right	-	-	hand	2026-12-19	2775/parish/-	3000
+2988	right	-	-	reviewer	2026-12-20	2775/parish/-	3000
 2993	right	-	-	reviewer	2026-12-19	57086/parish/-	3000
 2995	right	-	-	reviewer	2026-12-19	1383655/street/-	150
 2996	right	-	-	reviewer	2026-12-19	17491/settlement/-	1500
-2997	right	-	-	hand	2026-12-19	1411659/settlement/-	1500
+2997	right	-	-	reviewer	2026-12-20	1411659/settlement/-	1900
 2998	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
 2999	right	-	-	reviewer	2026-12-19	1412159/settlement/-	1500
 3001	right	-	-	reviewer	2026-12-19	137246/site/-	0
@@ -1233,7 +1233,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3033	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
 3034	right	-	-	reviewer	2026-12-19	17491/settlement/-	1500
 3035	right	-	-	reviewer	2026-12-19	1412154/settlement/-	1500
-3036	right	-	-	hand	2026-12-19	1411659/settlement/-	1500
+3036	right	-	-	reviewer	2026-12-20	1411659/settlement/-	1900
 3037	right	-	-	reviewer	2026-12-19	57114/settlement/-	1500
 3039	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
 3041	right	-	-	reviewer	2026-12-19	100002/county/way/282198105	0
@@ -1252,7 +1252,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3061	right	-	-	reviewer	2026-12-19	57106/parish/-	3000
 3062	right	-	-	reviewer	2026-12-19	57086/parish/-	3000
 3063	right	-	-	reviewer	2026-12-19	57086/parish/-	3000
-3064	right	-	-	hand	2026-12-19	2778/parish/-	3000
+3064	right	-	St. Peter's church, Aungier St, inside parish circle	reviewer	2026-12-20	2778/parish/-	3000
 3065	right	-	-	reviewer	2026-12-19	57086/parish/-	3000
 3070	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
 3072	wrong	wrong_landmark	Dublin haven put at a building called The Haven near Glenageary	reviewer	2026-12-19	100002/county/way/477560410	0
@@ -1262,7 +1262,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3076	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
 3078	right	-	-	reviewer	2026-12-19	57117/parish/-	3700
 3081	right	-	-	reviewer	2026-12-19	1371614/settlement/-	1500
-3082	right	-	-	hand	2026-12-19	1412157/settlement/-	1500
+3082	right	-	died at his house in Ringsend	reviewer	2026-12-20	1412157/settlement/-	1900
 3084	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
 3086	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
 3087	right	-	-	reviewer	2026-12-19	57114/settlement/-	1500
@@ -1278,7 +1278,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3101	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 3102	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 3103	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
-3104	right	-	-	hand	2026-12-19	17495/settlement/-	1500
+3104	right	-	Lady Arabella Denny's Peafield Cliff in Blackrock circle	reviewer	2026-12-20	17495/settlement/-	1900
 3105	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
 3106	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
 3107	right	-	book: Donnybrook or Ringsend	reviewer	2026-12-19	1411659/settlement/-	1500
@@ -1293,16 +1293,16 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3118	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
 3121	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
 3125	right	-	-	reviewer	2026-12-19	17491/settlement/-	1500
-3127	right	-	-	hand	2026-12-19	57086/parish/-	3000
+3127	right	-	St Ann's, Dawson Street	reviewer	2026-12-20	57086/parish/-	3000
 3128	right	-	-	reviewer	2026-12-19	17491/settlement/-	1500
 3130	right	-	-	reviewer	2026-12-19	1412157/settlement/way/121392358	0
 3131	right	-	-	reviewer	2026-12-19	17495/settlement/-	1500
 3134	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
 3135	right	-	-	reviewer	2026-12-19	1411659/settlement/-	1500
 3138	right	-	-	reviewer	2026-12-19	1411659/settlement/way/56014479	0
-3139	right	-	-	hand	2026-12-19	1411659/settlement/-	1500
+3139	right	-	-	reviewer	2026-12-20	1411659/settlement/-	1900
 3140	right	-	-	reviewer	2026-12-19	1412157/settlement/-	1500
-3142	right	-	-	hand	2026-12-19	1412096/townland/-	700
+3142	right	-	Blackrock town hall in circle	reviewer	2026-12-20	1412096/townland/-	1000
 3144	right	-	-	reviewer	2026-12-19	17495/settlement/-	1500
 3145	right	-	-	reviewer	2026-12-19	1166779/settlement/-	1500
 3146	right	-	-	reviewer	2026-12-19	2776/parish/way/394433982	0
@@ -1315,7 +1315,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3158	right	-	-	reviewer	2026-12-19	2835/parish/DU018-474----	0
 3159	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
 3165	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
-3166	right	-	-	hand	2026-12-19	1166174/settlement/-	1500
+3166	right	-	Glasnevin cemetery inside Glasnevin circle	reviewer	2026-12-20	1166174/settlement/-	1900
 3167	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
 3168	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
 3169	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
@@ -1345,7 +1345,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3216	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
 3218	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
 3219	right	-	Sleedagh, Co. Wexford, as the book says	reviewer	2026-12-19	54283/townland/-	1000
-3220	right	-	-	hand	2026-12-19	137122/site/-	300
+3220	right	-	Glasnevin Cemetery	reviewer	2026-12-20	137122/site/-	300
 3221	right	-	-	reviewer	2026-12-19	137122/site/-	300
 3222	right	-	-	reviewer	2026-12-19	137122/site/-	300
 3223	right	-	-	reviewer	2026-12-19	137122/site/-	300
@@ -1353,13 +1353,13 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3225	right	-	-	reviewer	2026-12-19	137122/site/-	300
 3226	right	-	-	reviewer	2026-12-19	137122/site/-	300
 3227	right	-	-	reviewer	2026-12-19	137122/site/-	300
-3228	right	-	-	hand	2026-12-19	1383555/street/-	150
+3228	right	-	-	reviewer	2026-12-20	1383555/street/-	300
 3231	right	-	-	reviewer	2026-12-19	137122/site/-	300
 3232	right	-	-	reviewer	2026-12-19	137122/site/-	300
 3233	right	-	-	reviewer	2026-12-19	137122/site/-	300
 3234	right	-	-	reviewer	2026-12-19	100002/county/way/25631284	0
 3235	right	-	-	reviewer	2026-12-19	100002/county/way/401750234	0
-3236	right	-	-	hand	2026-12-19	137122/site/-	300
+3236	right	-	-	reviewer	2026-12-20	137122/site/-	300
 3238	right	-	Delville inside Glasnevin circle	reviewer	2026-12-19	1166174/settlement/-	1500
 3239	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
 3240	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
@@ -1371,19 +1371,19 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3248	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
 3249	right	-	-	reviewer	2026-12-19	55689/townland/-	700
 3250	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
-3251	right	-	-	hand	2026-12-19	1166174/settlement/-	1500
+3251	right	-	Glasnevin cemetery in circle	reviewer	2026-12-20	1166174/settlement/-	1900
 3252	right	-	-	reviewer	2026-12-19	100002/county/way/230613106	0
 3254	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
-3255	right	-	-	hand	2026-12-19	1166174/settlement/-	1500
+3255	right	-	-	reviewer	2026-12-20	1166174/settlement/-	1900
 3256	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
 3257	right	-	-	reviewer	2026-12-19	100002/county/way/26636056	0
-3259	right	-	-	hand	2026-12-19	1166174/settlement/-	1500
+3259	right	-	-	reviewer	2026-12-20	1166174/settlement/-	1900
 3260	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
 3261	right	-	Navan races; course site in 1899 not certain	reviewer	2026-12-19	37598/settlement/-	1200
 3262	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
 3263	right	-	-	reviewer	2026-12-19	1383129/street/-	150
 3264	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
-3267	right	-	-	hand	2026-12-19	137122/site/-	300
+3267	right	-	Glasnevin Cemetery	reviewer	2026-12-20	137122/site/-	300
 3269	right	-	-	reviewer	2026-12-19	137122/site/-	300
 3272	right	-	-	reviewer	2026-12-19	100031/county/OF005-004----	0
 3273	right	-	-	reviewer	2026-12-19	2019/parish/-	3000
@@ -1410,11 +1410,11 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3307	right	-	Mullingar	reviewer	2026-12-19	51893/townland/-	700
 3308	right	-	Mullingar	reviewer	2026-12-19	1413966/settlement/-	1200
 3309	right	-	Mullingar	reviewer	2026-12-19	1413966/settlement/-	1200
-3310	right	-	-	hand	2026-12-19	50734/settlement/-	1200
+3310	right	-	-	reviewer	2026-12-20	50734/settlement/-	1200
 3311	right	-	Athlone	reviewer	2026-12-19	50734/settlement/-	1200
 3312	right	-	Drumcree, Westmeath	reviewer	2026-12-19	1413765/settlement/-	1500
 3313	right	-	Delvin old church	reviewer	2026-12-19	1413959/settlement/WM014-003----	0
-3315	right	-	-	hand	2026-12-19	38892/settlement/-	1200
+3315	right	-	-	reviewer	2026-12-20	38892/settlement/-	1200
 3316	right	-	Ardbraccan	reviewer	2026-12-19	1824/parish/-	3000
 3318	right	-	Ardbraccan	reviewer	2026-12-19	1824/parish/-	3000
 3319	right	-	Ardbraccan	reviewer	2026-12-19	1824/parish/-	3000
@@ -1429,7 +1429,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3331	right	-	Dunboyne	reviewer	2026-12-19	1416698/settlement/-	1200
 3332	right	-	Agher	reviewer	2026-12-19	1414630/settlement/-	1500
 3333	right	-	Galtrim	reviewer	2026-12-19	1866/parish/-	3000
-3334	right	-	-	hand	2026-12-19	1886/parish/-	3000
+3334	right	-	-	reviewer	2026-12-20	1886/parish/-	3000
 3335	right	-	Athboy	reviewer	2026-12-19	38892/settlement/-	1200
 3337	right	-	Clonard, Meath	reviewer	2026-12-19	1411631/settlement/-	1200
 3338	right	-	Edenderry	reviewer	2026-12-19	1416809/settlement/-	1200
@@ -1451,10 +1451,10 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3368	right	-	Castlepollard	reviewer	2026-12-19	51413/settlement/-	1200
 3369	right	-	Mullingar assizes	reviewer	2026-12-19	1413966/settlement/-	1200
 3370	right	-	Kentstown	reviewer	2026-12-19	1873/parish/-	3000
-3371	right	-	-	hand	2026-12-19	1824/parish/-	3000
+3371	right	-	-	reviewer	2026-12-20	1824/parish/-	3000
 3373	right	-	Kells parish	reviewer	2026-12-19	1872/parish/-	3000
 3374	right	-	Kells parish	reviewer	2026-12-19	1872/parish/-	3000
-3375	right	-	-	hand	2026-12-19	37598/settlement/-	1200
+3375	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
 3376	right	-	Kells	reviewer	2026-12-19	1167115/settlement/-	1200
 3377	right	-	Athboy	reviewer	2026-12-19	38892/settlement/-	1200
 3378	right	-	church reopened at Kells; mark at St Columba's	reviewer	2026-12-19	1167115/settlement/ME017-044025-	0
@@ -1481,7 +1481,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3417	right	-	Balrath Burry near Kells, inside barony circle	reviewer	2026-12-19	186/barony/-	8000
 3418	right	-	Donaghpatrick	reviewer	2026-12-19	1851/parish/-	3000
 3420	wrong	larger_place_misses	church at Lismullen, Co. Meath, put on a St Columba's in Offaly	reviewer	2026-12-19	100031/county/way/263841322	0
-3493	right	-	-	hand	2026-12-19	1375542/city/-	4000
+3493	right	-	Tyrconnell and Mountjoy in Dublin	reviewer	2026-12-20	1375542/city/-	4000
 3523	right	-	-	reviewer	2026-12-19	167/settlement/-	1200
 3529	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 3533	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
@@ -1493,7 +1493,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3546	doubtful	other	journey Kinsale to Dublin; only its end is in the circle	reviewer	2026-12-19	1375542/city/-	4000
 3547	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 3549	right	-	-	reviewer	2026-12-19	129737/city/-	4300
-3551	right	-	-	hand	2026-12-19	1416659/settlement/-	1500
+3551	doubtful	other	fort at Culmore Point near the circle's edge	reviewer	2026-12-20	1416659/settlement/-	1900
 3552	right	-	-	reviewer	2026-12-19	129737/city/-	4300
 3554	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 3557	right	-	-	reviewer	2026-12-19	1436517/site/-	300
@@ -1519,7 +1519,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3594	right	-	-	reviewer	2026-12-19	1385574/city/-	4000
 3595	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 3599	right	-	-	reviewer	2026-12-19	1411629/settlement/-	1200
-3600	right	-	-	hand	2026-12-19	61738/settlement/-	1500
+3600	right	-	-	reviewer	2026-12-20	61738/settlement/-	1900
 3601	wrong	larger_place_misses	Moyry (four-mile) pass is ~5-10 km N of Dundalk's 1.2 km circle	reviewer	2026-12-19	1411629/settlement/-	1200
 3603	right	-	-	reviewer	2026-12-19	38491/townland/-	700
 3605	doubtful	other	camp and wound on the north (Louth) bank above the ford; Meath townland circle reaches only to the river	reviewer	2026-12-19	38491/townland/-	1000
@@ -1535,42 +1535,42 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3628	right	-	-	reviewer	2026-12-19	38699/townland/-	700
 3630	right	-	-	reviewer	2026-12-19	38699/townland/-	700
 3635	right	-	-	reviewer	2026-12-19	1416482/settlement/-	1200
-3638	right	-	-	hand	2026-12-19	1416482/settlement/-	1200
+3638	right	-	Duleek	reviewer	2026-12-20	1416482/settlement/-	1200
 3639	right	-	-	reviewer	2026-12-19	38491/townland/-	700
 3641	right	-	-	reviewer	2026-12-19	1416482/settlement/-	1200
 3642	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
-3643	right	-	-	hand	2026-12-19	1375542/city/-	4000
+3643	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 3645	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 3646	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 3647	right	-	Bray bridge inside circle	reviewer	2026-12-19	16662/settlement/-	1200
 3649	right	-	-	reviewer	2026-12-19	1165025/settlement/-	1200
 3652	right	-	-	reviewer	2026-12-19	167/settlement/-	1200
-3653	right	-	-	hand	2026-12-19	52128/settlement/-	1200
+3653	right	-	Wexford garrison	reviewer	2026-12-20	52128/settlement/-	1200
 3654	right	-	-	reviewer	2026-12-19	1165025/settlement/-	1200
 3655	right	-	-	reviewer	2026-12-19	1383828/city/-	4000
 3656	right	-	-	reviewer	2026-12-19	50734/settlement/-	1200
-3659	right	-	-	hand	2026-12-19	1375542/city/-	4000
+3659	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 3660	right	-	-	reviewer	2026-12-19	1167042/city/-	4000
-3661	right	-	-	hand	2026-12-19	1416528/settlement/-	1200
+3661	right	-	-	reviewer	2026-12-20	1416528/settlement/-	1200
 3671	right	-	-	reviewer	2026-12-19	1167042/city/-	4000
 3672	right	-	-	reviewer	2026-12-19	1167042/city/-	4000
 3673	right	-	-	reviewer	2026-12-19	1167042/city/-	4000
 3675	right	-	-	reviewer	2026-12-19	1384607/city/-	4000
 3676	right	-	-	reviewer	2026-12-19	1167042/city/-	4000
-3677	right	-	-	hand	2026-12-19	1167042/city/-	4000
+3677	right	-	-	reviewer	2026-12-20	1167042/city/-	4000
 3678	right	-	-	reviewer	2026-12-19	1384607/city/-	4000
 3682	right	-	-	reviewer	2026-12-19	1384607/city/-	4000
 3683	right	-	-	reviewer	2026-12-19	1167042/city/-	4000
 3684	right	-	-	reviewer	2026-12-19	1385574/city/-	4000
 3685	doubtful	larger_place_misses	Breda blew up in Cork harbour, likely beyond the city's 4 km circle	reviewer	2026-12-19	1385574/city/-	4000
 3688	right	-	-	reviewer	2026-12-19	23784/townland/-	700
-3690	right	-	-	hand	2026-12-19	1385574/city/-	4000
+3690	right	-	Cork city	reviewer	2026-12-20	1385574/city/-	4000
 3702	right	-	-	reviewer	2026-12-19	1385574/city/-	4000
 3703	right	-	-	reviewer	2026-12-19	1167042/city/-	4000
 3704	right	-	-	reviewer	2026-12-19	1416528/settlement/-	1200
 3707	right	-	-	reviewer	2026-12-19	50734/settlement/-	1200
 3708	wrong	larger_place_misses	St Ruth's camp two miles south of Athlone, outside 1.2 km circle	reviewer	2026-12-19	50734/settlement/-	1200
-3709	right	-	-	hand	2026-12-19	50734/settlement/-	1200
+3709	right	-	-	reviewer	2026-12-20	50734/settlement/-	1200
 3710	right	-	-	reviewer	2026-12-19	50734/settlement/WM029-042076-	0
 3711	right	-	-	reviewer	2026-12-19	50734/settlement/WM029-042004-	0
 3712	doubtful	larger_place_misses	deserter crossed above the town to the Irish camp ~3 km out	reviewer	2026-12-19	50734/settlement/-	1200
@@ -1578,7 +1578,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3714	right	-	-	reviewer	2026-12-19	50734/settlement/-	1200
 3724	right	-	-	reviewer	2026-12-19	1384607/city/-	4000
 3726	right	-	-	reviewer	2026-12-19	1167042/city/-	4000
-3727	right	-	-	hand	2026-12-19	1375542/city/-	4000
+3727	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
 3728	right	-	-	reviewer	2026-12-19	1167042/city/-	4000
 3730	right	-	-	reviewer	2026-12-19	1167042/city/-	4000
 3741	right	-	-	reviewer	2026-12-19	1167042/city/-	4000
@@ -1593,11 +1593,11 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3752	right	-	-	reviewer	2026-12-19	1167042/city/-	4000
 3753	right	-	-	reviewer	2026-12-19	1167042/city/-	4000
 3754	right	-	-	reviewer	2026-12-19	1167042/city/-	4000
-3755	right	-	-	hand	2026-12-19	1167042/city/-	4000
+3755	right	-	Treaty of Limerick terms made at Limerick	reviewer	2026-12-20	1167042/city/-	4000
 3760	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 3764	doubtful	other	the choice parade was at Limerick (Oct 1691), not Cork	reviewer	2026-12-19	1385574/city/-	4000
 3765	wrong	town_elsewhere	the river Shannon at Shannon town, Clare	hand	2026-12-19	5668/settlement/-	1200
-3845	right	-	-	hand	2026-12-19	57123/settlement/-	1500
+3845	right	-	-	reviewer	2026-12-20	57123/settlement/-	1900
 3846	right	-	-	reviewer	2026-12-19	1411510/townland/-	700
 3847	right	-	-	reviewer	2026-12-19	1411510/townland/-	700
 3848	right	-	Raheen-a-Cluig chapel on Bray Head	reviewer	2026-12-19	113027/feature/WI008-004001-	0
@@ -1606,7 +1606,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3859	right	-	Powerscourt House	reviewer	2026-12-19	2713/parish/way/124592481	0
 3860	right	-	field behind house, at edge of parish circle	reviewer	2026-12-19	2713/parish/-	3000
 3861	right	-	Glenmalure valley	reviewer	2026-12-19	1166193/feature/-	1800
-3862	right	-	-	hand	2026-12-19	16498/settlement/-	1200
+3862	doubtful	other	O'Doherty fell at Kilmacrennan; only O'Donnell taken at Raphoe	reviewer	2026-12-20	16498/settlement/-	1200
 3863	right	-	demesne road; waterfall end just outside circle	reviewer	2026-12-19	2713/parish/-	3000
 3867	right	-	St Patrick's Cathedral	reviewer	2026-12-19	1436517/site/-	300
 3868	right	-	Delgany	reviewer	2026-12-19	1416539/settlement/-	1500
@@ -1616,7 +1616,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3876	right	-	Wicklow town	reviewer	2026-12-19	55959/settlement/-	1200
 3879	right	-	Meeting of the Waters	reviewer	2026-12-19	113135/settlement/-	1200
 3881	right	-	Ballymurtagh mines	reviewer	2026-12-19	55236/townland/-	700
-3882	right	-	-	hand	2026-12-19	55511/townland/-	700
+3882	right	-	Shelton Abbey near Arklow	reviewer	2026-12-20	55511/townland/-	1000
 3883	right	-	Arklow	reviewer	2026-12-19	1416540/settlement/-	1200
 3888	right	-	Arklow 1798	reviewer	2026-12-19	54566/townland/-	700
 3891	right	-	Carnew castle in town	reviewer	2026-12-19	1416544/settlement/-	1200
@@ -1652,7 +1652,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 3967	right	-	-	reviewer	2026-12-19	1166922/settlement/-	1500
 3968	right	-	-	reviewer	2026-12-19	2713/parish/-	3000
 3969	right	-	circle edge	reviewer	2026-12-19	2713/parish/-	3000
-3970	right	-	-	hand	2026-12-19	113154/site/-	300
+3970	right	-	Powerscourt Waterfall	reviewer	2026-12-20	113154/site/-	300
 3971	right	-	-	reviewer	2026-12-19	1166922/settlement/-	1500
 3973	right	-	circle edge	reviewer	2026-12-19	2713/parish/-	3000
 3974	right	-	circle edge	reviewer	2026-12-19	2713/parish/-	3000
@@ -1668,9 +1668,9 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 4013	right	-	-	reviewer	2026-12-19	1416547/settlement/-	1200
 4015	right	-	circle edge	reviewer	2026-12-19	2713/parish/-	3000
 4018	right	-	-	reviewer	2026-12-19	55128/townland/-	700
-4019	right	-	-	hand	2026-12-19	2713/parish/-	3000
+4019	doubtful	larger_place_misses	parish circle centred west; Powerscourt demesne at or beyond its east edge	reviewer	2026-12-20	2713/parish/-	3000
 4020	right	-	circle edge	reviewer	2026-12-19	2713/parish/-	3000
-4029	right	-	-	hand	2026-12-19	113153/feature/-	1800
+4029	wrong	namesake_in_area	Powerscourt park feature ~5 km SW of Powerscourt House	reviewer	2026-12-20	113153/feature/-	2200
 4030	right	-	Powerscourt House ~2.9 km, inside parish circle	reviewer	2026-12-19	2713/parish/-	3000
 4031	right	-	-	reviewer	2026-12-19	1416547/settlement/-	1200
 4034	right	-	-	reviewer	2026-12-19	113211/feature/-	1800
@@ -1684,7 +1684,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 4054	right	-	-	reviewer	2026-12-19	137122/site/-	300
 4055	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 4058	right	-	-	reviewer	2026-12-19	137122/site/-	300
-4061	right	-	-	hand	2026-12-19	137122/site/-	300
+4061	right	-	funeral entered Glasnevin Cemetery	reviewer	2026-12-20	137122/site/-	300
 4062	right	-	-	reviewer	2026-12-19	137122/site/-	300
 4064	right	-	-	reviewer	2026-12-19	17542/townland/-	700
 4065	right	-	Spike Island	reviewer	2026-12-19	9409/townland/-	1000
@@ -1693,7 +1693,7 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 4071	right	-	near Waterford, coarse	reviewer	2026-12-19	1383828/city/-	4000
 4074	right	-	-	reviewer	2026-12-19	1375542/city/-	4000
 4075	right	-	Portobello Bridge ~1.4 km from centre of a 3.7 km circle	reviewer	2026-12-19	57228/parish/-	3700
-4078	right	-	-	hand	2026-12-19	137122/site/-	300
+4078	right	-	O'Donovan buried in Glasnevin Cemetery	reviewer	2026-12-20	137122/site/-	300
 4079	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
 4080	right	-	-	reviewer	2026-12-19	1166174/settlement/-	1500
 4082	doubtful	larger_place_misses	Turvey House about 1.6 km W of Donabate point, 1.2 km circle	reviewer	2026-12-19	16796/settlement/-	1200
@@ -1710,7 +1710,257 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 4098	right	-	-	reviewer	2026-12-19	1411595/settlement/-	1200
 4099	right	-	-	reviewer	2026-12-19	1411595/settlement/-	1200
 4100	right	-	-	reviewer	2026-12-19	1411595/settlement/-	1200
-4101	right	-	-	hand	2026-12-19	1411595/settlement/-	1200
-4102	right	-	-	hand	2026-12-19	1411595/settlement/-	1200
+4101	right	-	abbey of Swords burned 1020	reviewer	2026-12-20	1411595/settlement/-	1200
+4102	right	-	Swords, Co. Dublin	reviewer	2026-12-20	1411595/settlement/-	1200
 4103	right	-	demesne, circle edge	reviewer	2026-12-19	2713/parish/-	3000
 4104	right	-	book says probably Benburb; scene in a painting at Powerscourt	reviewer	2026-12-19	1414360/settlement/-	1900
+4118	right	-	abbey near west edge of circle	reviewer	2026-12-20	34029/townland/-	1000
+4165	right	-	-	reviewer	2026-12-20	1166922/settlement/-	1900
+4186	right	-	-	reviewer	2026-12-20	137040/site/-	300
+4202	right	-	Skinner Row (Christchurch Place), street named in book	reviewer	2026-12-20	100002/county/way/52881222	356
+4208	right	-	-	reviewer	2026-12-20	1411659/settlement/-	1900
+4240	right	-	-	reviewer	2026-12-20	1166922/settlement/-	1900
+4283	right	-	-	reviewer	2026-12-20	1383248/street/-	300
+4292	right	-	east pier inner end inside circle	reviewer	2026-12-20	1166922/settlement/-	1900
+4341	doubtful	wrong_landmark	book means the Capel St street corner, not the abbey ruins	reviewer	2026-12-20	1382443/street/DU018-020048-	0
+4426	right	-	-	reviewer	2026-12-20	1411659/settlement/-	1900
+4520	right	-	Dominican friary in Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+4544	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+4580	right	-	-	reviewer	2026-12-20	39220/townland/-	1700
+4602	right	-	-	reviewer	2026-12-20	1411753/settlement/-	1900
+4675	right	-	St Mary's Abbey in Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+4705	right	-	assizes at Trim	reviewer	2026-12-20	1416699/settlement/-	1200
+4777	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+4817	right	-	Hill of Skreen	reviewer	2026-12-20	1166665/settlement/-	1900
+4888	right	-	Millmount, Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+4960	right	-	Tara	reviewer	2026-12-20	1411753/settlement/-	1900
+4967	right	-	Clonard, Meath	reviewer	2026-12-20	1411631/settlement/-	1200
+4968	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+4981	right	-	flight set out from Kells	reviewer	2026-12-20	1167115/settlement/-	1200
+5012	right	-	Dulane church north of Kells	reviewer	2026-12-20	1857/parish/-	3000
+5094	right	-	-	reviewer	2026-12-20	1411655/settlement/-	1900
+5218	right	-	the book names Dame Street	reviewer	2026-12-20	1383248/street/-	300
+5267	right	-	Boyle monument, St Patrick's Cathedral	reviewer	2026-12-20	100002/county/way/43981182	0
+5289	right	-	Botanic Gardens, Glasnevin, inside circle	reviewer	2026-12-20	1166174/settlement/-	1900
+5292	right	-	wreck off Howth, coarse	reviewer	2026-12-20	17540/settlement/-	1900
+5306	right	-	-	reviewer	2026-12-20	1166922/settlement/-	1900
+5327	right	-	-	reviewer	2026-12-20	1410859/site/-	0
+5501	right	-	Dalkey Hill inside circle	reviewer	2026-12-20	17503/settlement/-	1900
+5507	doubtful	other	harbour at north end of town, ~1.3 km from centre, at circle edge	reviewer	2026-12-20	128825/settlement/-	1200
+5533	right	-	Gloucester Place within city circle	reviewer	2026-12-20	1382914/city/-	4700
+5584	right	-	house in Prussia Street, street-level supported	reviewer	2026-12-20	1383542/street/-	300
+5622	right	-	King's Inns at top of Henrietta St, inside 300 m	reviewer	2026-12-20	1383444/street/-	300
+5667	right	-	Essex (Grattan) Bridge	reviewer	2026-12-20	100002/county/way/1179644970	0
+5681	right	-	Richmond Bridge replaced Ormond Bridge on nearly same spot	reviewer	2026-12-20	1167151/site/-	0
+5745	right	-	the square itself (Parnell Square)	reviewer	2026-12-20	100002/county/way/1253784192	417
+5750	right	-	-	reviewer	2026-12-20	17465/settlement/-	1900
+5771	wrong	wrong_landmark	Gandon's Custom House is ~2.8 km west; mark is in Dublin Port	reviewer	2026-12-20	100002/county/way/50234846	0
+5795	right	-	Commercial Buildings, Dame St	reviewer	2026-12-20	100002/county/way/284857268	0
+5829	right	-	Belgard Castle	reviewer	2026-12-20	17427/townland/DU021-026----	0
+5830	right	-	-	reviewer	2026-12-20	17372/townland/-	1000
+5949	right	-	-	reviewer	2026-12-20	1380745/street/-	300
+6048	right	-	-	reviewer	2026-12-20	17019/settlement/-	1200
+6072	right	-	Lusk church in village	reviewer	2026-12-20	16994/settlement/-	1200
+6161	right	-	-	reviewer	2026-12-20	17542/townland/DU016-001001-	0
+6261	doubtful	other	circle centred near Lucan; Leixlip and its Liffey crossing at the edge	reviewer	2026-12-20	893/parish/-	3000
+6318	wrong	namesake_in_area	Three Castles is by Kilbride near Blessington, Co. Wicklow, not Kilbride Co. Dublin	reviewer	2026-12-20	851/parish/-	3000
+6531	right	-	-	reviewer	2026-12-20	100002/county/node/2679048566	0
+6572	doubtful	county_as_town	"in Kildare" may mean the county	reviewer	2026-12-20	1416492/settlement/-	1200
+6614	wrong	namesake_in_area	church is on Foster Avenue, Mount Merrion; mark is St Thomas's parish in city centre	reviewer	2026-12-20	57102/parish/-	3000
+6634	right	-	Taney parish relief fund	reviewer	2026-12-20	882/parish/-	3000
+6641	right	-	remains moved from his Kildare Street house	reviewer	2026-12-20	1383359/street/-	300
+7126	right	-	-	reviewer	2026-12-20	28556/settlement/-	1200
+7264	right	-	castle of Siddan	reviewer	2026-12-20	1921/parish/-	3000
+7294	right	-	-	reviewer	2026-12-20	1411657/settlement/-	1900
+7299	right	-	cauldron taken from Armagh monastery	reviewer	2026-12-20	1411561/settlement/-	1900
+7317	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+7380	right	-	Dublin Castle landmark	reviewer	2026-12-20	1375542/city/DU018-020488-	0
+7442	right	-	bridge in circle	reviewer	2026-12-20	57115/parish/-	3700
+7443	right	-	-	reviewer	2026-12-20	57142/settlement/-	1900
+7450	right	-	Marino Casino ~1 km from point, inside	reviewer	2026-12-20	1412145/settlement/-	1900
+7461	right	-	-	reviewer	2026-12-20	1416485/settlement/-	1200
+7507	doubtful	other	passage was cut in Leinster woods beyond Kilkenny, not at Kilkenny	reviewer	2026-12-20	1399926/city/-	4000
+7572	right	-	Killallon parish	reviewer	2026-12-20	1880/parish/-	3000
+7580	right	-	Meath side of Drogheda in circle	reviewer	2026-12-20	167/settlement/-	1200
+7636	right	-	Artane castle	reviewer	2026-12-20	1411655/settlement/DU014-073003-	0
+7640	right	-	-	reviewer	2026-12-20	1399926/city/-	4000
+7654	right	-	Tailtiu within Teltown circle	reviewer	2026-12-20	1928/parish/-	3000
+7658	right	-	-	reviewer	2026-12-20	1918/parish/-	3000
+7661	right	-	-	reviewer	2026-12-20	1399926/city/-	4000
+7673	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+7711	right	-	-	reviewer	2026-12-20	17540/settlement/-	1900
+7712	right	-	-	reviewer	2026-12-20	17540/settlement/-	1900
+7726	right	-	Archbishop Butler's conference at Thurles	reviewer	2026-12-20	2222/settlement/-	1200
+7740	right	-	-	reviewer	2026-12-20	17019/settlement/-	1200
+7742	right	-	-	reviewer	2026-12-20	1411595/settlement/-	1200
+7761	doubtful	other	monastic site about 3 km from parish point, at edge of circle	reviewer	2026-12-20	2012/parish/-	3000
+7802	right	-	Clonard	reviewer	2026-12-20	1411631/settlement/-	1200
+7808	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+7824	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+7834	right	-	-	reviewer	2026-12-20	1411857/townland/-	1000
+7847	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+7863	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
+7872	wrong	namesake_in_area	the Castle is Dublin Castle, not Castle ED in Westmeath	reviewer	2026-12-20	1374852/parish/-	3000
+7877	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+7953	right	-	Kells chapel, Meath	reviewer	2026-12-20	1167115/settlement/-	1200
+7964	right	-	-	reviewer	2026-12-20	1375542/city/-	4000
+8026	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+8032	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+8038	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+8047	right	-	Dowth plundered 1170	reviewer	2026-12-20	1414648/settlement/-	1900
+8054	right	-	Trim castle	reviewer	2026-12-20	1416699/settlement/-	1200
+8134	right	-	Enniskeen parish (Kingscourt) inside circle	reviewer	2026-12-20	1862/parish/-	3000
+8135	right	-	-	reviewer	2026-12-20	1414676/settlement/-	1900
+8156	right	-	Ardbraccan abbey in parish	reviewer	2026-12-20	1824/parish/-	3000
+8194	doubtful	wrong_landmark	1780s Catholic chapel of Navan unlikely to be the SMR church	reviewer	2026-12-20	37598/settlement/ME025-031----	0
+8197	right	-	-	reviewer	2026-12-20	38578/townland/-	1000
+8199	right	-	-	reviewer	2026-12-20	1824/parish/-	3000
+8204	right	-	-	reviewer	2026-12-20	1824/parish/-	3000
+8207	right	-	-	reviewer	2026-12-20	1824/parish/-	3000
+8261	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
+8262	right	-	Duleek	reviewer	2026-12-20	1416482/settlement/-	1200
+8286	right	-	cross on Hill of Slane, the early abbey site	reviewer	2026-12-20	1416750/settlement/node/3378346697	0
+8313	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+8317	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+8374	doubtful	other	Rathbreasil site unknown, only near Mountrath/Clonenagh	reviewer	2026-12-20	1416668/settlement/-	1200
+8377	right	-	Synod of Kells 1152	reviewer	2026-12-20	1167115/settlement/-	1200
+8384	right	-	Castletown Geoghegan	reviewer	2026-12-20	1167109/settlement/-	1200
+8398	right	-	Delvin parish circle holds Castletown-Delvin	reviewer	2026-12-20	2457/parish/-	3000
+8401	wrong	namesake_in_area	Mayne parish is in north Westmeath near Castlepollard	reviewer	2026-12-20	37788/townland/-	1000
+8407	wrong	namesake_in_area	itinerary with Rathconrath, Moyvore: Churchtown, Co. Westmeath	reviewer	2026-12-20	1839/parish/-	3000
+8415	right	-	Clara, Offaly, in Meath diocese round	reviewer	2026-12-20	1165802/settlement/-	1200
+8426	right	-	-	reviewer	2026-12-20	1416707/settlement/-	1200
+8436	right	-	-	reviewer	2026-12-20	1416747/settlement/-	1200
+8437	right	-	-	reviewer	2026-12-20	1414667/settlement/-	1900
+8471	right	-	-	reviewer	2026-12-20	1399926/city/-	4000
+8477	right	-	-	reviewer	2026-12-20	1416710/settlement/-	1200
+8486	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+8524	right	-	-	reviewer	2026-12-20	1413966/settlement/-	1200
+8544	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+8552	right	-	Moynalty	reviewer	2026-12-20	1414676/settlement/-	1900
+8565	right	-	-	reviewer	2026-12-20	1416643/settlement/-	1900
+8664	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
+8685	right	-	-	reviewer	2026-12-20	1826/parish/ME031-012----	0
+8697	right	-	-	reviewer	2026-12-20	1903/parish/-	3000
+8704	right	-	Drumconrath, Meath, among north Meath parishes	reviewer	2026-12-20	1416706/settlement/-	1200
+8707	right	-	-	reviewer	2026-12-20	38734/townland/-	1000
+8750	right	-	Clonard	reviewer	2026-12-20	1411631/settlement/-	1200
+8751	right	-	-	reviewer	2026-12-20	1413962/settlement/-	1200
+8758	right	-	-	reviewer	2026-12-20	33493/settlement/-	1200
+8761	right	-	hospital in Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+8765	right	-	-	reviewer	2026-12-20	1416489/settlement/-	1200
+8770	right	-	-	reviewer	2026-12-20	1414644/settlement/-	1900
+8860	right	-	-	reviewer	2026-12-20	1416749/settlement/-	1200
+8866	right	-	Monknewtown parish	reviewer	2026-12-20	1899/parish/-	3000
+8869	right	-	-	reviewer	2026-12-20	1899/parish/-	3000
+8870	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+8883	right	-	-	reviewer	2026-12-20	1416752/settlement/-	1200
+8944	right	-	-	reviewer	2026-12-20	1374135/parish/-	3000
+8972	right	-	-	reviewer	2026-12-20	1929/parish/-	3000
+8988	right	-	-	reviewer	2026-12-20	51413/settlement/-	1200
+8996	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+9060	right	-	-	reviewer	2026-12-20	2484/parish/-	3000
+9083	right	-	Martry parish	reviewer	2026-12-20	1962/parish/-	3000
+9084	right	-	-	reviewer	2026-12-20	1962/parish/-	3000
+9102	wrong	larger_place_misses	Rathaldron races a few km outside Navan's circle	reviewer	2026-12-20	37598/settlement/-	1200
+9131	right	-	-	reviewer	2026-12-20	1416713/settlement/-	1200
+9133	right	-	Muff near Kingscourt, Enniskeen parish	reviewer	2026-12-20	3769/townland/-	1000
+9162	right	-	-	reviewer	2026-12-20	1887/parish/-	3000
+9195	right	-	-	reviewer	2026-12-20	37774/townland/-	1000
+9198	right	-	-	reviewer	2026-12-20	37801/townland/-	1000
+9204	right	-	-	reviewer	2026-12-20	1416489/settlement/-	1200
+9207	right	-	-	reviewer	2026-12-20	3760/settlement/-	1200
+9210	right	-	visitation at Slane	reviewer	2026-12-20	1416750/settlement/-	1200
+9239	right	-	Teltown fair site in parish	reviewer	2026-12-20	1928/parish/-	3000
+9250	right	-	Kilberry parish near Navan	reviewer	2026-12-20	1953/parish/-	3000
+9253	right	-	St Mary's Drogheda, Meath diocese	reviewer	2026-12-20	167/settlement/-	1200
+9314	right	-	Kilskyre ~6 km from barony centre, inside 8 km	reviewer	2026-12-20	186/barony/-	8000
+9322	wrong	namesake_in_area	Roosk is by Dunboyne/Kilbride, Meath, not Offaly	reviewer	2026-12-20	41616/townland/-	1000
+9328	right	-	Dunshaughlin	reviewer	2026-12-20	1416707/settlement/-	1200
+9331	right	-	-	reviewer	2026-12-20	1416698/settlement/-	1200
+9366	right	-	Gortloney townland, one of two Mass sites	reviewer	2026-12-20	38794/townland/-	1000
+9381	right	-	-	reviewer	2026-12-20	50734/settlement/WM029-042076-	0
+9397	right	-	fifty perches from Ballivor	reviewer	2026-12-20	1416703/settlement/-	1200
+9398	right	-	-	reviewer	2026-12-20	1416703/settlement/-	1200
+9435	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+9438	right	-	Mass in a barn in Slane town	reviewer	2026-12-20	38735/townland/-	1000
+9465	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+9472	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+9474	right	-	Jordanstown near Rathmolyon	reviewer	2026-12-20	39045/townland/-	1000
+9488	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+9489	right	-	-	reviewer	2026-12-20	106068/feature/-	1500
+9490	right	-	Boyne by Blackcastle, Navan	reviewer	2026-12-20	1414635/settlement/-	1900
+9494	right	-	-	reviewer	2026-12-20	1905/parish/-	3000
+9518	right	-	-	reviewer	2026-12-20	1384607/city/-	4000
+9535	doubtful	wrong_landmark	SMR church likely not the Catholic chapel	reviewer	2026-12-20	51413/settlement/WM003-096----	0
+9539	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+9541	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+9561	right	-	Temora near Kilcormac	reviewer	2026-12-20	41407/townland/-	1000
+9620	right	-	-	reviewer	2026-12-20	1416749/settlement/-	1200
+9638	wrong	town_elsewhere	siege of Limerick city, not a Wexford townland	reviewer	2026-12-20	53186/townland/-	1000
+9695	doubtful	over_precise	the whole barony of Slane plundered, not just the town	reviewer	2026-12-20	1416750/settlement/-	1200
+9703	right	-	Newtown Trim	reviewer	2026-12-20	39224/townland/-	1000
+9729	right	-	the lake itself; book gives no finer spot	reviewer	2026-12-20	1166350/feature/-	2200
+9789	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+9846	right	-	Dublin	reviewer	2026-12-20	1375542/city/-	4000
+9876	right	-	visitation at Killucan, Westmeath	reviewer	2026-12-20	1413962/settlement/-	1200
+9886	right	-	-	reviewer	2026-12-20	1413966/settlement/-	1200
+9909	right	-	Navan	reviewer	2026-12-20	37598/settlement/-	1200
+9919	right	-	-	reviewer	2026-12-20	100016/county/way/1419481223	0
+9942	right	-	Sonna/Ballynacargy within Kilbixy circle	reviewer	2026-12-20	2464/parish/-	3000
+9969	doubtful	wrong_landmark	SMR church likely not the 18th-c. Catholic chapel	reviewer	2026-12-20	37598/settlement/ME025-031----	0
+9978	right	-	-	reviewer	2026-12-20	52084/townland/-	1000
+9979	right	-	Syonan townland near Horseleap, Westmeath	reviewer	2026-12-20	52082/townland/-	1000
+9988	doubtful	other	arrest at Mass was elsewhere (Ardnurcher area); only the gaol is Mullingar	reviewer	2026-12-20	1413966/settlement/-	1200
+10008	right	-	-	reviewer	2026-12-20	1167115/settlement/-	1200
+10010	right	-	-	reviewer	2026-12-20	1416747/settlement/-	1200
+10019	right	-	-	reviewer	2026-12-20	1416749/settlement/-	1200
+10026	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
+10055	right	-	-	reviewer	2026-12-20	135326/settlement/-	1200
+10067	right	-	-	reviewer	2026-12-20	1905/parish/-	3000
+10085	right	-	Kells, Meath	reviewer	2026-12-20	1167115/settlement/-	1200
+10119	right	-	Kilbeggan	reviewer	2026-12-20	1413961/settlement/-	1200
+10251	right	-	-	reviewer	2026-12-20	1413966/settlement/-	1200
+10259	right	-	-	reviewer	2026-12-20	1416810/settlement/-	1200
+10307	right	-	Hill of Tara inside circle	reviewer	2026-12-20	1411753/settlement/-	1900
+10320	right	-	Slane	reviewer	2026-12-20	1416750/settlement/-	1200
+10336	right	-	castle site in Duleek	reviewer	2026-12-20	1416482/settlement/ME027-038017-	0
+10361	right	-	eyre court held at Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+10384	right	-	-	reviewer	2026-12-20	38591/townland/-	1000
+10403	right	-	Clara, Offaly, in Meath diocese	reviewer	2026-12-20	1165802/settlement/-	1200
+10416	right	-	-	reviewer	2026-12-20	1413962/settlement/-	1200
+10429	right	-	-	reviewer	2026-12-20	1416749/settlement/-	1200
+10432	right	-	-	reviewer	2026-12-20	1416751/settlement/-	1200
+10439	right	-	Turbotstown near Coole	reviewer	2026-12-20	51205/townland/-	1000
+10512	right	-	-	reviewer	2026-12-20	38591/townland/-	1000
+10531	right	-	-	reviewer	2026-12-20	1411631/settlement/-	1200
+10597	right	-	went to Dublin to declare contractor	reviewer	2026-12-20	1375542/city/-	4000
+10599	right	-	-	reviewer	2026-12-20	37598/settlement/-	1200
+10633	right	-	Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+10659	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10668	right	-	-	reviewer	2026-12-20	1399926/city/-	4000
+10709	right	-	Hill of Tara inside circle	reviewer	2026-12-20	1411753/settlement/-	1900
+10751	right	-	Kells, Meath	reviewer	2026-12-20	1167115/settlement/-	1200
+10766	right	-	-	reviewer	2026-12-20	1416482/settlement/-	1200
+10812	right	-	cathedral in Mullingar	reviewer	2026-12-20	1413966/settlement/-	1200
+10825	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+10867	right	-	Ardee burned (Navan also; defeat elsewhere)	reviewer	2026-12-20	33493/settlement/-	1200
+10893	right	-	-	reviewer	2026-12-20	1413955/settlement/-	1200
+11035	right	-	town gates of Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+11037	right	-	circle covers Drogheda	reviewer	2026-12-20	1373922/parish/-	3000
+11060	right	-	Mullingar sacked 1597	reviewer	2026-12-20	51893/townland/-	1000
+11071	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+11074	right	-	-	reviewer	2026-12-20	1413966/settlement/-	1200
+11091	right	-	expelled from Drogheda	reviewer	2026-12-20	167/settlement/-	1200
+11098	right	-	Cork city	reviewer	2026-12-20	1385574/city/-	4000
+11100	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+11114	right	-	-	reviewer	2026-12-20	1411629/settlement/-	1200
+11119	right	-	Banqueting Hall, Tara	reviewer	2026-12-20	106129/site/-	0
+11189	right	-	battle at Oldbridge ford and fields, Meath bank	reviewer	2026-12-20	38491/townland/-	1000
+11236	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+11243	right	-	Lynally, Offaly	reviewer	2026-12-20	2051/parish/-	3000
+11259	right	-	-	reviewer	2026-12-20	167/settlement/-	1200
+11290	doubtful	other	weir on the Boyne at townland's north edge, ~1 km from centre	reviewer	2026-12-20	38491/townland/-	1000
+11297	right	-	Dulane near Kells	reviewer	2026-12-20	1857/parish/-	3000
+11350	right	-	-	reviewer	2026-12-20	1416699/settlement/-	1200
+11366	doubtful	other	convent cemetery may be Leek, where she died, not Navan	reviewer	2026-12-20	37598/settlement/-	1200

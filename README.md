@@ -347,7 +347,10 @@ the larger place is read better; "the only church here" is guarded; circles are 
 the places they stand for; the story page says what is true of its mark; and the river guard
 reads the book's words, not the model's kind of place (lookup-v11, choose-v13, pin-v5,
 landmark-v7). With the 101 stories that moved or arrived judged again, blind: 1,632
-published, 94.7% right, 2.6% wrong, 2.6% doubtful (FINDINGS.md).
+published, 94.7% right, 2.6% wrong, 2.6% doubtful (FINDINGS.md). The rest of the cleared
+books and 21 more for Meath were then read with the rules frozen: 4,984 published, 1,507 of
+them in County Meath. A held-out test of 200 new stories, judged blind, found 91% right, 4%
+wrong and 5% doubtful (FINDINGS.md).
 
 Not in scope until the findings ask for it: the encounter engine, narration, mobile.
 

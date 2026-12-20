@@ -1277,6 +1277,77 @@ spot at a circle's edge or a book that hedges.
   unit chosen ("townland" over the town); reading it from the book's words moves 55 and
   loses 4 right, and is not decided.
 
+## The rest read, Meath built up, and a held-out test (scan-v3, rules unchanged, 19–20 December)
+
+**What was read.** With the rules frozen at lookup-v11, choose-v13, pin-v5 and landmark-v7, the
+rest of the cleared books were read (2,845 calls, $10.17), then 21 more books for Meath and
+Witherow's *The Boyne and Aghrim* (1,840 calls, $10.09, against an estimate of $6.20 to
+$9.40: these books' answers ran longer). Four workers ran at once; DeepInfra's calls slowed
+from a few seconds to 25 to 40 as they went. One passage (Cogan vol. 3, #388) runs past the
+model's 32,000 tokens each time and stays unread.
+
+**The Meath books.** The Meath search's guard (the county's name must come with Ireland or
+"County Meath") hid Cogan's *Diocese of Meath*, whose only subject is "Catholic Church.
+Diocese of Meath"; dropping the guard finds 47 more records, but the rest are the Meath
+Hospital, bishops' sermons and American lawsuits. Petrie on Tara, Conwell on Loughcrew and
+D'Alton's *Drogheda* were found by hand; 12 short Meath articles were ones RankBooks had
+turned away as under 40 KB. Most fail the gate on noise in prose that reads clean (Latin
+and old spellings in Cogan's documents, Irish in Gaelic type in Petrie), and are read with
+the judgement written in `config/books.yml`. Witherow's scan breaks words with ¬ (761), which
+LoadScan now mends as a hyphen (scan-v3); it then passes. Thompson's *Statistical Survey*
+(1802) reads every long s as f (30% unknown words) and stays unread.
+
+| On the map | 19 December | 20 December |
+|---|---|---|
+| Published, all books | 1,632 | 4,984 |
+| In County Meath | — | 1,507, at 173 places |
+| Louth / Westmeath / Offaly | 91 / 48 / 26 | 380 / 307 / 148 |
+
+Cogan's three volumes give 965 of Meath's stories, and most of Westmeath's and Offaly's: his
+diocese takes in both. *Temair Breg* places 11 of 144: 33 of its stories name "Temair", which
+Logainm does not have (it has Teamhair, Tara); 3 name "New Grange" (Logainm: Newgrange).
+
+**The held-out test.** 434 published stories, judged blind by eight fresh reviewers by
+`Verdicts::BRIEF`, shuffled together so none could tell which was which (seed 20261220; files
+in `tmp/verdicts/heldout/`): 200 never-judged stories at random, 50 more from Cogan, and the
+184 hand-judged stories still current.
+
+| Judged blind | Stories | Right | Wrong | Doubtful |
+|---|---|---|---|---|
+| New, at random | 200 | 91.0% | 4.0% | 5.0% |
+| Cogan (97 at random, 50 more) | 147 | 91.2% | 3.4% | 5.4% |
+| Hand-judged before | 184 | 92.9% | 2.2% | 4.9% |
+
+91.0% of 200 is 86% to 94% at 95% confidence. On the 184 the blind reviewers agreed with the
+hand verdicts 171 times; all 13 differences are stricter (9 right to doubtful, 3 right to
+wrong, 1 doubtful to wrong), and the blind verdicts now stand for all 434. All verdicts
+together, the tuned and the held-out: 1,882 judged, 93.6% right, 2.9% wrong, 3.5% doubtful.
+
+The 9 wrong and 14 doubtful among the 247 new stories:
+- "Meath" in Cogan is often the diocese: Churchtown and Mayne, parishes in Westmeath, were
+  put at namesakes in County Meath (2 wrong).
+- "The church" for a Catholic chapel built in the 1700s or later takes the medieval church
+  the Sites and Monuments Record holds: Navan twice, Castlepollard (3 doubtful).
+- The model's kind of place chose a townland: Witherow's siege of Limerick at a townland
+  named Limerick in Wexford (1 wrong).
+- Namesakes and plain words: "the Castle" (Dublin Castle) at Castle in Westmeath, St.
+  Thomas's church in Taney at the city parish, Kilbride by Blessington at Kilbride in County
+  Dublin, Roosk near Dunboyne at a Roosk in Offaly (4 wrong).
+- A landmark by its OpenStreetMap name: "New Custom House" at a building of that name in
+  Dublin Port (1 wrong). A larger place whose circle misses: Rathaldron, outside Navan's
+  circle (1 wrong).
+- The other 11 doubtful: spots at a circle's edge (Greystones harbour, Oldbridge weir,
+  Leixlip, Clonmacnoise), a whole barony at its town, a county read as its town, an
+  unknown site (Rathbreasil) at its nearest town.
+
+**What to be careful of.**
+- One reviewer judged each story; the hand verdicts show reviewers are stricter than the
+  hand. The 94.7% of 19 December was on stories the rules were tuned on; for books the rules
+  have not seen, 91% is the figure.
+- Recall is not measured: of 11,026 stories, 5,931 are placed.
+- Not made yet: Temair and New Grange as respellings; "Meath" as the diocese in books about
+  it; and the model's kind of place, still deciding the unit chosen.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:
