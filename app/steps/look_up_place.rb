@@ -29,9 +29,10 @@
 # A name the book does not contain is not looked up: the model supplied it,
 # and that is not evidence of where anything is. Nor is an other name with no
 # capital letter: "the island" describes Rhodes, and does not name it. Nor is
-# a name read from an index (Passage#index?): "Mullingar ... Wesley at, ii., 81".
+# a name read from an index or a chapter's contents (Passage#index?): "Mullingar ...
+# Wesley at, ii., 81"; "Skirmish at Narraghmore. — The rebels enter Ballitore. —".
 class LookUpPlace
-  VERSION = "lookup-v12"
+  VERSION = "lookup-v13"
   GENERIC = %w[castle abbey church churchyard priory friary cathedral monastery house demesne lands fair barrack barracks
                bridge island lake well fort county city].freeze
   SIDES = %w[lower upper middle north south east west].freeze

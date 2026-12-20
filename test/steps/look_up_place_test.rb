@@ -141,6 +141,18 @@ class LookUpPlaceTest < ActiveSupport::TestCase
     assert_equal "in_index", LookUpPlace.call(story, client: FakeLogainm.new({})).status
   end
 
+  test "does not look up a name read from a chapter's contents, and reads prose with dashes" do
+    heads = create_passage(text: "A rejoicing household. — Free quarters. — Seditious papers. — Skirmish at Narraghmore. — " \
+                                 "The rebels enter Ballitore. — Murder of Richard Yeates of Moone. — Skirmish on the bog-road.")
+    story = create_story(passage: heads, place_name: "Ballitore", place_name_found: true)
+    assert_equal "in_index", LookUpPlace.call(story, client: FakeLogainm.new({})).status
+
+    prose = create_passage(text: ("The rebels entered Ballitore at noon — my father was from home — and took the horses " \
+                                  "from the stable, and the bread from the oven, and went on towards Narraghmore. " * 2) +
+                                 "We heard the drums from the bog-road until night fell, and slept little. " * 10)
+    assert_not prose.index?, "a dash or two in a passage of prose"
+  end
+
   test "does not look up a name the book does not contain" do
     story = create_story(place_name: "Muckross Abbey", place_name_found: false)
     assert_equal "name_not_in_text", LookUpPlace.call(story, client: FakeLogainm.new({})).status

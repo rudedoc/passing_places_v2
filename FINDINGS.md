@@ -1710,8 +1710,17 @@ doubtful (37), 16 index, below the map's 92.6%.
 - **Doubtful**: Dunluce Castle at the edge of its parish's circle (8), and a country, not its
   town ("into Galway", Clanricarde's; "into Armagh"; the road from Naas).
 
-All verdicts on current marks: 3,856 judged of 5,695 published, 92.6% right, 2.9% wrong,
-4.0% doubtful.
+**Contents as an index (lookup-v13)**: `Passage#index?` also counts the dashes between a
+chapter's heads, and a passage with more than 10 a 1,000 characters is a list whose names are
+not looked up. Over all 13,365 prose passages, 72 stories were read from passages over that
+line: 17 judged index, 1 wrong, and no other verdict. The prose with most dashes stays under it
+(Archdall's *Monasticon* in Butler's *Trim*, 9.2). Steps 5–8 run again on every story, from the
+names Logainm had already answered: 19 left the map (the 17 index, Crookstown, and Trim from
+the contents of Cogan's *Diocese of Meath*), none moved or arrived. The ten books are now 89.5%
+right of 551 published (86.6% to 91.8%); *Leadbeater* vol. I 95.7% of 161.
+
+All verdicts on current marks: 3,838 judged of 5,676 published, 93.0% right (92.2% to 93.8%),
+2.9% wrong, 4.0% doubtful, none index.
 
 Not looked for yet: books of all Ireland with chapters on a county (Brewer's *Beauties of
 Ireland*, Cromwell's *Excursions*, Hall's *Ireland*), which no county search finds.
