@@ -1348,6 +1348,98 @@ The 9 wrong and 14 doubtful among the 247 new stories:
 - Not made yet: Temair and New Grange as respellings; "Meath" as the diocese in books about
   it; and the model's kind of place, still deciding the unit chosen.
 
+## Old spellings, Meath as the diocese, and a town's own chapel (lookup-v12, choose-v14, landmark-v8, 20 December)
+
+Three causes the held-out test found, each scored by a rolled-back run against the verdicts
+before it was made (`tmp/verdicts/rollback.rb`), then applied to all 11,026 stories.
+
+**Old spellings.** Logainm holds today's names only, in English and Irish. The books write
+Tara's Old Irish name, Temair or Temur (Logainm's Irish is Teamhair), New Grange (Newgrange),
+and Meath's old English spellings: Skryne (Skreen), Colpe (Colp), Monasterboyce
+(Monasterboice), Kilskyre (Kilskeer). When the book's names find nothing, LookUpPlace now also
+tries each old spelling of a sound changed at one place (y for i and i for y, -y as -ey, ie as
+ee, ou as o, -yne as -een, a last e dropped), two words often written as one (New, Old, Black,
+White, Green, Kings or Mount before a name), and a short list of Old Irish names as Logainm
+writes the Irish (Temair and Temur, Teamhair; Tailltiu and Taillten, Tailtin; Sliabh na
+Caillighe, Sliabh na Caillí). Only names the book contains are respelt. Rolled back over the
+3,243 stories Logainm found nothing for, or only their larger place: 145 placed, 7 moved, 1
+unplaced, no judged story lost, and Donnybrooke (Donnybrook) back on the map. *Temair Breg*
+now places 48 of its 144 stories (11 before), Petrie's *Tara Hill* 64 of 183.
+
+**Meath as the diocese.** In Cogan's and Healy's books "Meath" is often the diocese, which
+takes in Westmeath and part of Offaly, and as the county it put Mayne and Churchtown, parishes
+in Westmeath, at namesakes in Meath. Read simply as the three counties, every Tara story went
+ambiguous (Logainm has a townland called Tara in Offaly) and 4 judged right were lost; that was
+dropped. Kept: a diocese is made of parishes, so of the candidates in its counties, those in a
+county with a parish of the name, else those in County Meath (choose-v14). Counting a town as
+well as a parish sent Parsonstown, "the townlands of Parsonstown and Footstown", to Birr,
+whose old name it was; parishes only. Rolled back: 4 stories; Mayne to its Westmeath parish
+(3, one judged wrong), Churchtown, a parish in both, unplaced (judged wrong).
+
+**A town's own chapel.** "The chapel of Navan", "the new chapel of Kells": mostly the
+Catholic chapel built after the Penal Laws, not the medieval church the Sites and Monuments
+Record holds. Guarding every "chapel" lost 3 judged right (St. Catherine's chapel at
+Fieldstown, an antiquarian's "small chapel" on Bray Head), so only the place's own chapel, or
+one called new, present, late, parochial, parish, Catholic or college, is guarded, and only
+against taking the one church recorded there (landmark-v8). Rolled back: 42 moved from that
+church to their town's circle, the 3 judged doubtful among them, none judged right.
+
+**Tried and not made.** A candidate that is itself a modern area no longer counting as inside
+the book's larger place: the Monasterboice electoral division lies in the municipal district
+of Drogheda, its point 3.8 km from the ruins, and the within rule keeps it for "near
+Drogheda". Rolled back, it unplaced 12 (2 judged right, St. Mary's in Drogheda and Dillon
+Lodge) and moved Kilskyre's stories from a point 360 m from the village to the parish's, 3.8
+km away.
+
+| On the map | Before | After |
+|---|---|---|
+| Placed, of 11,026 | 5,931 | 6,102 |
+| Published | 4,984 | 5,127 |
+| In County Meath | 1,507, at 173 places | 1,615, at 179 places |
+| Westmeath / Louth / Offaly | 307 / 380 / 148 | 337 / 384 / 153 |
+
+The run matched the rolled-back runs exactly: 145 arrived, 52 moved, 2 unplaced.
+
+**Judged blind.** The 197 that arrived or moved, shuffled into four batches for four fresh
+reviewers by `Verdicts::BRIEF`, told nothing of the change (seed 20261221; files in
+`tmp/verdicts/v12/`):
+
+| Judged blind | Stories | Right | Wrong | Doubtful | Unknown |
+|---|---|---|---|---|---|
+| Arrived | 145 | 135 | 1 | 8 | 1 |
+| Moved | 52 | 50 | 2 | 0 | 0 |
+| All | 197 | 185 (93.9%) | 3 | 8 | 1 |
+
+Of the 6 judged before, the three chapels (doubtful) and Mayne (wrong) are now right, and
+Kilskyre and Donnybrook stay right. The 12 not right:
+- Monasterboyce at the Monasterboice electoral division, whose 3 km circle misses the ruins
+  (2 wrong; at Drogheda before, 8 km away).
+- Tara for a story that only names it: the battle of Cúl Dreimne, in Sligo, under Diarmait of
+  Tara (1 wrong); the Paschal fire at Slane "in full view of Temair", the druid's death at
+  Ferta Fer Féic by Slane, an ambush on the road to Temur (3 doubtful); "kings of Temair", a
+  title (1 unknown).
+- A later chapel the book's words name by its town: "the new chapel of Kilskyre" and "the old
+  chapel of Kilskyre" at Kilskyre Church (ruins), taken by name, which the guard does not
+  cover (2 doubtful).
+- Fore at the Meath barony of Fore, the abbey in Westmeath at its edge; Diamor's church at
+  Kilskyre; a confirmation perhaps held at Drumraney, 5 km off (3 doubtful).
+
+All verdicts on current marks: 2,073 judged, 93.8% right, 2.7% wrong, 3.4% doubtful.
+
+**The front page.** It took 92 seconds. `includes`, joined to the books by the published
+scope, became one query joining seven tables and all their columns, Logainm's whole record of
+each place among them, once per story: 34 s in the database, the rest making the records.
+Loaded table by table (`preload`), only the columns the map shows: 1.4 s, with the same
+marks for the same 5,103 stories (compared in one snapshot). The place, book and story pages
+load their stories the same way: 0.1 to 0.2 s.
+
+**What to be careful of.**
+- The 197 are the stories the fixes touched, not a sample: 94% of them is not the pipeline's
+  accuracy on books it has not seen (91%, the held-out test).
+- One reviewer judged each story.
+- Not made: a town's later chapel matched to its medieval church by name; the electoral
+  division kept by the within rule; the model's kind of place, still deciding the unit.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

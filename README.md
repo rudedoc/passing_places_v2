@@ -350,7 +350,11 @@ landmark-v7). With the 101 stories that moved or arrived judged again, blind: 1,
 published, 94.7% right, 2.6% wrong, 2.6% doubtful (FINDINGS.md). The rest of the cleared
 books and 21 more for Meath were then read with the rules frozen: 4,984 published, 1,507 of
 them in County Meath. A held-out test of 200 new stories, judged blind, found 91% right, 4%
-wrong and 5% doubtful (FINDINGS.md).
+wrong and 5% doubtful (FINDINGS.md). Three fixes it found followed, each scored rolled back:
+old spellings looked up as Logainm writes them (Temair, Teamhair; Skryne, Skreen), "Meath"
+read as the diocese in books about it, and a town's own chapel not put at its medieval church
+(lookup-v12, choose-v14, landmark-v8): 5,127 published, 1,615 in County Meath, and of the 197
+stories they placed or moved, judged blind, 94% right.
 
 Not in scope until the findings ask for it: the encounter engine, narration, mobile.
 
