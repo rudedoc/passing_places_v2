@@ -31,9 +31,10 @@
 #              counties (Aughrim, Galway or Wicklow), or where the book's words
 #              make the name a river, lake, hill or island ("the Shannon" is not
 #              Shannon town: the model's kind of place is not evidence); nor, when
-#              the book gives no larger place, only townlands in the book's
-#              counties where the name is a town outside them (Baldoyle, Cavan,
-#              Clonmel): the book does not say which.
+#              the book gives no larger place, only townlands, or only a parish, in
+#              the book's counties where the name is a town outside them (Baldoyle,
+#              Cavan, Clonmel; Hacketstown, a parish in Wicklow and a town in
+#              Carlow): the book does not say which.
 #   old name   keep the town the book's name is an old name of (LookUpPlace):
 #              "Kingstown" is Dún Laoghaire, not a townland called Kingstown.
 #   county word if the book's name says County ("the County Wicklow"), keep the county.
@@ -67,7 +68,7 @@
 # it: a town taken from a heading is not where a story in its hills happened
 # (Mount Venus is 5 km from Tallaght).
 class ChoosePlace
-  VERSION = "choose-v15"
+  VERSION = "choose-v16"
 
   TYPE_CATEGORIES = {
     "town or village" => [ "town", "village", "city", "population centre", "locality" ],
@@ -230,15 +231,16 @@ class ChoosePlace
   # A reason to choose none at the book's area, or nil: a town outside it is not
   # certain when towns of the name lie in two counties, or when the book's words
   # make the story's own name a natural feature (the larger place's town may still
-  # be chosen); nor is a townland inside it when the book gives no larger place.
+  # be chosen); nor are townlands inside it, or a parish alone, when the book gives
+  # no larger place: a parish with a townland of the name is a place (Kilberry).
   def elsewhere(in_area, towns, area, unplaced)
     name = "“#{@story.place_name}”"
     if in_area.empty? && !@lookup.larger_place? && natural?
       [ "outside_book_area", "No candidate lies in #{area}, and the book's words make #{name} a river, lake, hill or island, no town elsewhere." ]
     elsif in_area.empty? && (counties = towns.filter_map(&:county).uniq).size > 1
       [ "ambiguous", "No candidate lies in #{area}, and towns named #{name} lie in #{counties.to_sentence}: the book does not say which." ]
-    elsif unplaced && in_area.any? && in_area.all? { |place| UNITS.last.include?(place.category) } && towns.any?
-      [ "ambiguous", "Logainm's #{name} in #{area} is a townland, and #{describe(towns.first)} is a town: the book does not say which." ]
+    elsif unplaced && towns.any? && (unit = { "townland" => UNITS.last, "parish" => UNITS[1] }.find { |_, kinds| in_area.any? && in_area.all? { |place| kinds.include?(place.category) } })
+      [ "ambiguous", "Logainm's #{name} in #{area} is a #{unit.first}, and #{describe(towns.first)} is a town: the book does not say which." ]
     end
   end
 

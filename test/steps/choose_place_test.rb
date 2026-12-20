@@ -298,6 +298,21 @@ class ChoosePlaceTest < ActiveSupport::TestCase
     assert_match "is a townland, and Baldoyle, population centre, Dublin is a town", choice.reason
   end
 
+  test "chooses no parish alone in the book's counties when the name is a town outside them" do
+    book = create_book(counties: [ "Wicklow", "Wexford" ])
+    story = create_story(passage: create_passage(book:), place_name: "Hacketstown")
+    choice = ChoosePlace.call(lookup_with(story, logainm(1, "Hacketstown", category: "civil parish", county: "Wicklow"),
+                                          logainm(2, "Hacketstown", category: "town", county: "Carlow")))
+    assert_equal [ nil, "ambiguous" ], [ choice.logainm_id, choice.rule ]
+    assert_match "is a parish, and Hacketstown, town, Carlow is a town", choice.reason
+
+    place = create_story(passage: create_passage(book:), place_name: "Kilberry")
+    choice = ChoosePlace.call(lookup_with(place, logainm(3, "Kilberry", category: "civil parish", county: "Wicklow"),
+                                          logainm(4, "Kilberry", category: "townland", county: "Wicklow"),
+                                          logainm(5, "Kilberry", category: "town", county: "Kildare")))
+    assert_not_equal "ambiguous", choice.rule, "a parish with a townland of the name is a place"
+  end
+
   private
 
   def around_lookup(story, places, name, around)

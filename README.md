@@ -373,8 +373,9 @@ four public books that placed 0.6 or more a passage were read in full ($3.35): 5
 published, Kildare 268 and Wicklow 206. The 568 new, judged blind, were 86.8% right, below the
 map's 92.6%: chapter contents read as stories, and namesakes in Holt's two counties. A
 chapter's contents now count as an index (lookup-v13): 19 stories left the map, 17 of them
-judged index, and the ten books are 89.5% right of 551; the map 93.0% of 3,838 judged
-(FINDINGS.md).
+judged index, and the ten books are 89.5% right of 551. Of four rules measured for Holt's
+namesakes one held (choose-v16): a parish alone in the book's counties is not a town of the
+name outside them (Hacketstown). The map is 93.1% right of 3,836 judged (FINDINGS.md).
 
 Not in scope until the findings ask for it: the encounter engine, narration, mobile.
 

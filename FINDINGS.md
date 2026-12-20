@@ -1719,8 +1719,23 @@ names Logainm had already answered: 19 left the map (the 17 index, Crookstown, a
 the contents of Cogan's *Diocese of Meath*), none moved or arrived. The ten books are now 89.5%
 right of 551 published (86.6% to 91.8%); *Leadbeater* vol. I 95.7% of 161.
 
-All verdicts on current marks: 3,838 judged of 5,676 published, 93.0% right (92.2% to 93.8%),
-2.9% wrong, 4.0% doubtful, none index.
+**Holt's namesakes (choose-v16)**: of Holt's 10 wrong, four rules were measured over every
+published story before any was made. A larger place keeping a townland over a town elsewhere
+(Arklow, the model's "Wexford") would also undo 56 judged right (Grange, Durrow, Blackrock); a
+street for a name that is no street's (Sydney Cove at The Cove) 43 right to 11 wrong (Thomas
+Court, Crow Street); a street where the book says hill (Montpelier Hill) 4 right to 2 wrong
+(Cork Hill). Only one holds: when the book gives no larger place and its counties hold only a
+parish of the name, and the name is a town outside them, none is chosen, as for townlands
+(Baldoyle). Hacketstown is a parish in Wicklow and a town in Carlow; Finglas a parish in Offaly.
+Steps 6–8 run again: 3 left the map (Hacketstown and Finglas, judged wrong, and Roscrea), none
+moved. A parish with a townland of the name stays a place: Kilberry, 6 judged right. The rest
+of Holt's wrong need a reader: a spelling (Ballyrahin for Ballyraheen), a house (White Rock), a
+road to a town (Carnew), a distance from Wexford the model did not give as the larger place
+(Newpark).
+
+All verdicts on current marks: 3,836 judged of 5,673 published, 93.1% right (92.2% to 93.8%),
+2.8% wrong, 4.0% doubtful, none index. Of the 261 wrong or doubtful, the most wrong are
+namesakes in the book's area (25), wrong landmarks (20), towns elsewhere (13) and abroad (12).
 
 Not looked for yet: books of all Ireland with chapters on a county (Brewer's *Beauties of
 Ireland*, Cromwell's *Excursions*, Hall's *Ireland*), which no county search finds.
