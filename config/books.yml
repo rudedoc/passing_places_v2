@@ -995,3 +995,153 @@
   rights_status: public_release
   text_url: https://archive.org/download/jstor-20489893/20489893_djvu.txt
   sha256: ee93fc89ff5d31beefa6bd85dea4b2f730550a7b35f2b8d8897b89e408f78bcf
+
+# --- Kildare and Wicklow, lined up 20 December 2026 ----------------------------
+# Found by searching the county's own name, its towns no other country has, and
+# people and places only it has, without the Ireland guard (config/targets.yml):
+# the shortlisted books RankBooks judged very high or high in place yield, plus
+# Wicklow's next two by rank. Not taken: The Weird of "The Silken Thomas" (a
+# novel), three more copies of Holt's Memoirs, Synge's 1911 In Wicklow, West Kerry
+# and Connemara (we have In Wicklow and West Kerry). The Earls of Kildare and Holt
+# vol. II are Toronto's and the Internet Archive's scans: Google's failed the gate
+# (17% unknown words; garbled 5.5 per 1,000).
+
+- provider: internet_archive
+  provider_id: "journalofcountyk07coun"
+  slug: kildare-journal-7
+  title: "Journal of the Co. Kildare Archaeological Society and Surrounding Districts, vol. VII, 1912-1914"
+  author: "County Kildare Archaeological Society"
+  published_year: 1914
+  counties: [Kildare]
+  rights_status: internal_research # contributors' death years unknown
+  text_url: https://archive.org/download/journalofcountyk07coun/journalofcountyk07coun_djvu.txt
+  sha256: 3df8eb4456b1942d6929c5d7604bfae2f8e1be7baf3797b74e4e2b4cbdaa6405
+  read_despite_gate: >-
+    Fails on unknown words (3.57%) and broken paragraphs (3.23%): the unknown words are
+    16th-century spellings in the wills and inquisitions it prints (sayd, wyffe, bequeth),
+    the broken paragraphs tables and page breaks; the papers read clean (20 December).
+
+- provider: internet_archive
+  provider_id: "journalofcountyk08coun"
+  slug: kildare-journal-8
+  title: "Journal of the Co. Kildare Archaeological Society and Surrounding Districts, vol. VIII, 1915-1917"
+  author: "County Kildare Archaeological Society"
+  published_year: 1917
+  counties: [Kildare]
+  rights_status: internal_research # contributors' death years unknown
+  text_url: https://archive.org/download/journalofcountyk08coun/journalofcountyk08coun_djvu.txt
+  sha256: 8b3b24a63c7a153d6c3d557d75edf7d8d093bb8942d32532ba3cef1ecc106579
+  read_despite_gate: >-
+    Fails on garbled text (3.6): stray marks from plates and footnotes (^ ® > < ©); the
+    papers read clean (20 December).
+
+- provider: internet_archive
+  provider_id: "leadbeaterpapers01lond"
+  slug: leadbeater-papers-1
+  title: "The Leadbeater Papers: the Annals of Ballitore, vol. I"
+  author: "Mary Leadbeater"
+  published_year: 1862
+  counties: [Kildare]
+  rights_status: public_release # Mary Leadbeater died 1826; the letters' writers by 1832
+  text_url: https://archive.org/download/leadbeaterpapers01lond/leadbeaterpapers01lond_djvu.txt
+  sha256: 56e984b8bde3e218b0f7f55d7d7bec794faff1c8505a6324b21eae8796d00578
+  read_despite_gate: >-
+    Fails on broken paragraphs (3.34%): sentences running over page breaks; the annals
+    read clean, but for h read as li (tliis) now and then (20 December).
+
+- provider: internet_archive
+  provider_id: "leadbeaterpapers02lond"
+  slug: leadbeater-papers-2
+  title: "The Leadbeater Papers: the Annals of Ballitore, vol. II"
+  author: "Mary Leadbeater"
+  published_year: 1862
+  counties: [Kildare]
+  rights_status: public_release # Mary Leadbeater died 1826; the letters' writers by 1832
+  text_url: https://archive.org/download/leadbeaterpapers02lond/leadbeaterpapers02lond_djvu.txt
+  sha256: 4ba62d81459ec6a5477a41af711ab69b2baff5c879fbf565e2494b2a15cba172
+
+- provider: internet_archive
+  provider_id: "historyofkildare13mayo"
+  slug: kildare-hunt
+  title: "A History of the Kildare Hunt"
+  author: "the Earl of Mayo and W. B. Boulton"
+  published_year: 1913
+  counties: [Kildare]
+  rights_status: internal_research # the Earl of Mayo died 1927; W. B. Boulton's death year unknown
+  text_url: https://archive.org/download/historyofkildare13mayo/historyofkildare13mayo_djvu.txt
+  sha256: 57c2b7d22565406d6796dda78a614ed93ac85a307a280f44a49f4d8cb8edd3c8
+  read_despite_gate: >-
+    Fails on broken paragraphs (5.49%): sentences running over page breaks, and race
+    and subscription tables; the history reads clean (20 December).
+
+- provider: internet_archive
+  provider_id: "earlsofkildareth00leinuoft"
+  slug: earls-of-kildare
+  title: "The Earls of Kildare, and Their Ancestors: from 1057 to 1773"
+  author: "the Marquis of Kildare"
+  published_year: 1858
+  counties: [Kildare]
+  rights_status: public_release
+  text_url: https://archive.org/download/earlsofkildareth00leinuoft/earlsofkildareth00leinuoft_djvu.txt
+  sha256: 50a3208983b70437124341de0a136fcff580026b081405e2c773bfc8d7175f68
+  read_despite_gate: >-
+    Fails on unknown words (11.73%): Tudor English in the letters and wills it quotes
+    (sayd, thaym, suche, servauntes), not misreads; garbled 0.42, and the history reads
+    clean (20 December).
+
+- provider: internet_archive
+  provider_id: "memoirsofjosephh01holt"
+  slug: holt-memoirs-1
+  title: "Memoirs of Joseph Holt, General of the Irish Rebels in 1798, vol. I"
+  author: "Joseph Holt, edited by T. Crofton Croker"
+  published_year: 1838
+  counties: [Wicklow, Wexford]
+  rights_status: public_release
+  text_url: https://archive.org/download/memoirsofjosephh01holt/memoirsofjosephh01holt_djvu.txt
+  sha256: 5a76f48e202347d850a0b8aba704aef47b15970f289a21fb9e4d15864fb7fe01
+  read_despite_gate: >-
+    Fails on garbled text (3.13) and broken paragraphs (3.77%): the running head "1798"
+    left in the text, often read as i798; the memoir reads clean (20 December).
+
+- provider: internet_archive
+  provider_id: "memoirsofjosephh02holt"
+  slug: holt-memoirs-2
+  title: "Memoirs of Joseph Holt, General of the Irish Rebels in 1798, vol. II"
+  author: "Joseph Holt, edited by T. Crofton Croker"
+  published_year: 1838
+  counties: [Wicklow, Wexford]
+  rights_status: public_release
+  text_url: https://archive.org/download/memoirsofjosephh02holt/memoirsofjosephh02holt_djvu.txt
+  sha256: 025032da184117a21927c517bbe23d478734d8280485c2bde2f5885e40288c3e
+  read_despite_gate: >-
+    Fails on broken paragraphs (5.06%): running heads ("Reconciliation with Captain Cox")
+    and sentences over page breaks; the memoir reads clean. Most of it is in New South
+    Wales (20 December).
+
+- provider: internet_archive
+  provider_id: "toursinirelandor00wrig"
+  slug: tours-in-ireland-1823
+  title: "Tours in Ireland; or, Guides to the Lakes of Killarney, the County of Wicklow, and the Giant's Causeway"
+  author: "G. N. Wright"
+  published_year: 1823
+  counties: [Wicklow, Kerry, Antrim]
+  rights_status: public_release
+  text_url: https://archive.org/download/toursinirelandor00wrig/toursinirelandor00wrig_djvu.txt
+  sha256: a6eb1118f808658afa4b91143684838549009c7c70403f013c1cd1e00716a5b7
+  read_despite_gate: >-
+    Fails on broken paragraphs (3.63%): the engraved plates and their captions read as
+    text; the tours read clean (20 December).
+
+- provider: internet_archive
+  provider_id: "dublinwicklow00hall"
+  slug: dublin-and-wicklow-1853
+  title: "Dublin and Wicklow (Hand-books for Ireland)"
+  author: "Mr. and Mrs. S. C. Hall"
+  published_year: 1853
+  counties: [Dublin, Wicklow]
+  rights_status: public_release
+  text_url: https://archive.org/download/dublinwicklow00hall/dublinwicklow00hall_djvu.txt
+  sha256: e01ea9e7b4fee2b0b00c3e332b9219883dc3e9abd88b902596ee4157d121b69a
+  read_despite_gate: >-
+    Fails on broken paragraphs (7.64%): verse quoted line by line, captions of the
+    engravings and page breaks; the hand-book's prose reads clean (20 December).

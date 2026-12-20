@@ -50,7 +50,10 @@ smaller place within one. It asks the Internet Archive's catalogue (English text
 1700–1930) and Project Gutenberg's (a copy of `pg_catalog.csv` in `storage/gutenberg`, not
 in Git) three ways: the target's name in titles and subjects, guarded so the record must
 also say Ireland, Irish or "County of Meath"; its towns in titles, guarded by Ireland; and
-distinctive terms (monuments, rivers, old names) in titles, unguarded.
+distinctive terms (monuments, rivers, old names) in titles, unguarded. The guard hides books
+whose record never says Ireland, as many scans' records do not, so for Kildare and Wicklow
+the terms also take the county's own name, the towns no other country has, and people and
+places only they have (Ballitore, Joseph Holt).
 
 Every hit is scored by its catalogue record alone: +3 when the title names the target, +2
 a town or term, +1 when the subjects name it, +1 for a word saying what kind of book it is
@@ -363,14 +366,18 @@ of the street rules by a stronger model: a street's name in the city the book na
 when Logainm's only street of the name lies in another town (Abbey Street in Howth), and a
 street whose name is no street's (Santry Court) is pinned as the place it is named after
 (choose-v15, pin-v6, landmark-v10): of the 42 stories moved, judged blind, 33 right, from 8;
-of the 139 judged that are still pinned as streets, 90.6% right.
+of the 139 judged that are still pinned as streets, 90.6% right. A wider search for Kildare
+and Wicklow, the county's own name and its towns unguarded, found books the guard had hidden:
+10 lined up, and a 20-passage sample of each placed 130 stories, 81 published ($0.92); *The
+Earls of Kildare* (1858) placed 1.60 a passage (FINDINGS.md).
 
 Not in scope until the findings ask for it: the encounter engine, narration, mobile.
 
 ## Books
 
-`config/books.yml` lists 59 books: the first nine, three proofread Gutenberg texts and six
+`config/books.yml` lists 91 books: the first nine, three proofread Gutenberg texts and six
 Internet Archive scans about Dublin and Meath, and 50 more lined up on 18 December from the
-shortlist (49 scans and a Gutenberg text, across the four counties; FINDINGS.md). Texts are kept in `storage/books` (not in Git) and
+shortlist (49 scans and a Gutenberg text, across the four counties; FINDINGS.md), 22 for
+Meath on 19 December, and 10 for Kildare and Wicklow on 20 December from a wider search. Texts are kept in `storage/books` (not in Git) and
 checked against the SHA-256 in the list. A book whose
 author or editor has no known death year is `internal_research` until checked.

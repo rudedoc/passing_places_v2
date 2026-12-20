@@ -12,7 +12,12 @@
 #   and some of Dublin's districts.
 # terms: searched in titles without the guard, so each must be distinctive:
 #   monuments, rivers, old names. A guard hides books whose record never says
-#   Ireland (dark_drive measured this on Cavan, 27 September 2026).
+#   Ireland (dark_drive measured this on Cavan, 27 September 2026): for Kildare
+#   and Wicklow (20 December) the terms also take the county's own name, the
+#   towns no other country has, and people and places only they have. Stories
+#   of Wicklow (1886), The Earls of Kildare and the Annals of Ballitore have no
+#   subjects saying Ireland, and were never found. RankBooks turns away the rest
+#   (the Kildare Place Society, a Barry Wicklow in a novel).
 
 meath:
   name: Meath
@@ -36,7 +41,10 @@ kildare:
           Newbridge, Droichead Nua, Johnstown, Kilcock, Kilcullen, Kilmeague, Leixlip, Monasterevin, Monasterevan, Naas,
           Nurney, Prosperous, Rathangan, Robertstown, Sallins, Straffan, Castletown, Carton]
   terms: [Curragh, Maynooth, Hill of Allen, Bog of Allen, Clongowes, Moone, Knockaulin, St. Brigid, St. Bridget,
-          Saint Brigid, Saint Bridget]
+          Saint Brigid, Saint Bridget,
+          Kildare, Athy, Naas, Ballitore, Castledermot, Celbridge, Kilcullen, Leixlip, Monasterevin, Monasterevan,
+          Rathangan, Kilcock, Clane, Straffan, Sallins, Kilmeague, Punchestown, Jigginstown, Carbury, Kilteel,
+          Rathcoffey, Kilkea, Silken Thomas, Lord Edward] # not Leadbeater: the theosophist
 
 wicklow:
   name: Wicklow
@@ -44,4 +52,7 @@ wicklow:
           Enniskerry, Glenealy, Greystones, Kilcoole, Kilmacanogue, Kilpedder, Laragh, Newcastle, Newtownmountkennedy,
           Newtown Mount Kennedy, Rathdrum, Rathnew, Redcross, Roundwood, Shillelagh, Stratford, Tinahely]
   terms: [Glendalough, Ovoca, Vale of Avoca, Powerscourt, Glen of the Downs, Devil's Glen, Imaal, Glenmalure,
-          Lugnaquilla, Luggala, St. Kevin, Saint Kevin]
+          Lugnaquilla, Luggala, St. Kevin, Saint Kevin,
+          Wicklow, Arklow, Baltinglass, Carnew, Delgany, Dunlavin, Enniskerry, Glenealy, Kilcoole,
+          Kilmacanogue, Rathdrum, Rathnew, Tinahely, Dargle, Glencree, Lough Dan, Lough Bray, Bray Head, Kilruddery,
+          Russborough, Coollattin, Shelton Abbey, Joseph Holt, Michael Dwyer] # not Seven Churches: of Asia

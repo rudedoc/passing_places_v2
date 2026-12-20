@@ -1590,6 +1590,82 @@ current marks: 3,288 judged, 93.6% right, 2.7% wrong, 3.5% doubtful.
 - Logainm's own namesakes are still taken where the book gives no city (Leinster Lawn, The
   Mills, New Row).
 
+## More books for Kildare and Wicklow (20 December)
+
+Meath and Wicklow ran out on 17 December, and the 20 Kildare and Wicklow books shortlisted
+but not taken on 18 December were mostly Maynooth polemics, saints' lives and tours of all
+Ireland. So the search was widened before any of them was lined up.
+
+**What the search missed.** Six books about the two counties are in the Internet Archive and
+were never found: *Stories of Wicklow* (1886), *The Earls of Kildare* (1858), *A History of
+the Kildare Hunt* (1913), *The Leadbeater Papers: the Annals of Ballitore* (1862), the
+*Memoirs of Joseph Holt* (1838) and the *Life* of Dr. Doyle, bishop of Kildare (1862). Their
+records have no subjects, or none saying Ireland, so the guard on the county's name and its
+towns hid them, as it hid Cogan, Petrie and Conwell for Meath on 19 December; Holt's title
+names no place at all.
+
+**What was changed.** `config/targets.yml` only (find-v3 is unchanged): the unguarded terms
+for Kildare and Wicklow also take the county's own name, the towns no other country has
+(Ballitore, Castledermot, Arklow, Enniskerry), and people and places only they have
+(Kilkea, Punchestown, Joseph Holt, Michael Dwyer). Two terms were dropped as noise:
+Blessington (Lady Blessington) and Leadbeater (the theosophist); Ballitore finds the papers.
+
+| | Hits | Kept | Newly kept | Of those, about the county (specific, regional) | Shortlisted |
+|---|---|---|---|---|---|
+| Kildare | 261 → 423 | 92 → 144 | 69 | 21, 5 (42 not) | 25 |
+| Wicklow | 126 → 196 | 48 → 68 | 29 | 2, 13 (14 not) | 13 |
+
+Books already held are now turned away as held (12 and 9), so the shortlists are new books.
+RankBooks read the 99 new records in 3 calls, about $0.03. Five of the six missed books were
+found; Dr. Doyle's *Life* is still turned away, and *Stories of Wicklow* the model judged
+not about the county (not checked). The noise (Ontario postcards of a Kildare Road, American
+sheet music, *Iva Kildare*, a novel) was all turned away. The copy rule let three more copies
+of Holt's *Memoirs* onto Wicklow's 13: their catalogue titles differ ("Irisch", "edited from
+his Original Manuscript").
+
+**Lined up.** By the rule of 18 December (very high or high in place yield, and Wicklow's next
+two by rank): 7 Kildare and 4 Wicklow books, less *The Weird of "The Silken Thomas"*, a
+novel. Of the 10, 7.5 MB, one passed the gate; nine are read despite it, each reason in
+`config/books.yml` (Tudor spellings in quoted wills and letters, marks from plates, a running
+head "1798", sentences over page breaks, race tables). Google's scans of *The Earls of
+Kildare* (17% unknown words) and Holt's second volume (garbled 5.5 per 1,000) were swapped for
+Toronto's and the Internet Archive's own.
+
+**A 20-passage sample of each**, 200 passages, $0.92 (GLM 5.2, DeepInfra), none failed:
+
+| Book | Rights | Stories | Pinned | A passage | Published |
+|---|---|---|---|---|---|
+| *The Earls of Kildare* (1858) | public | 61 | 32 | 1.60 | 31 (Dublin 11, Kildare 7) |
+| *A History of the Kildare Hunt* (1913) | internal | 73 | 28 | 1.40 | 0 |
+| Holt's *Memoirs* vol. I (1838) | public | 50 | 18 | 0.90 | 17 (Wicklow 8, Wexford 5) |
+| *Leadbeater Papers* vol. I (1862) | public | 39 | 16 | 0.80 | 13 (Kildare 12) |
+| Wright, *Tours in Ireland* (1823) | public | 36 | 12 | 0.60 | 12 (Wicklow 5, Antrim 5) |
+| Kildare journal vol. VIII (1917) | internal | 23 | 9 | 0.45 | 0 |
+| Kildare journal vol. VII (1914) | internal | 17 | 7 | 0.35 | 0 |
+| *Leadbeater Papers* vol. II | public | 7 | 3 | 0.15 | 3 |
+| Hall, *Dublin and Wicklow* (1853) | public | 11 | 3 | 0.15 | 3 |
+| Holt's *Memoirs* vol. II | public | 35 | 2 | 0.10 | 2 |
+| All | | 352 | 130 | 0.65 | 81 |
+
+- **The wider search found the best two.** Neither was found before: *The Earls of Kildare*
+  places more a passage than any Kildare book read so far, the *Kildare Hunt* as many as
+  *Clongowes Wood* (1.41). The Hunt waits on W. B. Boulton's death year (the Earl of Mayo
+  died in 1927).
+- **Wicklow still runs out.** 16 of the 81 published are in Wicklow: Holt's first volume and
+  Wright's tours. Holt's second volume is mostly in New South Wales (24 of its 35 stories'
+  places not in Logainm); Hall's hand-book tells few stories (11), and most of its places,
+  the Dargle, the Sugar Loaf, Phoul-a-Phooka, are not found.
+- **The journals place few**: wills, members' lists and inquisitions; they are
+  internal_research in any case.
+- **Lost**, mostly names Logainm does not give (not_found, 98 of the 222 not pinned: the
+  Hunt's meets and coverts, Dunstown, Giltown, Nine Tree Hill; New South Wales), then no
+  place named (32) and places outside the book's counties (30). Not looked into.
+
+Next by the rule of 19 December (public, 0.6 or more a passage): *The Earls of Kildare*, Holt's
+first volume, the *Leadbeater Papers* vol. I and Wright's *Tours*, 577 passages, $1.97 to $2.94
+to read in full. Not looked for yet: books of all Ireland with chapters on a county (Brewer's
+*Beauties of Ireland*, Cromwell's *Excursions*, Hall's *Ireland*), which no county search finds.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:
