@@ -106,7 +106,8 @@ class ChoosePlace
     "no_name" => "The story names no place.",
     "name_not_in_text" => "The place name is not in the book, so it was not looked up.",
     "not_found" => "Logainm has no place by that name.",
-    "in_index" => "The story was read from an index, not the book's prose, so its place was not looked up."
+    "in_index" => "The story was read from an index, not the book's prose, so its place was not looked up.",
+    "in_register" => "The story's quote is a line of a register (a day, a parish, a count), not a story, so its place was not looked up."
   }.freeze
 
   def self.call(lookup) = new(lookup).call

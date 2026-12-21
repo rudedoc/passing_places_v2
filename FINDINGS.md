@@ -1733,8 +1733,33 @@ of Holt's wrong need a reader: a spelling (Ballyrahin for Ballyraheen), a house 
 road to a town (Carnew), a distance from Wexford the model did not give as the larger place
 (Newpark).
 
-All verdicts on current marks: 3,836 judged of 5,673 published, 93.1% right (92.2% to 93.8%),
-2.8% wrong, 4.0% doubtful, none index. Of the 261 wrong or doubtful, the most wrong are
+**Register lines (lookup-v14)**: Skreen's page showed seven stories, five of them lines of a
+bishop's visitation book in Cogan's *Diocese of Meath* ("13. Skreen, none."; "Nov. 1. Skreene
+(Rev. Christopher Byrne), 6. — On the example of the saints."), each read as a story; one
+passage gave 53. The blind brief asks where a story happened, not whether it is one, so they
+were judged right. A quote of that shape, a day, a parish and a count, is now a line of a
+register, not looked up (`Story#register_line?`). Over every published story it matched 281,
+all in Cogan vols. II and III, none in another book. Marking whole passages dense with such
+lines instead would have taken 573, with letters and a priest's life among them. Steps 5–8 run
+again: the 281 left (151 judged right, 3 doubtful, 127 unjudged), none moved. A line whose quote
+drops the day stays ("Skreene (Rev. Christopher Byrne), 17. — Sermon: On prayer."). Skreen keeps
+three: the Ostmen's battles, the commissioners of 1781, and that sermon.
+
+**Three more read in full (21 December)**: the public books the sample had left, read after
+the daily budget reset, $1.32 (estimate $1.23 to $1.85), every passage read, none failed.
+
+| Book | Passages | Stories | Placed | Published | A passage | Cost |
+|---|---|---|---|---|---|---|
+| *Leadbeater Papers* vol. II | 162 | 68 | 25 | 25 | 0.15 | $0.27 |
+| Hall, *Dublin and Wicklow* | 110 | 95 | 43 | 42 | 0.38 | $0.37 |
+| Holt's *Memoirs* vol. II | 149 | 239 | 17 | 16 | 0.11 | $0.67 |
+
+Published 5,392 to 5,467: Kildare 270, Wicklow 224. Holt's second volume is mostly New South
+Wales, where nothing is placed. None of the 75 new stories is judged yet. Wikidata answered 429
+and 502 to 8 of Hall's places; they are left to retry.
+
+All verdicts on current marks: 3,682 judged of 5,392 published, 92.9% right (92.0% to 93.6%),
+2.9% wrong, 4.1% doubtful, none index. Of the 258 wrong or doubtful, the most wrong are
 namesakes in the book's area (25), wrong landmarks (20), towns elsewhere (13) and abroad (12).
 
 Not looked for yet: books of all Ireland with chapters on a county (Brewer's *Beauties of

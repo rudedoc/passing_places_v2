@@ -153,6 +153,16 @@ class LookUpPlaceTest < ActiveSupport::TestCase
     assert_not prose.index?, "a dash or two in a passage of prose"
   end
 
+  test "does not look up a line of a register, and looks up a story with a day and a number" do
+    [ "13. Skreen, none.", "Nov. 1. Skreene (Rev. Christopher Byrne), 6. — On the example of the saints.", "28. Drumcondra, 35 confirmed." ].each do |line|
+      story = create_story(quote: line, place_name: "Skreen", place_name_found: true)
+      assert_equal "in_register", LookUpPlace.call(story, client: FakeLogainm.new({})).status, line
+    end
+
+    story = create_story(quote: "On the 13th of May, 1641, the castle of Skreen was taken, and 40 men slain.", place_name: "Skreen", place_name_found: true)
+    assert_not story.register_line?
+  end
+
   test "does not look up a name the book does not contain" do
     story = create_story(place_name: "Muckross Abbey", place_name_found: false)
     assert_equal "name_not_in_text", LookUpPlace.call(story, client: FakeLogainm.new({})).status

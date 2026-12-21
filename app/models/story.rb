@@ -22,6 +22,14 @@ class Story < ApplicationRecord
   # one, else at its pin.
   def spot = landmark&.found? ? landmark : pin
 
+  # A line of a register, not a story: a day, a parish and a count, as a bishop's
+  # visitation book lists them ("13. Skreen, none."; "Nov. 1. Skreene (Rev. Christopher
+  # Byrne), 6."). Over all stories (20 December) every quote of this shape was one, all
+  # in Cogan's Diocese of Meath.
+  REGISTER_LINE = /(?<![\p{L}\d])\d{1,2}\.\s+\p{Lu}[\p{L}'’-]+(?:\s+(?:and\s+)?\p{Lu}[\p{L}'’-]+)*,?\s*(?:\([^)]{0,80}\))?[,.]?\s*(?:\d{1,4}|none)\b/
+
+  def register_line? = quote.to_s.match?(REGISTER_LINE)
+
   # Stories whose chosen place is this one.
   scope :at, ->(logainm_id) { where(id: Lookup.joins(:choice).where(choices: { logainm_id: }).select(:story_id)) }
 end
