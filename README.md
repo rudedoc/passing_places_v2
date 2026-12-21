@@ -378,16 +378,18 @@ namesakes one held (choose-v16): a parish alone in the book's counties is not a 
 name outside them (Hacketstown). A line of a bishop's visitation book is not a story
 (lookup-v14): 281 of Cogan's left the map ("13. Skreen, none."). The three public books left
 at their sample were read in full ($1.32): 75 more, judged blind 85.3% right, Holt's New South
-Wales at namesakes in Wicklow and Wexford. 5,467 published, 92.7% right of 3,757 judged
+Wales at namesakes in Wicklow and Wexford, so that volume was dropped. 5,451 published, 92.9%
+right of 3,741 judged
 (FINDINGS.md).
 
 Not in scope until the findings ask for it: the encounter engine, narration, mobile.
 
 ## Books
 
-`config/books.yml` lists 91 books: the first nine, three proofread Gutenberg texts and six
+`config/books.yml` lists 90 books: the first nine, three proofread Gutenberg texts and six
 Internet Archive scans about Dublin and Meath, and 50 more lined up on 18 December from the
 shortlist (49 scans and a Gutenberg text, across the four counties; FINDINGS.md), 22 for
-Meath on 19 December, and 10 for Kildare and Wicklow on 20 December from a wider search. Texts are kept in `storage/books` (not in Git) and
+Meath on 19 December, and 10 for Kildare and Wicklow on 20 December from a wider search, less
+Holt's second volume, dropped on 21 December (set abroad). Texts are kept in `storage/books` (not in Git) and
 checked against the SHA-256 in the list. A book whose
 author or editor has no known death year is `internal_research` until checked.

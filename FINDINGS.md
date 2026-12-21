@@ -1766,9 +1766,22 @@ Wicklow townland, Bunker's Hill at County Wexford; and Sydney Cove at The Cove (
 before. The book's counties are Holt's, not the volume's. Elsewhere: College Park, Trinity's,
 at an estate in Kildare (*Leadbeater*), wrong.
 
-All verdicts on current marks: 3,757 judged of 5,467 published, 92.7% right (91.8% to 93.5%),
-3.1% wrong, 4.1% doubtful, none index. Of the 269 wrong or doubtful, the most wrong are
-namesakes in the book's area (25), wrong landmarks (20), abroad (19) and towns elsewhere (13).
+**Holt vol. II abroad, measured, then dropped**: two ways were tried before any change. The
+volume with no counties, in a rolled-back run of steps 5–8: the 9 wrong leave, but so do the
+2 right at Ballyhack, and 11 arrive, 9 of them at Eagle Island, the Falklands island Holt was
+wrecked on, put at Sligo's: the book's counties were guarding against more namesakes than they
+caused. A larger place Logainm answers nothing to (New South Wales, Norfolk Island): 762
+published, 557 judged right, since Logainm has no "County Dublin", "Co. Louth", dioceses or most
+baronies by those words; only New South Wales, Norfolk Island and London are abroad. Neither is
+made. The volume itself is dropped instead (21 December): it is set abroad, and 9 of its 16
+published were wrong. Its 177 passages and 239 stories are deleted, with the 7 right (Ballyhack,
+Glendalough, the Pigeon House); its entry in `config/books.yml` is a note, so it is not lined up
+again. 90 books, 5,451 published, Wicklow 215.
+
+All verdicts on current marks: 3,741 judged of 5,451 published, 92.9% right (92.0% to 93.7%),
+2.9% wrong, 4.1% doubtful, none index. Of the 260 wrong or doubtful, the most wrong are
+namesakes in the book's area (25), wrong landmarks (20), towns elsewhere (13), a larger place
+missed (11) and streets for estates (11); abroad is 10.
 
 Not looked for yet: books of all Ireland with chapters on a county (Brewer's *Beauties of
 Ireland*, Cromwell's *Excursions*, Hall's *Ireland*), which no county search finds.

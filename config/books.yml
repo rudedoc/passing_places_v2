@@ -1103,20 +1103,10 @@
     Fails on garbled text (3.13) and broken paragraphs (3.77%): the running head "1798"
     left in the text, often read as i798; the memoir reads clean (20 December).
 
-- provider: internet_archive
-  provider_id: "memoirsofjosephh02holt"
-  slug: holt-memoirs-2
-  title: "Memoirs of Joseph Holt, General of the Irish Rebels in 1798, vol. II"
-  author: "Joseph Holt, edited by T. Crofton Croker"
-  published_year: 1838
-  counties: [Wicklow, Wexford]
-  rights_status: public_release
-  text_url: https://archive.org/download/memoirsofjosephh02holt/memoirsofjosephh02holt_djvu.txt
-  sha256: 025032da184117a21927c517bbe23d478734d8280485c2bde2f5885e40288c3e
-  read_despite_gate: >-
-    Fails on broken paragraphs (5.06%): running heads ("Reconciliation with Captain Cox")
-    and sentences over page breaks; the memoir reads clean. Most of it is in New South
-    Wales (20 December).
+# Dropped 21 December, after it was read in full: Holt's Memoirs vol. II (archive.org
+# memoirsofjosephh02holt). It is set in New South Wales and the Falklands, and 9 of its 16
+# published stories, judged blind, were places abroad put at namesakes in Wicklow and Wexford.
+# Not to be lined up again.
 
 - provider: internet_archive
   provider_id: "toursinirelandor00wrig"
