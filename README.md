@@ -377,7 +377,8 @@ judged index, and the ten books are 89.5% right of 551. Of four rules measured f
 namesakes one held (choose-v16): a parish alone in the book's counties is not a town of the
 name outside them (Hacketstown). A line of a bishop's visitation book is not a story
 (lookup-v14): 281 of Cogan's left the map ("13. Skreen, none."). The three public books left
-at their sample were read in full ($1.32): 5,467 published, 92.9% right of 3,682 judged
+at their sample were read in full ($1.32): 75 more, judged blind 85.3% right, Holt's New South
+Wales at namesakes in Wicklow and Wexford. 5,467 published, 92.7% right of 3,757 judged
 (FINDINGS.md).
 
 Not in scope until the findings ask for it: the encounter engine, narration, mobile.

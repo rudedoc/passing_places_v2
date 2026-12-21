@@ -3939,3 +3939,78 @@ story_id	verdict	cause	note	judge	judged_on	mark	radius
 12929	right	-	balloon launched in Ballitore	reviewer	2026-12-20	1416334/settlement/-	1200
 12930	right	-	-	reviewer	2026-12-20	1167042/city/-	4000
 12933	right	-	-	reviewer	2026-12-20	1416334/settlement/-	1200
+12936	right	-	Clontarf, coarse	reviewer	2026-12-21	1411658/settlement/-	1900
+12937	right	-	Evora bridge, Howth demesne	reviewer	2026-12-21	137100/site/-	0
+12939	right	-	Howth Castle	reviewer	2026-12-21	17540/settlement/DU015-027001-	0
+12940	wrong	street_estate	College Park of Trinity College Dublin, not a Kildare estate	reviewer	2026-12-21	1401102/feature/-	1500
+12945	right	-	Kingstown harbour pier within Dún Laoghaire circle	reviewer	2026-12-21	1166922/settlement/-	1900
+12946	right	-	Kingstown is Dún Laoghaire	reviewer	2026-12-21	1166922/settlement/-	1900
+12947	right	-	Thomas Street by Market House	reviewer	2026-12-21	1383625/street/-	300
+12949	right	-	ship anchored off Ballyhack, Waterford Harbour	reviewer	2026-12-21	1165456/settlement/-	1200
+12950	right	-	ship at anchor off Ballyhack, as the book says	reviewer	2026-12-21	1165456/settlement/-	1200
+12960	right	-	Dublin, legendary	reviewer	2026-12-21	1375542/city/-	4000
+12961	right	-	contest for Dublin	reviewer	2026-12-21	1375542/city/-	4000
+12964	right	-	book carried to Ballitore	reviewer	2026-12-21	1416334/settlement/-	1200
+12966	right	-	battle at Clontarf	reviewer	2026-12-21	1411658/settlement/-	1900
+12967	right	-	Dublin city	reviewer	2026-12-21	1375542/city/-	4000
+12970	right	-	letter from Dublin, college examinations	reviewer	2026-12-21	1375542/city/-	4000
+12971	right	-	Mallow, Co. Cork	reviewer	2026-12-21	1414050/settlement/-	1200
+12976	right	-	Dublin Castle inside city circle	reviewer	2026-12-21	1375542/city/-	4000
+13003	right	-	Ballybarney, Trench estate near Ballitore	reviewer	2026-12-21	25220/townland/-	1000
+13007	wrong	abroad_namesake	Parramatta/Rose Hill is in New South Wales	reviewer	2026-12-21	1436058/street/-	300
+13008	wrong	abroad_namesake	Parramatta is in New South Wales	reviewer	2026-12-21	1436058/street/-	300
+13011	right	-	Smock Alley, Dublin	reviewer	2026-12-21	1167214/street/-	300
+13012	right	-	Smock Alley theatre	reviewer	2026-12-21	1167214/street/-	300
+13013	right	-	Crow Street, Temple Bar	reviewer	2026-12-21	1383376/street/-	300
+13014	right	-	theatre in Dublin	reviewer	2026-12-21	1375542/city/-	4000
+13019	right	-	Donnybrook fair	reviewer	2026-12-21	1411659/settlement/-	1900
+13023	right	-	Websters set out from Ballitore	reviewer	2026-12-21	1416334/settlement/-	1200
+13024	right	-	Botanic Gardens, Glasnevin	reviewer	2026-12-21	1166174/settlement/-	1900
+13026	right	-	-	reviewer	2026-12-21	1371589/settlement/-	1900
+13027	right	-	-	reviewer	2026-12-21	1371589/settlement/-	1900
+13031	right	-	-	reviewer	2026-12-21	1371589/settlement/-	1900
+13032	right	-	Fifteen Acres inside Phoenix Park circle	reviewer	2026-12-21	1166557/feature/-	2200
+13040	right	-	Phoenix Column in the Park	reviewer	2026-12-21	1166557/feature/-	2200
+13041	right	-	well near the Viceregal Lodge lies in the park	reviewer	2026-12-21	1166557/feature/-	2200
+13042	doubtful	wrong_landmark	story is the college, mark is the castle beside it	reviewer	2026-12-21	1416489/settlement/KD005-015----	0
+13044	right	-	powder mills in the neighbourhood of Clondalkin	reviewer	2026-12-21	1411594/settlement/-	1900
+13046	right	-	Mrs Trench's land near Ballitore, Kildare	reviewer	2026-12-21	25220/townland/-	1000
+13052	right	-	Youghal, Co. Cork	reviewer	2026-12-21	13715/settlement/-	1200
+13055	right	-	Quaker meeting at Carlow	reviewer	2026-12-21	1411922/settlement/-	1200
+13056	right	-	Dublin, coarse	reviewer	2026-12-21	1375542/city/-	4000
+13057	right	-	Carlow, coarse	reviewer	2026-12-21	1411922/settlement/-	1200
+13059	right	-	cottage at Lough Bray within circle	reviewer	2026-12-21	113124/feature/-	2200
+13062	right	-	hairdresser's shop in Cork	reviewer	2026-12-21	1385574/city/-	4000
+13064	right	-	Ballybarney, Kildare, near Ballitore	reviewer	2026-12-21	25220/townland/-	1000
+13077	right	-	raid on Ballitore village	reviewer	2026-12-21	1416334/settlement/-	1200
+13084	right	-	Ballitore school	reviewer	2026-12-21	1416334/settlement/-	1200
+13085	doubtful	other	death and funeral happened elsewhere; only the news reached Ballitore	reviewer	2026-12-21	1416334/settlement/-	1200
+13090	right	-	-	reviewer	2026-12-21	1375542/city/-	4000
+13091	right	-	letter written at Ballitore	reviewer	2026-12-21	1416334/settlement/-	1200
+13093	right	-	funeral at Ballitore	reviewer	2026-12-21	1416334/settlement/-	1200
+13095	right	-	Luggala Lake is Lough Tay	reviewer	2026-12-21	1166411/feature/-	2200
+13103	right	-	cell at Glendalough	reviewer	2026-12-21	128821/settlement/-	1900
+13104	right	-	See of Glendalough	reviewer	2026-12-21	128821/settlement/-	1900
+13105	doubtful	other	see is Glendalough; surrender made in Dublin (St Patrick's)	reviewer	2026-12-21	128821/settlement/-	1900
+13106	right	-	-	reviewer	2026-12-21	128821/settlement/-	1900
+13107	right	-	Kilkea Castle	reviewer	2026-12-21	1189/parish/KD037-017002-	0
+13109	right	-	Timolin village, Kildare	reviewer	2026-12-21	24921/townland/-	1000
+13111	right	-	Glendalough round tower	reviewer	2026-12-21	128821/settlement/WI023-008002-	0
+13115	right	-	Ballitore school-room	reviewer	2026-12-21	1416334/settlement/-	1200
+13125	right	-	Mullinahack street, Dublin	reviewer	2026-12-21	1382463/feature/-	1500
+13127	right	-	Deer Stone at Glendalough	reviewer	2026-12-21	100008/county/node/10089197976	0
+13129	right	-	slopes of Derrybawn, Glendalough	reviewer	2026-12-21	55322/townland/-	1000
+13131	right	-	churchyard of Our Lady's church, Glendalough	reviewer	2026-12-21	113188/site/-	300
+13132	right	-	Glendalough churchyard within 300 m	reviewer	2026-12-21	113188/site/-	300
+13133	wrong	abroad_namesake	Castle Hill in New South Wales	reviewer	2026-12-21	113047/feature/-	2200
+13138	wrong	abroad_namesake	Castle Hill, New South Wales	reviewer	2026-12-21	113047/feature/-	2200
+13158	right	-	St Kevin's Bed, Upper Lake	reviewer	2026-12-21	113184/site/-	300
+13160	wrong	abroad_namesake	Mount George is on Norfolk Island	reviewer	2026-12-21	1418979/feature/-	1500
+13163	right	-	-	reviewer	2026-12-21	128821/settlement/-	1900
+13182	wrong	abroad_namesake	Bunker's Hill, Boston, not Wexford	reviewer	2026-12-21	100019/county/way/41420755	300
+13183	wrong	abroad_namesake	Gibraltar, not a Wicklow townland	reviewer	2026-12-21	55016/townland/-	1000
+13188	right	-	Devil's Glen near Ashford	reviewer	2026-12-21	113066/feature/-	2200
+13210	right	-	St Kevin's Bed, Glendalough	reviewer	2026-12-21	113184/site/-	300
+13211	right	-	St Kevin's Bed at the upper lake within the Glendalough circle	reviewer	2026-12-21	128821/settlement/-	1900
+13279	right	-	Pigeon House at Poolbeg	reviewer	2026-12-21	137246/site/-	0
+13281	right	-	Kevin Street, Dublin	reviewer	2026-12-21	100002/county/node/2902734878	300

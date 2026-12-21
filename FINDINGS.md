@@ -1754,13 +1754,21 @@ the daily budget reset, $1.32 (estimate $1.23 to $1.85), every passage read, non
 | Hall, *Dublin and Wicklow* | 110 | 95 | 43 | 42 | 0.38 | $0.37 |
 | Holt's *Memoirs* vol. II | 149 | 239 | 17 | 16 | 0.11 | $0.67 |
 
-Published 5,392 to 5,467: Kildare 270, Wicklow 224. Holt's second volume is mostly New South
-Wales, where nothing is placed. None of the 75 new stories is judged yet. Wikidata answered 429
-and 502 to 8 of Hall's places; they are left to retry.
+Published 5,392 to 5,467: Kildare 270, Wicklow 224. Wikidata answered 429 and 502 to 8 of
+Hall's places; they are left to retry.
 
-All verdicts on current marks: 3,682 judged of 5,392 published, 92.9% right (92.0% to 93.6%),
-2.9% wrong, 4.1% doubtful, none index. Of the 258 wrong or doubtful, the most wrong are
-namesakes in the book's area (25), wrong landmarks (20), towns elsewhere (13) and abroad (12).
+**Judged blind**: all 75 (3 fresh reviewers, seed 20261228): **85.3% right** (75.6% to 91.6%),
+8 wrong, 3 doubtful. Hall 37 of 39 right, *Leadbeater* vol. II 20 of 22, Holt vol. II 7 of 14.
+Holt's second volume is mostly New South Wales, and its places there went to namesakes in the
+book's two counties: Castle Hill at a hill in Wicklow (2), Parramatta by its old name Rose Hill
+at a Wicklow street (2), Mount George on Norfolk Island at a Wexford street, Gibraltar at a
+Wicklow townland, Bunker's Hill at County Wexford; and Sydney Cove at The Cove (2), judged
+before. The book's counties are Holt's, not the volume's. Elsewhere: College Park, Trinity's,
+at an estate in Kildare (*Leadbeater*), wrong.
+
+All verdicts on current marks: 3,757 judged of 5,467 published, 92.7% right (91.8% to 93.5%),
+3.1% wrong, 4.1% doubtful, none index. Of the 269 wrong or doubtful, the most wrong are
+namesakes in the book's area (25), wrong landmarks (20), abroad (19) and towns elsewhere (13).
 
 Not looked for yet: books of all Ireland with chapters on a county (Brewer's *Beauties of
 Ireland*, Cromwell's *Excursions*, Hall's *Ireland*), which no county search finds.
