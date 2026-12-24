@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DESIGN.md's night ground: the launch screen is the app's own surface. -->
+    <color name="launch_ground">#151412</color>
+</resources>

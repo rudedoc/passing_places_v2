@@ -33,6 +33,20 @@ Rails.application.routes.draw do
     resources :llm_calls, only: :show
     resources :places, only: :show, param: :logainm_id
     resources :landmarks, only: :index # the monuments and OpenStreetMap features, and those near a place
+    resource :encounter, only: :show # what the phone is told at a point, and the journeys it has been on
+  end
+
+  # The phone's API (mobile/): start or pick up a journey, report where the phone is and be
+  # told a story or why the road is quiet, finish. See Api::V1::JourneysController.
+  namespace :api do
+    namespace :v1 do
+      resources :journeys, only: :create do
+        member do
+          post :observations
+          post :finish
+        end
+      end
+    end
   end
 
   get "up" => "rails/health#show", as: :rails_health_check

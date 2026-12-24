@@ -32,5 +32,14 @@ class PagesTest < ActionDispatch::IntegrationTest
     get admin_landmarks_path(near: 7, metres: 500)
     assert_includes response.body, "Muckross Friary"
     assert_includes response.body, "Muckross Abbey"
+
+    journey = Journey.create!(client_id: SecureRandom.uuid, started_at: 1.hour.ago, story_ids: [ story.id ])
+    get admin_encounter_path
+    assert_includes response.body, "A tale", "a journey lists the stories it told"
+    get admin_encounter_path(lat: 52.0, lng: -9.5)
+    assert_includes response.body, "The phone says"
+    get admin_encounter_path(lat: 52.0, lng: -9.5, journey: journey.client_id)
+    assert_includes response.body, "nothing_nearby"
+    assert_includes response.body, "told on this journey"
   end
 end

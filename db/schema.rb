@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_20_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -85,6 +85,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_000001) do
     t.index ["llm_call_id"], name: "index_extractions_on_llm_call_id"
     t.index ["passage_id"], name: "index_extractions_on_passage_id", unique: true
     t.check_constraint "status::text = ANY (ARRAY['read'::character varying, 'failed'::character varying]::text[])", name: "extractions_status"
+  end
+
+  create_table "journeys", force: :cascade do |t|
+    t.string "client_id", null: false
+    t.datetime "started_at", null: false
+    t.integer "story_ids", default: [], null: false, array: true
+    t.integer "last_sequence", default: 0, null: false
+    t.datetime "quiet_until"
+    t.datetime "finished_at"
+    t.string "finish_reason"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["client_id"], name: "index_journeys_on_client_id", unique: true
   end
 
   create_table "landmarks", force: :cascade do |t|

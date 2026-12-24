@@ -1,0 +1,65 @@
+<% content_for :title, "Phone" %>
+<h1 class="text-2xl font-bold">Phone</h1>
+<p class="mb-4 max-w-3xl text-sm text-ink-2">
+  What the phone (<code>mobile/</code>) is told at a point, by <code>Encounter</code> (<%= Encounter::VERSION %>): the nearest
+  published story whose mark is within <%= number_with_delimiter Encounter::REACH %> m and not behind a traveller moving at
+  <%= Encounter::MOVING %> m/s or more, never one the journey has told nor one of a place it has told of. After a story the
+  phone is quiet for as long as it takes to say, and <%= Encounter::GAP.inspect %> more.
+</p>
+
+<%= form_with url: admin_encounter_path, method: :get, class: "mb-6 flex flex-wrap items-end gap-3 text-sm" do %>
+  <% [ [ :lat, "Latitude", "53.545" ], [ :lng, "Longitude", "-6.770" ], [ :course, "Heading °", "300" ], [ :speed, "Speed m/s", "20" ], [ :accuracy, "Accuracy m", "10" ] ].each do |name, label, example| %>
+    <label class="flex flex-col gap-1"><span class="text-ink-3"><%= label %></span>
+      <%= text_field_tag name, params[name], placeholder: example, class: "w-28 rounded border border-hairline bg-card px-2 py-1 tabular-nums" %></label>
+  <% end %>
+  <label class="flex flex-col gap-1"><span class="text-ink-3">Journey</span>
+    <%= select_tag :journey, options_for_select([ [ "none", "" ] ] + @journeys.map { |journey| [ "#{journey.started_at.to_fs(:short)} · #{journey.story_ids.size} told", journey.client_id ] }, params[:journey]),
+                   class: "rounded border border-hairline bg-card px-2 py-1" %></label>
+  <%= submit_tag "Ask", class: "rounded bg-accent px-3 py-1.5 font-medium text-white" %>
+<% end %>
+
+<% if @decision %>
+  <section class="mb-6 max-w-3xl rounded-lg border border-hairline bg-card p-4">
+    <% if @decision.story %>
+      <p class="text-xs uppercase tracking-widest text-ink-3">The phone says · <%= @decision.relation %></p>
+      <p class="mt-2 font-book text-lg leading-relaxed"><%= @decision.text %></p>
+      <p class="mt-2 text-sm text-ink-2"><%= link_to @decision.story.title, admin_story_path(@decision.story), class: "text-sign" %> ·
+        <%= number_with_delimiter @decision.candidate.metres.round %> m to its point, a <%= @decision.candidate.spot.radius.zero? ? "dot" : "circle of #{number_with_delimiter @decision.candidate.spot.radius} m" %></p>
+    <% else %>
+      <p class="text-sm">Quiet: <b><%= @decision.reason %></b></p>
+    <% end %>
+  </section>
+
+  <h2 class="font-semibold">In reach <span class="text-sm font-normal text-ink-3"><%= pluralize @encounter.candidates.size, "story" %>, nearest edge first</span></h2>
+  <table class="mb-8 w-full text-sm tabular-nums">
+    <thead><tr class="text-left text-ink-3"><th class="font-normal">Story</th><th class="font-normal">Place</th><th class="font-normal text-right">To point</th><th class="font-normal text-right">To edge</th><th class="font-normal text-right">Bearing</th><th class="font-normal">Not told because</th></tr></thead>
+    <tbody>
+      <% @encounter.candidates.first(200).each do |candidate| %>
+        <tr class="border-t border-hairline <%= 'bg-accent-soft' if candidate.story == @decision.story %>">
+          <td><%= link_to candidate.story.title, admin_story_path(candidate.story), class: "text-sign" %></td>
+          <td><%= candidate.story.choice.place.name %></td>
+          <td class="text-right"><%= number_with_delimiter candidate.metres.round %> m</td>
+          <td class="text-right"><%= number_with_delimiter candidate.edge.round %> m</td>
+          <td class="text-right"><%= candidate.bearing ? "#{candidate.bearing.round}°" : "–" %></td>
+          <td class="text-ink-2"><%= candidate.why_not %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
+
+<h2 class="font-semibold">Journeys <span class="text-sm font-normal text-ink-3">the latest <%= @journeys.size %></span></h2>
+<table class="w-full text-sm tabular-nums">
+  <thead><tr class="text-left text-ink-3"><th class="font-normal">Started</th><th class="font-normal">Status</th><th class="font-normal text-right">Asked</th><th class="font-normal">Told</th></tr></thead>
+  <tbody>
+    <% @journeys.each do |journey| %>
+      <tr class="border-t border-hairline align-top">
+        <td class="whitespace-nowrap"><%= journey.started_at.to_fs(:short) %></td>
+        <td><%= journey.status %><%= " (#{journey.finish_reason})" if journey.finish_reason %></td>
+        <td class="text-right"><%= journey.last_sequence %></td>
+        <td><%= safe_join(journey.stories.map { |story| link_to(story.title, admin_story_path(story), class: "text-sign") }, " · ") %></td>
+      </tr>
+    <% end %>
+    <% if @journeys.empty? %><tr><td colspan="4" class="py-2 text-ink-3">None yet.</td></tr><% end %>
+  </tbody>
+</table>

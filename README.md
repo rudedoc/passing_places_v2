@@ -27,7 +27,22 @@ workings. They are not protected: anyone who can reach the server can read them.
 thumbs up or down: was it put in the right place? Skip leaves one unmarked for later.
 Keys: U right, D wrong, S skip, arrows to move. **Landmarks** (`/admin/landmarks`) shows
 the monuments and OpenStreetMap tables, and what lies near any place (linked from each
-place's page); each book's Landmarks tab shows what FindLandmark found.
+place's page); each book's Landmarks tab shows what FindLandmark found. **Phone**
+(`/admin/encounter`) shows what the phone is told at any point and heading, with every
+story in reach and why each may or may not be told, and the journeys it has been on.
+
+## The phone
+
+`mobile/` is the Flutter app for a journey, carried over from `../dark_drive/mobile` (24
+December 2026); its own README says how to run it. As the phone moves it asks the API
+(`/api/v1/journeys`, `Api::V1::JourneysController`) for a story, and `Encounter`
+(`encounter-v1`) chooses one: the published story whose mark is nearest, within 2 km and
+not behind a moving traveller, never one the journey has told nor one of a place it has
+told of, with quiet for as long as a story takes to say and 45 seconds more. The phone
+speaks where it is, no closer than its mark, then the summary, then the book's own words,
+and draws the story's own mark. Nobody signs in: what it tells is what the public pages
+show. The `journeys` table keeps which stories each journey told and when it may speak
+again, and nothing of where the phone has been; its position is filtered from the logs.
 
 ## The nine steps
 
