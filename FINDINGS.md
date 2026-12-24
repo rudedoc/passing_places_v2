@@ -1786,6 +1786,78 @@ missed (11) and streets for estates (11); abroad is 10.
 Not looked for yet: books of all Ireland with chapters on a county (Brewer's *Beauties of
 Ireland*, Cromwell's *Excursions*, Hall's *Ireland*), which no county search finds.
 
+## Older books from the notes of *Irish Historical Studies* (21 December)
+
+Can a journal's footnotes find old books the county searches miss? Only *Irish Historical
+Studies*' open-access articles can be read (about 75, all recent; the rest show an extract).
+Eleven are on Dublin or the Pale, none on Meath, Kildare or Wicklow. Their notes cite mostly
+records: calendars of state papers, the fiants, the *Ancient Records of Dublin*, annual
+reports, directories, catalogues. Five works cited are narrative or topographical, on the
+Internet Archive or Gutenberg, and were never found by a county search; all five are about
+all of Ireland, so their counties are empty, like *Boyne and Aghrim*'s:
+
+| Work | Texts | Passages | Sample stories | Published | Right (judged) |
+|---|---|---|---|---|---|
+| Gilbert (ed.), *Contemporary History of Affairs in Ireland, 1641–52* (1879) | 4 | 3,583 | 80 | 27 | 18 of 27 |
+| Carte, *Life of James, Duke of Ormond* (1851) | 6 | 3,532 | 99 | 25 | 19 of 25 |
+| Hogan (ed.), *The Description of Ireland in 1598* (1878) | 1 | 316 | 29 | 5 | 4 of 5 |
+| Pückler-Muskau, *Tour in England, Ireland, and France* (1832–33) | 1 | 444 | 17 | 1 | 1 of 1 |
+| Fitzpatrick, *Irish Sport and Sportsmen* (1878), internal research | 1 | 183 | 45 | 0 | — |
+
+All 13 texts fail the gate on 17th-century spelling, margins and footnote references, and are
+read despite it. A sample of 20 passages each, 260 in all, $0.82: 270 stories, 58 published,
+**0.24 a passage**, against 0.74 for the public books read before. Pückler-Muskau's letters
+name few places (8 of 17 stories no place at all).
+
+**Judged blind**: all 58 (3 fresh reviewers, seed 20261229): **72.4% right** (59.8% to 82.2%),
+13 wrong, 3 doubtful. Dublin 11 of 11 and Louth 9 of 9 right; outside the Pale 22 of 38. Seven
+wrong are places abroad at Irish namesakes: Oxford at a townland in Mayo (3, one of them with
+"England" as its larger place), the Tower of London at Tower in Cork (2), Cornwall at a
+Wexford townland, the treaty of Breda at a townland in Down. Then Galway city at a townland in
+Limerick, the battle of Scarrifhollis at Derry, Ballysadare at Sligo's circle, O'Briensbridge
+at a Donegal townland, St Patrick's Cathedral at a church in Leitrim, the barony of Muskerry at
+a Cork street.
+
+A townland mark is where it fails: in books with counties 305 right and 21 wrong of 337
+judged; in the books with none, 4 right, 8 wrong and 1 doubtful. All 7 taken as the only
+candidate (Oxford, Cornwall, Breda, Londonderry, Ballinunry) are wrong or doubtful; the right
+ones were chosen by type (Carrickfergus, Loughrea, Tralee). None of the 13 is read in full
+($17.40 to $26.32 for 5,188 passages).
+
+**A townland in a book about all of Ireland (choose-v17, 24 December)**: a book with counties
+never takes a townland outside them (the Pigeonhouse in Offaly); a book with none had no such
+guard, so any townland of the name was Ireland's. Two ways it failed: a townland the only
+candidate (Oxford, Cornwall, Breda), and a townland chosen over a city by the model's kind of
+place (Galway at a townland in Limerick, Limerick at one in Wexford, Youghal in Tipperary). The
+rule, where the book gives no larger place: a townland alone is not chosen; where a city or
+town of the name is a candidate, a townland is kept only in its county and within 5 km of it,
+the town's own. Measured first in rolled-back runs of steps 6–8 over the 14 texts with no
+counties, and every story that moved or arrived judged blind (3 fresh reviewers, then 1):
+
+| Version of the rule | Left | Moved or arrived | Judged on them |
+|---|---|---|---|
+| a townland gives way to anything not a townland | 8 (1 right, Loughrea) | 86 | — |
+| ... to any town or village, unless in the town's county | 7 | 70 | 60 right, 7 wrong, 1 doubtful, 2 index |
+| ... to a city or town only, unless in its county | 7 | 66 | Dromore 2 wrong: a townland 34 km from the town |
+| ... unless within 5 km of it | 7 | 58 | Athlone and the Naul lost, 6 right: townlands of two counties |
+| **... unless in its county and within 5 km** | **7** | **65** | **60 right, 2 wrong, 1 doubtful, 2 index** |
+
+The second version also put the Boyne's Oldbridge at a minor feature in Wicklow (4 wrong) and
+Killclare at a Leitrim hamlet. The rule made: 7 left (6 wrong, 1 doubtful; Oxford 3,
+Cornwall, Breda, Londonderry, Ballinunry), 4 moved (Limerick and Youghal to the city and town,
+right; two Galways to the city, one right, one doubtful), 61 arrived (57 right; Athlone's camp
+two miles out and Slane's bridge for the ford wrong; two lines of chapter contents the dash
+test missed, in Gilbert vol. II and Carte vol. III). The real run matched the rolled-back one
+mark for mark, and no book with counties changed. The 13 texts: 66 published, **83.3% right**
+(from 72.4%), 6 wrong; *Boyne and Aghrim*: 172 published, 92 right of 98 judged (from 45 of
+50). Left wrong in the 13: the Tower of London at Tower in Cork (2), St Patrick's Cathedral at
+a church in Leitrim, Bryan's Bridge, Ballysadare at Sligo, Muskerry at a Cork street. Tests
+build a book about Kerry, Dublin or Meath where they pin a lone townland.
+
+All verdicts on current marks: 3,855 judged of 5,563 published, 92.8% right (92.0% to 93.6%),
+3.0% wrong, 4.0% doubtful. The most wrong: namesakes in the book's area 25, wrong landmarks
+22, towns elsewhere 13, abroad 12, streets for estates 12.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

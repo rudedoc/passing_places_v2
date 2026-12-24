@@ -1135,3 +1135,194 @@
   read_despite_gate: >-
     Fails on broken paragraphs (7.64%): verse quoted line by line, captions of the
     engravings and page breaks; the hand-book's prose reads clean (20 December).
+
+# --- All of Ireland, from the notes of Irish Historical Studies, 21 December 2026 ----
+# The footnotes of the journal's 11 open-access articles on Dublin and the Pale cite
+# mostly records (calendars of state papers, reports, directories); these five works
+# are narrative or topographical, on the Internet Archive or Gutenberg, and were never
+# found by a county search. They are about all of Ireland, so no counties.
+
+- provider: internet_archive
+  provider_id: "contemporaryhistv1p1gilb"
+  slug: contemporary-history-1a
+  title: "A Contemporary History of Affairs in Ireland, from 1641 to 1652, vol. I, part I"
+  author: "John T. Gilbert (ed.)"
+  published_year: 1879
+  counties: [] # all of Ireland
+  rights_status: public_release # J. T. Gilbert, its editor, died 1898; the history itself was written in the 1650s
+  text_url: https://archive.org/download/contemporaryhistv1p1gilb/contemporaryhistv1p1gilb_djvu.txt
+  sha256: 62f6d2ce3e8cd2e4433680077a0fb5c026fe15957ed2bc97d2d484f760d3cb55
+  read_despite_gate: >-
+    Fails on unknown words (31.4%) and broken paragraphs (4.06%): 17th-century spelling
+    (theire, armie, haue, foote) and the marginal notes; the narrative reads clean (21
+    December).
+
+- provider: internet_archive
+  provider_id: "contemporaryhistv1p2gilb"
+  slug: contemporary-history-1b
+  title: "A Contemporary History of Affairs in Ireland, from 1641 to 1652, vol. I, part II"
+  author: "John T. Gilbert (ed.)"
+  published_year: 1879
+  counties: [] # all of Ireland
+  rights_status: public_release # J. T. Gilbert, its editor, died 1898; the history itself was written in the 1650s
+  text_url: https://archive.org/download/contemporaryhistv1p2gilb/contemporaryhistv1p2gilb_djvu.txt
+  sha256: dc7aab50848a9804fa220d083f493b8d2c11295ae5b6cfb3bc685ad124d07940
+  read_despite_gate: >-
+    Fails on unknown words (17.86%) and broken paragraphs (7.03%): 17th-century spelling
+    in the letters it prints, and their headings; reads clean (21 December).
+
+- provider: internet_archive
+  provider_id: "contemporaryhist02gilbuoft"
+  slug: contemporary-history-2
+  title: "A Contemporary History of Affairs in Ireland, from 1641 to 1652, vol. II"
+  author: "John T. Gilbert (ed.)"
+  published_year: 1879
+  counties: [] # all of Ireland
+  rights_status: public_release # J. T. Gilbert, its editor, died 1898; the history itself was written in the 1650s
+  text_url: https://archive.org/download/contemporaryhist02gilbuoft/contemporaryhist02gilbuoft_djvu.txt
+  sha256: c549cda1b633d5ab090d6967fb06d59526546e373db0c5bfb0d246f24cf7783c
+  read_despite_gate: >-
+    Fails on unknown words (27.24%), garbled 3.05 and broken paragraphs (7.39%): 17th-
+    century spelling, letter headings and the year read as i649; reads clean (21
+    December).
+
+- provider: internet_archive
+  provider_id: "contemporaryhist03gilbuoft"
+  slug: contemporary-history-3
+  title: "A Contemporary History of Affairs in Ireland, from 1641 to 1652, vol. III"
+  author: "John T. Gilbert (ed.)"
+  published_year: 1879
+  counties: [] # all of Ireland
+  rights_status: public_release # J. T. Gilbert, its editor, died 1898; the history itself was written in the 1650s
+  text_url: https://archive.org/download/contemporaryhist03gilbuoft/contemporaryhist03gilbuoft_djvu.txt
+  sha256: 028f2739fcd01020f862b4e0b6c13d799f2dd22950105188a21c74e194783c5d
+  read_despite_gate: >-
+    Fails on unknown words (22.87%) and broken paragraphs (3.61%): 17th-century spelling
+    (souldiers, comissioners) and letter headings; reads clean (21 December).
+
+- provider: internet_archive
+  provider_id: "lifeofjamesdukeo01cartuoft"
+  slug: carte-ormond-1
+  title: "The Life of James, Duke of Ormond, vol. I"
+  author: "Thomas Carte"
+  published_year: 1851
+  counties: [] # all of Ireland
+  rights_status: public_release # published 1851; Carte died 1754
+  text_url: https://archive.org/download/lifeofjamesdukeo01cartuoft/lifeofjamesdukeo01cartuoft_djvu.txt
+  sha256: 520fdee79acbb69ba4a5b140f3176aabaecdfb88924ad477272ade9948b64e29
+  read_despite_gate: >-
+    Fails on broken paragraphs (9.08%): footnote references and page numbers in the
+    margin; the life reads clean (21 December).
+
+- provider: internet_archive
+  provider_id: "lifeofjamesdukeo02cartuoft"
+  slug: carte-ormond-2
+  title: "The Life of James, Duke of Ormond, vol. II"
+  author: "Thomas Carte"
+  published_year: 1851
+  counties: [] # all of Ireland
+  rights_status: public_release # published 1851; Carte died 1754
+  text_url: https://archive.org/download/lifeofjamesdukeo02cartuoft/lifeofjamesdukeo02cartuoft_djvu.txt
+  sha256: d0e87205abc59032861a42af1f33fb050d49133a3746306bb2ad14393a95ba26
+  read_despite_gate: >-
+    Fails on broken paragraphs (21.51%): footnote references ("a E. 155 and 214") and page
+    numbers in the margin; the life reads clean (21 December).
+
+- provider: internet_archive
+  provider_id: "lifeofjamesdukeo03cartuoft"
+  slug: carte-ormond-3
+  title: "The Life of James, Duke of Ormond, vol. III"
+  author: "Thomas Carte"
+  published_year: 1851
+  counties: [] # all of Ireland
+  rights_status: public_release # published 1851; Carte died 1754
+  text_url: https://archive.org/download/lifeofjamesdukeo03cartuoft/lifeofjamesdukeo03cartuoft_djvu.txt
+  sha256: 34a06b4d8e29685e1416712cda880ba0589e0c1fcae9ff3caef9bd00e552a43d
+  read_despite_gate: >-
+    Fails on broken paragraphs (17.43%): footnote references and page numbers in the
+    margin; the life reads clean (21 December).
+
+- provider: internet_archive
+  provider_id: "lifeofjamesdukeo04cartuoft"
+  slug: carte-ormond-4
+  title: "The Life of James, Duke of Ormond, vol. IV"
+  author: "Thomas Carte"
+  published_year: 1851
+  counties: [] # all of Ireland
+  rights_status: public_release # published 1851; Carte died 1754
+  text_url: https://archive.org/download/lifeofjamesdukeo04cartuoft/lifeofjamesdukeo04cartuoft_djvu.txt
+  sha256: df2978d2e76c46c6a6325d7527212cb28159d1f487fa1257d9dc0e4955eacb05
+  read_despite_gate: >-
+    Fails on broken paragraphs (8.35%): footnote references and page numbers in the
+    margin; the life reads clean (21 December).
+
+- provider: internet_archive
+  provider_id: "lifeofjamesdukeo05cartuoft"
+  slug: carte-ormond-5
+  title: "The Life of James, Duke of Ormond, vol. V"
+  author: "Thomas Carte"
+  published_year: 1851
+  counties: [] # all of Ireland
+  rights_status: public_release # published 1851; Carte died 1754
+  text_url: https://archive.org/download/lifeofjamesdukeo05cartuoft/lifeofjamesdukeo05cartuoft_djvu.txt
+  sha256: af268a9c526d11d02035d428c98e434bd54ca1f42aaa1ac040dd9474708befd5
+  read_despite_gate: >-
+    Fails on unknown words (18.17%): the letters' 17th-century spelling (vpon, giue,
+    councell), not misreads; reads clean (21 December).
+
+- provider: internet_archive
+  provider_id: "lifeofjamesdukeo06cartuoft"
+  slug: carte-ormond-6
+  title: "The Life of James, Duke of Ormond, vol. VI"
+  author: "Thomas Carte"
+  published_year: 1851
+  counties: [] # all of Ireland
+  rights_status: public_release # published 1851; Carte died 1754
+  text_url: https://archive.org/download/lifeofjamesdukeo06cartuoft/lifeofjamesdukeo06cartuoft_djvu.txt
+  sha256: 9950ff4f1a793467b9fecd2045b82a3238d701f67453ad379821b94a38924096
+  read_despite_gate: >-
+    Fails on unknown words (22.82%): the letters' 17th-century spelling, and some French;
+    reads clean (21 December).
+
+- provider: internet_archive
+  provider_id: "descriptionofire00hogauoft"
+  slug: description-of-ireland-1598
+  title: "The Description of Ireland, and the State Thereof as It Is at This Present in Anno 1598"
+  author: "Edmund Hogan (ed.)"
+  published_year: 1878
+  counties: [] # all of Ireland
+  rights_status: public_release # Edmund Hogan, its editor, died 1917
+  text_url: https://archive.org/download/descriptionofire00hogauoft/descriptionofire00hogauoft_djvu.txt
+  sha256: 233f01ea3eb860b5d8c2a56a3e7eb2a06cbdf71d64527961c8f2491c2dbaebc6
+  read_despite_gate: >-
+    Fails on unknown words (14.35%) and broken paragraphs (5.48%): Elizabethan spelling
+    (contayneth, countrey), the editor's Latin notes; reads clean, lordship by lordship
+    (21 December).
+
+- provider: internet_archive
+  provider_id: "irishsportsports00fitz"
+  slug: irish-sport-and-sportsmen
+  title: "Irish Sport and Sportsmen"
+  author: "B. M. Fitzpatrick"
+  published_year: 1878
+  counties: [] # all of Ireland
+  rights_status: internal_research # B. M. Fitzpatrick's death year unknown
+  text_url: https://archive.org/download/irishsportsports00fitz/irishsportsports00fitz_djvu.txt
+  sha256: 158f2a4930ae606d356d8a1365dcee8390bfe3ffe2ed012c51152a04c3cb13ec
+  read_despite_gate: >-
+    Fails on garbled (3.06): years read as i860 and i6th; the book reads clean (21
+    December).
+
+- provider: gutenberg
+  provider_id: "46223"
+  slug: puckler-tour
+  title: "Tour in England, Ireland, and France, in the Years 1826, 1827, 1828 and 1829"
+  author: "Prince Hermann von Pückler-Muskau"
+  published_year: 1833
+  counties: [] # all of Ireland
+  rights_status: public_release # published 1833; Pückler-Muskau died 1871
+  text_url: https://www.gutenberg.org/cache/epub/46223/pg46223.txt
+  sha256: 1a5fa542e3a8ec1dd0fd91a3367ac4bccb416fe6c3eab98cbb8aaaca812b29c5
+  read_despite_gate: >-
+    Fails on broken paragraphs (3.31%): the transcriber's table of corrections at the end;
+    the letters read clean (21 December).

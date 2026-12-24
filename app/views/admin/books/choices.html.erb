@@ -3,7 +3,8 @@
 <p class="text-sm text-ink-2 mb-2 max-w-3xl">
   <b>ChoosePlace</b> (<code>app/steps/choose_place.rb</code>) narrows each story's candidates by the larger place
   the book names (<i>within</i>), else by a county the book's own words for where name (<i>county_named</i>),
-  else by the book's counties (<i>book_area</i>), or, with none in them, to a city, town or county elsewhere (<i>city_elsewhere</i>), then by the kind of place
+  else by the book's counties (<i>book_area</i>), or, with none in them, to a city, town or county elsewhere (<i>city_elsewhere</i>);
+  in a book about all of Ireland, a townland is no place alone, and gives way to a city or town of the name unless it is the town's own (<i>all_ireland</i>); then by the kind of place
   (<i>type</i>). One left is chosen; more than one is <i>ambiguous</i>. A lone street is not chosen for a story
   that is not about a street when a place of its name was a candidate (<i>named_after</i>): it is named after that place.
   A street's name in a city the book names, whose only street of the name lies outside it, is the city (<i>city_street</i>).

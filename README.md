@@ -38,7 +38,7 @@ its own admin page. Every output row points at the row it was made from.
 | 3 | `SplitBook` | `books.text` | `passages`: whole paragraphs, about 4,000 characters, never across a heading | Passages |
 | 4 | `ExtractStories` | a passage | `extractions`, `stories`: quote, place name, words for where, kind of place, larger place, each checked against the book | Stories |
 | 5 | `LookUpPlace` | a story's place name | `lookups`: every name asked of Logainm and every place answered (the place name, and other names the book gives it with a capital letter). If none is found: the names respelt (a doubled letter single, "-agh" as "-a"), then the larger place the book gives, then the book's county where OpenStreetMap holds a building or street of the name in it, each marked so. If one is found and the book gives a larger place, that too, kept apart, to measure by ("the parish of Lucan" asked as Lucan). Whatever is found, a town by today's name if OpenStreetMap gives the book's name as its old name (Kingstown, Dún Laoghaire). A story read from an index, or from a chapter's contents, is not looked up, nor one whose quote is a line of a register ("13. Skreen, none.") | Lookups |
-| 6 | `ChoosePlace` | a lookup | `choices`: one place or none, the rule that decided, why each candidate was dropped (a namesake far from the larger place the book gives is dropped, and the larger place chosen if none is left, a town only if the book's words for where or the quote name it; a larger place that holds the candidates decides over the book's counties; a town elsewhere only when it is the one town of the name, and never where the book's words make the name a river, lake, hill or island; a street's name in a city the book names, whose only street of the name lies outside it, is the city) | Choices |
+| 6 | `ChoosePlace` | a lookup | `choices`: one place or none, the rule that decided, why each candidate was dropped (a namesake far from the larger place the book gives is dropped, and the larger place chosen if none is left, a town only if the book's words for where or the quote name it; a larger place that holds the candidates decides over the book's counties; a town elsewhere only when it is the one town of the name, and never where the book's words make the name a river, lake, hill or island; a street's name in a city the book names, whose only street of the name lies outside it, is the city; in a book about all of Ireland, with no larger place, a townland alone is no place, and gives way to a city or town of the name unless it is the town's own) | Choices |
 | 7 | `PinPlace` | a choice | `pins`: a point and its precision, or why there is none (a street 300 m, a townland 1,000 m; an approximate point, mostly the nearest kilometre, 700 m more; a street, townland or site whose point Logainm extrapolated, a stand-in shared with others, gets its city's circle, else a parish's; a street whose name is no street's, named after a place, a feature's 1,500 m) | Map |
 | 8 | `FindLandmark` | a pin, and the landmark tables | `landmarks`: the building or street the book names (by name, old name or initials), else the castle, church, bridge or other landmark its words name, inside the pinned place or its county, at its SMR or OpenStreetMap point, or why there is none. The only one of its kind is not taken at the larger place, from OpenStreetMap alone, or "near" it | Landmarks |
 | 9 | `DescribePlace` | a chosen place | `wikidata_entries`: the Wikidata entry giving its Logainm id (description, kinds, Irish name, picture, Wikipedia article), or why there is none. Context for telling a story, never evidence of where | Wikidata |
@@ -378,18 +378,23 @@ namesakes one held (choose-v16): a parish alone in the book's counties is not a 
 name outside them (Hacketstown). A line of a bishop's visitation book is not a story
 (lookup-v14): 281 of Cogan's left the map ("13. Skreen, none."). The three public books left
 at their sample were read in full ($1.32): 75 more, judged blind 85.3% right, Holt's New South
-Wales at namesakes in Wicklow and Wexford, so that volume was dropped. 5,451 published, 92.9%
-right of 3,741 judged
-(FINDINGS.md).
+Wales at namesakes in Wicklow and Wexford, so that volume was dropped. Five works about all of
+Ireland cited in *Irish Historical Studies* (Gilbert, Carte, Hogan, Pückler-Muskau,
+Fitzpatrick) were sampled, 20 passages of each of 13 texts: 58 published, 72.4% right, places
+abroad at Irish townlands (Oxford in Mayo). In a book with no counties a townland alone is now
+no place, and gives way to a city or town of the name unless it is the town's own (choose-v17):
+the 13 texts 83.3% right, *Boyne and Aghrim* 92 of 98. 5,563 published, 92.8% right of 3,855
+judged (FINDINGS.md).
 
 Not in scope until the findings ask for it: the encounter engine, narration, mobile.
 
 ## Books
 
-`config/books.yml` lists 90 books: the first nine, three proofread Gutenberg texts and six
+`config/books.yml` lists 103 books: the first nine, three proofread Gutenberg texts and six
 Internet Archive scans about Dublin and Meath, and 50 more lined up on 18 December from the
 shortlist (49 scans and a Gutenberg text, across the four counties; FINDINGS.md), 22 for
 Meath on 19 December, and 10 for Kildare and Wicklow on 20 December from a wider search, less
-Holt's second volume, dropped on 21 December (set abroad). Texts are kept in `storage/books` (not in Git) and
-checked against the SHA-256 in the list. A book whose
+Holt's second volume, dropped on 21 December (set abroad); and 13 texts of five works about all
+of Ireland cited in *Irish Historical Studies*, sampled on 21 December. Texts are kept in
+`storage/books` (not in Git) and checked against the SHA-256 in the list. A book whose
 author or editor has no known death year is `internal_research` until checked.

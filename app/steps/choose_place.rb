@@ -35,6 +35,13 @@
 #              the book's counties where the name is a town outside them (Baldoyle,
 #              Cavan, Clonmel; Hacketstown, a parish in Wicklow and a town in
 #              Carlow): the book does not say which.
+#   all Ireland in a book with no counties, about all of Ireland, when the book
+#              gives no larger place: a townland alone is not chosen, for Ireland
+#              has some 60,000 and places abroad share their names (Oxford, a
+#              townland in Mayo; Breda, in Down). Where a city or town of the name
+#              is a candidate, a townland is kept only in its county and within
+#              SAME_PLACE_KM of it, the town's own (Galway is the city, not a
+#              townland in Limerick; Dromore the town, not a townland 34 km off).
 #   old name   keep the town the book's name is an old name of (LookUpPlace):
 #              "Kingstown" is Dún Laoghaire, not a townland called Kingstown.
 #   county word if the book's name says County ("the County Wicklow"), keep the county.
@@ -68,7 +75,7 @@
 # it: a town taken from a heading is not where a story in its hills happened
 # (Mount Venus is 5 km from Tallaght).
 class ChoosePlace
-  VERSION = "choose-v16"
+  VERSION = "choose-v17"
 
   TYPE_CATEGORIES = {
     "town or village" => [ "town", "village", "city", "population centre", "locality" ],
@@ -161,6 +168,13 @@ class ChoosePlace
       in_area = places.select { |place| ELSEWHERE.include?(place.category) } if in_area.empty?
       places, rules = narrow(places, in_area, rules, rule, why)
       return none("outside_book_area", "No candidate lies in the counties the book is about, and none is a city, town or county.") if places.empty?
+    elsif inside.empty? && !larger && !(@story.within_found && around.any?)
+      if places.all? { |place| UNITS.last.include?(place.category) }
+        return none("ambiguous", "Logainm's “#{@story.place_name}” #{places.one? ? 'is a townland' : 'are all townlands'}, and the book, about all of Ireland, " \
+                                 "gives no larger place: a townland's name alone does not say which, nor that it is in Ireland.")
+      end
+
+      places, rules = narrow(places, places - stray_townlands(places), rules, "all_ireland", "a townland of the name, not the town's own, in a book about all of Ireland")
     end
 
     today = @lookup.queries.select { |query| query["old_name"] }
@@ -243,6 +257,19 @@ class ChoosePlace
     elsif unplaced && towns.any? && (unit = { "townland" => UNITS.last, "parish" => UNITS[1] }.find { |_, kinds| in_area.any? && in_area.all? { |place| kinds.include?(place.category) } })
       [ "ambiguous", "Logainm's #{name} in #{area} is a #{unit.first}, and #{describe(towns.first)} is a town: the book does not say which." ]
     end
+  end
+
+  # Where a city or town of the name is a candidate, the townlands that are not its own: a town's own
+  # townland lies in its county, within SAME_PLACE_KM of it.
+  def stray_townlands(places)
+    towns = places.select { |place| [ "city", "town" ].include?(place.category) }
+    return [] if towns.empty?
+
+    places.select { |place| UNITS.last.include?(place.category) && towns.none? { |town| own_townland?(place, town) } }
+  end
+
+  def own_townland?(townland, town)
+    townland.county == town.county && townland.located? && town.located? && townland.kilometres_to(town) <= SAME_PLACE_KM
   end
 
   # The book's words make the name a river, lake, hill or island: a kind in the name or beside it

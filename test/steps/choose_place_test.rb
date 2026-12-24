@@ -313,6 +313,33 @@ class ChoosePlaceTest < ActiveSupport::TestCase
     assert_not_equal "ambiguous", choice.rule, "a parish with a townland of the name is a place"
   end
 
+  test "in a book about all of Ireland with no larger place, chooses no townland alone, and a city or town over a townland not its own" do
+    book = create_book(counties: [])
+    oxford = create_story(passage: create_passage(book:), place_name: "Oxford")
+    choice = ChoosePlace.call(lookup_with(oxford, logainm(1, "Oxford", county: "Mayo")))
+    assert_equal [ nil, "ambiguous" ], [ choice.logainm_id, choice.rule ]
+    assert_match "is a townland, and the book, about all of Ireland, gives no larger place", choice.reason
+
+    limerick = create_story(passage: create_passage(book:), place_name: "Limerick", place_type: "townland")
+    choice = ChoosePlace.call(lookup_with(limerick, logainm(2, "Limerick", county: "Wexford", lat: 52.30, lng: -6.50),
+                                          logainm(3, "Limerick", category: "city", county: "Limerick", lat: 52.66, lng: -8.63)))
+    assert_equal [ 3, "all_ireland" ], [ choice.logainm_id, choice.rule ]
+
+    dromore = create_story(passage: create_passage(book:), place_name: "Dromore", place_type: "townland")
+    choice = ChoosePlace.call(lookup_with(dromore, logainm(4, "Dromore", county: "Down", lat: 54.11, lng: -6.27),
+                                          logainm(5, "Dromore", category: "town", county: "Down", lat: 54.41, lng: -6.15)))
+    assert_equal 5, choice.logainm_id, "a townland 34 km off in the town's county is not its own"
+
+    loughrea = create_story(passage: create_passage(book:), place_name: "Loughrea", place_type: "townland")
+    choice = ChoosePlace.call(lookup_with(loughrea, logainm(6, "Loughrea", county: "Galway", lat: 53.199, lng: -8.570),
+                                          logainm(7, "Loughrea", category: "town", county: "Galway", lat: 53.197, lng: -8.567)))
+    assert_equal 6, choice.logainm_id, "the town's own townland stays a candidate"
+
+    tralee = create_story(passage: create_passage(book:), place_name: "Tralee", within: "Kerry", within_found: true)
+    choice = ChoosePlace.call(lookup_with(tralee, logainm(8, "Tralee", county: "Kerry")))
+    assert_equal 8, choice.logainm_id, "a townland inside the larger place the book names is chosen"
+  end
+
   private
 
   def around_lookup(story, places, name, around)

@@ -2,7 +2,8 @@ require "test_helper"
 
 class PinPlaceTest < ActiveSupport::TestCase
   def pin_for(data)
-    lookup = lookup_with(create_story(place_name: data.dig("placenames", 0, "wording")), data)
+    book = create_book(counties: [ data.dig("includedIn", 0, "nameEN") ])
+    lookup = lookup_with(create_story(passage: create_passage(book:), place_name: data.dig("placenames", 0, "wording")), data)
     PinPlace.call(ChoosePlace.call(lookup))
   end
 

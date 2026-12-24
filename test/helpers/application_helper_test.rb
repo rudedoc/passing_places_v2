@@ -18,7 +18,7 @@ class ApplicationHelperTest < ActionView::TestCase
 
   test "a stand-in point: the place's own words for where, and the circle of its parish" do
     data = logainm(1, "Portobello", county: "Dublin", accurate: false, lat: 53.33, lng: -6.26)
-    story = placed(create_story(place_name: "Portobello"), data.merge("geography" => data["geography"].merge("source" => "extrapolation")))
+    story = placed(create_story(passage: create_passage(book: create_book(counties: [ "Dublin" ])), place_name: "Portobello"), data.merge("geography" => data["geography"].merge("source" => "extrapolation")))
     assert_equal "Somewhere in the townland of Portobello", where_words(story, link: false).to_s
     assert_match "a stand-in, shared with other places of its parish, so the map shows the parish's circle", mark_note(story.spot)
   end

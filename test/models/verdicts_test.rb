@@ -5,7 +5,8 @@ class VerdictsTest < ActiveSupport::TestCase
   teardown { Verdicts.file = nil }
 
   def placed(data)
-    story = create_story(place_name: data.dig("placenames", 0, "wording"))
+    book = create_book(counties: [ data.dig("includedIn", 0, "nameEN") ])
+    story = create_story(passage: create_passage(book:), place_name: data.dig("placenames", 0, "wording"))
     PinPlace.call(ChoosePlace.call(lookup_with(story, data)))
     Story.published.find(story.id)
   end

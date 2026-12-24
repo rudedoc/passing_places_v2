@@ -5,7 +5,7 @@ class FindLandmarkTest < ActiveSupport::TestCase
 
   # A story pinned at Trim (a town: a 1,200 m circle), with the book's words for where.
   def pin_at(words, category: "town", name: "Trim", found: true, lat: TRIM[0], lng: TRIM[1])
-    story = create_story(place_name: name, place_name_found: true, place_words: words, place_words_found: found)
+    story = create_story(passage: create_passage(book: create_book(counties: [ "Meath" ])), place_name: name, place_name_found: true, place_words: words, place_words_found: found)
     PinPlace.call(ChoosePlace.call(lookup_with(story, logainm(1, name, category:, county: "Meath", lat:, lng:))))
   end
 
