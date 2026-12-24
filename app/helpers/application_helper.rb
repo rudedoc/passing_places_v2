@@ -133,7 +133,7 @@ module ApplicationHelper
       spot, place = here.first.spot, here.first.choice.place
       links = here.map { |story| tag.li(link_to(story.title, story_path(story))) }
       title = link_to(spot.is_a?(Landmark) ? "#{spot.label.upcase_first}, #{place.name}" : place.name, place_path(place.logainm_id))
-      html = tag.p(title, class: "font-book text-base italic") +
+      html = tag.p(title, class: "font-display text-base font-medium") +
              tag.p(pluralize(here.size, "story"), class: "text-xs text-ink-3") + tag.ul(safe_join(links), class: "mt-1 space-y-1")
       { lat: spot.latitude.to_f, lng: spot.longitude.to_f, metres: spot.radius, html: html.to_str }
     end

@@ -1,6 +1,6 @@
 <li>
   <%= link_to book_path(book), class: "group block py-3" do %>
-    <span class="block font-book text-lg leading-snug text-ink group-hover:text-sign"><%= book.title %></span>
+    <span class="block font-display text-lg leading-snug text-ink group-hover:text-sign"><%= book.title %></span>
     <span class="block text-sm text-ink-3"><%= [ book_line(book).presence, (book.counties.presence || [ Bookshelf::ALL_IRELAND ]).to_sentence, pluralize(number_with_delimiter(counts[book.id]), "story") ].compact.join(" · ") %></span>
   <% end %>
 </li>

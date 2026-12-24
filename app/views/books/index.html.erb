@@ -1,15 +1,15 @@
 <% content_for :title, "Books · Passing Places" %>
 <% books = @shelf.books %>
-<section class="mx-auto max-w-3xl px-4 py-6">
-  <h1 class="text-2xl font-bold">Books</h1>
-  <p class="mt-2 max-w-prose text-ink-2">The books the stories come from, all old enough to be out of copyright.</p>
+<section class="mx-auto max-w-3xl px-4 pt-8 pb-16 sm:px-6">
+  <h1 class="font-display text-3xl font-medium tracking-tight text-ink sm:text-4xl">Books</h1>
+  <p class="mt-4 max-w-prose text-lg tracking-tight text-ink-2">The books the stories come from, all old enough to be out of copyright.</p>
 
   <dl class="mt-5 grid grid-cols-2 gap-2 md:grid-cols-4">
     <% [ [ "Books", number_with_delimiter(books.size) ], [ "Stories on the map", number_with_delimiter(@shelf.stories) ],
          [ "Places", number_with_delimiter(@shelf.places.size) ], [ "Published", @shelf.years.join("–").presence || "—" ] ].each do |label, value| %>
-      <div class="rounded-lg border border-hairline bg-card px-3 py-2.5">
+      <div class="rounded-xl bg-card px-4 py-3 shadow-sm ring-1 ring-ink/10">
         <dt class="text-xs text-ink-3"><%= label %></dt>
-        <dd class="text-2xl font-semibold tabular-nums"><%= value %></dd>
+        <dd class="mt-1 font-display text-2xl font-medium tracking-tight tabular-nums"><%= value %></dd>
       </div>
     <% end %>
   </dl>

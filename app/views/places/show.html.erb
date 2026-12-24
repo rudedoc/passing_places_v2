@@ -1,9 +1,9 @@
 <% content_for :title, "#{@place.name} · Passing Places" %>
-<article class="mx-auto max-w-2xl px-4 py-6">
+<article class="mx-auto max-w-2xl px-4 pt-8 pb-16 sm:px-6">
   <p class="text-sm text-ink-3"><%= place_line(@place) %></p>
-  <h1 class="mt-1 font-book text-3xl italic leading-tight"><%= @place.name %></h1>
+  <h1 class="mt-2 font-display text-3xl font-medium tracking-tight text-ink sm:text-4xl"><%= @place.name %></h1>
   <% if @place.name_ga.present? && @place.name_ga != @place.name %>
-    <p class="font-book text-lg italic text-ink-3" lang="ga"><%= @place.name_ga %></p>
+    <p class="mt-1 font-display text-lg text-ink-3" lang="ga"><%= @place.name_ga %></p>
   <% end %>
 
   <div data-controller="marks" data-marks-points-value="<%= story_marks(@stories).to_json %>"
@@ -15,7 +15,7 @@
   <%= render "places/about", place: @place %>
 
   <section class="mt-8">
-    <h2 class="text-lg font-bold"><%= pluralize(@stories.size, "story") %> told of <span class="font-book font-normal italic"><%= @place.name %></span></h2>
+    <h2 class="font-display text-lg font-medium tracking-tight"><%= pluralize(@stories.size, "story") %> told of <span class="text-sign"><%= @place.name %></span></h2>
     <ul class="divide-y divide-hairline"><%= render partial: "stories/story", collection: @stories, locals: { show_book: true, show_where: false } %></ul>
   </section>
 </article>

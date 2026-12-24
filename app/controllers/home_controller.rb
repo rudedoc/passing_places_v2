@@ -7,16 +7,20 @@ class HomeController < ApplicationController
   # to quote whole. One no longer published is left out.
   EXAMPLES = [
     { id: 238, title: "At the spot",
-      about: "A dot, when the book names a castle, a church or a bridge, and the Sites and Monuments Record or OpenStreetMap knows where it stands." },
+      about: "A dot, when the book names a castle, a church or a bridge that the records can find." },
     { id: 4197, title: "On the street",
-      about: "A circle holding the street, when the book names a street and no more." },
+      about: "A circle holding the street, when the book names the street and no more." },
     { id: 2644, title: "In the townland",
-      about: "A circle as wide as the townland, when the townland is all the book names." },
+      about: "A circle as wide as the townland, when that is all the book names." },
     { id: 5653, title: "In the town",
-      about: "A circle around the town, when the book names the town and nothing in it that can be found." },
+      about: "A circle round the town, when nothing the book names in it can be found." },
     { id: 12666, title: "In the parish",
-      about: "A circle as wide as the parish, when the parish is all the book names." }
+      about: "A circle as wide as the parish, when that is all the book names." }
   ].freeze
+
+  # The story on the phone in the app's section: judged right, at a site the book names, and
+  # short enough for its screen. If it is no longer published the phone shows the road quiet.
+  ON_THE_ROAD = 134
 
   def show
     @stories = Story.published.select(:id, :title, :book_id).preload(:pin, :landmark, choice: :place).order(:id).to_a
@@ -26,5 +30,6 @@ class HomeController < ApplicationController
     @counties = @stories.map { |story| story.choice.place }.filter_map { |place| place.category == "county" ? place.name : place.county }.uniq.size
     examples = Story.published.where(id: EXAMPLES.pluck(:id)).preload(:book, :pin, :landmark, choice: :place).index_by(&:id)
     @examples = EXAMPLES.filter_map { |example| example.merge(story: examples[example[:id]]) if examples[example[:id]] }
+    @on_the_road = Story.published.preload(:book, :pin, :landmark, choice: :place).find_by(id: ON_THE_ROAD)
   end
 end

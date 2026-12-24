@@ -1,7 +1,7 @@
 <% content_for :title, "#{@book.title} · Passing Places" %>
-<section class="mx-auto max-w-3xl px-4 pt-6 pb-4">
+<section class="mx-auto max-w-3xl px-4 pt-8 pb-4 sm:px-6">
   <p class="text-sm text-ink-3"><%= book_line(@book) %></p>
-  <h1 class="mt-1 font-book text-2xl leading-tight sm:text-3xl"><%= @book.title %></h1>
+  <h1 class="mt-2 font-display text-3xl font-medium tracking-tight text-ink"><%= @book.title %></h1>
   <p class="mt-2 text-sm">
     <%= link_to "Read the book at #{@book.provider == "gutenberg" ? "Project Gutenberg" : "the Internet Archive"}", @book.source_url, class: "text-sign underline decoration-hairline underline-offset-4" %>
   </p>
@@ -13,6 +13,6 @@
 </div>
 
 <section class="mx-auto max-w-3xl px-4 py-6">
-  <h2 class="text-lg font-bold"><%= pluralize(@stories.size, "story") %></h2>
+  <h2 class="font-display text-lg font-medium tracking-tight"><%= pluralize(@stories.size, "story") %></h2>
   <ul class="divide-y divide-hairline"><%= render partial: "stories/story", collection: @stories, locals: { show_book: false } %></ul>
 </section>

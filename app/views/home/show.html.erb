@@ -1,23 +1,8 @@
 <% content_for :title, "Passing Places: stories from old Irish books, on the map" %>
 <%= render "home/hero", stories: @stories.size, books: @books %>
-
-<section id="map" aria-labelledby="map-title" class="scroll-mt-4 border-b border-hairline py-16 sm:py-20">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div class="max-w-2xl">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sign">On the map</p>
-        <h2 id="map-title" class="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Every story, where its book puts it.</h2>
-      </div>
-      <p class="max-w-md text-ink-2">Choose a mark for the stories told of it. A dot where the book names the spot; a circle as wide as the doubt.</p>
-    </div>
-  </div>
-  <div class="mt-8 sm:mx-auto sm:max-w-7xl sm:px-6 lg:px-8">
-    <div data-controller="marks" data-marks-points-value="<%= story_marks(@stories).to_json %>"
-         class="h-[70vh] border-y border-hairline sm:rounded-lg sm:border"></div>
-  </div>
-</section>
-
+<%= render "home/map", stories: @stories %>
 <%= render "home/examples", examples: @examples if @examples.any? %>
+<%= render "home/app", story: @on_the_road %>
 <%= render "home/workings" %>
 <%= render "home/numbers", stories: @stories.size, books: @books.size, places: @places, counties: @counties %>
 <%= render "home/faq" %>

@@ -1,15 +1,19 @@
-<section id="figures" aria-labelledby="figures-title" class="relative overflow-hidden border-y border-hairline bg-ground py-20 sm:py-28">
-  <%= image_tag "contours.svg", alt: "", class: "pp-contours", loading: "lazy", decoding: "async" %>
+<%# Salient's call to action: the figures, and the way down to how it is done. %>
+<section id="figures" aria-labelledby="figures-title" class="pp-band py-28 sm:py-32">
+  <%= image_tag "contours.svg", alt: "", class: "pp-contours pp-contours--light", loading: "lazy", decoding: "async" %>
   <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="mx-auto max-w-2xl text-center">
-      <h2 id="figures-title" class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">Growing county by county.</h2>
-      <p class="mt-4 text-lg leading-8 text-ink-2">From books written a century and more ago, read one county at a time.</p>
+    <div class="mx-auto max-w-lg text-center">
+      <h2 id="figures-title" class="font-display text-3xl tracking-tight text-white sm:text-4xl">Growing county by county.</h2>
+      <p class="mt-4 text-lg tracking-tight text-sign-pale">From books written a century and more ago, read one county at a time, and every step of the way open.</p>
     </div>
     <dl class="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-x-6 gap-y-10 text-center sm:grid-cols-4">
-      <div class="flex flex-col-reverse"><dt class="mt-2 text-base text-ink-2">stories on the map</dt><dd class="text-3xl font-semibold tracking-tight text-ink lining-nums tabular-nums sm:text-4xl"><%= number_with_delimiter(stories) %></dd></div>
-      <div class="flex flex-col-reverse"><dt class="mt-2 text-base text-ink-2"><%= link_to "books they come from", books_path, class: "underline decoration-hairline underline-offset-4 hover:text-sign" %></dt><dd class="text-3xl font-semibold tracking-tight text-ink lining-nums tabular-nums sm:text-4xl"><%= books %></dd></div>
-      <div class="flex flex-col-reverse"><dt class="mt-2 text-base text-ink-2">places they tell of</dt><dd class="text-3xl font-semibold tracking-tight text-ink lining-nums tabular-nums sm:text-4xl"><%= number_with_delimiter(places) %></dd></div>
-      <div class="flex flex-col-reverse"><dt class="mt-2 text-base text-ink-2">counties they lie in</dt><dd class="text-3xl font-semibold tracking-tight text-ink lining-nums tabular-nums sm:text-4xl"><%= counties %></dd></div>
+      <div class="flex flex-col-reverse"><dt class="mt-2 text-base text-sign-pale">stories on the map</dt><dd class="font-display text-3xl font-medium tracking-tight text-white tabular-nums sm:text-4xl"><%= number_with_delimiter(stories) %></dd></div>
+      <div class="flex flex-col-reverse"><dt class="mt-2 text-base text-sign-pale"><%= link_to "books they come from", books_path, class: "underline decoration-white/30 underline-offset-4 hover:text-white" %></dt><dd class="font-display text-3xl font-medium tracking-tight text-white tabular-nums sm:text-4xl"><%= books %></dd></div>
+      <div class="flex flex-col-reverse"><dt class="mt-2 text-base text-sign-pale">places they tell of</dt><dd class="font-display text-3xl font-medium tracking-tight text-white tabular-nums sm:text-4xl"><%= number_with_delimiter(places) %></dd></div>
+      <div class="flex flex-col-reverse"><dt class="mt-2 text-base text-sign-pale">counties they lie in</dt><dd class="font-display text-3xl font-medium tracking-tight text-white tabular-nums sm:text-4xl"><%= counties %></dd></div>
     </dl>
+    <p class="mt-14 text-center">
+      <%= link_to "Follow the books down to the map, step by step", funnel_path, class: "pp-button pp-button--white" %>
+    </p>
   </div>
 </section>

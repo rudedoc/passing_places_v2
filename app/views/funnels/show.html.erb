@@ -1,16 +1,16 @@
 <% content_for :title, "How it works · Passing Places" %>
 <% books, _, stories, _ = @sections %>
-<section class="mx-auto max-w-2xl px-4 pt-6">
-  <h1 class="text-2xl font-bold leading-tight sm:text-3xl">From the books to the map</h1>
-  <p class="mt-2 max-w-prose text-ink-2">
+<section class="mx-auto max-w-2xl px-4 pt-8 sm:px-6">
+  <h1 class="font-display text-3xl font-medium tracking-tight text-ink sm:text-4xl">From the books to the map</h1>
+  <p class="mt-4 max-w-prose text-lg tracking-tight text-ink-2">
     How old books become stories on the map. Each step keeps only what it can stand behind and lets the rest go,
     so every story on the map can be traced back to the words it came from.
   </p>
   <dl class="mt-5 grid grid-cols-3 gap-2">
     <% [ [ "Books", books.stages.first.count ], [ "Stories found", stories.stages.first.count ], [ "On the map", stories.stages.last.count ] ].each do |label, value| %>
-      <div class="rounded-lg border border-hairline bg-card px-3 py-2.5">
+      <div class="rounded-xl bg-card px-4 py-3 shadow-sm ring-1 ring-ink/10">
         <dt class="text-xs text-ink-3"><%= label %></dt>
-        <dd class="text-2xl font-semibold tabular-nums"><%= number_with_delimiter(value) %></dd>
+        <dd class="mt-1 font-display text-2xl font-medium tracking-tight tabular-nums"><%= number_with_delimiter(value) %></dd>
       </div>
     <% end %>
   </dl>

@@ -1,8 +1,8 @@
 <%# A story in a list: where, its title, and what happened. Locals: story, show_book, and show_where (true). %>
 <li>
   <%= link_to story_path(story), class: "group block py-4" do %>
-    <% if local_assigns.fetch(:show_where, true) %><span class="block font-book text-sm italic text-tourist"><%= where_words(story, link: false) %></span><% end %>
-    <span class="mt-0.5 block font-bold leading-snug text-ink group-hover:text-sign"><%= story.title %></span>
+    <% if local_assigns.fetch(:show_where, true) %><span class="block text-sm text-sign"><%= where_words(story, link: false) %></span><% end %>
+    <span class="mt-0.5 block font-display font-medium leading-snug text-ink group-hover:text-sign"><%= story.title %></span>
     <span class="mt-1 block text-sm text-ink-2"><%= story.summary || story.happened %></span>
     <% if show_book %><span class="mt-1 block text-xs text-ink-3"><%= story.book.title %></span><% end %>
   <% end %>

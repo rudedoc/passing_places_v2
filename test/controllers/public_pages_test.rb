@@ -20,7 +20,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     page = lambda do |params|
       get books_path(params)
       html = Nokogiri::HTML(response.body)
-      { figures: html.css("dl div").map { |tile| tile.text.squish }, books: html.css("ul.divide-y li span.font-book").map(&:text),
+      { figures: html.css("dl div").map { |tile| tile.text.squish }, books: html.css("ul.divide-y li span.font-display").map(&:text),
         chosen: html.css("nav[aria-label='Filter the books'] a[aria-current]").map { |link| link.text.squish } }
     end
 
@@ -46,8 +46,9 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     html = Nokogiri::HTML(response.body)
     assert_includes html.at("h1 + p").text.squish, "2 stories read from 2 out-of-copyright books, county and parish histories, guides and memoirs written between 1823 and 1861."
     assert_equal [ "2", "2", "1", "1" ], html.css("#figures dd").map { |figure| figure.text.strip }, "stories, books, places, counties"
-    assert_equal [ "01At the spot" ], html.css("#where [role=tab]").map { |tab| tab.text.squish }
+    assert_equal [ "At the spot" ], html.css("#where [role=tab]").map { |tab| tab.text.squish }
     assert_equal "“the friars kept a yew tree”", html.at("#where blockquote").text.strip
+    assert_includes html.at("#app").text, "nothing nearby has earned a word", "the phone is quiet when its story is not published"
 
     story.update!(quote_found: false)
     get root_path

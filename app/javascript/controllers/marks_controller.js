@@ -5,15 +5,20 @@ import * as L from "leaflet"
 // mark is the precision. A spot the book names is a solid dot; anything vaguer
 // is a translucent circle as wide as the doubt, never smaller than a dot, so it
 // still shows with all Ireland in view. Daylight sign green, whatever the page,
-// because the map tiles are daylight.
+// because the map tiles are daylight. A still map (a picture of one story's
+// mark, on the front page) cannot be dragged or zoomed, so it never catches a
+// finger scrolling the page.
 const SIGN = "#1f6f4f"
 const SMALLEST = 6 // pixels
 
 export default class extends Controller {
-  static values = { points: Array }
+  static values = { points: Array, still: Boolean }
 
   connect() {
-    this.map = L.map(this.element, { scrollWheelZoom: false, zoomSnap: 0.5 })
+    const still = this.stillValue
+      ? { dragging: false, touchZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, zoomControl: false }
+      : {}
+    this.map = L.map(this.element, { scrollWheelZoom: false, zoomSnap: 0.5, ...still })
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18, attribution: "&copy; OpenStreetMap contributors"
     }).addTo(this.map)

@@ -1,0 +1,81 @@
+<%# In the car: what the phone app (mobile/) does, then what it looks like doing it, as
+    dark_drive's dashboard section. The band is dark because a lit screen in a car should
+    be. The phone quotes a published story (HomeController::ON_THE_ROAD), or is quiet. %>
+<section id="app" aria-labelledby="app-title" class="pp-night py-20 sm:py-28">
+  <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+    <div class="lg:col-span-6">
+      <p class="text-xs font-semibold tracking-[0.2em] text-sign uppercase">In the car</p>
+      <h2 id="app-title" class="mt-4 font-display text-3xl font-medium tracking-tight text-ink sm:text-5xl">You drive. It tells you what you are passing.</h2>
+      <p class="mt-6 max-w-xl font-book text-lg leading-8 text-ink-2">
+        An app for the phone. It follows you as you drive, and as you near a place a book tells of it says where it is,
+        no closer than the book allows, what happened there, and then the book's own words. There is no destination to
+        enter and nothing to search for: one control, Start to End. The map is left clear, the story being spoken is the
+        only thing in amber, and a small dial beside it says which way to look.
+      </p>
+      <dl class="mt-10 grid gap-6 sm:grid-cols-3">
+        <div class="border-t border-hairline pt-4">
+          <dt class="text-sm font-semibold text-ink">Big enough at a glance</dt>
+          <dd class="mt-1 text-sm leading-6 text-ink-2">Nothing on the screen needs a second look.</dd>
+        </div>
+        <div class="border-t border-hairline pt-4">
+          <dt class="text-sm font-semibold text-ink">Amber means live</dt>
+          <dd class="mt-1 text-sm leading-6 text-ink-2">The place being spoken of, and only that.</dd>
+        </div>
+        <div class="border-t border-hairline pt-4">
+          <dt class="text-sm font-semibold text-ink">Honest about where</dt>
+          <dd class="mt-1 text-sm leading-6 text-ink-2">The mark is as wide as the doubt.</dd>
+        </div>
+      </dl>
+      <p class="mt-10 text-sm text-ink-3">Not released yet: the app is being tried out on the road.</p>
+    </div>
+
+    <div class="flex justify-center lg:col-span-6 lg:justify-end">
+      <div class="pp-phone" role="img" aria-label="The app's listening screen: a cleared map with the traveller's dot and the story's place in amber, the story being told, with a direction dial, and one Pause control">
+        <div class="pp-phone-screen">
+          <div class="flex items-center justify-between px-5 pt-5 pb-3">
+            <span class="inline-flex items-center gap-2 font-book text-base text-ink"><%= image_tag "compass.svg", alt: "", width: 22, height: 22, class: "h-[22px] w-[22px] opacity-90 invert" %>Passing Places</span>
+            <span class="inline-flex items-center gap-2 text-xs text-ink-2"><span class="inline-block h-2 w-2 rounded-full bg-sign" aria-hidden="true"></span><%= story ? "Listening" : "Quiet" %></span>
+          </div>
+          <div class="relative mx-3 h-44 overflow-hidden rounded-xl bg-card-muted">
+            <%= image_tag "contours.svg", alt: "", class: "pp-contours opacity-25 invert", loading: "lazy", decoding: "async" %>
+            <svg class="absolute inset-0 h-full w-full" viewBox="0 0 280 176" aria-hidden="true">
+              <path d="M-10 150 C 60 120, 90 130, 140 96 S 230 40, 300 20" fill="none" stroke="#4a453d" stroke-width="10" stroke-linecap="round"/>
+              <path d="M-10 150 C 60 120, 90 130, 140 96 S 230 40, 300 20" fill="none" stroke="#2a2723" stroke-width="7" stroke-linecap="round"/>
+              <% if story %>
+                <circle cx="206" cy="58" r="11" fill="#e0a63a" fill-opacity="0.22"/>
+                <circle cx="206" cy="58" r="5.5" fill="#e0a63a"/>
+              <% end %>
+              <circle cx="120" cy="108" r="7" fill="#8ab9a8" stroke="#fff" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <% if story %>
+            <div class="mx-3 mt-3 overflow-hidden rounded-xl border border-hairline bg-card">
+              <div class="h-[3px] bg-[#e0a63a]"></div>
+              <div class="p-4">
+                <div class="flex items-start gap-3">
+                  <svg class="h-12 w-12 shrink-0" viewBox="0 0 48 48" aria-hidden="true">
+                    <circle cx="24" cy="24" r="22" fill="none" stroke="#37332d" stroke-width="1.5"/>
+                    <path d="M24 24 L 27 3 L 21 3 Z" fill="#e0a63a" fill-opacity="0.9"/>
+                    <path d="M24 5 v5" stroke="#aaa294" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  <div class="min-w-0">
+                    <p class="text-xs text-ink-2">Ahead</p>
+                    <p class="mt-0.5 text-lg leading-tight font-semibold text-balance text-ink"><%= story.title %></p>
+                    <p class="mt-0.5 font-book text-sm text-ink-2 italic"><%= where_words(story, link: false) %>, <%= story.choice.place.county || "Ireland" %></p>
+                  </div>
+                </div>
+                <p class="mt-3 font-book text-[0.95rem] leading-6 text-ink">“<%= story.quote %>”</p>
+                <p class="mt-3 text-[0.7rem] text-ink-3"><%= short_title(story.book) %> · <%= story.book.published_year %></p>
+              </div>
+            </div>
+          <% else %>
+            <div class="mx-3 mt-3 rounded-xl border border-hairline bg-card px-4 py-5 text-center font-book text-ink-2">nothing nearby has earned a word</div>
+          <% end %>
+          <div class="px-3 pt-4 pb-5">
+            <span class="block w-full rounded-xl bg-sign py-3 text-center text-base font-semibold text-ground">Pause</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

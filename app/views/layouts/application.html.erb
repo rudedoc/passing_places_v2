@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" class="daylight">
+<html lang="en" class="daylight scroll-smooth">
   <head>
     <title><%= content_for(:title) || "Passing Places" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Stories from old Irish books, each placed on the map no more precisely than its book allows.">
     <meta name="robots" content="noindex,nofollow">
-    <meta name="theme-color" content="#f4f1ea">
+    <meta name="theme-color" content="#ffffff">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= yield :head %>
@@ -18,48 +18,77 @@
 
   <body class="flex min-h-screen flex-col bg-ground text-ink">
     <%# Above Leaflet, which puts its panes at 400 and its controls at 1000. %>
-    <header class="relative z-[1100] border-b border-hairline bg-ground">
-      <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-10 gap-y-2 px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
-        <%= link_to root_path, class: "inline-flex items-center gap-3 whitespace-nowrap font-display text-xl font-medium text-ink" do %>
-          <%= image_tag "compass.svg", alt: "", width: 40, height: 40, class: "h-10 w-10 shrink-0" %>
-          Passing Places
-        <% end %>
-        <nav aria-label="Primary" class="flex gap-1 max-sm:-ml-3">
-          <%= nav_pill "Map", root_path, size: "text-sm px-3 py-1.5" %>
-          <%= nav_pill "Books", books_path, active: controller_name == "books", size: "text-sm px-3 py-1.5" %>
-          <%= nav_pill "How it works", funnel_path, size: "text-sm px-3 py-1.5" %>
-        </nav>
-      </div>
+    <header class="relative z-[1100] py-6 sm:py-8 <%= "border-b border-hairline bg-paper" if controller_name == "home" %>">
+      <nav aria-label="Primary" data-controller="menu" data-action="keydown@window->menu#closeOnEscape"
+           class="relative mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center md:gap-x-12">
+          <%= link_to root_path, class: "inline-flex items-center gap-3 whitespace-nowrap font-display text-xl font-medium tracking-tight text-ink" do %>
+            <%= image_tag "compass.svg", alt: "", width: 40, height: 40, class: "h-10 w-10 shrink-0" %>
+            Passing Places
+          <% end %>
+          <div class="hidden md:flex md:gap-x-6">
+            <% [ [ "Map", root_path, controller_name == "home" ], [ "Books", books_path, controller_name == "books" ], [ "How it works", funnel_path, controller_name == "funnels" ] ].each do |label, path, here| %>
+              <%= link_to label, path, aria: ({ current: "page" } if here),
+                          class: "inline-block rounded-lg px-2 py-1 text-sm #{here ? 'text-ink' : 'text-ink-2'} hover:bg-card-muted hover:text-ink" %>
+            <% end %>
+          </div>
+        </div>
+        <div class="flex items-center gap-x-5 md:gap-x-8">
+          <%= link_to root_path(anchor: "map"), class: "pp-button pp-button--solid" do %>
+            <span>Explore <span class="hidden lg:inline">the</span> map</span>
+          <% end %>
+          <div class="-mr-1 md:hidden">
+            <button type="button" data-menu-target="button" data-action="menu#toggle" aria-expanded="false" aria-controls="menu-panel"
+                    aria-label="Menu" class="relative z-10 flex h-8 w-8 items-center justify-center">
+              <svg aria-hidden="true" class="h-3.5 w-3.5 overflow-visible stroke-ink-2" fill="none" stroke-width="2" stroke-linecap="round">
+                <path data-menu-target="closed" d="M0 1H14M0 7H14M0 13H14" class="origin-center transition" />
+                <path data-menu-target="open" d="M2 2L12 12M12 2L2 12" class="origin-center opacity-0 transition" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div data-menu-target="backdrop" data-action="click->menu#close" hidden class="fixed inset-0 bg-ink/20"></div>
+        <div id="menu-panel" data-menu-target="panel" hidden
+             class="absolute inset-x-4 top-full mt-4 flex flex-col rounded-2xl bg-card p-4 text-lg tracking-tight text-ink shadow-xl ring-1 ring-ink/5">
+          <%= link_to "Map", root_path(anchor: "map"), data: { action: "menu#close" }, class: "block w-full p-2" %>
+          <%= link_to "Books", books_path, class: "block w-full p-2" %>
+          <%= link_to "How it works", funnel_path, class: "block w-full p-2" %>
+        </div>
+      </nav>
     </header>
 
     <main class="flex-1"><%= yield %></main>
 
-    <footer class="border-t border-hairline bg-ground">
+    <footer class="bg-ground-deep">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col items-center gap-6 pt-12 pb-8">
-          <%= link_to root_path, class: "inline-flex items-center gap-3 font-display text-xl font-medium text-ink" do %>
+        <div class="py-16">
+          <%= link_to root_path, class: "mx-auto flex w-fit items-center gap-3 font-display text-xl font-medium tracking-tight text-ink" do %>
             <%= image_tag "compass.svg", alt: "", width: 40, height: 40, class: "h-10 w-10 shrink-0" %>
             Passing Places
           <% end %>
-          <nav aria-label="Footer" class="flex gap-1">
-            <%= nav_pill "Map", root_path, size: "text-sm px-3 py-1.5" %>
-            <%= nav_pill "Books", books_path, active: controller_name == "books", size: "text-sm px-3 py-1.5" %>
-            <%= nav_pill "How it works", funnel_path, size: "text-sm px-3 py-1.5" %>
+          <nav aria-label="Footer" class="mt-10 text-sm">
+            <div class="-my-1 flex justify-center gap-x-6">
+              <%= link_to "Map", root_path(anchor: "map"), class: "inline-block rounded-lg px-2 py-1 text-ink-2 hover:bg-hairline/60 hover:text-ink" %>
+              <%= link_to "Books", books_path, class: "inline-block rounded-lg px-2 py-1 text-ink-2 hover:bg-hairline/60 hover:text-ink" %>
+              <%= link_to "How it works", funnel_path, class: "inline-block rounded-lg px-2 py-1 text-ink-2 hover:bg-hairline/60 hover:text-ink" %>
+            </div>
           </nav>
         </div>
-        <div class="space-y-2 border-t border-hairline py-6 text-xs leading-relaxed text-ink-3">
-          <p>
-            Stories read from out-of-copyright books from Project Gutenberg and the Internet Archive. Where each place
-            is comes from <%= link_to "Logainm.ie", "https://www.logainm.ie", class: "text-sign" %>, the Placenames
-            Database of Ireland; notes on places from <%= link_to "Wikidata", "https://www.wikidata.org", class: "text-sign" %>;
-            the map © <%= link_to "OpenStreetMap", "https://www.openstreetmap.org/copyright", class: "text-sign" %> contributors.
-          </p>
-          <p>
-            Contours of Connemara, adapted from <%= link_to "Mapzen Terrain Tiles", "https://registry.opendata.aws/terrain-tiles/", class: "text-sign" %>.
-            Produced using Copernicus data and information funded by the European Union — EU-DEM layers. SRTM data
-            courtesy of the U.S. Geological Survey.
-          </p>
-          <p>Built in Ireland.</p>
+        <div class="flex flex-col gap-6 border-t border-ink/10 py-10 text-sm text-ink-3 sm:flex-row sm:justify-between">
+          <div class="max-w-3xl space-y-2 text-xs leading-5">
+            <p>
+              Stories read from out-of-copyright books from Project Gutenberg and the Internet Archive. Where each place
+              is comes from <%= link_to "Logainm.ie", "https://www.logainm.ie", class: "text-sign hover:text-sign-hover" %>, the Placenames
+              Database of Ireland; notes on places from <%= link_to "Wikidata", "https://www.wikidata.org", class: "text-sign hover:text-sign-hover" %>;
+              the map © <%= link_to "OpenStreetMap", "https://www.openstreetmap.org/copyright", class: "text-sign hover:text-sign-hover" %> contributors.
+            </p>
+            <p>
+              Contours of Connemara, adapted from <%= link_to "Mapzen Terrain Tiles", "https://registry.opendata.aws/terrain-tiles/", class: "text-sign hover:text-sign-hover" %>.
+              Produced using Copernicus data and information funded by the European Union — EU-DEM layers. SRTM data
+              courtesy of the U.S. Geological Survey.
+            </p>
+          </div>
+          <p class="shrink-0">Built in Ireland.</p>
         </div>
       </div>
     </footer>
