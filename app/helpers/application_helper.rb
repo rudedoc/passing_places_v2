@@ -18,6 +18,16 @@ module ApplicationHelper
                          class: "rounded-full font-medium #{size} #{active ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-card-muted hover:text-ink'}"
   end
 
+  # A choice in the books page's filters: the page with one filter changed and the others kept,
+  # marked when it is the choice made.
+  def shelf_link(shelf, label, count: nil, **change)
+    current = { county: shelf.county, decade: shelf.decade, sort: (shelf.sort unless shelf.sort == "year") }
+    active = change.all? { |key, value| current[key] == value }
+    text = count ? safe_join([ label, " ", tag.span(count, class: "tabular-nums text-ink-3") ]) : label
+    link_to text, books_path(current.merge(change).compact), aria: ({ current: "true" } if active),
+                  class: "rounded-full border px-2.5 py-1 text-sm #{active ? 'border-accent bg-accent-soft text-accent' : 'border-hairline text-ink-2 hover:bg-card-muted hover:text-ink'}"
+  end
+
   # "Somewhere in the townland of Mellifont", or "At Trim Castle in Trim" where the book
   # names a landmark that was found ("On Sackville Street in County Dublin" for a street),
   # the place name linked to its page.
@@ -90,6 +100,9 @@ module ApplicationHelper
   def place_line(place) = [ place.category.upcase_first, place.county && "County #{place.county}" ].compact.join(", ")
 
   def book_line(book) = [ book.author, book.published_year ].compact_blank.join(", ")
+
+  # A long title cut at its first colon or semicolon: "Tours in Ireland", not its subtitle.
+  def short_title(book) = book.title.length > 60 ? book.title.sub(/\s*[:;].*\z/m, "").delete_suffix(".") : book.title
 
   # The passage a story was read from, paragraph by paragraph, the quote marked:
   # [[html, holds_the_quote]]. A scan's line breaks inside a paragraph read as spaces, and a

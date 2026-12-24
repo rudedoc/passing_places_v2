@@ -9,6 +9,34 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     story
   end
 
+  test "the books page counts the books the filters leave, by a county they are about and their decade" do
+    old = create_book(title: "Old Dublin", counties: [ "Dublin" ], published_year: 1823)
+    kerry = create_book(title: "Killarney Legends", counties: [ "Kerry" ], published_year: 1861)
+    research = create_book(title: "A Book Still in Copyright", rights_status: "internal_research", counties: [ "Kerry" ], published_year: 1925)
+    [ [ old, 8, "Clontarf", "Dublin" ], [ kerry, 7, "Muckross", "Kerry" ], [ kerry, 9, "Ross", "Kerry" ], [ research, 7, "Muckross", "Kerry" ] ].each do |book, id, name, county|
+      story = create_story(passage: create_passage(book:), place_name: name, place_name_found: true)
+      PinPlace.call(ChoosePlace.call(lookup_with(story, logainm(id, name, county:))))
+    end
+    page = lambda do |params|
+      get books_path(params)
+      html = Nokogiri::HTML(response.body)
+      { figures: html.css("dl div").map { |tile| tile.text.squish }, books: html.css("ul.divide-y li span.font-book").map(&:text),
+        chosen: html.css("nav[aria-label='Filter the books'] a[aria-current]").map { |link| link.text.squish } }
+    end
+
+    all = page.({})
+    assert_equal [ "Books 2", "Stories on the map 3", "Places 3", "Published 1823–1861" ], all[:figures]
+    assert_equal [ "Old Dublin", "Killarney Legends" ], all[:books]
+    assert_includes response.body, "has the most stories: 2."
+    assert_not_includes response.body, "1920s", "a book in copyright is not counted"
+
+    assert_equal [ "Killarney Legends" ], page.(county: "Kerry")[:books]
+    assert_equal [ "Old Dublin" ], page.(decade: 1820)[:books]
+    assert_equal [ "Kerry 1", "1860s 1", "Most stories" ], page.(county: "Kerry", decade: 1860, sort: "stories")[:chosen]
+    assert_equal [ "Killarney Legends", "Old Dublin" ], page.(sort: "stories")[:books]
+    assert_equal all[:books], page.(county: "Nowhere", decade: "x", sort: "bad")[:books], "an unknown filter is no filter"
+  end
+
   test "the map, a story, its place and its book show only published stories" do
     book = create_book(title: "Killarney Legends", counties: [ "Kerry" ])
     story = pinned_story(book:, title: "The yew of Muckross", quote: "the friars kept a yew tree")

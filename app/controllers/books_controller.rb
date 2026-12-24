@@ -1,8 +1,7 @@
 # The books the published stories come from, and each one's stories.
 class BooksController < ApplicationController
   def index
-    @counts = Story.published.group(:book_id).count
-    @books = Book.where(id: @counts.keys).order(:published_year, :title)
+    @shelf = Bookshelf.new(county: params[:county], decade: params[:decade], sort: params[:sort])
   end
 
   def show

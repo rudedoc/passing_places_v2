@@ -1,8 +1,78 @@
 <% content_for :title, "Books · Passing Places" %>
+<% books = @shelf.books %>
 <section class="mx-auto max-w-3xl px-4 py-6">
   <h1 class="text-2xl font-bold">Books</h1>
   <p class="mt-2 max-w-prose text-ink-2">The books the stories come from, all old enough to be out of copyright.</p>
-  <ul class="mt-4 divide-y divide-hairline">
-    <%= render partial: "books/book", collection: @books, locals: { counts: @counts } %>
-  </ul>
+
+  <dl class="mt-5 grid grid-cols-2 gap-2 md:grid-cols-4">
+    <% [ [ "Books", number_with_delimiter(books.size) ], [ "Stories on the map", number_with_delimiter(@shelf.stories) ],
+         [ "Places", number_with_delimiter(@shelf.places.size) ], [ "Published", @shelf.years.join("–").presence || "—" ] ].each do |label, value| %>
+      <div class="rounded-lg border border-hairline bg-card px-3 py-2.5">
+        <dt class="text-xs text-ink-3"><%= label %></dt>
+        <dd class="text-2xl font-semibold tabular-nums"><%= value %></dd>
+      </div>
+    <% end %>
+  </dl>
+
+  <% if books.any? %>
+    <ul class="mt-4 space-y-1 text-sm text-ink-2">
+      <% oldest, most = @shelf.oldest, @shelf.most_stories %>
+      <% if oldest %>
+        <li>The oldest is <%= link_to short_title(oldest), book_path(oldest), class: "text-sign hover:underline" %>, published in <%= oldest.published_year %>.</li>
+      <% end %>
+      <% if books.size > 1 %>
+        <li><%= link_to short_title(most), book_path(most), class: "text-sign hover:underline" %> has the most stories: <%= number_with_delimiter(@shelf.counts[most.id]) %>.</li>
+      <% end %>
+      <% if books.size > 2 %>
+        <li>Half the stories come from <%= @shelf.half %> of these <%= books.size %> books.</li>
+      <% end %>
+      <% if (widest = @shelf.widest) && widest.books > 1 %>
+        <li>The place most of them tell of is <%= link_to widest.name, place_path(widest.logainm_id), class: "text-sign hover:underline" %>:
+          <%= pluralize(widest.books, "book") %>, <%= pluralize(number_with_delimiter(widest.stories), "story") %>.</li>
+      <% end %>
+      <% proofread, scans = @shelf.proofread, books.size - @shelf.proofread %>
+      <li>
+        Their stories lie in <%= pluralize(@shelf.story_counties, "county") %>.
+        <%= [ ("#{pluralize(proofread, 'is a proofread text', 'are proofread texts')} from Project Gutenberg" if proofread.positive?),
+              ("#{pluralize(scans, 'is a scan', 'are scans')} of the printed page" if scans.positive?) ].compact.join(", ") %>.
+      </li>
+    </ul>
+  <% end %>
+
+  <nav aria-label="Filter the books" class="mt-6 space-y-2 border-t border-hairline pt-4">
+    <div class="flex gap-2">
+      <span class="w-20 shrink-0 pt-1.5 text-xs font-medium text-ink-3">County</span>
+      <div class="flex flex-wrap gap-1.5">
+        <%= shelf_link(@shelf, "All", count: @shelf.any_county, county: nil) %>
+        <% @shelf.counties.each do |county, count| %>
+          <%= shelf_link(@shelf, county, count:, county:) %>
+        <% end %>
+      </div>
+    </div>
+    <div class="flex gap-2">
+      <span class="w-20 shrink-0 pt-1.5 text-xs font-medium text-ink-3">Published</span>
+      <div class="flex flex-wrap gap-1.5">
+        <%= shelf_link(@shelf, "All", count: @shelf.any_decade, decade: nil) %>
+        <% @shelf.decades.each do |decade, count| %>
+          <%= shelf_link(@shelf, "#{decade}s", count:, decade:) %>
+        <% end %>
+      </div>
+    </div>
+    <div class="flex gap-2">
+      <span class="w-20 shrink-0 pt-1.5 text-xs font-medium text-ink-3">Sort</span>
+      <div class="flex flex-wrap gap-1.5">
+        <% Bookshelf::SORTS.each do |key, label| %>
+          <%= shelf_link(@shelf, label.upcase_first, sort: (key unless key == "year")) %>
+        <% end %>
+      </div>
+    </div>
+  </nav>
+
+  <% if books.any? %>
+    <ul class="mt-4 divide-y divide-hairline">
+      <%= render partial: "books/book", collection: books, locals: { counts: @shelf.counts } %>
+    </ul>
+  <% else %>
+    <p class="mt-6 text-ink-2">No book is about <%= @shelf.county %> from the <%= @shelf.decade %>s. <%= link_to "Show all the books", books_path, class: "text-sign hover:underline" %></p>
+  <% end %>
 </section>
