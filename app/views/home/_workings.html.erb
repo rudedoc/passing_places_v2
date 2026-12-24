@@ -1,0 +1,40 @@
+<%# Under the hood: three parts, each with one job. The steps themselves are on How it works. %>
+<section id="how" aria-labelledby="how-title" class="bg-card pt-20 pb-16 sm:pt-28 sm:pb-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl md:text-center">
+      <h2 id="how-title" class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">Under the hood.</h2>
+      <p class="mt-4 text-lg text-ink-2">Three parts, each with one job, and a hard line between what a book says and what a machine writes.</p>
+    </div>
+    <div class="mt-16 grid gap-y-12 sm:gap-x-8 lg:mt-20 lg:grid-cols-3">
+      <div>
+        <svg aria-hidden="true" class="h-9 w-9 text-sign" viewBox="0 0 36 36" fill="currentColor">
+          <rect x="8" y="9" width="20" height="4" rx="1"/><rect x="8" y="16" width="20" height="4" rx="1" opacity=".5"/><rect x="8" y="23" width="20" height="4" rx="1" opacity=".3"/>
+        </svg>
+        <h3 class="mt-6 text-sm font-medium text-sign">The books</h3>
+        <p class="mt-2 font-book text-xl text-ink">Out-of-copyright books about Irish places, read passage by passage.</p>
+        <p class="mt-4 text-base leading-7 text-ink-2">County and parish histories, guides and memoirs, from Project Gutenberg and the Internet Archive. A book's rights are written down before it is read: being on the web is not enough, and only a book free to publish is shown.</p>
+      </div>
+      <div>
+        <svg aria-hidden="true" class="h-9 w-9 text-sign" viewBox="0 0 36 36" fill="currentColor">
+          <path d="M9 24c0-6 2.5-10 7-12l1 2c-2.5 1.4-3.8 3.4-4 6h4v8H9v-4Zm11 0c0-6 2.5-10 7-12l1 2c-2.5 1.4-3.8 3.4-4 6h4v8h-8v-4Z"/>
+        </svg>
+        <h3 class="mt-6 text-sm font-medium text-sign">The stories</h3>
+        <p class="mt-2 font-book text-xl text-ink">A story counts only when the book's own words are found in it.</p>
+        <p class="mt-4 text-base leading-7 text-ink-2">A language model reads each passage and proposes the stories in it, with a quote and the place it names. Nothing it writes is evidence: a story is kept only when its quote and its place are found in the book, and its page shows the paragraph they came from.</p>
+      </div>
+      <div>
+        <svg aria-hidden="true" class="h-9 w-9 text-sign" viewBox="0 0 36 36" fill="currentColor">
+          <path d="M18 5a9 9 0 0 0-9 9c0 6.6 9 17 9 17s9-10.4 9-17a9 9 0 0 0-9-9Zm0 12.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/>
+        </svg>
+        <h3 class="mt-6 text-sm font-medium text-sign">The places</h3>
+        <p class="mt-2 font-book text-xl text-ink">Where a place is comes from Logainm, and never closer than the book.</p>
+        <p class="mt-4 text-base leading-7 text-ink-2">Logainm, the Placenames Database of Ireland, says where a place is, and the larger place the book names chooses between places of one name. A castle, church or street the book names may get its own point from the Sites and Monuments Record or OpenStreetMap.</p>
+      </div>
+    </div>
+    <p class="mt-14 md:text-center">
+      <%= link_to funnel_path, class: "pp-button pp-button--outline" do %>
+        <span>Follow the books down to the map, step by step</span><span aria-hidden="true">&rarr;</span>
+      <% end %>
+    </p>
+  </div>
+</section>

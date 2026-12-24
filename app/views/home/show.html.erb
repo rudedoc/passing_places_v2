@@ -1,20 +1,23 @@
 <% content_for :title, "Passing Places: stories from old Irish books, on the map" %>
-<section class="mx-auto max-w-3xl px-4 pt-6 pb-4">
-  <h1 class="text-2xl font-bold leading-tight sm:text-3xl">Stories from old Irish books, on the map</h1>
-  <p class="mt-2 max-w-prose text-ink-2">
-    <%= pluralize(@stories.size, "story") %> from <%= pluralize(@books.size, "book") %>, each placed no more precisely
-    than its book allows: a dot where the book names the spot, a circle where it names only a townland, a town or a parish.
-  </p>
+<%= render "home/hero", stories: @stories.size, books: @books %>
+
+<section id="map" aria-labelledby="map-title" class="scroll-mt-4 border-b border-hairline py-16 sm:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sign">On the map</p>
+        <h2 id="map-title" class="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Every story, where its book puts it.</h2>
+      </div>
+      <p class="max-w-md text-ink-2">Choose a mark for the stories told of it. A dot where the book names the spot; a circle as wide as the doubt.</p>
+    </div>
+  </div>
+  <div class="mt-8 sm:mx-auto sm:max-w-7xl sm:px-6 lg:px-8">
+    <div data-controller="marks" data-marks-points-value="<%= story_marks(@stories).to_json %>"
+         class="h-[70vh] border-y border-hairline sm:rounded-lg sm:border"></div>
+  </div>
 </section>
 
-<div class="sm:mx-auto sm:max-w-3xl sm:px-4">
-  <div data-controller="marks" data-marks-points-value="<%= story_marks(@stories).to_json %>"
-       class="h-[65vh] border-y border-hairline sm:rounded-lg sm:border"></div>
-</div>
-
-<section class="mx-auto max-w-3xl px-4 py-8">
-  <h2 class="text-lg font-bold">The books</h2>
-  <ul class="mt-2 divide-y divide-hairline">
-    <%= render partial: "books/book", collection: @books, locals: { counts: @counts } %>
-  </ul>
-</section>
+<%= render "home/examples", examples: @examples if @examples.any? %>
+<%= render "home/workings" %>
+<%= render "home/numbers", stories: @stories.size, books: @books.size, places: @places, counties: @counties %>
+<%= render "home/faq" %>

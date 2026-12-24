@@ -13,7 +13,10 @@ book's own words and where it happened, each place with what Wikidata says of it
 book. They show only published stories (`Story.published`): on the map, with a quote found
 in the book, from a book whose `rights_status` is public release. A story's mark says how
 sure its place is, as in dark_drive: a dot where the book names the spot, and a circle as
-wide as the townland, town or parish where it names no more. **How it works**
+wide as the townland, town or parish where it names no more. The front page carries over
+dark_drive's: the map sheet over the contours of Connemara, with the map's legend, then the map,
+five stories that show each kind of mark in their books' words (`HomeController::EXAMPLES`,
+each judged right; one no longer published is left out) and figures on the stories. **How it works**
 (`/how-it-works`, the `Funnel` model) follows the books down to the map, step by step: what
 each step kept, what it let go and why, counted from the tables as they stand. Its last
 figure is always `Story.published`.

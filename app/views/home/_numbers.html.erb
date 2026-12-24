@@ -1,0 +1,15 @@
+<section id="figures" aria-labelledby="figures-title" class="relative overflow-hidden border-y border-hairline bg-ground py-20 sm:py-28">
+  <%= image_tag "contours.svg", alt: "", class: "pp-contours", loading: "lazy", decoding: "async" %>
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 id="figures-title" class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">Growing county by county.</h2>
+      <p class="mt-4 text-lg leading-8 text-ink-2">From books written a century and more ago, read one county at a time.</p>
+    </div>
+    <dl class="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-x-6 gap-y-10 text-center sm:grid-cols-4">
+      <div class="flex flex-col-reverse"><dt class="mt-2 text-base text-ink-2">stories on the map</dt><dd class="text-3xl font-semibold tracking-tight text-ink lining-nums tabular-nums sm:text-4xl"><%= number_with_delimiter(stories) %></dd></div>
+      <div class="flex flex-col-reverse"><dt class="mt-2 text-base text-ink-2"><%= link_to "books they come from", books_path, class: "underline decoration-hairline underline-offset-4 hover:text-sign" %></dt><dd class="text-3xl font-semibold tracking-tight text-ink lining-nums tabular-nums sm:text-4xl"><%= books %></dd></div>
+      <div class="flex flex-col-reverse"><dt class="mt-2 text-base text-ink-2">places they tell of</dt><dd class="text-3xl font-semibold tracking-tight text-ink lining-nums tabular-nums sm:text-4xl"><%= number_with_delimiter(places) %></dd></div>
+      <div class="flex flex-col-reverse"><dt class="mt-2 text-base text-ink-2">counties they lie in</dt><dd class="text-3xl font-semibold tracking-tight text-ink lining-nums tabular-nums sm:text-4xl"><%= counties %></dd></div>
+    </dl>
+  </div>
+</section>

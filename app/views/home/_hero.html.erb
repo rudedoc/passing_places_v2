@@ -1,0 +1,41 @@
+<%# The sheet: the page opens inside a map's margin, with its own marginalia and a legend
+    for the marks on the map below. %>
+<% first, last = books.filter_map(&:published_year).minmax %>
+<section class="relative isolate overflow-hidden border-b border-hairline">
+  <%= image_tag "contours.svg", alt: "", class: "pp-contours pp-contours--strong" %>
+  <div class="relative mx-auto max-w-7xl px-4 pt-10 pb-14 sm:px-6 lg:px-8 lg:pt-14">
+    <div class="pp-sheet mx-4 bg-ground/70 px-4 pt-14 pb-10 text-center sm:mx-6 sm:px-8 lg:mx-8 lg:pt-20 lg:pb-14">
+      <span class="pp-sheet-tick pp-sheet-tick--nw" aria-hidden="true"></span>
+      <span class="pp-sheet-tick pp-sheet-tick--ne" aria-hidden="true"></span>
+      <span class="pp-sheet-tick pp-sheet-tick--sw" aria-hidden="true"></span>
+      <span class="pp-sheet-tick pp-sheet-tick--se" aria-hidden="true"></span>
+      <p class="absolute left-4 top-3 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-ink-3 sm:left-6">Stories from old Irish books</p>
+      <p class="absolute right-4 top-3 hidden font-mono text-[0.65rem] uppercase tracking-[0.2em] text-ink-3 sm:right-6 sm:block">Passing Places · books of <%= [ first, last ].uniq.join("–") %></p>
+
+      <h1 class="mx-auto max-w-4xl text-4xl leading-[1.08] font-bold tracking-tight text-balance text-ink sm:text-6xl lg:text-7xl lg:leading-[1.05]">
+        The stories old books tell of Irish places, <em class="not-italic text-sign">on the map.</em>
+      </h1>
+      <p class="mx-auto mt-6 max-w-2xl font-book text-lg leading-8 text-ink-2 sm:text-xl">
+        <%= pluralize(number_with_delimiter(stories), "story") %> read from <%= pluralize(books.size, "out-of-copyright book") %>, county and parish
+        histories, guides and memoirs written <%= first == last ? "in #{first}" : "between #{first} and #{last}" %>. Each comes with the book's own words, and
+        is placed no closer than the book allows.
+      </p>
+      <div class="mt-10 flex flex-wrap justify-center gap-4">
+        <%= link_to "Explore the map", root_path(anchor: "map"), class: "pp-button pp-button--solid" %>
+        <%= link_to books_path, class: "pp-button pp-button--outline" do %>
+          <span>Browse the books</span><span aria-hidden="true">&rarr;</span>
+        <% end %>
+      </div>
+
+      <div class="mt-14 border-t border-hairline pt-6 lg:mt-16">
+        <p class="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ink-2">Legend · the marks on the map</p>
+        <ul role="list" class="mx-auto mt-5 flex max-w-5xl flex-wrap items-center justify-center gap-x-8 gap-y-3 text-left text-sm text-ink-2">
+          <li class="flex items-center gap-2"><span class="pp-mark pp-mark--dot" aria-hidden="true"></span>The spot the book names</li>
+          <li class="flex items-center gap-2"><span class="pp-mark pp-mark--circle" aria-hidden="true"></span>A street, townland, town or parish, as wide as the doubt</li>
+          <li class="flex items-center gap-2"><span class="pp-mark pp-mark--ring text-ink-3" aria-hidden="true"></span>Places from Logainm, the Placenames Database</li>
+          <li class="flex items-center gap-2"><span class="pp-mark pp-mark--ring text-ink-3" aria-hidden="true"></span>Landmarks from the Sites and Monuments Record and OpenStreetMap</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

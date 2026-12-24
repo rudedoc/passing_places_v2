@@ -1,11 +1,30 @@
-# The front page: every published story on one map, and the books they come from.
-# The stories' records are loaded table by table (preload), and only the columns the map
-# shows: joined in one query (includes, which the published scope's join on books turns
-# into eager_load) they took 90 seconds for 5,000 stories.
+# The front page: every published story on one map, five stories that show what its marks
+# mean, and figures on them all. The stories' records are loaded table by table (preload),
+# and only the columns the map shows: joined in one query (includes, which the published
+# scope's join on books turns into eager_load) they took 90 seconds for 5,000 stories.
 class HomeController < ApplicationController
+  # One story for each kind of mark, each judged right by a blind reviewer and short enough
+  # to quote whole. One no longer published is left out.
+  EXAMPLES = [
+    { id: 238, title: "At the spot",
+      about: "A dot, when the book names a castle, a church or a bridge, and the Sites and Monuments Record or OpenStreetMap knows where it stands." },
+    { id: 4197, title: "On the street",
+      about: "A circle holding the street, when the book names a street and no more." },
+    { id: 2644, title: "In the townland",
+      about: "A circle as wide as the townland, when the townland is all the book names." },
+    { id: 5653, title: "In the town",
+      about: "A circle around the town, when the book names the town and nothing in it that can be found." },
+    { id: 12666, title: "In the parish",
+      about: "A circle as wide as the parish, when the parish is all the book names." }
+  ].freeze
+
   def show
     @stories = Story.published.select(:id, :title, :book_id).preload(:pin, :landmark, choice: :place).order(:id).to_a
     @counts = @stories.map(&:book_id).tally
-    @books = Book.where(id: @counts.keys).order(:published_year, :title)
+    @books = Book.where(id: @counts.keys).order(:published_year, :title).to_a
+    @places = @stories.map { |story| story.choice.logainm_id }.uniq.size
+    @counties = @stories.map { |story| story.choice.place }.filter_map { |place| place.category == "county" ? place.name : place.county }.uniq.size
+    examples = Story.published.where(id: EXAMPLES.pluck(:id)).preload(:book, :pin, :landmark, choice: :place).index_by(&:id)
+    @examples = EXAMPLES.filter_map { |example| example.merge(story: examples[example[:id]]) if examples[example[:id]] }
   end
 end

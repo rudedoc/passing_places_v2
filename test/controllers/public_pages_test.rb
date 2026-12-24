@@ -37,6 +37,23 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     assert_equal all[:books], page.(county: "Nowhere", decade: "x", sort: "bad")[:books], "an unknown filter is no filter"
   end
 
+  test "the front page counts what the map shows, and quotes an example story only while it is published" do
+    book = create_book(title: "Killarney Legends", counties: [ "Kerry" ], published_year: 1861)
+    story = pinned_story(book:, id: HomeController::EXAMPLES.first[:id], title: "The yew of Muckross", quote: "the friars kept a yew tree")
+    pinned_story(book: create_book(title: "Old Kerry", counties: [ "Kerry" ], published_year: 1823), title: "A second tale")
+
+    get root_path
+    html = Nokogiri::HTML(response.body)
+    assert_includes html.at("h1 + p").text.squish, "2 stories read from 2 out-of-copyright books, county and parish histories, guides and memoirs written between 1823 and 1861."
+    assert_equal [ "2", "2", "1", "1" ], html.css("#figures dd").map { |figure| figure.text.strip }, "stories, books, places, counties"
+    assert_equal [ "01At the spot" ], html.css("#where [role=tab]").map { |tab| tab.text.squish }
+    assert_equal "“the friars kept a yew tree”", html.at("#where blockquote").text.strip
+
+    story.update!(quote_found: false)
+    get root_path
+    assert_nil Nokogiri::HTML(response.body).at("#where"), "an example no longer published is left out"
+  end
+
   test "the map, a story, its place and its book show only published stories" do
     book = create_book(title: "Killarney Legends", counties: [ "Kerry" ])
     story = pinned_story(book:, title: "The yew of Muckross", quote: "the friars kept a yew tree")

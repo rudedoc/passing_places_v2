@@ -39,11 +39,13 @@
   color-scheme: light;
 }
 
-/* The night palette, when the system asks for it. The map's marks keep their
-   daylight colours (ApplicationHelper::PRECISION_COLOURS), because
-   OpenStreetMap's tiles are daylight whatever is around them. */
+/* The night palette, when the system asks for it, on the admin pages only: the public
+   pages are daylight whatever the device prefers (html.daylight), as dark_drive's
+   public site is (24 December). The map's marks keep their daylight colours
+   (ApplicationHelper::PRECISION_COLOURS), because OpenStreetMap's tiles are daylight
+   whatever is around them. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(.daylight) {
     color-scheme: dark;
     --color-ground: #151412;
     --color-ground-deep: #100f0e;
@@ -148,4 +150,95 @@ html .leaflet-container {
 
 .leaflet-container .leaflet-control-attribution a {
   color: var(--color-sign) !important;
+}
+
+/* The front page's parts, carried over from dark_drive's home page (24 December): the
+   road-sign buttons, the map sheet with its neatline and corner ticks, the contours of
+   Connemara behind it, the tabs and the quotation card. */
+@layer components {
+  /* A button is a road sign: a green panel, white lettering, and the thin white line an
+     Irish directional sign carries a little in from its edge. The secondary action is the
+     white sign: a pale panel with a dark edge. */
+  .pp-button {
+    display: inline-flex;
+    min-height: 2.875rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
+    padding: 0.65rem 1.35rem;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+  .pp-button--solid {
+    background: var(--color-sign);
+    border-color: var(--color-sign);
+    color: #fff;
+    box-shadow: inset 0 0 0 2px var(--color-sign), inset 0 0 0 3px rgb(255 255 255 / 0.85);
+  }
+  .pp-button--solid:hover {
+    background: var(--color-sign-hover);
+    border-color: var(--color-sign-hover);
+    box-shadow: inset 0 0 0 2px var(--color-sign-hover), inset 0 0 0 3px #fff;
+  }
+  .pp-button--outline {
+    background: var(--color-card);
+    border-color: var(--color-ink-2);
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 2px var(--color-card), inset 0 0 0 3px var(--color-hairline);
+  }
+  .pp-button--outline:hover { border-color: var(--color-sign); color: var(--color-sign); }
+
+  /* The map sheet's margin: a neatline, a finer inner line, and ticks at the corners where
+     a graticule would meet it. */
+  .pp-sheet {
+    position: relative;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 55%, transparent);
+    outline: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    outline-offset: 5px;
+  }
+  .pp-sheet-tick {
+    position: absolute;
+    width: 0.9rem;
+    height: 0.9rem;
+    border: 0 solid color-mix(in srgb, var(--color-ink) 55%, transparent);
+  }
+  .pp-sheet-tick--nw { top: -0.9rem; left: -0.9rem; border-right-width: 1px; border-bottom-width: 1px; }
+  .pp-sheet-tick--ne { top: -0.9rem; right: -0.9rem; border-left-width: 1px; border-bottom-width: 1px; }
+  .pp-sheet-tick--sw { bottom: -0.9rem; left: -0.9rem; border-right-width: 1px; border-top-width: 1px; }
+  .pp-sheet-tick--se { bottom: -0.9rem; right: -0.9rem; border-left-width: 1px; border-top-width: 1px; }
+
+  /* Contours of Connemara (contours.svg; its credit is in the footer). Strong once, behind
+     the sheet; elsewhere a whisper. */
+  .pp-contours {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.13;
+  }
+  .pp-contours--strong { opacity: 0.32; }
+
+  /* The map's own marks, for its legend: a dot where the book names the spot, a circle as
+     wide as the doubt. Daylight sign green, as on the map (marks_controller.js). A ring is
+     where a place's point comes from. */
+  .pp-mark { display: inline-block; flex: none; border-radius: 9999px; vertical-align: middle; }
+  .pp-mark--dot { width: 0.8rem; height: 0.8rem; background: #1f6f4f; border: 2px solid #fff; box-shadow: 0 0 0 1px rgb(32 30 27 / 0.25); }
+  .pp-mark--circle { width: 1.15rem; height: 1.15rem; background: rgb(31 111 79 / 0.18); border: 1.5px solid #1f6f4f; }
+  .pp-mark--ring { width: 0.7rem; height: 0.7rem; border: 2px solid currentColor; }
+
+  .pp-tab { position: relative; border-left: 2px solid var(--color-hairline); padding: 1.25rem; }
+  .pp-tab:hover { background: var(--color-card); }
+  .pp-tab[data-state="active"] { border-color: var(--color-sign); background: var(--color-card); }
+  .pp-tab[data-state="active"] button { color: var(--color-sign); }
+
+  .pp-quote-card { border: 1px solid var(--color-hairline); border-radius: 0.375rem; background: var(--color-card); }
+  .pp-quiet { display: flex; align-items: center; gap: 1rem; color: var(--color-ink-2); font-size: 0.875rem; }
+  .pp-quiet::before { content: ""; height: 1px; flex: 1; background: var(--color-hairline); }
+
 }
