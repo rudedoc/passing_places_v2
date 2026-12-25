@@ -2181,6 +2181,27 @@ against 20% to 36%, a telling 28 seconds at the median against 23 and 60 at the 
 against 42; 28 of them say more than 60 of the book's words, and 84% are a good story or set
 piece, against 73%.
 
+The 298 left, then 10 passages a call: $0.2225 in 31 calls, against $0.15 to $0.25 priced.
+Thinking ran 971 tokens at the median, but 2 calls still thought to the 16,000 ceiling and
+failed ($0.029 each, a quarter of the spend), and the model gave no answer for 21 passages
+of others. 31 are not read: the cap stopped the asking again. Of the 1,154 long stories said
+or sayable, 1,123 are read, 486 mended, 839 corrections made; the phone can say 1,119 of
+them, and 5,367 of the 5,563 published (96%). 103 are held back for an unknown word, 93 for
+length. Step 10 rated 40 more ($0.0089) before the cap; 16 the phone can say have no band.
+254 bands, 183 from the first run and 71 rated on the scan before it was mended, were given
+to text that has since changed.
+
+The last 31 read in 4 calls ($0.0103, no failures): every story short enough to say has been
+read by step 11. Step 10 then rated the 20 still without a band and rated again, on the text
+the phone now says, every band given to a story's scanned text before step 11 mended it:
+1,026, not the 254 counted, because the first 3,736 bands (764 of them here) came before step
+11 ran at all. $0.1722 in 26 calls; 1,018 rated again, 2 left their band when the model gave
+none, 6 waited past the cap. 364 of the 1,018 changed band (36%), 976 (96%) by one band or
+none, a little more often up (204) than down (160): 4→5 40, 3→4 54, 2→3 52, 1→2 34; 3→2 59,
+4→3 47, 5→4 26. How much of that is the mending and how much the model's own unsteadiness
+these runs cannot tell; a band is a judgment within one either way. The phone can say 5,371
+of the 5,563 published, all with a band.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:
