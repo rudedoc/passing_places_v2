@@ -2128,6 +2128,16 @@ refuses "Brigid" alone. Every published story short enough to say, 4,313, in 237
   changing too many letters, 29 not in the sentences, 23 words neither the dictionary nor the
   book holds.
 
+**encounter-v4** says the book's sentences as step 11 corrected them, when step 11 read those
+very sentences (a reading of sentences since changed is not used), and holds back a story
+only for a word nobody vouched for. The phone can say 4,236 of the 5,563 published stories
+(76%), against 3,784; one corrected story grew past 60 words. Dowth's flag-signalled Mass
+now says "hoist a flag in the distance" and "Domine non sum Dignus". On the four drives, the
+same 89 tellings in 124 minutes, 72% a good story or set piece; 14 of them with corrections
+and 2 of stories held back before. 501 of the stories it can say have no band yet, those
+said since step 10 ran (by the mending and the dictionary's new forms), and count as worth a
+mention until rated.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

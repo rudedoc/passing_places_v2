@@ -24,6 +24,25 @@ class TellingTest < ActiveSupport::TestCase
     assert_nil telling.why_not
   end
 
+  test "says the sentences as MendStories corrected them, and the book's own when they have changed since" do
+    telling = told("Long ago the canons regular founded here an abbey. They went away.", "the canons regular founded here")
+    Mending.create!(story: telling.story, outcome: "mended", original: "Long ago tlie canons regular founded here an abbey and a mill.",
+                    text: "Long ago the canons regular founded here an abbey and a mill.", reason: "x", mend_version: "test")
+    assert_equal "Long ago the canons regular founded here an abbey.", Telling.new(telling.story.reload, dictionary: DICTIONARY).sentences,
+                 "a reading of other sentences is not used"
+
+    scanned = told("Long ago tlie canons regular founded here an abbey. They went away.", "canons regular founded here")
+    assert_equal "a word the dictionary does not know (tlie)", scanned.why_not
+    Mending.create!(story: scanned.story, outcome: "mended", original: scanned.book_sentences, reason: "x", mend_version: "test",
+                    text: "Long ago the canons regular founded here an abbey.")
+    mended = Telling.new(scanned.story.reload, dictionary: DICTIONARY)
+    assert_equal [ "Long ago the canons regular founded here an abbey.", nil ], [ mended.sentences, mended.why_not ]
+    assert_equal "Long ago tlie canons regular founded here an abbey.", Telling.new(scanned.story, dictionary: DICTIONARY, mended: false).sentences
+
+    scanned.story.mending.update!(unknown: [ "tlie" ], outcome: "unchanged", text: scanned.book_sentences)
+    assert_equal "a word the dictionary does not know (tlie)", Telling.new(scanned.story.reload, dictionary: DICTIONARY).why_not
+  end
+
   test "drops the summary when the book's words say most of it, and keeps it when they do not" do
     text = "Long ago the canons regular founded here an abbey. They went away."
     repeated = told(text, "the canons regular founded here", summary: "The canons regular founded an abbey here.")

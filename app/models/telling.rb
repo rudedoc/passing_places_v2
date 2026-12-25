@@ -1,8 +1,9 @@
 # What the phone says of a story (Encounter): where it is, no closer than its mark; then
 # the story's summary, unless the book's own words already say most of it; then the book's
 # words: not the quote as the model cut it, which may start or stop mid-sentence, but the
-# whole sentences of the book it sits in. Those are mended only of the scan's stray marks
-# (spaces before punctuation, carets, bars, footnote stars), never reworded.
+# whole sentences of the book it sits in. Those are mended of the scan's stray marks (spaces
+# before punctuation, carets, bars, footnote stars) and, once MendStories has read them, of
+# the scanner's misreadings ("tlie" for "the"); never reworded.
 #
 # A story is not spoken when those sentences are too long to listen to, or hold a word the
 # dictionary does not know: a misreading ("tlie"), an old spelling ("theire") or Irish,
@@ -19,8 +20,9 @@ class Telling
 
   attr_reader :story
 
-  def initialize(story, dictionary: Dictionary.default)
-    @story, @dictionary = story, dictionary
+  # mended: false for the book's sentences as scanned, which MendStories reads.
+  def initialize(story, dictionary: Dictionary.default, mended: true)
+    @story, @dictionary, @mended = story, dictionary, mended
   end
 
   # The words of a text the dictionary does not know, besides names (a capital) and words of
@@ -44,10 +46,14 @@ class Telling
     [ "#{lead_in} #{where}.", (summary unless repeats?), "#{said} “#{sentences}”" ].compact.join(" ")
   end
 
+  # What the phone says of the book: its sentences as MendStories corrected them, once it has
+  # read them; the book's own until then.
+  def sentences = mending ? mending.text : book_sentences
+
   # The book's whole sentences around the quote, from the end of the sentence before to the
-  # end of its own (or a paragraph's start and end), mended.
-  def sentences
-    @sentences ||= range && begin
+  # end of its own (or a paragraph's start and end), mended of the scan's stray marks.
+  def book_sentences
+    @book_sentences ||= range && begin
       from = ends.select { |at| at <= range.first }.max || 0
       to = ends.find { |at| at > range.last } || passage.size
       passage[from...to].gsub(/[\^|~\\*†‡]/, "").gsub(/\s+/, " ").gsub(/\s+(?=[;:,.!?])/, "").strip
@@ -56,8 +62,19 @@ class Telling
 
   def number_of_words = sentences.split.size
 
+  # The words nobody vouched for: once MendStories has read the sentences, those it left
+  # unknown; until then, those the dictionary does not know.
   def unknown
-    @unknown ||= self.class.unknown(sentences, @dictionary)
+    @unknown ||= mending ? mending.unknown : self.class.unknown(sentences, @dictionary)
+  end
+
+  # MendStories' reading of these very sentences, if it has read them: not one of sentences
+  # since changed, by the passage or by how they are found.
+  def mending
+    return @mending if defined?(@mending)
+
+    read = story.mending if @mended
+    @mending = (read if read&.read? && read.original == book_sentences)
   end
 
   def summary = story.summary.to_s.strip.presence

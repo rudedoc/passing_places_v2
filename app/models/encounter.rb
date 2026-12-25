@@ -5,10 +5,11 @@
 # before a street, a townland, a town or a parish), then the nearest. Never one this
 # journey has told, nor one of a place it has told of, nor of a place of the same name
 # near it (Dunboyne the town and Dunboyne the townland), nor one the phone cannot say
-# (Telling). Or why the road is quiet. The mark it draws is the story's own: a dot or a
+# (Telling), which says the book's sentences as MendStories corrected them of the scanner's
+# misreadings. Or why the road is quiet. The mark it draws is the story's own: a dot or a
 # circle as wide as the doubt.
 class Encounter
-  VERSION = "encounter-v3"
+  VERSION = "encounter-v4"
 
   REACH = 2_000            # metres from the traveller to the edge of a mark
   WIDEST = 9_000           # metres: the widest mark (a barony, approximate), for the search box
@@ -86,7 +87,7 @@ class Encounter
     east, west = @longitude + degrees(REACH + WIDEST) / Math.cos(radians(@latitude)), @longitude - degrees(REACH + WIDEST) / Math.cos(radians(@latitude))
     box = "BETWEEN :south AND :north AND %s.longitude BETWEEN :west AND :east"
     Story.published.where("(pins.latitude #{box % 'pins'}) OR (landmarks.outcome = 'found' AND landmarks.latitude #{box % 'landmarks'})",
-                          north:, south:, east:, west:).preload(:book, :rating, :pin, :landmark, choice: :place)
+                          north:, south:, east:, west:).preload(:book, :rating, :mending, :pin, :landmark, choice: :place)
   end
 
   def candidate(story)

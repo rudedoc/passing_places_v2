@@ -62,7 +62,7 @@ class MendStories
 
   def call
     done = Mending.where(story_id: @stories.map(&:id), outcome: %w[mended unchanged], mend_version: VERSION).pluck(:story_id).to_set
-    sent, unsent = @stories.reject { |story| done.include?(story.id) }.map { |story| Telling.new(story, dictionary: @dictionary) }.partition(&:fits?)
+    sent, unsent = @stories.reject { |story| done.include?(story.id) }.map { |story| Telling.new(story, dictionary: @dictionary, mended: false) }.partition(&:fits?)
     save(unsent.map { |telling| row(telling.story, outcome: "skipped", reason: "Not read: #{telling.why_not}.") })
     sent.each_slice(BATCH) { |batch| save(mended(batch)) }
     Mending.where(story_id: @stories.map(&:id))

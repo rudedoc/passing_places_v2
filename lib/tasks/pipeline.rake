@@ -171,13 +171,13 @@ namespace :pipeline do
     count = ENV["SAMPLE"].to_i
     return stories unless count.positive?
 
-    stories.select { |story| Telling.new(story).fits? }.shuffle(random: Random.new(ENV.fetch("SEED", "1").to_i)).first(count)
+    stories.select { |story| Telling.new(story, mended: false).fits? }.shuffle(random: Random.new(ENV.fetch("SEED", "1").to_i)).first(count)
   end
 
   desc "Estimate what step 11 would cost, without calling the model (SAMPLE=n for a sample)"
   task :mend_price, [ :slug ] => :environment do |_, args|
     done = Mending.where(outcome: %w[mended unchanged], mend_version: MendStories::VERSION).pluck(:story_id).to_set
-    tellings = stories_to_mend(args).reject { |story| done.include?(story.id) }.map { |story| Telling.new(story) }.select(&:fits?)
+    tellings = stories_to_mend(args).reject { |story| done.include?(story.id) }.map { |story| Telling.new(story, mended: false) }.select(&:fits?)
     calls = (tellings.size / MendStories::BATCH.to_f).ceil
     input = (tellings.sum { |telling| MendStories.entry(telling).length } + calls * (MendStories::SYSTEM.length + 1_200)) / 4.3
     # Output per call of 20: about 25 tokens a story, and the thinking, which varies most: on the
