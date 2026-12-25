@@ -29,6 +29,7 @@ class PagesTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "townland in Kerry"
     get admin_story_path(story)
     assert_includes response.body, ChoosePlace::VERSION, "the records table gives each record's version"
+    assert_includes response.body, "“Long ago at Muckross the friars kept a yew tree that no one dared to cut.”", "what the phone would say: the book's whole sentence"
     get admin_landmarks_path(near: 7, metres: 500)
     assert_includes response.body, "Muckross Friary"
     assert_includes response.body, "Muckross Abbey"

@@ -1,10 +1,12 @@
-# What the phone is told at a point: the published story whose mark is nearest, within
-# reach, and not behind a traveller who is moving; never one this journey has told, nor
-# one of a place it has told of. Or why the road is quiet. The phone speaks where the story
-# is, as no closer than its mark, then the story's summary, then the book's own words.
-# The mark it draws is the story's own: a dot or a circle as wide as the doubt.
+# What the phone is told at a point: of the published stories whose marks are within
+# reach and not behind a traveller who is moving, the one with the tightest mark (a site
+# before a street, a townland, a town or a parish), the nearest of those; never one this
+# journey has told, nor one of a place it has told of, nor of a place of the same name
+# near it (Dunboyne the town and Dunboyne the townland), nor one the phone cannot say
+# (Telling). Or why the road is quiet. The mark it draws is the story's own: a dot or a
+# circle as wide as the doubt.
 class Encounter
-  VERSION = "encounter-v1"
+  VERSION = "encounter-v2"
 
   REACH = 2_000            # metres from the traveller to the edge of a mark
   WIDEST = 9_000           # metres: the widest mark (a barony, approximate), for the search box
@@ -14,8 +16,12 @@ class Encounter
   STEADY = 100             # metres: a position less accurate than this is not used
   GAP = 45.seconds         # quiet after a story, beyond the time it takes to say
   WORDS_PER_SECOND = 2.5   # how fast the phone speaks, for that time
+  NAMESAKE = 10_000        # metres within which a place of a told place's name is the same place
 
-  Candidate = Struct.new(:story, :spot, :metres, :edge, :bearing, :why_not, keyword_init: true)
+  # Why a candidate may not be told is asked only when it is reached: a city has a thousand.
+  Candidate = Struct.new(:story, :spot, :metres, :edge, :bearing, :encounter, keyword_init: true) do
+    def why_not = defined?(@why_not) ? @why_not : (@why_not = encounter.why_not(self))
+  end
   Decision = Struct.new(:candidate, :reason, :lead_in, :relation, :text, keyword_init: true) do
     def story = candidate&.story
   end
@@ -35,19 +41,35 @@ class Encounter
     return Decision.new(reason: "nothing_nearby") unless chosen
 
     lead_in, relation = placing(chosen)
-    Decision.new(candidate: chosen, lead_in:, relation:, text: words(chosen, lead_in))
+    Decision.new(candidate: chosen, lead_in:, relation:, text: Telling.new(chosen.story).text(lead_in))
   end
 
-  # Every published story with a mark within reach, nearest edge first, each with why it
-  # may not be told.
+  # Every published story with a mark within reach, tightest mark first and then nearest edge.
   def candidates
     @candidates ||= nearby.map { |story| candidate(story) }.select { |candidate| candidate.edge <= REACH }
-                          .sort_by { |candidate| [ candidate.edge, candidate.spot.radius, candidate.story.id ] }
-                          .each { |candidate| candidate.why_not = why_not(candidate) }
+                          .sort_by { |candidate| [ candidate.spot.radius, candidate.edge, candidate.story.id ] }
+  end
+
+  def why_not(candidate)
+    story = candidate.story
+    return "told on this journey" if told_stories.include?(story.id)
+    return "its place told of on this journey" if told.any? { |other| place_of(other) == place_of(story) }
+    return "a place of its name told of on this journey" if told.any? { |other| namesakes?(other, story) }
+    return "behind" if candidate.bearing && candidate.bearing.abs > AHEAD && !inside?(candidate)
+
+    Telling.new(story).why_not
   end
 
   # How long the phone will be speaking, and the quiet after it.
   def self.quiet_after(text, now: Time.current) = now + (text.split.size / WORDS_PER_SECOND).seconds + GAP
+
+  # Metres between two points, on the sphere.
+  def self.metres(from_latitude, from_longitude, latitude, longitude)
+    radians = ->(degrees) { degrees * Math::PI / 180 }
+    a = Math.sin(radians.(latitude - from_latitude) / 2)**2 +
+        Math.cos(radians.(from_latitude)) * Math.cos(radians.(latitude)) * Math.sin(radians.(longitude - from_longitude) / 2)**2
+    2 * 6_371_008.8 * Math.asin(Math.sqrt(a))
+  end
 
   private
 
@@ -62,19 +84,23 @@ class Encounter
   def candidate(story)
     spot = story.spot
     metres = distance(spot.latitude.to_f, spot.longitude.to_f)
-    Candidate.new(story:, spot:, metres:, edge: [ metres - spot.radius, 0 ].max, bearing: bearing(spot.latitude.to_f, spot.longitude.to_f))
-  end
-
-  def why_not(candidate)
-    return "told on this journey" if told_stories.include?(candidate.story.id)
-    return "its place told of on this journey" if told_places.include?(candidate.story.choice.logainm_id)
-    "behind" if candidate.bearing && candidate.bearing.abs > AHEAD && !inside?(candidate)
+    Candidate.new(story:, spot:, metres:, edge: [ metres - spot.radius, 0 ].max, bearing: bearing(spot.latitude.to_f, spot.longitude.to_f), encounter: self)
   end
 
   def told_stories = @journey&.story_ids || []
 
-  def told_places
-    @told_places ||= told_stories.empty? ? [] : Choice.joins(:lookup).where(lookups: { story_id: told_stories }).pluck(:logainm_id)
+  def told
+    @told ||= told_stories.empty? ? [] : Story.where(id: told_stories).preload(:pin, :landmark, choice: :place).to_a
+  end
+
+  # A story at a landmark is of the landmark; any other, of its Logainm place.
+  def place_of(story) = story.spot.is_a?(Landmark) ? [ story.spot.source, story.spot.ref ] : story.choice.logainm_id
+
+  def name_of(story) = TextMatch.words(story.spot.is_a?(Landmark) ? story.spot.name : story.choice.place.name).delete_prefix("the ").presence
+
+  def namesakes?(one, other)
+    name_of(one) && name_of(one) == name_of(other) &&
+      Encounter.metres(one.spot.latitude.to_f, one.spot.longitude.to_f, other.spot.latitude.to_f, other.spot.longitude.to_f) <= NAMESAKE
   end
 
   def inside?(candidate) = candidate.metres <= candidate.spot.radius + @accuracy
@@ -86,19 +112,7 @@ class Encounter
     [ "Nearby,", "nearby" ]
   end
 
-  def words(candidate, lead_in)
-    story = candidate.story
-    where = CGI.unescapeHTML(ApplicationController.helpers.where_words(story, link: false).to_str)
-    where = where.sub(/\A\p{Lu}/, &:downcase)
-    book = story.book
-    said = book.author.present? && !book.author.match?(/anonymous/i) ? "As #{book.author} wrote in #{book.published_year}:" : "As #{ApplicationController.helpers.short_title(book)} has it:"
-    [ "#{lead_in} #{where}.", story.summary.to_s.strip.presence, "#{said} “#{story.quote.strip}”" ].compact.join(" ")
-  end
-
-  def distance(latitude, longitude)
-    a = Math.sin(radians(latitude - @latitude) / 2)**2 + Math.cos(radians(@latitude)) * Math.cos(radians(latitude)) * Math.sin(radians(longitude - @longitude) / 2)**2
-    2 * 6_371_008.8 * Math.asin(Math.sqrt(a))
-  end
+  def distance(latitude, longitude) = Encounter.metres(@latitude, @longitude, latitude, longitude)
 
   # The bearing to a point from the traveller's heading, -180 to 180, right positive; nil
   # without a heading to trust.

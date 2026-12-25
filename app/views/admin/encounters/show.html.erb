@@ -1,10 +1,17 @@
 <% content_for :title, "Phone" %>
 <h1 class="text-2xl font-bold">Phone</h1>
 <p class="mb-4 max-w-3xl text-sm text-ink-2">
-  What the phone (<code>mobile/</code>) is told at a point, by <code>Encounter</code> (<%= Encounter::VERSION %>): the nearest
-  published story whose mark is within <%= number_with_delimiter Encounter::REACH %> m and not behind a traveller moving at
-  <%= Encounter::MOVING %> m/s or more, never one the journey has told nor one of a place it has told of. After a story the
-  phone is quiet for as long as it takes to say, and <%= Encounter::GAP.inspect %> more.
+  What the phone (<code>mobile/</code>) is told at a point, by <code>Encounter</code> (<%= Encounter::VERSION %>): of the
+  published stories whose marks are within <%= number_with_delimiter Encounter::REACH %> m and not behind a traveller moving at
+  <%= Encounter::MOVING %> m/s or more, the tightest mark (a site, then a street, a townland, a town, a parish), the nearest of
+  those. Never one the journey has told, nor one of a place it has told of, nor of a place of the same name within
+  <%= number_with_delimiter Encounter::NAMESAKE / 1000 %> km of one.
+</p>
+<p class="mb-4 max-w-3xl text-sm text-ink-2">
+  It says where, no closer than the mark; the summary, unless more than <%= (Telling::REPEATS * 100).round %>% of its words
+  are the book's; then the book's whole sentences around the quote (<code>Telling</code>), mended only of the scan's stray
+  marks. A story whose sentences run past <%= Telling::LONGEST %> words, or hold a word the dictionary does not know, is not
+  said. After a story the phone is quiet for as long as it takes to say, and <%= Encounter::GAP.inspect %> more.
 </p>
 
 <%= form_with url: admin_encounter_path, method: :get, class: "mb-6 flex flex-wrap items-end gap-3 text-sm" do %>
@@ -30,14 +37,15 @@
     <% end %>
   </section>
 
-  <h2 class="font-semibold">In reach <span class="text-sm font-normal text-ink-3"><%= pluralize @encounter.candidates.size, "story" %>, nearest edge first</span></h2>
+  <h2 class="font-semibold">In reach <span class="text-sm font-normal text-ink-3"><%= pluralize @encounter.candidates.size, "story" %>, tightest mark first, then nearest edge</span></h2>
   <table class="mb-8 w-full text-sm tabular-nums">
-    <thead><tr class="text-left text-ink-3"><th class="font-normal">Story</th><th class="font-normal">Place</th><th class="font-normal text-right">To point</th><th class="font-normal text-right">To edge</th><th class="font-normal text-right">Bearing</th><th class="font-normal">Not told because</th></tr></thead>
+    <thead><tr class="text-left text-ink-3"><th class="font-normal">Story</th><th class="font-normal">Place</th><th class="font-normal text-right">Mark</th><th class="font-normal text-right">To point</th><th class="font-normal text-right">To edge</th><th class="font-normal text-right">Bearing</th><th class="font-normal">Not told because</th></tr></thead>
     <tbody>
       <% @encounter.candidates.first(200).each do |candidate| %>
         <tr class="border-t border-hairline <%= 'bg-accent-soft' if candidate.story == @decision.story %>">
           <td><%= link_to candidate.story.title, admin_story_path(candidate.story), class: "text-sign" %></td>
           <td><%= candidate.story.choice.place.name %></td>
+          <td class="text-right"><%= candidate.spot.radius.zero? ? "dot" : "#{number_with_delimiter candidate.spot.radius} m" %></td>
           <td class="text-right"><%= number_with_delimiter candidate.metres.round %> m</td>
           <td class="text-right"><%= number_with_delimiter candidate.edge.round %> m</td>
           <td class="text-right"><%= candidate.bearing ? "#{candidate.bearing.round}°" : "–" %></td>

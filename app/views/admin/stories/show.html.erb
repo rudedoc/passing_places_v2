@@ -6,6 +6,19 @@
 
 <div class="grid lg:grid-cols-2 gap-6">
   <div>
+    <% if @pin&.pinned? %>
+      <% telling = Telling.new(@story) %>
+      <section class="mb-6">
+        <h2 class="font-semibold">On the phone <span class="text-xs font-normal text-ink-3">Telling, <%= Encounter::VERSION %></span></h2>
+        <% if (why_not = telling.why_not) %>
+          <p class="text-sm text-ink-2">Not said: <%= why_not %>.</p>
+        <% else %>
+          <p class="text-sm font-book leading-relaxed"><%= telling.text("Around here,") %></p>
+          <% if telling.summary %><p class="text-xs text-ink-3"><%= telling.repeats? ? "The summary is left out: the book's words say most of it." : "The summary is said: the book's words leave most of it out." %></p><% end %>
+        <% end %>
+      </section>
+    <% end %>
+
     <section class="mb-6">
       <h2 class="font-semibold">Pin <span class="text-xs font-normal text-ink-3">PinPlace</span></h2>
       <% if @pin %>

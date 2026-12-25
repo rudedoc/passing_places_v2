@@ -1858,6 +1858,62 @@ All verdicts on current marks: 3,855 judged of 5,563 published, 92.8% right (92.
 3.0% wrong, 4.0% doubtful. The most wrong: namesakes in the book's area 25, wrong landmarks
 22, towns elsewhere 13, abroad 12, streets for estates 12.
 
+## The phone on the road (encounter-v2, 25 December)
+
+What would the phone say on a drive? Four drives were simulated through `Encounter`, a
+position every 5 seconds as the app sends them, nothing written: Dublin to Trim by the N3
+(45 km), the Boyne from Drogheda to Trim (40 km), Dublin's coast from Ringsend to Bray
+(21 km) and Bray to Glendalough (30 km); 124 minutes in all.
+
+Under `encounter-v1` (the nearest mark in reach) the phone told 93 stories, one every 1.2
+to 1.7 minutes, speaking 28% to 38% of the time. What was wrong with what it said:
+
+- **Nearest is not best.** It took whatever mark was nearest, so wide circles won: 23 of
+  the 93 were "somewhere in the parish (or barony) of…", and only one was a named site.
+- **Fragments and misreadings read aloud.** 37% of published quotes start mid-sentence
+  ("he educated and fed with his own hands…"); 8% hold a scan's slip; a footnote was read
+  as a story ("I.e. " Lake of the Sallows"…").
+- **Said twice.** The summary restated the quote: in 42% of published stories more than
+  half its words are the quote's. A telling ran a median 66 words.
+- **The same place twice.** Logainm's town, townland and parish of one name are three
+  places, so "never a place told of" let Dunboyne, Dunshaughlin and Kilmessan be told
+  twice on one drive and Slane three times: 13 places twice over the four drives.
+
+`encounter-v2` makes five changes, each tried first on the same drives:
+
+- **The tightest mark first**, then the nearest: a site before a street, a townland, a
+  town, a parish. Told over the drives: sites 1 → 28, parishes and baronies 23 → 13.
+  (Rejected: nothing inside a told story's circle, which silenced the castles and churches
+  of a town once the town was told, 93 tellings → 54, mostly parishes.)
+- **The book's whole sentences** around the quote, not the model's cut, mended only of the
+  scan's stray marks (spaces before punctuation, carets, bars, footnote stars), not
+  between a saint's "St." or an initial and the name. The quote is found again in its
+  passage for every published story.
+- **Not said** when those sentences run past 60 words (1,250 of 5,563 published, 22%) or
+  hold a word the dictionary does not know (577, 10%): a misreading, an old spelling, Irish
+  or Latin. 3,736 (67%) can be said: 80% of the Gutenberg books' stories, 67% of the scans'.
+  The rest stay on the map. A few real words the dictionary lacks are lost with them
+  ("felonies", "crozier", "obsequies", "honourably"): its plain forms miss "-ies" for "-y".
+- **The summary left out** when more than 30% of its words are in the book's sentences:
+  above that it repeats them (the Volunteers at the Royal Exchange, Delaval off Cape
+  Clear); below, it often gives what the sentences leave out ("He never suspected that it
+  was silver" needs the summary's silver slab). It is said for 17% of the stories that can
+  be said. A telling now runs a median 53 words (most 104, where the book's sentence starts
+  mid-story and the summary is needed).
+- **A place once by name**: a story is not told of a place with the name of one told of
+  within 10 km. A story at a landmark is of the landmark, not the town, so Trim Castle may
+  follow Trim. Places told twice over the drives: 13 → 0.
+
+The drives under v2: 94 stories, speaking 20% to 33% of the time. How often the phone
+speaks was left as it is (quiet for 45 seconds after a story): with 2 minutes the drives
+had a story every 2½ minutes, with 3 minutes every 3 to 4.
+
+Still to do, by what was heard: the stories chosen are often routine records (a
+confirmation, a chapel built, a bishop's visitation) when something better is in reach;
+a model's rating of how worth telling each story is would choose between them. Where-words
+repeat a landmark's name when its place has the same one ("at Athlumney Castle in
+Athlumney Castle").
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

@@ -1,0 +1,51 @@
+require "test_helper"
+
+# What the phone says of a story: where, the summary unless the book says it, and the
+# book's whole sentences around the quote, mended of the scan's marks but not reworded.
+class TellingTest < ActiveSupport::TestCase
+  DICTIONARY = Dictionary.new(%w[the abbey stood river prelate founded here burned later nothing remains his body was carried
+                                 buried field from long ago and canons regular went away people dared cut kept yew])
+
+  setup do
+    @book = create_book(title: "The Beauties of the Boyne", author: "W. R. Wilde", published_year: 1849, counties: [ "Meath" ])
+  end
+
+  def told(text, quote, summary: "An abbey was founded.", author: @book.author)
+    @book.update!(author:)
+    story = create_story(passage: create_passage(book: @book, text:), quote:, summary:, place_name: "Newtown", place_name_found: true)
+    PinPlace.call(ChoosePlace.call(lookup_with(story, logainm(1, "Newtown", county: "Meath"))))
+    Telling.new(story, dictionary: DICTIONARY)
+  end
+
+  test "says the whole sentences the quote sits in, not stopping at a saint's title or an initial, mended of the scan's marks" do
+    telling = told("The abbey stood by the river. In 1206 the prelate , St. Simon of W. R. Rochfort, founded here an abbey ; " \
+                   "it was ^burned later.* Nothing remains.", "Simon of W. R. Rochfort, founded here an abbey")
+    assert_equal "In 1206 the prelate, St. Simon of W. R. Rochfort, founded here an abbey; it was burned later.", telling.sentences
+    assert_nil telling.why_not
+  end
+
+  test "drops the summary when the book's words say most of it, and keeps it when they do not" do
+    text = "Long ago the canons regular founded here an abbey. They went away."
+    repeated = told(text, "the canons regular founded here", summary: "The canons regular founded an abbey here.")
+    assert repeated.repeats?
+    assert_equal "Ahead, somewhere in the townland of Newtown. As W. R. Wilde wrote in 1849: “Long ago the canons regular founded here an abbey.”",
+                 repeated.text("Ahead,")
+    kept = told(text, "the canons regular founded here", summary: "Augustinians settled by the Boyne.")
+    assert_not kept.repeats?
+    assert_includes kept.text("Ahead,"), "Newtown. Augustinians settled by the Boyne. As W. R. Wilde wrote"
+  end
+
+  test "names the book when its author is unknown" do
+    telling = told("Long ago the canons regular founded here an abbey.", "the canons regular founded here", author: "Anonymous")
+    assert_includes telling.text("Nearby,"), "As The Beauties of the Boyne has it: “Long ago"
+  end
+
+  test "is not said when its sentences are too long, or hold a word the dictionary does not know" do
+    long = told("Long ago #{'the canons regular went away and ' * 12}nothing remains.", "the canons regular went away")
+    assert_equal "too long to say (76 words of the book's)", long.why_not
+    misread = told("His body was carried from the field and buried by tlie river.", "his body was carried from the field")
+    assert_equal "a word the dictionary does not know (tlie)", misread.why_not
+    lost = told("Long ago the canons regular founded here an abbey.", "words the book does not have")
+    assert_equal "the book's words not found in its passage", lost.why_not
+  end
+end

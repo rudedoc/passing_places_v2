@@ -39,11 +39,16 @@ story in reach and why each may or may not be told, and the journeys it has been
 `mobile/` is the Flutter app for a journey, carried over from `../dark_drive/mobile` (24
 December 2026); its own README says how to run it. As the phone moves it asks the API
 (`/api/v1/journeys`, `Api::V1::JourneysController`) for a story, and `Encounter`
-(`encounter-v1`) chooses one: the published story whose mark is nearest, within 2 km and
-not behind a moving traveller, never one the journey has told nor one of a place it has
-told of, with quiet for as long as a story takes to say and 45 seconds more. The phone
-speaks where it is, no closer than its mark, then the summary, then the book's own words,
-and draws the story's own mark. Nobody signs in: what it tells is what the public pages
+(`encounter-v2`) chooses one: of the published stories whose marks are within 2 km and not
+behind a moving traveller, the tightest mark (a site before a street, a townland, a town,
+a parish), the nearest of those; never one the journey has told, nor one of a place it has
+told of, nor of a place of the same name within 10 km of one; with quiet for as long as a
+story takes to say and 45 seconds more. The phone speaks where it is, no closer than its
+mark; the summary, unless the book's words already say it; then the book's whole sentences
+around the quote (`Telling`), mended only of the scan's stray marks. A story whose
+sentences run past 60 words or hold a word the dictionary does not know is not said, only
+shown on the map. It draws the story's own mark. Each story's admin page shows what the
+phone would say of it. Nobody signs in: what it tells is what the public pages
 show. The `journeys` table keeps which stories each journey told and when it may speak
 again, and nothing of where the phone has been; its position is filtered from the logs.
 
@@ -407,7 +412,8 @@ no place, and gives way to a city or town of the name unless it is the town's ow
 the 13 texts 83.3% right, *Boyne and Aghrim* 92 of 98. 5,563 published, 92.8% right of 3,855
 judged (FINDINGS.md).
 
-Not in scope until the findings ask for it: the encounter engine, narration, mobile.
+The phone came on 24 December (The phone, above). Four simulated drives on 25 December changed
+how it chooses and what it says (encounter-v2, FINDINGS.md).
 
 ## Books
 
