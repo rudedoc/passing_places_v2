@@ -135,7 +135,7 @@ namespace :pipeline do
   # The published stories step 10 rates: all of them, or with SAMPLE=n, n of those the phone
   # can say, drawn at random (SEED=1 unless given), the same n each time.
   def stories_to_rate(args)
-    stories = Story.published.where(book_id: books_for(args).select(:id)).preload(:passage).order(:id).to_a
+    stories = Story.published.where(book_id: books_for(args).select(:id)).preload(:passage, :book, :mending).order(:id).to_a
     count = ENV["SAMPLE"].to_i
     return stories unless count.positive?
 
@@ -144,14 +144,15 @@ namespace :pipeline do
 
   desc "Estimate what step 10 would cost, without calling the model (SAMPLE=n for a sample)"
   task :rate_price, [ :slug ] => :environment do |_, args|
-    done = Rating.where(outcome: "rated", rate_version: RateStories::VERSION).pluck(:story_id).to_set
-    tellings = stories_to_rate(args).reject { |story| done.include?(story.id) }.map { |story| Telling.new(story) }.select { |telling| telling.why_not.nil? }
-    calls = (tellings.size / RateStories::BATCH.to_f).ceil
-    input = (tellings.sum { |telling| RateStories.entry(telling).length } + calls * RateStories::SYSTEM.length) / 4.3
+    stories = stories_to_rate(args)
+    wanted = RateStories.wanted(stories) # bands still to ask for, three a story less those it has
+    tellings = stories.map { |story| Telling.new(story) }.select { |telling| telling.why_not.nil? }
+    calls = (wanted / RateStories::BATCH.to_f).ceil + (wanted.positive? ? RateStories::TIMES - 1 : 0)
+    input = (wanted * tellings.sum { |telling| RateStories.entry(telling).length } / [ tellings.size, 1 ].max + calls * RateStories::SYSTEM.length) / 4.3
     # Output per call of 40, thinking included: 1,103 to 3,536 tokens over the first 13 calls
     # (25 December), most under 1,500.
     low, high = [ 1_100, 3_600 ].map { |output| (input * OpenRouter::PRICES[:input] + calls * output * OpenRouter::PRICES[:output]) / 1_000_000 * 1.1 }
-    puts format("%d stories to rate in %d calls  $%.2f to $%.2f   (#{OpenRouter::MODEL})", tellings.size, calls, low, high)
+    puts format("%d bands to ask for in about %d calls  $%.2f to $%.2f   (#{OpenRouter::MODEL})", wanted, calls, low, high)
   end
 
   desc "Step 10: rate how worth telling each published story the phone can say is (spends money: needs SPEND=yes)"

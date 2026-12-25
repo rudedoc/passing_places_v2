@@ -3,7 +3,8 @@
 <p class="text-sm text-ink-2 mb-2 max-w-3xl">
   <b>RateStories</b> (<code>app/steps/rate_stories.rb</code>, <%= RateStories::VERSION %>) asks <%= OpenRouter::MODEL %> how worth
   telling each story the phone can say is to someone driving past, by what they would hear: its title, its summary and the
-  book's sentences (<code>Telling</code>), not where it is or how near. Five bands, with the model's reason. The band only
+  book's sentences (<code>Telling</code>), not where it is or how near. Five bands, with the model's reason: asked three times, among other stories each time, the middle band is kept (the
+  three are under it). The band only
   orders what the phone tells; it is never evidence of where or whether anything happened. A story the phone cannot say is
   skipped.
 </p>
@@ -28,7 +29,7 @@
     <% @ratings.each do |rating| %>
       <% story = rating.story %>
       <tr class="border-t border-hairline align-top">
-        <td class="p-2 whitespace-nowrap"><% if rating.rated? %><b><%= rating.band %></b> <span class="text-ink-2"><%= rating.label %></span><% else %><%= rating.outcome %><% end %></td>
+        <td class="p-2 whitespace-nowrap"><% if rating.rated? %><b><%= rating.band %></b> <span class="text-ink-2"><%= rating.label %></span><% if rating.bands.many? %><div class="text-xs text-ink-3" title="the bands given, of which the middle is kept">given <%= rating.given.join(" · ") %></div><% end %><% else %><%= rating.outcome %><% end %></td>
         <td class="p-2">
           <%= link_to story.title, admin_story_path(story), class: "text-sign" %>
           <div class="text-xs text-ink-3"><%= short_title(story.book) %>, <%= story.book.published_year %></div>

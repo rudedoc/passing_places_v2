@@ -2214,6 +2214,52 @@ tokens. Only 20 stories list ten unknown words or more, 11 of them said now and 
 rated 4 or 5, so they are kept. Step 11 now reads a passage listing ten or more alone, so a
 runaway holds up only its own story, and asks a call that ran out again at once, in halves,
 down to one passage; neither changes what it accepts, so the version stays mend-v5.
+Split by length too, a runaway wants both a long passage and a heavy list: calls holding a
+passage over 60 words and a list of ten or more, 4 runaways in 11; a heavy list with every
+passage 60 words or fewer, none in 11; a long passage with every list under ten, 1 in 71;
+neither, 1 in 252 (length and list taken per call, not per passage). Only 11 stories are both,
+all read alone now, so a lower thinking effort for them was not tried.
+
+**How steady a band is.** 238 stories rated again on exactly the text they were rated on, two
+ways, $0.0506 in 12 calls (logged as "rate-again"; no rating replaced): six of step 10's
+calls, picked at random (seed 1), sent again word for word; then the same stories shuffled
+into six new batches of 40 (seed 2). One call answered only 20 of its 40 stories, though it
+finished normally.
+
+| Asked again | Stories | Same band | Within one | Same tier for the phone | Weighted kappa |
+|---|---|---|---|---|---|
+| the same prompt | 217 | 73% | 99% | 80% | 0.86 |
+| the same stories in new company | 238 | 61% | 94% | 69% | 0.74 |
+| the two repeats, against each other | 217 | 66% | 96% | 74% | 0.80 |
+
+Only 111 of the 217 (51%) had the same band all three times. Half the model's unsteadiness is
+chance, half the stories beside it in the call. Neither leans one way (up 51, down 43 in new
+company). A 4 is the least steady band: on the same prompt 22 of 42 stayed, 12 went to 3; then
+5, 20 of 28; 3, 51 of 67; 2, 65 of 76. The 36% that changed band when the stories step 11
+mended were rated again in new company is what new company alone gives (39%), so these
+measurements show no sign the mending moved a band. A band is a judgment within one; between
+a good story (4) and one worth a mention (3), where the phone's order changes tier, it is
+nearly a coin toss.
+
+Then three more times in new company (seeds 3 to 5), $0.0995 in 18 calls, so that each of 216
+stories had six bands: the middle of three (the stored band, the first new company and the
+third) against the middle of three others (the same prompt again, the fourth and fifth), the
+same prompt sharing the stored band's company, which can only flatter them. The middle of three
+agree on the band 78% (one rating against another in different company: 65%), within one 99%,
+on the phone's tier 85% (73%). Against the stored band, the middle changes it for 50 of the 216
+and the tier for 39 (18%), and leans neither way: 2: 75 → 72, 3: 67 → 72, 4: 42 → 43, 5: 28 → 27.
+
+**rate-v3: the middle of three bands.** Step 10 now asks for each story three times, shuffled
+among other stories each time, and keeps the middle band (the lower of two until a third
+comes), with all of them; a band counts while the phone says the words it was given on, and
+each rate-v2 band, given on those words, counted as the first. The library: 10,764 bands
+asked for, $1.4535 in 283 calls ($1.21 to $2.38 priced; four shards at once, about half an
+hour), 1 call running out at 16,000 tokens and its stories asked again. Of the 5,371 stories
+the phone can say, the band changed for 1,207 (22%) and the phone's tier for 976 (18%), as the
+238 foretold (23%, 18%); by two bands or more 111. 1: 253 → 183, 2: 1,784 → 1,775, 3: 1,664 →
+1,648, 4: 1,048 → 1,153, 5: 622 → 612. The three bands agreed for 2,534 (47%), spanned two
+neighbouring bands for 2,344 and more for 493. On the four drives: 86 tellings against 88, 87%
+a good story or set piece against 84%, 60 of them the same stories.
 
 ## Step by step
 

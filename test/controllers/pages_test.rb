@@ -34,13 +34,15 @@ class PagesTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "Muckross Friary"
     assert_includes response.body, "Muckross Abbey"
 
-    RateStories.call([ story ], client: FakeModel.new({ stories: [ { id: story.id.to_s, band: "good_story", reason: "Monks guard a tree no one dares cut." } ] }))
+    rated = ->(band) { { stories: [ { id: story.id.to_s, band:, reason: "Monks guard a tree no one dares cut." } ] } }
+    RateStories.call([ story ], client: FakeModel.new(rated.("good_story"), rated.("set_piece"), rated.("good_story")))
     [ admin_ratings_path, admin_ratings_path(band: 4, book: book.slug), admin_ratings_path(outcome: "failed") ].each do |path|
       get path
       assert_response :success, path
     end
     get admin_ratings_path(band: 4)
     assert_includes response.body, "Monks guard a tree no one dares cut."
+    assert_includes response.body, "given 4 · 5 · 4"
     get admin_story_path(story)
     assert_includes response.body, "4, a good story"
 
