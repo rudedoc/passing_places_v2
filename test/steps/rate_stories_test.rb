@@ -62,6 +62,19 @@ class RateStoriesTest < ActiveSupport::TestCase
     assert_equal 0, RateStories.wanted([ siege, chapel ])
   end
 
+  test "asks a call that ran out of tokens again at once, in halves" do
+    siege = story("Long ago the castle was besieged for a month.", "the castle was besieged")
+    chapel = story("In 1828 a chapel was built at the cross roads.", "a chapel was built")
+    ran_out = OpenRouter::Error.new("output reached max_tokens=16000", LlmCall.create!(purpose: "rate", model: "fake", request: {}))
+    both = answer([ siege, "good_story" ], [ chapel, "dry_record" ])
+
+    ratings = RateStories.call([ siege, chapel ], client: FakeModel.new(ran_out, both, both, both, both)).index_by(&:story)
+
+    assert_equal [ [ 4, 4, 4 ], [ 2, 2, 2 ] ], [ ratings[siege].given, ratings[chapel].given ]
+    asked = LlmCall.where.not(id: ran_out.llm_call).order(:id).map { |call| call.request.dig("messages", 1, "content").scan(/^\[(\d+)\]/).size }
+    assert_equal [ 1, 1, 2, 2 ], asked, "the first pass's call ran out, so each story was asked again alone"
+  end
+
   test "saves a failed call's stories as failed, with why" do
     siege = story("Long ago the castle was besieged for a month.", "the castle was besieged")
     failed = LlmCall.create!(purpose: "rate", model: "fake", request: {}, error: "OpenRouter 400")

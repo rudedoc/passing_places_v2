@@ -1,13 +1,12 @@
 # Step 11: correct what the scanner misread in the book's sentences the phone would say of a
 # story ("tlie" for "the", "Difjnus" for "Dignus"), never what the author wrote. The model
 # names each misreading and what the page said, and of each word the dictionary does not know
-# whether it is the author's; Ruby makes only the corrections it can check (refusal), so the
+# whether it is the author's; Ruby makes only the corrections it can check (Correction), so the
 # phone still says the book's own words. A story too long to say is skipped. The checks can
 # run again on the model's answers without it (recheck).
 class MendStories
   VERSION = "mend-v5"
   BATCH = 20
-  OWN = 3 # times in its book: a misreading so often is the author's spelling
   HEAVY = 10 # words not in the dictionary: a passage listing so many is read alone (it can make the model think without end)
 
   STRING = { type: "string" }.freeze
@@ -44,15 +43,11 @@ class MendStories
       ("Not in the dictionary: #{telling.unknown.join(', ')}" if telling.unknown.any?) ].compact.join("\n")
   end
 
-  # The most letters a correction may change: two, or a third; half of a misreading that is no word.
-  def self.most_changed(misread, word: true) = [ 2, (misread.length / (word ? 3.0 : 2.0)).ceil ].max
-
   def self.recheck(mendings, dictionary: Dictionary.default) = new([], client: nil, dictionary:).recheck(mendings)
 
   def initialize(stories, client:, dictionary:)
     @stories, @client, @dictionary = stories, client, dictionary
-    @texts = Hash.new { |texts, book_id| texts[book_id] = Book.where(id: book_id).pick(:text).to_s }
-    @library = Hash.new { |library, word| library[word] = Book.where("text ~* ?", "\\m#{word}\\M").exists? }
+    @check = Correction.new(dictionary)
   end
 
   def call
@@ -98,8 +93,8 @@ class MendStories
     text = telling.sentences
     fixes = answer["fixes"].map { |fix| fix.slice("misread", "correction").transform_values { |value| value.to_s.strip } }.uniq
     fixes = fixes.sort_by { |fix| -fix["misread"].length }.map do |fix|
-      refusal = refusal(text, fix, telling.story)
-      text = text.gsub(pattern(fix["misread"]), fix["correction"]) unless refusal
+      refusal = @check.refusal(text, fix, telling.story.book_id)
+      text = text.gsub(Correction.pattern(fix["misread"]), fix["correction"]) unless refusal
       fix.merge("outcome" => refusal ? "refused" : "made", "reason" => refusal)
     end
     # A word of three letters is not kept as the author's: those kept were fragments ("yth", "uue").
@@ -112,42 +107,6 @@ class MendStories
     row(telling.story, llm_call, outcome: made.positive? ? "mended" : "unchanged", original: telling.sentences, text:, fixes:, kept:, unknown:,
                                  reason: reason(made, fixes.size - made, kept, unknown))
   end
-
-  # Why a correction is not made, or nil: the misread text must be in the sentences, the
-  # correction keep most of its letters, and its words be vouched for.
-  def refusal(text, fix, story)
-    misread, correction = fix.values_at("misread", "correction")
-    return "no change" if misread == correction || correction.empty?
-    return "not in the book's sentences" unless text.match?(pattern(misread))
-
-    parts = misread.scan(/\p{L}+/)
-    word = parts.any? && parts.all? { |part| part.size < 3 || @dictionary.known?(part) }
-    changed = TextMatch.distance(misread, correction)
-    return "changes too many letters (#{changed})" if changed > self.class.most_changed(misread, word:)
-
-    own = word || @texts[story.book_id].scan(pattern(misread)).size >= OWN
-    unvouched = correction.scan(/\p{L}+/).find { |part| (part.size > 2 || part.match?(/\A\p{Lu}/)) && !vouched?(part, story.book_id, own) }
-    return unless unvouched
-    return "#{unvouched} is in neither the dictionary nor any book" unless own
-
-    name?(unvouched) ? "#{unvouched}, a name, is not in the book" : "#{unvouched} is neither in the dictionary nor in the book"
-  end
-
-  # A word of a correction is vouched for by its book. Where the misread text is the author's
-  # spelling, a word or one its book has OWN times ("Bridget", "Clanrickarde"), else only by the
-  # dictionary, and not for a name; where it is a one-off garble ("lona"), by the dictionary or
-  # any book ("Iona").
-  def vouched?(word, book_id, own)
-    return true if @texts[book_id].match?(/(?<![\p{L}\d])#{Regexp.escape(word)}(?![\p{L}\d])/i)
-    return @dictionary.known?(word) && !name?(word) if own
-
-    @dictionary.known?(word) || @library[word]
-  end
-
-  # Known only as a name ("Brigid"), or not known at all, and with a capital.
-  def name?(word) = word.match?(/\A\p{Lu}/) && !@dictionary.common?(word)
-
-  def pattern(misread) = /(?<![\p{L}\d])#{Regexp.escape(misread)}(?![\p{L}\d])/
 
   def reason(made, refused, kept, unknown)
     [ (made.zero? ? "No correction made" : "#{made} #{"correction".pluralize(made)} made") + (refused.positive? ? ", #{refused} refused." : "."),

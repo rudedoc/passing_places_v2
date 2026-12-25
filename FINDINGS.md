@@ -2261,6 +2261,12 @@ the phone can say, the band changed for 1,207 (22%) and the phone's tier for 976
 neighbouring bands for 2,344 and more for 493. On the four drives: 86 tellings against 88, 87%
 a good story or set piece against 84%, 60 of them the same stories.
 
+Step 11's checks moved to their own class (`Correction`), the step 170 lines to 129; run on
+every stored answer they decide all 2,801 corrections as before, and the mended texts are the
+same. Step 10's calls run away too, but seldom: 1 of its 482, a whitespace loop after 1,794
+tokens of thinking ($0.0253). It now asks a call that ran out again at once, in halves, as
+step 11 does.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

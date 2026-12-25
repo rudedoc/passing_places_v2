@@ -122,6 +122,7 @@ class RateStories
     end
   rescue OpenRouter::Error => error
     raise unless error.llm_call # no call was made: no key, or the budget is spent
+    return batch.each_slice((batch.size / 2.0).ceil).flat_map { |half| rated(half) } if error.ran_out? && batch.size > 1 # asked again at once, in halves
 
     batch.each { |telling| @failures[telling.story.id] = [ error.llm_call, "The model's rating failed: #{error.message}" ] }
     []
