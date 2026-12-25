@@ -33,6 +33,7 @@ Rails.application.routes.draw do
     resources :llm_calls, only: :show
     resources :places, only: :show, param: :logainm_id
     resources :landmarks, only: :index # the monuments and OpenStreetMap features, and those near a place
+    resources :ratings, only: :index # step 10, RateStories: /admin/ratings?band=2&book=slug
     resource :encounter, only: :show # what the phone is told at a point, and the journeys it has been on
   end
 

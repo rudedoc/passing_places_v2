@@ -10,5 +10,6 @@ class Admin::EncountersController < Admin::BaseController
     @encounter = Encounter.new(latitude: params[:lat], longitude: params[:lng], accuracy: params[:accuracy].to_f,
                                speed: params[:speed], course: params[:course], journey: @journey)
     @decision = @encounter.decide
+    @ratings = Rating.where(story_id: @encounter.candidates.first(200).map { |candidate| candidate.story.id }).index_by(&:story_id)
   end
 end

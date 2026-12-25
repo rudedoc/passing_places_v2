@@ -10,6 +10,11 @@
       <% telling = Telling.new(@story) %>
       <section class="mb-6">
         <h2 class="font-semibold">On the phone <span class="text-xs font-normal text-ink-3">Telling, <%= Encounter::VERSION %></span></h2>
+        <% if (rating = @story.rating) %>
+          <p class="text-sm mb-1"><%= link_to "Rated", admin_ratings_path(band: rating.band), class: "text-sign" %>
+            <%= rating.rated? ? "#{rating.band}, #{rating.label}" : rating.outcome %> <span class="text-xs text-ink-3">RateStories, <%= rating.rate_version %></span>:
+            <span class="text-ink-2"><%= rating.reason %></span></p>
+        <% end %>
         <% if (why_not = telling.why_not) %>
           <p class="text-sm text-ink-2">Not said: <%= why_not %>.</p>
         <% else %>

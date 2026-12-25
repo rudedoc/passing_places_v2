@@ -39,13 +39,14 @@
 
   <h2 class="font-semibold">In reach <span class="text-sm font-normal text-ink-3"><%= pluralize @encounter.candidates.size, "story" %>, tightest mark first, then nearest edge</span></h2>
   <table class="mb-8 w-full text-sm tabular-nums">
-    <thead><tr class="text-left text-ink-3"><th class="font-normal">Story</th><th class="font-normal">Place</th><th class="font-normal text-right">Mark</th><th class="font-normal text-right">To point</th><th class="font-normal text-right">To edge</th><th class="font-normal text-right">Bearing</th><th class="font-normal">Not told because</th></tr></thead>
+    <thead><tr class="text-left text-ink-3"><th class="font-normal">Story</th><th class="font-normal">Place</th><th class="font-normal text-right">Mark</th><th class="font-normal text-right" title="RateStories' band, 5 a set piece to 1 not a story">Band</th><th class="font-normal text-right">To point</th><th class="font-normal text-right">To edge</th><th class="font-normal text-right">Bearing</th><th class="font-normal">Not told because</th></tr></thead>
     <tbody>
       <% @encounter.candidates.first(200).each do |candidate| %>
         <tr class="border-t border-hairline <%= 'bg-accent-soft' if candidate.story == @decision.story %>">
           <td><%= link_to candidate.story.title, admin_story_path(candidate.story), class: "text-sign" %></td>
           <td><%= candidate.story.choice.place.name %></td>
           <td class="text-right"><%= candidate.spot.radius.zero? ? "dot" : "#{number_with_delimiter candidate.spot.radius} m" %></td>
+          <td class="text-right" title="<%= @ratings[candidate.story.id]&.reason %>"><%= @ratings[candidate.story.id]&.band || "–" %></td>
           <td class="text-right"><%= number_with_delimiter candidate.metres.round %> m</td>
           <td class="text-right"><%= number_with_delimiter candidate.edge.round %> m</td>
           <td class="text-right"><%= candidate.bearing ? "#{candidate.bearing.round}°" : "–" %></td>

@@ -1,4 +1,4 @@
-# The nine steps, run in order. Each task takes an optional book slug, and runs
+# The ten steps, run in order. Each task takes an optional book slug, and runs
 # every book without one: bin/rails "pipeline:split[butler-trim]".
 #
 # A step's output hangs off its input, so running a step again deletes what the
@@ -130,5 +130,37 @@ namespace :pipeline do
     client = Wikidata.new
     Place.where(logainm_id: ids).order(:logainm_id).each { |place| DescribePlace.call(place, client:) }
     puts "#{ids.size} places: #{WikidataEntry.where(logainm_id: ids).group(:status).count.map { |status, count| "#{status} #{count}" }.join(', ')}"
+  end
+
+  # The published stories step 10 rates: all of them, or with SAMPLE=n, n of those the phone
+  # can say, drawn at random (SEED=1 unless given), the same n each time.
+  def stories_to_rate(args)
+    stories = Story.published.where(book_id: books_for(args).select(:id)).preload(:passage).order(:id).to_a
+    count = ENV["SAMPLE"].to_i
+    return stories unless count.positive?
+
+    stories.select { |story| Telling.new(story).why_not.nil? }.shuffle(random: Random.new(ENV.fetch("SEED", "1").to_i)).first(count)
+  end
+
+  desc "Estimate what step 10 would cost, without calling the model (SAMPLE=n for a sample)"
+  task :rate_price, [ :slug ] => :environment do |_, args|
+    done = Rating.where(outcome: "rated", rate_version: RateStories::VERSION).pluck(:story_id).to_set
+    tellings = stories_to_rate(args).reject { |story| done.include?(story.id) }.map { |story| Telling.new(story) }.select { |telling| telling.why_not.nil? }
+    calls = (tellings.size / RateStories::BATCH.to_f).ceil
+    input = (tellings.sum { |telling| RateStories.entry(telling).length } + calls * RateStories::SYSTEM.length) / 4.3
+    # Output per call of 40, thinking included: 1,103 to 3,536 tokens over the first 13 calls
+    # (25 December), most under 1,500.
+    low, high = [ 1_100, 3_600 ].map { |output| (input * OpenRouter::PRICES[:input] + calls * output * OpenRouter::PRICES[:output]) / 1_000_000 * 1.1 }
+    puts format("%d stories to rate in %d calls  $%.2f to $%.2f   (#{OpenRouter::MODEL})", tellings.size, calls, low, high)
+  end
+
+  desc "Step 10: rate how worth telling each published story the phone can say is (spends money: needs SPEND=yes)"
+  task :rate, [ :slug ] => :environment do |_, args|
+    abort "Step 10 calls #{OpenRouter::MODEL} and costs money. Check bin/rails pipeline:rate_price, then run with SPEND=yes." unless ENV["SPEND"] == "yes"
+
+    ratings = RateStories.call(stories_to_rate(args))
+    puts ratings.group(:outcome, :band).count.sort_by { |(outcome, band), _| [ outcome, -band.to_i ] }
+                .map { |(outcome, band), count| "#{band ? "#{band} #{Rating::BANDS[band]}" : outcome} #{count}" }.join(", ")
+    puts "spent today: $#{LlmCall.spent_today_usd.round(2)}"
   end
 end

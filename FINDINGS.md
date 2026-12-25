@@ -1914,6 +1914,86 @@ a model's rating of how worth telling each story is would choose between them. W
 repeat a landmark's name when its place has the same one ("at Athlumney Castle in
 Athlumney Castle").
 
+## How worth telling: a sample rated, and judged blind (rate-v1, 25 December)
+
+The drives (above) showed the phone telling routine records when better stories were in
+reach. Step 10, `RateStories`, asks the model how worth telling each story the phone can say
+is, by what the listener would hear (title, summary, the book's sentences; not where), in
+five bands. 200 of the 3,736 stories the phone can say, drawn at random (seed 1), were
+rated: 5 calls, $0.038, 72 seconds, none failed. Four fresh Claude reviewers rated the same
+200 blind, 50 each, from the same entries and rubric, without the model's bands.
+
+| Band | Model | Reviewers |
+|---|---|---|
+| 5 a set piece | 40 | 16 |
+| 4 a good story | 46 | 49 |
+| 3 worth a mention | 42 | 65 |
+| 2 a dry record | 57 | 63 |
+| 1 not a story | 15 | 7 |
+
+The same band for 60%, within one for 96%; weighted kappa 0.80. Dry record or not a story
+against the rest, the split the phone most needs, agreed for 85%. The model rates higher
+than the reviewers for 29%, lower for 12%:
+
+- **Generous at the top.** 23 of its 40 set pieces the reviewers called good stories
+  (Turgesius seizing Armagh, O'Neill's surrender at Mellifont): judgement calls, and both
+  are the top of what the phone would choose from.
+- **The event named, not the telling.** Of 9 stories two bands apart, 5 the model rated
+  high for an event the book's words only name: a trial by combat at Dublin Castle "mentioned
+  but never told", the battle of Dergne in one line with a citation, an election dispute
+  "called important, but nothing of it is told".
+- **A bare line of something happening as "not a story".** The other 4 the model rated 1
+  where the reviewers gave 3: the steeple of Ardbraccan falling, the Danes plundering Slane
+  and Fennor, the first stone of Howth pier. The rubric keeps 1 for lists, citations and
+  descriptions in which nothing happens.
+
+rate-v2 adds two lines to the rubric: rate what the book's words tell, not the event they
+name (a battle, a siege or a trial named in a line is worth a mention at most); and a bare
+line saying something happened is a dry record or worth a mention, not "not a story". The
+same 200 were rated again ($0.039 for these and 100 more), and the next 100 drawn (seed 1,
+never seen while the rubric was changed) were judged blind by two fresh reviewers given the
+rate-v2 rubric:
+
+| | rate-v1, the 200 | rate-v2, the 200 | rate-v2, 100 held out |
+|---|---|---|---|
+| Same band | 60% | 62% | 68% |
+| Within one | 96% | 97% | 98% |
+| Dry record or not a story, against the rest | 85% | 84% | 87% |
+| Model higher / lower | 29% / 12% | 23% / 16% | 18% / 14% |
+| Weighted kappa | 0.80 | 0.81 | 0.79 |
+| Two bands or more apart | 9 | 7 | 2 |
+
+The events named but not told came down (the trial by combat 5 → 4, Schomberg at
+Carrickfergus 5 → 3, the Chapelizod accounts and the election dispute 4 → 3), and the model's
+set pieces from 40 to 35, none of them the reviewers' 3. But the second line did not take:
+the model now gives "not a story" to more bare lines, not fewer (15 → 19 of the 200; "Bare
+line saying rebels attacked Mellifont; nothing of the attack told"), and every one of the 7
+stories two bands apart is a 1 the reviewers called a 3. Held out, the two are a castle's
+remains and an annual regatta: descriptions, which the rubric does put at 1, and customs,
+which it puts at 3. A run costs less than priced: 1,103 to 3,536 output tokens a call of 40,
+most under 1,500.
+
+Every story the phone can say was then rated under rate-v2: 3,736, in 101 calls over the
+day (samples included), $0.65 in all. Four calls came back with the ids wrong though the
+reasons were the stories' own, in order: the model counted up from the first id ("3930,
+3931, 3932…"), copied ids that were not sent, or put titles of blog posts for three. Their 74
+stories were saved as failed, not matched by position, and asked again in 2 calls. The 1,827
+published stories the phone cannot say are kept as skipped, with why.
+
+| Band | Stories |
+|---|---|
+| 5 a set piece | 376 (10%) |
+| 4 a good story | 659 (18%) |
+| 3 worth a mention | 1,180 (32%) |
+| 2 a dry record | 1,304 (35%) |
+| 1 not a story | 217 (6%) |
+
+The dry records are where the drives heard them: Cogan's *Diocese of Meath* vol. 3 is 81%
+dry record or not a story (4% good story or set piece), vol. 2 48%, Healy's 51%, *Booterstown
+and Donnybrook* 49%. The memoirs and narratives are the other way: Holt's *Memoirs* 60% good
+story or set piece, the police magistrate's 54%, *The Boyne and Aghrim* 54%, the Leadbeater
+papers 52%, *The Sinn Fein Rebellion as I Saw It* 52%.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

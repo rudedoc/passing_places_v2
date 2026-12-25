@@ -9,6 +9,7 @@ class Story < ApplicationRecord
   has_one :pin, through: :choice
   has_one :landmark, through: :pin
   has_one :review, dependent: :delete
+  has_one :rating, dependent: :delete
 
   # On the map: at a pin with a point, or at a landmark found in the place, which for a
   # place Logainm gives only as a county is the only point there is.

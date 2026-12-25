@@ -52,7 +52,7 @@ phone would say of it. Nobody signs in: what it tells is what the public pages
 show. The `journeys` table keeps which stories each journey told and when it may speak
 again, and nothing of where the phone has been; its position is filtered from the logs.
 
-## The nine steps
+## The ten steps
 
 Each step is one small class in `app/steps`, saves its output in its own table, and has
 its own admin page. Every output row points at the row it was made from.
@@ -68,6 +68,7 @@ its own admin page. Every output row points at the row it was made from.
 | 7 | `PinPlace` | a choice | `pins`: a point and its precision, or why there is none (a street 300 m, a townland 1,000 m; an approximate point, mostly the nearest kilometre, 700 m more; a street, townland or site whose point Logainm extrapolated, a stand-in shared with others, gets its city's circle, else a parish's; a street whose name is no street's, named after a place, a feature's 1,500 m) | Map |
 | 8 | `FindLandmark` | a pin, and the landmark tables | `landmarks`: the building or street the book names (by name, old name or initials), else the castle, church, bridge or other landmark its words name, inside the pinned place or its county, at its SMR or OpenStreetMap point, or why there is none. The only one of its kind is not taken at the larger place, from OpenStreetMap alone, or "near" it | Landmarks |
 | 9 | `DescribePlace` | a chosen place | `wikidata_entries`: the Wikidata entry giving its Logainm id (description, kinds, Irish name, picture, Wikipedia article), or why there is none. Context for telling a story, never evidence of where | Wikidata |
+| 10 | `RateStories` | a published story the phone can say (`Telling`) | `ratings`: how worth telling the model judges it to someone driving past, by what they would hear (title, summary, the book's sentences; not where): 5 a set piece, 4 a good story, 3 worth a mention, 2 a dry record, 1 not a story, with its reason; or skipped, with why the phone cannot say it, or failed. Orders what the phone tells, never evidence | Ratings |
 
 ## Finding books (step 0)
 
@@ -184,6 +185,8 @@ FORCE=1 bin/rails pipeline:clear    # delete step 4's output and all after it, t
 bin/rails pipeline:lookup           # steps 5–8 (pipeline:choose re-runs 6–8)
 bin/rails pipeline:landmarks        # step 8 alone, from the local landmark tables (a second)
 bin/rails pipeline:describe         # step 9: Wikidata, for every chosen place; no key needed
+bin/rails pipeline:rate_price       # what step 10 would cost (SAMPLE=200 for a sample); calls nothing
+SPEND=yes SAMPLE=200 bin/rails pipeline:rate   # step 10 for 200 stories the phone can say, drawn at random (SEED=1)
 bin/rails verdicts:report           # the checks of published stories (db/verdicts.tsv), and those left to judge
 bin/rails "verdicts:record[tmp/verdicts/judged.tsv,reviewer]"   # keep a judge's verdicts with each story's mark
 bin/rails sources:monuments         # the National Monuments Service's records → monuments (40 s)
@@ -191,7 +194,7 @@ bin/rails sources:osm               # OpenStreetMap's landmarks, buildings, rena
 bin/dev                             # http://localhost:3000
 ```
 
-Step 4 needs an OpenRouter key and step 5 a Gaois (Logainm) key, from `OPENROUTER_API_KEY`
+Steps 4 and 10 need an OpenRouter key and step 5 a Gaois (Logainm) key, from `OPENROUTER_API_KEY`
 and `GAOIS_API_KEY` or from credentials `openrouter.api_key` and `gaois.api_key`
 (`bin/rails credentials:edit`). Model calls stop at `LLM_DAILY_BUDGET_USD` (default $10).
 

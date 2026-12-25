@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_25_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -284,6 +284,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_000001) do
     t.check_constraint "outcome::text = ANY (ARRAY['shortlisted'::character varying, 'ranked'::character varying, 'turned_away'::character varying, 'failed'::character varying]::text[])", name: "rankings_outcome"
   end
 
+  create_table "ratings", force: :cascade do |t|
+    t.bigint "story_id", null: false
+    t.bigint "llm_call_id"
+    t.integer "band"
+    t.text "reason", null: false
+    t.string "outcome", null: false
+    t.string "rate_version", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["llm_call_id"], name: "index_ratings_on_llm_call_id"
+    t.index ["story_id"], name: "index_ratings_on_story_id", unique: true
+    t.check_constraint "band >= 1 AND band <= 5", name: "ratings_band"
+    t.check_constraint "outcome::text = ANY (ARRAY['rated'::character varying, 'failed'::character varying, 'skipped'::character varying]::text[])", name: "ratings_outcome"
+  end
+
   create_table "reviews", force: :cascade do |t|
     t.bigint "story_id", null: false
     t.string "verdict", null: false
@@ -351,6 +366,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_000001) do
   add_foreign_key "pins", "choices", on_delete: :cascade
   add_foreign_key "rankings", "candidates", on_delete: :cascade
   add_foreign_key "rankings", "llm_calls"
+  add_foreign_key "ratings", "llm_calls"
+  add_foreign_key "ratings", "stories", on_delete: :cascade
   add_foreign_key "reviews", "stories", on_delete: :cascade
   add_foreign_key "stories", "books", on_delete: :cascade
   add_foreign_key "stories", "extractions", on_delete: :cascade

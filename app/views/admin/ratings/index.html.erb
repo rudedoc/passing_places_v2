@@ -1,0 +1,46 @@
+<% content_for :title, "Ratings · Passing Places" %>
+<h1 class="text-xl font-bold mb-2">Ratings<%= " of #{@book}" if @book %></h1>
+<p class="text-sm text-ink-2 mb-2 max-w-3xl">
+  <b>RateStories</b> (<code>app/steps/rate_stories.rb</code>, <%= RateStories::VERSION %>) asks <%= OpenRouter::MODEL %> how worth
+  telling each story the phone can say is to someone driving past, by what they would hear: its title, its summary and the
+  book's sentences (<code>Telling</code>), not where it is or how near. Five bands, with the model's reason. The band only
+  orders what the phone tells; it is never evidence of where or whether anything happened. A story the phone cannot say is
+  skipped.
+</p>
+<%= filter_links(@books, :book, @book) %>
+<p class="text-sm mb-4">
+  <%= safe_join([ link_to("all (#{@outcomes.values.sum})", admin_ratings_path(book: @book), class: @band || @outcome ? "text-sign" : "font-semibold"),
+                  *Rating::BANDS.map do |band, label|
+                    link_to "#{band} #{label} (#{@bands[band].to_i})", admin_ratings_path(book: @book, band:), class: @band == band ? "font-semibold" : "text-sign"
+                  end,
+                  *%w[failed skipped].select { |outcome| @outcomes[outcome] }.map do |outcome|
+                    link_to "#{outcome} (#{@outcomes[outcome]})", admin_ratings_path(book: @book, outcome:), class: @outcome == outcome ? "font-semibold" : "text-sign"
+                  end ], " · ") %>
+</p>
+<% if @total > @ratings.size %>
+  <p class="text-xs text-ink-3 mb-2">The first <%= @ratings.size %> of <%= @total %>, best band first.</p>
+<% end %>
+<table class="w-full text-sm bg-card border border-hairline">
+  <thead class="bg-card-muted text-left">
+    <tr><th class="p-2">Band</th><th class="p-2">Story</th><th class="p-2">What the listener would hear of the book</th><th class="p-2">Why</th></tr>
+  </thead>
+  <tbody>
+    <% @ratings.each do |rating| %>
+      <% story = rating.story %>
+      <tr class="border-t border-hairline align-top">
+        <td class="p-2 whitespace-nowrap"><% if rating.rated? %><b><%= rating.band %></b> <span class="text-ink-2"><%= rating.label %></span><% else %><%= rating.outcome %><% end %></td>
+        <td class="p-2">
+          <%= link_to story.title, admin_story_path(story), class: "text-sign" %>
+          <div class="text-xs text-ink-3"><%= short_title(story.book) %>, <%= story.book.published_year %></div>
+          <div class="text-xs text-ink-2"><%= story.summary %></div>
+        </td>
+        <td class="p-2 text-xs font-book"><%= Telling.new(story).sentences.to_s.truncate(320) if rating.rated? %></td>
+        <td class="p-2 text-xs">
+          <%= rating.reason %>
+          <% if rating.llm_call_id %><div><%= link_to "model call", admin_llm_call_path(rating.llm_call_id), class: "text-sign" %></div><% end %>
+        </td>
+      </tr>
+    <% end %>
+    <% if @ratings.empty? %><tr><td colspan="4" class="p-2 text-ink-3">None yet: bin/rails pipeline:rate_price, then pipeline:rate with SPEND=yes.</td></tr><% end %>
+  </tbody>
+</table>
