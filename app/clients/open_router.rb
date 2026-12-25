@@ -21,6 +21,9 @@ class OpenRouter
       super(message)
       @llm_call = llm_call
     end
+
+    # The model thought, or wrote, until it reached max_tokens: asked again, it seldom does.
+    def ran_out? = message.start_with?("output reached max_tokens")
   end
 
   def initialize(purpose:, effort: "high", max_tokens: 16_000)

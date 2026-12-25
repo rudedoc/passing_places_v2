@@ -8,6 +8,7 @@ class MendStories
   VERSION = "mend-v5"
   BATCH = 20
   OWN = 3 # times in its book: a misreading so often is the author's spelling
+  HEAVY = 10 # words not in the dictionary: a passage listing so many is read alone (it can make the model think without end)
 
   STRING = { type: "string" }.freeze
   FIX = { type: "object", additionalProperties: false, required: %w[misread correction], properties: { misread: STRING, correction: STRING } }.freeze
@@ -58,7 +59,8 @@ class MendStories
     done = Mending.where(story_id: @stories.map(&:id), outcome: %w[mended unchanged], mend_version: VERSION).pluck(:story_id).to_set
     sent, unsent = @stories.reject { |story| done.include?(story.id) }.map { |story| Telling.new(story, dictionary: @dictionary, mended: false) }.partition(&:fits?)
     save(unsent.map { |telling| row(telling.story, outcome: "skipped", reason: "Not read: #{telling.why_not}.") })
-    sent.each_slice(BATCH) { |batch| save(mended(batch)) }
+    light, heavy = sent.partition { |telling| telling.unknown.size < HEAVY }
+    (light.each_slice(BATCH).to_a + heavy.map { |telling| [ telling ] }).each { |batch| save(mended(batch)) }
     Mending.where(story_id: @stories.map(&:id))
   end
 
@@ -85,6 +87,7 @@ class MendStories
     end
   rescue OpenRouter::Error => error
     raise unless error.llm_call # no call was made: no key, or the budget is spent
+    return batch.each_slice((batch.size / 2.0).ceil).flat_map { |half| mended(half) } if error.ran_out? && batch.size > 1 # asked again at once, in halves
 
     batch.map { |telling| row(telling.story, error.llm_call, outcome: "failed", reason: "The model's reading failed: #{error.message}", original: telling.sentences) }
   end

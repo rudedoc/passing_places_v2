@@ -2202,6 +2202,19 @@ none, a little more often up (204) than down (160): 4→5 40, 3→4 54, 2→3 52
 these runs cannot tell; a band is a judgment within one either way. The phone can say 5,371
 of the 5,563 published, all with a band.
 
+**Step 11's runaway calls.** 8 of its 345 calls so far (2.3%) reached the 16,000-token ceiling
+and failed, $0.2486 of $2.1938 (11%); every passage in them was answered when asked again.
+Two kinds. Six thought to the ceiling, and they come with a heavy list of words the dictionary
+does not know: of calls whose heaviest list held 0 to 2 words, 2 of 270 ran away; 3 to 9
+words, none of 53; 10 or more (Latin charters, seventeenth-century spelling: "beeinge",
+"vnto"), 4 of 22, one batch twice running, then answered at once the third time. Two barely
+thought, then wrote whitespace to the ceiling (160,000 characters of tabs and line breaks),
+with no pattern. A lower ceiling would not help: 25 answered calls needed more than 8,000
+tokens. Only 20 stories list ten unknown words or more, 11 of them said now and 5 of those
+rated 4 or 5, so they are kept. Step 11 now reads a passage listing ten or more alone, so a
+runaway holds up only its own story, and asks a call that ran out again at once, in halves,
+down to one passage; neither changes what it accepts, so the version stays mend-v5.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

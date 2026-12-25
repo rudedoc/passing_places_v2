@@ -97,6 +97,20 @@ class MendStoriesTest < ActiveSupport::TestCase
     assert_not_includes LlmCall.last.request.dig("messages", 1, "content"), "field", "a story too long to say is not sent"
   end
 
+  test "reads a passage listing many unknown words alone, and asks again at once in halves when a call runs out" do
+    latin = story("The charter says #{Array.new(MendStories::HEAVY) { |i| "zq#{(97 + i).chr}rn" }.join(' ')}.", "The charter says")
+    bishop, abbot = story("The bishop rode home.", "The bishop rode home"), story("The abbot rode home.", "The abbot rode home")
+    ran_out = OpenRouter::Error.new("output reached max_tokens=16000", LlmCall.create!(purpose: "mend", model: "fake", request: {}))
+    answer = ->(story) { { passages: [ { id: story.id.to_s, fixes: [], kept: [] } ] } }
+
+    mendings = MendStories.call([ latin, bishop, abbot ], client: FakeModel.new(ran_out, answer.(bishop), answer.(abbot), ran_out)).index_by(&:story)
+
+    asked = LlmCall.where.not(id: ran_out.llm_call).order(:id).map { |call| call.request.dig("messages", 1, "content").scan(/^\[(\d+)\]$/).flatten.map(&:to_i) }
+    assert_equal [ [ bishop.id ], [ abbot.id ] ], asked, "the two read together ran out, so each was asked again alone; the charter was read alone"
+    assert_equal %w[unchanged unchanged], [ mendings[bishop].outcome, mendings[abbot].outcome ]
+    assert_equal [ "failed", "The model's reading failed: output reached max_tokens=16000" ], mendings[latin].values_at(:outcome, :reason), "one alone is not split"
+  end
+
   test "keeps a mending made at this version, asks again for one that failed, and saves a failed call as failed" do
     daimhliag = story("The friars raised a daimhliag of stone there.", "The friars raised")
     enemie = story("The monks fled from the enemie at night.", "The monks fled")
