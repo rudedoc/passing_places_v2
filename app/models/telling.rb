@@ -9,7 +9,7 @@
 # dictionary does not know: a misreading ("tlie"), an old spelling ("theire") or Irish,
 # which a voice reads badly. It stays on the map.
 class Telling
-  LONGEST = 60    # the most words of the book's the phone will say
+  LONGEST = 150   # the most words of the book's the phone will say: a minute's speaking, as v1 allowed
   REPEATS = 0.3   # past this share of the summary's words in the book's, the summary is not said
   # Words that end with a full stop inside a sentence, besides a single letter (an initial,
   # "p."): titles, abbreviated names, numerals.

@@ -2158,6 +2158,29 @@ one book's "lona", which the scanner made 14 times. Run on all 4,313: correction
 1,479 → 1,538, stories mended 1,091 → 1,128, still holding a word nobody vouched for 76 → 68;
 the phone can say 4,244.
 
+**encounter-v5: up to 150 of the book's words, a minute's speaking**, as v1 allowed (it
+narrated up to 60 seconds at 150 words a minute), where 60 words was a judgment of
+encounter-v2's, never measured. The 1,251 stories held back for length ran to 79 words at
+the median, 100 at the 75th percentile; their quotes are short (31 words at the median, 11
+over 60), their sentences long: 750 are a single sentence, and 1,210 come from the
+Internet Archive's scans. At 150 words 1,158 come in and 92 stay too long. (Cut at the
+semicolon, colon or dash around the quote, 552 would fit in 60 words, but such a cut often
+starts mid-thought: "it was burned later".)
+
+Step 11 read 857 of the 1,158 before its stop, $0.5121 in 47 calls, about twice the cost a
+call of the short ones; 4 calls of 20 long passages ran out at 16,000 tokens, 3 of them all
+thinking, and failed. 375 mended, 641 corrections. 298 are not read yet: 233 the phone says
+as scanned, 65 held back for an unknown word. Step 10 then rated the stories the phone can
+say still without a band (all but one), $0.2676, 183 of them on the scanned text though step 11
+had mended it (the script's main thread read through Rails' query cache): of the long ones said, 1,064, 5: 154, 4: 256, 3: 351, 2:
+268, 1: 35, 39% a good story or set piece. The phone can say 5,312 of the 5,563 published
+(95%).
+
+On the four drives: 88 tellings in 124 minutes against 89, speaking 26% to 40% of the time
+against 20% to 36%, a telling 28 seconds at the median against 23 and 60 at the longest
+against 42; 28 of them say more than 60 of the book's words, and 84% are a good story or set
+piece, against 73%.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

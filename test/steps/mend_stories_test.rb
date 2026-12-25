@@ -79,7 +79,7 @@ class MendStoriesTest < ActiveSupport::TestCase
     daimhliag = story("The friars raised a daimhliag of stone there.", "The friars raised")
     enemie = story("The monks fled from the enemie at night.", "The monks fled")
     yth = story("The bishop came on May yth to the chapel.", "The bishop came")
-    long = story("The road ran past #{Array.new(64, 'field').join(' ')}.", "The road ran past")
+    long = story("The road ran past #{Array.new(154, 'field').join(' ')}.", "The road ran past")
     client = FakeModel.new({ passages: [ { id: daimhliag.id.to_s, fixes: [], kept: [ "Daimhliag" ] }, { id: enemie.id.to_s, fixes: [], kept: [] },
                                          { id: yth.id.to_s, fixes: [], kept: [ "yth" ] } ] })
 
@@ -93,7 +93,7 @@ class MendStoriesTest < ActiveSupport::TestCase
     assert_equal [ "unchanged", [ "enemie" ], "No correction made. Still unknown: enemie." ], mendings[enemie].values_at(:outcome, :unknown, :reason)
     assert_not mendings[enemie].sayable?
     assert_equal [ enemie, yth ], Mending.unsure.order(:story_id).map(&:story), "the ones still holding a word nobody vouched for"
-    assert_equal [ "skipped", "Not read: too long to say (68 words of the book's)." ], mendings[long].values_at(:outcome, :reason)
+    assert_equal [ "skipped", "Not read: too long to say (158 words of the book's)." ], mendings[long].values_at(:outcome, :reason)
     assert_not_includes LlmCall.last.request.dig("messages", 1, "content"), "field", "a story too long to say is not sent"
   end
 

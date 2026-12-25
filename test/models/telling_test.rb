@@ -60,8 +60,8 @@ class TellingTest < ActiveSupport::TestCase
   end
 
   test "is not said when its sentences are too long, or hold a word the dictionary does not know" do
-    long = told("Long ago #{'the canons regular went away and ' * 12}nothing remains.", "the canons regular went away")
-    assert_equal "too long to say (76 words of the book's)", long.why_not
+    long = told("Long ago #{'the canons regular went away and ' * 25}nothing remains.", "the canons regular went away")
+    assert_equal "too long to say (154 words of the book's)", long.why_not
     misread = told("His body was carried from the field and buried by tlie river.", "his body was carried from the field")
     assert_equal "a word the dictionary does not know (tlie)", misread.why_not
     lost = told("Long ago the canons regular founded here an abbey.", "words the book does not have")

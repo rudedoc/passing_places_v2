@@ -48,7 +48,7 @@ told of, nor of a place of the same name within 10 km of one; with quiet for as 
 story takes to say and 45 seconds more. The phone speaks where it is, no closer than its
 mark; the summary, unless the book's words already say it; then the book's whole sentences
 around the quote (`Telling`), mended of the scan's stray marks and, by step 11, of the
-scanner's misreadings, never reworded. A story whose sentences run past 60 words or hold a
+scanner's misreadings, never reworded. A story whose sentences run past 150 words (a minute) or hold a
 word nobody vouched for (not in the dictionary, nor kept by step 11 as the author's) is not
 said, only shown on the map. It draws the story's own mark. Each story's admin page shows what the
 phone would say of it. Nobody signs in: what it tells is what the public pages
