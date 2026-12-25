@@ -34,6 +34,20 @@ class EncounterTest < ActiveSupport::TestCase
     assert_equal [ nil, "behind", nil ], encounter.candidates.map(&:why_not)
   end
 
+  test "tells a good story before a dry record whatever its mark, and one that is not a story only when nothing else is in reach" do
+    rate = ->(story, band) { Rating.create!(story:, band:, outcome: "rated", reason: "x", rate_version: "test") }
+    rate.(@east, 2)
+    rate.(@parish, 4)
+    assert_equal [ @parish, @west, @east ], at(speed: 20, course: 90).candidates.map(&:story), "a good story, then one not yet rated, then a dry record"
+    assert_equal @parish, at(speed: 20, course: 90).decide.story
+
+    @parish.rating.update!(band: 1)
+    @east.rating.update!(band: 1)
+    assert_equal [ @west, @east, @parish ], at.candidates.map(&:story), "not a story last; of those, the tightest mark"
+    journey = Journey.new(client_id: SecureRandom.uuid, started_at: Time.current, story_ids: [ @west.id ])
+    assert_equal @east, at(journey:).decide.story, "told when nothing else is in reach"
+  end
+
   test "has no ahead or behind for a traveller standing still, and is around here inside a mark" do
     assert_equal [ nil, nil, nil ], at.candidates.map(&:why_not)
     decision = at(longitude: -9.48).decide

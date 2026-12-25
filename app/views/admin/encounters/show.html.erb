@@ -3,8 +3,9 @@
 <p class="mb-4 max-w-3xl text-sm text-ink-2">
   What the phone (<code>mobile/</code>) is told at a point, by <code>Encounter</code> (<%= Encounter::VERSION %>): of the
   published stories whose marks are within <%= number_with_delimiter Encounter::REACH %> m and not behind a traveller moving at
-  <%= Encounter::MOVING %> m/s or more, the tightest mark (a site, then a street, a townland, a town, a parish), the nearest of
-  those. Never one the journey has told, nor one of a place it has told of, nor of a place of the same name within
+  <%= Encounter::MOVING %> m/s or more, the most worth telling by <%= link_to "RateStories' band", admin_ratings_path, class: "text-sign" %>
+  (5 or 4, then 3 or not yet rated, then 2, and 1 only when nothing else is in reach); of those the tightest mark (a site, then
+  a street, a townland, a town, a parish), then the nearest. Never one the journey has told, nor one of a place it has told of, nor of a place of the same name within
   <%= number_with_delimiter Encounter::NAMESAKE / 1000 %> km of one.
 </p>
 <p class="mb-4 max-w-3xl text-sm text-ink-2">
@@ -37,7 +38,7 @@
     <% end %>
   </section>
 
-  <h2 class="font-semibold">In reach <span class="text-sm font-normal text-ink-3"><%= pluralize @encounter.candidates.size, "story" %>, tightest mark first, then nearest edge</span></h2>
+  <h2 class="font-semibold">In reach <span class="text-sm font-normal text-ink-3"><%= pluralize @encounter.candidates.size, "story" %>, best band first, then tightest mark, then nearest edge</span></h2>
   <table class="mb-8 w-full text-sm tabular-nums">
     <thead><tr class="text-left text-ink-3"><th class="font-normal">Story</th><th class="font-normal">Place</th><th class="font-normal text-right">Mark</th><th class="font-normal text-right" title="RateStories' band, 5 a set piece to 1 not a story">Band</th><th class="font-normal text-right">To point</th><th class="font-normal text-right">To edge</th><th class="font-normal text-right">Bearing</th><th class="font-normal">Not told because</th></tr></thead>
     <tbody>
@@ -46,7 +47,8 @@
           <td><%= link_to candidate.story.title, admin_story_path(candidate.story), class: "text-sign" %></td>
           <td><%= candidate.story.choice.place.name %></td>
           <td class="text-right"><%= candidate.spot.radius.zero? ? "dot" : "#{number_with_delimiter candidate.spot.radius} m" %></td>
-          <td class="text-right" title="<%= @ratings[candidate.story.id]&.reason %>"><%= @ratings[candidate.story.id]&.band || "–" %></td>
+          <% rating = candidate.story.rating %>
+          <td class="text-right" title="<%= rating&.reason %>"><%= (rating.band if rating&.rated?) || "–" %></td>
           <td class="text-right"><%= number_with_delimiter candidate.metres.round %> m</td>
           <td class="text-right"><%= number_with_delimiter candidate.edge.round %> m</td>
           <td class="text-right"><%= candidate.bearing ? "#{candidate.bearing.round}°" : "–" %></td>

@@ -1994,6 +1994,29 @@ and Donnybrook* 49%. The memoirs and narratives are the other way: Holt's *Memoi
 story or set piece, the police magistrate's 54%, *The Boyne and Aghrim* 54%, the Leadbeater
 papers 52%, *The Sinn Fein Rebellion as I Saw It* 52%.
 
+## The phone tells the best story in reach (encounter-v3, 25 December)
+
+The same four drives, under encounter-v2 and three orders that use step 10's bands (a story
+rated not a story last in each, told only when nothing else is in reach):
+
+| Order | Stories | Good story or set piece | Dry record or not a story | Named sites | Mean metres to the point |
+|---|---|---|---|---|---|
+| v2: tightest mark, then nearest | 94 | 26% | 30% | 28 | 1,951 |
+| Best band, then tightest mark | 89 | 72% | 6% | 14 | 2,457 |
+| 5 and 4 together, then 3, then 2; tightest mark within | 88 | 73% | 7% | 16 | 2,465 |
+| Tightest mark, the band breaking ties | 92 | 54% | 15% | 26 | 2,211 |
+
+`encounter-v3` takes the third: as good as the best band first, and it does not lean on the
+model's choice between a set piece and a good story, where it and the blind reviewers
+differed most. A story not yet rated counts as worth a mention. On the Boyne the drive is now
+Sir Neal O'Neill holding the ford at Slane, the burning of Athlumney Castle, Mass said by
+stealth below Blackcastle, the priest-hunters, the riot at Newtown and the burning of Trim
+Castle, where v2 told confirmations at Rushwee and the bulls of Bishop Balscot's
+translation. The cost is in precision: 16 named sites told against 28, and about 500 m
+further to the point, a good story in a parish now beating a dry record at a castle. Driven
+by encounter-v3 itself: 89 tellings, 72% good story or set piece, 7% dry record or none, as
+in the trial. A decision at the densest point (O'Connell Street) takes about 270 ms.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

@@ -1,12 +1,14 @@
 # What the phone is told at a point: of the published stories whose marks are within
-# reach and not behind a traveller who is moving, the one with the tightest mark (a site
-# before a street, a townland, a town or a parish), the nearest of those; never one this
+# reach and not behind a traveller who is moving, the most worth telling by RateStories'
+# band (a good story or set piece, then worth a mention, then a dry record, and one rated
+# not a story only when nothing else is in reach); of those the tightest mark (a site
+# before a street, a townland, a town or a parish), then the nearest. Never one this
 # journey has told, nor one of a place it has told of, nor of a place of the same name
 # near it (Dunboyne the town and Dunboyne the townland), nor one the phone cannot say
 # (Telling). Or why the road is quiet. The mark it draws is the story's own: a dot or a
 # circle as wide as the doubt.
 class Encounter
-  VERSION = "encounter-v2"
+  VERSION = "encounter-v3"
 
   REACH = 2_000            # metres from the traveller to the edge of a mark
   WIDEST = 9_000           # metres: the widest mark (a barony, approximate), for the search box
@@ -17,6 +19,9 @@ class Encounter
   GAP = 45.seconds         # quiet after a story, beyond the time it takes to say
   WORDS_PER_SECOND = 2.5   # how fast the phone speaks, for that time
   NAMESAKE = 10_000        # metres within which a place of a told place's name is the same place
+  # The order of RateStories' bands: 5 and 4 together, where the model and blind reviewers
+  # differed most (FINDINGS); a story not yet rated as worth a mention.
+  WORTH = { 5 => 0, 4 => 0, 3 => 1, nil => 1, 2 => 2, 1 => 3 }.freeze
 
   # Why a candidate may not be told is asked only when it is reached: a city has a thousand.
   Candidate = Struct.new(:story, :spot, :metres, :edge, :bearing, :encounter, keyword_init: true) do
@@ -44,11 +49,14 @@ class Encounter
     Decision.new(candidate: chosen, lead_in:, relation:, text: Telling.new(chosen.story).text(lead_in))
   end
 
-  # Every published story with a mark within reach, tightest mark first and then nearest edge.
+  # Every published story with a mark within reach, the most worth telling first, then the
+  # tightest mark, then the nearest edge.
   def candidates
     @candidates ||= nearby.map { |story| candidate(story) }.select { |candidate| candidate.edge <= REACH }
-                          .sort_by { |candidate| [ candidate.spot.radius, candidate.edge, candidate.story.id ] }
+                          .sort_by { |candidate| [ worth(candidate), candidate.spot.radius, candidate.edge, candidate.story.id ] }
   end
+
+  def worth(candidate) = WORTH.fetch(candidate.story.rating&.then { |rating| rating.band if rating.rated? })
 
   def why_not(candidate)
     story = candidate.story
@@ -78,7 +86,7 @@ class Encounter
     east, west = @longitude + degrees(REACH + WIDEST) / Math.cos(radians(@latitude)), @longitude - degrees(REACH + WIDEST) / Math.cos(radians(@latitude))
     box = "BETWEEN :south AND :north AND %s.longitude BETWEEN :west AND :east"
     Story.published.where("(pins.latitude #{box % 'pins'}) OR (landmarks.outcome = 'found' AND landmarks.latitude #{box % 'landmarks'})",
-                          north:, south:, east:, west:).preload(:book, :pin, :landmark, choice: :place)
+                          north:, south:, east:, west:).preload(:book, :rating, :pin, :landmark, choice: :place)
   end
 
   def candidate(story)
