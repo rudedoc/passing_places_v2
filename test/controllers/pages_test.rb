@@ -44,6 +44,18 @@ class PagesTest < ActionDispatch::IntegrationTest
     get admin_story_path(story)
     assert_includes response.body, "4, a good story"
 
+    fixes = [ { misread: "dared", correction: "dare" }, { misread: "yew tree", correction: "oak" } ]
+    MendStories.call([ story ], client: FakeModel.new({ passages: [ { id: story.id.to_s, fixes:, kept: [] } ] }))
+    [ admin_mendings_path, admin_mendings_path(outcome: "mended", book: book.slug), admin_mendings_path(sayable: "no") ].each do |path|
+      get path
+      assert_response :success, path
+    end
+    get admin_mendings_path
+    assert_includes response.body, "1 correction made, 1 refused."
+    assert_includes response.body, "changes too many letters"
+    get admin_story_path(story)
+    assert_includes response.body, "dared → dare"
+
     journey = Journey.create!(client_id: SecureRandom.uuid, started_at: 1.hour.ago, story_ids: [ story.id ])
     get admin_encounter_path
     assert_includes response.body, "A tale", "a journey lists the stories it told"

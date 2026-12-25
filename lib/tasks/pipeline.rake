@@ -1,4 +1,4 @@
-# The ten steps, run in order. Each task takes an optional book slug, and runs
+# The eleven steps, run in order. Each task takes an optional book slug, and runs
 # every book without one: bin/rails "pipeline:split[butler-trim]".
 #
 # A step's output hangs off its input, so running a step again deletes what the
@@ -161,6 +161,40 @@ namespace :pipeline do
     ratings = RateStories.call(stories_to_rate(args))
     puts ratings.group(:outcome, :band).count.sort_by { |(outcome, band), _| [ outcome, -band.to_i ] }
                 .map { |(outcome, band), count| "#{band ? "#{band} #{Rating::BANDS[band]}" : outcome} #{count}" }.join(", ")
+    puts "spent today: $#{LlmCall.spent_today_usd.round(2)}"
+  end
+
+  # Every published story, or with SAMPLE=n, n drawn at random (SEED, default 1) of those
+  # short enough to say.
+  def stories_to_mend(args)
+    stories = Story.published.where(book_id: books_for(args).select(:id)).preload(:passage).order(:id).to_a
+    count = ENV["SAMPLE"].to_i
+    return stories unless count.positive?
+
+    stories.select { |story| Telling.new(story).fits? }.shuffle(random: Random.new(ENV.fetch("SEED", "1").to_i)).first(count)
+  end
+
+  desc "Estimate what step 11 would cost, without calling the model (SAMPLE=n for a sample)"
+  task :mend_price, [ :slug ] => :environment do |_, args|
+    done = Mending.where(outcome: %w[mended unchanged], mend_version: MendStories::VERSION).pluck(:story_id).to_set
+    tellings = stories_to_mend(args).reject { |story| done.include?(story.id) }.map { |story| Telling.new(story) }.select(&:fits?)
+    calls = (tellings.size / MendStories::BATCH.to_f).ceil
+    input = (tellings.sum { |telling| MendStories.entry(telling).length } + calls * (MendStories::SYSTEM.length + 1_200)) / 4.3
+    # Output per call of 20: about 25 tokens a story, and the thinking, which varies most: on the
+    # sample's calls (25 December) 4,465 tokens on average under mend-v1, 1,119 under mend-v2
+    # (half its calls 8 to 13); priced at 1,000 to 4,500 on average.
+    low, high = [ 1_000, 4_500 ].map { |think| (input * OpenRouter::PRICES[:input] + calls * (think + MendStories::BATCH * 25) * OpenRouter::PRICES[:output]) / 1_000_000 * 1.1 }
+    puts format("%d stories to read in %d calls  $%.2f to $%.2f   (#{OpenRouter::MODEL})", tellings.size, calls, low, high)
+  end
+
+  desc "Step 11: correct the scanner's misreadings in what the phone would say (spends money: needs SPEND=yes)"
+  task :mend, [ :slug ] => :environment do |_, args|
+    abort "Step 11 calls #{OpenRouter::MODEL} and costs money. Check bin/rails pipeline:mend_price, then run with SPEND=yes." unless ENV["SPEND"] == "yes"
+
+    mendings = MendStories.call(stories_to_mend(args))
+    made = mendings.where(outcome: "mended").sum { |mending| mending.made.size }
+    puts mendings.group(:outcome).count.map { |outcome, count| "#{outcome} #{count}" }.join(", ") + "; #{made} corrections made"
+    puts "still a word unknown: #{mendings.unsure.count}"
     puts "spent today: $#{LlmCall.spent_today_usd.round(2)}"
   end
 end

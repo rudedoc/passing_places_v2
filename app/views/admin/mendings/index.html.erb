@@ -1,0 +1,55 @@
+<% content_for :title, "Proofread · Passing Places" %>
+<h1 class="text-xl font-bold mb-2">Proofread<%= " of #{@book}" if @book %></h1>
+<p class="text-sm text-ink-2 mb-2 max-w-3xl">
+  <b>MendStories</b> (<code>app/steps/mend_stories.rb</code>, <%= MendStories::VERSION %>) asks <%= OpenRouter::MODEL %> what the
+  scanner misread in the book's sentences the phone would say (<code>Telling</code>), and what the page said; never to change
+  what the author wrote. Of each word the dictionary does not know it asks whether it is the author's. A correction is made
+  only when the misread text is in the sentences, the correction changes at most two letters or a third of them (half, when the
+  misread text is no word), and its words are in the dictionary or the book, a name in the book; otherwise it is refused, and
+  struck through here. A story still holding a word nobody
+  vouched for is not said. A story too long to say is not read.
+</p>
+<%= filter_links(@books, :book, @book) %>
+<p class="text-sm mb-4">
+  <%= safe_join([ link_to("all (#{@outcomes.values.sum})", admin_mendings_path(book: @book), class: @outcome || params[:sayable] ? "text-sign" : "font-semibold"),
+                  *Mending::OUTCOMES.select { |outcome| @outcomes[outcome] }.map do |outcome|
+                    link_to "#{outcome} (#{@outcomes[outcome]})", admin_mendings_path(book: @book, outcome:), class: @outcome == outcome ? "font-semibold" : "text-sign"
+                  end,
+                  link_to("still a word unknown (#{@unsayable})", admin_mendings_path(book: @book, sayable: "no"), class: params[:sayable] ? "font-semibold" : "text-sign") ], " · ") %>
+</p>
+<% if @total > @mendings.size %>
+  <p class="text-xs text-ink-3 mb-2">The first <%= @mendings.size %> of <%= @total %>, the mended first.</p>
+<% end %>
+<table class="w-full text-sm bg-card border border-hairline">
+  <thead class="bg-card-muted text-left">
+    <tr><th class="p-2">Story</th><th class="p-2">The book's words, as scanned and as mended</th><th class="p-2">Corrections</th><th class="p-2">Why</th></tr>
+  </thead>
+  <tbody>
+    <% @mendings.each do |mending| %>
+      <% story = mending.story %>
+      <tr class="border-t border-hairline align-top">
+        <td class="p-2">
+          <%= link_to story.title, admin_story_path(story), class: "text-sign" %>
+          <div class="text-xs text-ink-3"><%= short_title(story.book) %>, <%= story.book.published_year %></div>
+          <div class="text-xs"><%= mending.outcome %><%= ", not said" unless mending.sayable? || !mending.read? %></div>
+        </td>
+        <td class="p-2 text-xs font-book">
+          <% if mending.original %><div><%= highlight(mending.original, mending.made.map { |fix| fix["misread"] }) %></div><% end %>
+          <% if mending.made.any? %><div class="mt-1 text-sign"><%= highlight(mending.text, mending.made.map { |fix| fix["correction"] }) %></div><% end %>
+        </td>
+        <td class="p-2 text-xs">
+          <% mending.fixes.each do |fix| %>
+            <div class="<%= "text-ink-3" unless fix["outcome"] == "made" %>"><span class="<%= "line-through" unless fix["outcome"] == "made" %>"><%= fix["misread"] %> → <%= fix["correction"] %></span><%= ": #{fix["reason"]}" if fix["reason"] %></div>
+          <% end %>
+          <% if mending.kept.any? %><div class="text-ink-2">kept: <%= mending.kept.join(", ") %></div><% end %>
+          <% if mending.unknown.any? %><div class="text-ink-2">still unknown: <%= mending.unknown.join(", ") %></div><% end %>
+        </td>
+        <td class="p-2 text-xs">
+          <%= mending.reason %>
+          <% if mending.llm_call_id %><div><%= link_to "model call", admin_llm_call_path(mending.llm_call_id), class: "text-sign" %></div><% end %>
+        </td>
+      </tr>
+    <% end %>
+    <% if @mendings.empty? %><tr><td colspan="4" class="p-2 text-ink-3">None yet: bin/rails pipeline:mend_price, then pipeline:mend with SPEND=yes.</td></tr><% end %>
+  </tbody>
+</table>

@@ -1893,7 +1893,8 @@ to 1.7 minutes, speaking 28% to 38% of the time. What was wrong with what it sai
   hold a word the dictionary does not know (577, 10%): a misreading, an old spelling, Irish
   or Latin. 3,736 (67%) can be said: 80% of the Gutenberg books' stories, 67% of the scans'.
   The rest stay on the map. A few real words the dictionary lacks are lost with them
-  ("felonies", "crozier", "obsequies", "honourably"): its plain forms miss "-ies" for "-y".
+  ("felonies", "crozier", "obsequies", "honourably"): its plain forms miss "-ies" for "-y"
+  (taught it later the same day: Scan errors on the phone, below).
 - **The summary left out** when more than 30% of its words are in the book's sentences:
   above that it repeats them (the Volunteers at the Royal Exchange, Delaval off Cape
   Clear); below, it often gives what the sentences leave out ("He never suspected that it
@@ -2016,6 +2017,116 @@ translation. The cost is in precision: 16 named sites told against 28, and about
 further to the point, a good story in a parish now beating a dry record at a castle. Driven
 by encounter-v3 itself: 89 tellings, 72% good story or set piece, 7% dry record or none, as
 in the trial. A decision at the densest point (O'Connell Street) takes about 270 ms.
+
+## Scan errors on the phone (25 December)
+
+Of the 577 published stories not said for a word the dictionary does not know, most hold a
+misreading ("tlie", "whicli", "llth", "chuich", "extraordinaay", "rendwned", "awajr"); the
+rest an old spelling ("majestie", "towne"), an Irish or Latin word ("daimhliag", "anno") or
+a real word the dictionary lacked. And misreadings slip into stories that are said: in
+Dowth's flag-signalled Mass "distain-f" passes ("distain" is a word, a single letter is not
+checked) and "Difjnus" for *Dignus* (a capital is taken for a name).
+
+The dictionary now knows a word through the plain form of a plural in "-ies", a comparative,
+a "-men" or a "-cked" too ("felonies", "busiest", "pleasantest", "highwaymen",
+"bivouacked"): 48 of the 577 are said again, 3,784 in all. The comparative only for words of
+six letters or more: "ther", "ter" and "ver", fragments, passed for "the" compared. The other
+529 hold a misreading or a word only a reader can vouch for, and the misreadings are for a
+proofreading of the book's sentences, correcting the scanner and never the author, so that
+the phone still says the book's words. Priced on its draft instructions, 20 stories a call,
+for the 4,313 stories said or held back for an unknown word: $0.74 to $1.85; 200 drawn at
+random $0.03 to $0.09.
+
+Built as step 11, `MendStories` (mend-v1): the model names each misreading and what the page
+said, and of each word the dictionary does not know whether it is the author's; Ruby makes
+a correction only when the misread text is in the sentences, at most two letters or a third
+of them change, and the correction's words are in the dictionary or the book. 200 stories
+short enough to say, drawn at random (seed 1), cost $0.0999 in 10 calls, against $0.09 at
+most estimated: the thinking ran from 10 to 15,525 tokens a call, 4,465 on average, beyond
+the 4,000 allowed. The rest, 4,113 stories, priced again on that: $1.41 to $2.47.
+
+- **49 stories mended, 59 corrections made, 10 refused.** 31 of the corrections were in
+  stories the phone already said: the slips the dictionary cannot see ("Kev." for "Rev.",
+  "1 185" for "1185", "bunit" for "burnt", "conv.-ni'-nt" for "convenient", "Avas" for "was").
+- **20 of the 24 stories held back for an unknown word can now be said**; 4 still hold a word
+  the model neither corrected nor kept.
+- **Judged blind** by four fresh Claude reviewers, 50 stories each, given the same
+  instructions and passages but not the model's answers. They made 88 corrections. Of the
+  model's 59, 50 were theirs, 5 differed in detail ("yth" as 7th or 9th, "Teach-" or
+  "Teagh-Sinche"), and 4 they did not make: two doubtful, a closing quotation mark taken out
+  ("English\"." → "English.") and "questionsaide" guessed as "questioned". Of the reviewers'
+  88, the model made 55, proposed 10 that Ruby refused, and missed 23: plain ones among them
+  ("Claro" for "Clare", "Skefiington", "I4th", "1 790", "18 th"), and "M'deoghegans" for
+  M'Geoghegans, which it kept as the author's.
+- **The checks refused too much.** The reviewers made 9 of the 10 refused: a word misread past
+  a third of its letters ("LhTord" for "Lifford", "Iliyh" for "High", "Ix-cn" for "been"), and
+  corrections the dictionary and book do not hold ("victimised", "Tigernach"). One story
+  stays held back for a word its own correction made ("knowingo" → "knowinge", an old
+  spelling nobody was asked about).
+
+**mend-v2**, the same 200 again, $0.0386 in 11 calls. Three changes: a misreading that is no
+word may change half its letters ("LhTord" → "Lifford", "Iliyh" → "High"); a correction's
+own words need no vouching ("knowinge"); and the instructions ask for every word read,
+short words, names and broken numbers among them, the quotation marks left as printed, and
+a listed word kept only when the author plainly wrote it, with "most passages have no
+fixes" dropped. The new examples are not in the 200, but they are of the kinds the sample
+showed missed, so the same 200 flatter it; a fresh sample would test it fairly.
+
+| On the same 200, against the reviewers' 88 corrections | mend-v1 | mend-v2 |
+|---|---|---|
+| Proposed by the model | 65 (74%) | 71 (81%) |
+| Made, past the checks | 55 | 59 |
+| Proposed but refused by the checks | 10 | 12 |
+| Missed | 23 | 17 |
+| Made with no reviewer's like it | 4 | 4 |
+| Listed words kept that the reviewers corrected | 3 | 5 |
+
+The four made by mend-v2 alone: "O' Conor" → "O'Conor", "J Swords" → "J. Swords", a
+quotation's spacing, and again "questionsaide" guessed as "questioned". It still misses
+plain ones ("Claro", "Skefiington", "1 185", "2,3rd") and keeps more misreadings as the
+author's ("yth", "foi", "uue", "M'deoghegans"), which lets the phone say them. The model's
+thinking varies most: 6 of the 11 calls thought for 8 to 13 tokens, and one of them answered
+20 empty ids, saved as failed and asked again. The calls that barely thought proposed 79% of
+the reviewers' corrections, those that thought 82%. The rest, 4,113 stories: $0.71 to $1.95.
+
+**mend-v3** keeps no word of three letters as the author's (the fragments "yth", "foi",
+"uue"), and was tried on 100 fresh stories, drawn at random (seed 2) from those short enough
+to say and not in the first 200, so the instructions were never shaped on them: $0.0346 in 5
+calls. Two new blind reviewers made 34 corrections. The model proposed 30 of them (88%) and
+made 25; the checks refused 5 that the reviewers made (names neither the dictionary nor the
+book holds, "Halifax", "Hussey"; and two misread past the letters allowed, "1 1" for "It").
+It missed 5, mostly words broken at a hyphen ("News- Letter"). 23 stories mended, 31
+corrections made; the 10 held back for an unknown word can all be said, none for a word
+kept wrongly. Of the 6 corrections no reviewer made, 3 are sound ("War. \"MSS." is Ware's
+manuscripts), 2 doubtful ("tection" as "Section", "General Barnett and aide-de-camp" made
+"an aide-de-camp") and 1 wrong: "St. Bridget" made "St. Brigid", where the book spells her
+Bridget 23 times and Brigid never; the dictionary knows Brigid as a name. A name in a
+correction having to be in the book would refuse it and "Section" among the 300 stories
+read, and one sound one ("Friar;" → "Friary").
+
+**mend-v4**, the full run: a name in a correction, one the dictionary knows only as a name
+("Brigid", not "High" or "Friary"), must be in the book; tried on the 300 read before, it
+refuses "Brigid" alone. Every published story short enough to say, 4,313, in 237 calls
+(2 errors, asked again): $1.2758, against $0.75 to $2.04 priced. 1,250 too long, not read.
+
+- **1,091 stories mended, 1,479 corrections made**, 310 refused. The commonest: "Eev." and
+  "Kev." for "Rev." (28), a list of Cogan's parishes run together in 18 stories ("Moyvore,Trim",
+  "7;468"), "Bally more" (11), "llth" (9), "tlie" (8), "Donny brook" (7), "iu", "bv", "ho".
+- **752 of the 3,784 stories the phone said were mended (20%)**: the misreadings the
+  dictionary cannot see.
+- **453 of the 529 held back for an unknown word can now be said**; 76 still hold a word
+  nobody vouched for. Saying the mended sentences, the phone could say 4,237 of the 5,563
+  published stories (76%), against 3,784 (68%).
+- **The name rule refused 108**, more than the 300 promised: of them only 12 replaced a word
+  or name the dictionary knows ("Catalans" → "Catalani"); 96 mended a garble the book never
+  spells right, because the scanner misread the name each time it came ("lona" → "Iona",
+  "Hihernica" → "Hibernica", "Dradshaw" → "Bradshaw", "Llalifax" → "Halifax"), and a few
+  of those change the author's spelling ("Sydney" → "Sidney", "Edmondsbury" → "Edmundsbury").
+  Refusing a name only where the misread text is a word the dictionary knows would make the
+  96; the model's answers are kept, so the checks can be run again on them without it.
+- The refused besides: 80 that changed nothing (the model's way of keeping a word), 70
+  changing too many letters, 29 not in the sentences, 23 words neither the dictionary nor the
+  book holds.
 
 ## Step by step
 

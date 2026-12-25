@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Read [README.md](README.md) first: the ten steps, how to run them, and the plan.
+Read [README.md](README.md) first: the eleven steps, how to run them, and the plan.
 
 ## Keep it small
 

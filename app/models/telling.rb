@@ -23,13 +23,22 @@ class Telling
     @story, @dictionary = story, dictionary
   end
 
+  # The words of a text the dictionary does not know, besides names (a capital) and words of
+  # one or two letters.
+  def self.unknown(text, dictionary)
+    text.to_s.scan(/\p{L}+/).reject { |word| word.size < 3 || word.match?(/\A\p{Lu}/) || dictionary.known?(word) }.uniq
+  end
+
   # Why the phone may not say it; nil when it may.
   def why_not
     return "the book's words not found in its passage" unless range
-    return "too long to say (#{number_of_words} words of the book's)" if number_of_words > LONGEST
+    return "too long to say (#{number_of_words} words of the book's)" unless fits?
 
     "a word the dictionary does not know (#{unknown.first(3).join(', ')})" if unknown.any?
   end
+
+  # The book's sentences are found and short enough to say, whatever their words.
+  def fits? = range.present? && number_of_words <= LONGEST
 
   def text(lead_in)
     [ "#{lead_in} #{where}.", (summary unless repeats?), "#{said} “#{sentences}”" ].compact.join(" ")
@@ -48,7 +57,7 @@ class Telling
   def number_of_words = sentences.split.size
 
   def unknown
-    @unknown ||= sentences.scan(/\p{L}+/).reject { |word| word.size < 3 || word.match?(/\A\p{Lu}/) || @dictionary.known?(word) }.uniq
+    @unknown ||= self.class.unknown(sentences, @dictionary)
   end
 
   def summary = story.summary.to_s.strip.presence

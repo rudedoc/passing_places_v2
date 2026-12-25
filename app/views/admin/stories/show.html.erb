@@ -15,6 +15,11 @@
             <%= rating.rated? ? "#{rating.band}, #{rating.label}" : rating.outcome %> <span class="text-xs text-ink-3">RateStories, <%= rating.rate_version %></span>:
             <span class="text-ink-2"><%= rating.reason %></span></p>
         <% end %>
+        <% if (mending = @story.mending) %>
+          <p class="text-sm mb-1"><%= link_to "Proofread", admin_mendings_path(outcome: mending.outcome), class: "text-sign" %>
+            <span class="text-xs text-ink-3">MendStories, <%= mending.mend_version %></span>: <span class="text-ink-2"><%= mending.reason %></span>
+            <% mending.fixes.each do |fix| %><span class="text-xs <%= fix["outcome"] == "made" ? "" : "text-ink-3 line-through" %>"><%= fix["misread"] %> → <%= fix["correction"] %></span><% end %></p>
+        <% end %>
         <% if (why_not = telling.why_not) %>
           <p class="text-sm text-ink-2">Not said: <%= why_not %>.</p>
         <% else %>

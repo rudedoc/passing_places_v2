@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_25_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_25_000002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -164,6 +164,24 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_25_000001) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["book_id"], name: "index_measurements_on_book_id", unique: true
+  end
+
+  create_table "mendings", force: :cascade do |t|
+    t.bigint "story_id", null: false
+    t.bigint "llm_call_id"
+    t.string "outcome", null: false
+    t.text "original"
+    t.text "text"
+    t.jsonb "fixes", default: [], null: false
+    t.jsonb "kept", default: [], null: false
+    t.jsonb "unknown", default: [], null: false
+    t.text "reason", null: false
+    t.string "mend_version", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["llm_call_id"], name: "index_mendings_on_llm_call_id"
+    t.index ["story_id"], name: "index_mendings_on_story_id", unique: true
+    t.check_constraint "outcome::text = ANY (ARRAY['mended'::character varying, 'unchanged'::character varying, 'failed'::character varying, 'skipped'::character varying]::text[])", name: "mendings_outcome"
   end
 
   create_table "monuments", force: :cascade do |t|
@@ -362,6 +380,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_25_000001) do
   add_foreign_key "landmarks", "pins", on_delete: :cascade
   add_foreign_key "lookups", "stories", on_delete: :cascade
   add_foreign_key "measurements", "books", on_delete: :cascade
+  add_foreign_key "mendings", "llm_calls"
+  add_foreign_key "mendings", "stories", on_delete: :cascade
   add_foreign_key "passages", "books", on_delete: :cascade
   add_foreign_key "pins", "choices", on_delete: :cascade
   add_foreign_key "rankings", "candidates", on_delete: :cascade
