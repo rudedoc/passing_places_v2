@@ -1,28 +1,19 @@
 # Step 11: correct what the scanner misread in the book's sentences the phone would say of a
 # story ("tlie" for "the", "Difjnus" for "Dignus"), never what the author wrote. The model
-# only names each misreading and what the page said, and of each word the dictionary does
-# not know, whether it is the author's. Ruby makes the corrections it can check: the misread
-# text is in the sentences, the correction keeps most of its letters (half of them, when the
-# misread text is no word at all), and its words are in the dictionary or the book; a name in
-# it, one the dictionary knows only as a name, in the book ("Brigid": a book of Bridgets says
-# Bridget). So the phone can still say the book's own words, mended. A story the phone could
-# not say for its length is skipped; the rest are read in batches.
+# names each misreading and what the page said, and of each word the dictionary does not know
+# whether it is the author's; Ruby makes only the corrections it can check (refusal), so the
+# phone still says the book's own words. A story too long to say is skipped. The checks can
+# run again on the model's answers without it (recheck).
 class MendStories
-  VERSION = "mend-v4"
+  VERSION = "mend-v5"
   BATCH = 20
+  OWN = 3 # times in its book: a misreading so often is the author's spelling
 
-  SCHEMA = {
-    type: "object", additionalProperties: false, required: %w[passages],
-    properties: { passages: { type: "array", items: {
-      type: "object", additionalProperties: false, required: %w[id fixes kept],
-      properties: {
-        id: { type: "string" },
-        fixes: { type: "array", items: { type: "object", additionalProperties: false, required: %w[misread correction],
-                                         properties: { misread: { type: "string" }, correction: { type: "string" } } } },
-        kept: { type: "array", items: { type: "string" } }
-      }
-    } } }
-  }.freeze
+  STRING = { type: "string" }.freeze
+  FIX = { type: "object", additionalProperties: false, required: %w[misread correction], properties: { misread: STRING, correction: STRING } }.freeze
+  PASSAGE = { type: "object", additionalProperties: false, required: %w[id fixes kept],
+              properties: { id: STRING, fixes: { type: "array", items: FIX }, kept: { type: "array", items: STRING } } }.freeze
+  SCHEMA = { type: "object", additionalProperties: false, required: %w[passages], properties: { passages: { type: "array", items: PASSAGE } } }.freeze
 
   SYSTEM = <<~TEXT.freeze
     You proofread short passages from old Irish books that a scanner read into text. Read every
@@ -52,12 +43,15 @@ class MendStories
       ("Not in the dictionary: #{telling.unknown.join(', ')}" if telling.unknown.any?) ].compact.join("\n")
   end
 
-  # The most letters a correction may change: two, or a third of the misread text; half of it
-  # when the misread text is no word at all ("Iliyh" for "High").
+  # The most letters a correction may change: two, or a third; half of a misreading that is no word.
   def self.most_changed(misread, word: true) = [ 2, (misread.length / (word ? 3.0 : 2.0)).ceil ].max
+
+  def self.recheck(mendings, dictionary: Dictionary.default) = new([], client: nil, dictionary:).recheck(mendings)
 
   def initialize(stories, client:, dictionary:)
     @stories, @client, @dictionary = stories, client, dictionary
+    @texts = Hash.new { |texts, book_id| texts[book_id] = Book.where(id: book_id).pick(:text).to_s }
+    @library = Hash.new { |library, word| library[word] = Book.where("text ~* ?", "\\m#{word}\\M").exists? }
   end
 
   def call
@@ -66,6 +60,16 @@ class MendStories
     save(unsent.map { |telling| row(telling.story, outcome: "skipped", reason: "Not read: #{telling.why_not}.") })
     sent.each_slice(BATCH) { |batch| save(mended(batch)) }
     Mending.where(story_id: @stories.map(&:id))
+  end
+
+  # The checks again, on the model's answers from an earlier reading of the same sentences.
+  def recheck(mendings)
+    rows = mendings.select(&:read?).filter_map do |mending|
+      telling = Telling.new(mending.story, dictionary: @dictionary, mended: false)
+      mend(telling, mending.slice("fixes", "kept"), mending.llm_call) if telling.sentences == mending.original
+    end
+    save(rows)
+    Mending.where(story_id: rows.map { |row| row[:story_id] })
   end
 
   private
@@ -106,35 +110,41 @@ class MendStories
                                  reason: reason(made, fixes.size - made, kept, unknown))
   end
 
+  # Why a correction is not made, or nil: the misread text must be in the sentences, the
+  # correction keep most of its letters, and its words be vouched for.
   def refusal(text, fix, story)
     misread, correction = fix.values_at("misread", "correction")
     return "no change" if misread == correction || correction.empty?
     return "not in the book's sentences" unless text.match?(pattern(misread))
-    word = misread.scan(/\p{L}+/).all? { |part| part.size < 3 || @dictionary.known?(part) }
-    return "changes too many letters (#{distance(misread, correction)})" if distance(misread, correction) > self.class.most_changed(misread, word:)
 
-    name = correction.scan(/\p{Lu}\p{L}+/).find { |word| !@dictionary.common?(word) && !in_book?(story.book_id, word) }
-    return "#{name}, a name, is not in the book" if name
+    parts = misread.scan(/\p{L}+/)
+    word = parts.any? && parts.all? { |part| part.size < 3 || @dictionary.known?(part) }
+    changed = TextMatch.distance(misread, correction)
+    return "changes too many letters (#{changed})" if changed > self.class.most_changed(misread, word:)
 
-    strange = correction.scan(/\p{L}+/).find { |word| word.size > 2 && !@dictionary.known?(word) && !in_book?(story.book_id, word) }
-    "#{strange} is neither in the dictionary nor in the book" if strange
+    own = word || @texts[story.book_id].scan(pattern(misread)).size >= OWN
+    unvouched = correction.scan(/\p{L}+/).find { |part| (part.size > 2 || part.match?(/\A\p{Lu}/)) && !vouched?(part, story.book_id, own) }
+    return unless unvouched
+    return "#{unvouched} is in neither the dictionary nor any book" unless own
+
+    name?(unvouched) ? "#{unvouched}, a name, is not in the book" : "#{unvouched} is neither in the dictionary nor in the book"
   end
+
+  # A word of a correction is vouched for by its book. Where the misread text is the author's
+  # spelling, a word or one its book has OWN times ("Bridget", "Clanrickarde"), else only by the
+  # dictionary, and not for a name; where it is a one-off garble ("lona"), by the dictionary or
+  # any book ("Iona").
+  def vouched?(word, book_id, own)
+    return true if @texts[book_id].match?(/(?<![\p{L}\d])#{Regexp.escape(word)}(?![\p{L}\d])/i)
+    return @dictionary.known?(word) && !name?(word) if own
+
+    @dictionary.known?(word) || @library[word]
+  end
+
+  # Known only as a name ("Brigid"), or not known at all, and with a capital.
+  def name?(word) = word.match?(/\A\p{Lu}/) && !@dictionary.common?(word)
 
   def pattern(misread) = /(?<![\p{L}\d])#{Regexp.escape(misread)}(?![\p{L}\d])/
-
-  def in_book?(book_id, word) = Book.where(id: book_id).where("text ~* ?", "\\m#{word}\\M").exists?
-
-  # Letters to change, add or take away to turn one into the other, case aside.
-  def distance(from, to)
-    from, to = from.downcase, to.downcase
-    row = (0..to.length).to_a
-    from.each_char.with_index(1) do |char, i|
-      row = to.each_char.with_index(1).each_with_object([ i ]) do |(other, j), next_row|
-        next_row << [ row[j] + 1, next_row[j - 1] + 1, row[j - 1] + (char == other ? 0 : 1) ].min
-      end
-    end
-    row.last
-  end
 
   def reason(made, refused, kept, unknown)
     [ (made.zero? ? "No correction made" : "#{made} #{"correction".pluralize(made)} made") + (refused.positive? ? ", #{refused} refused." : "."),

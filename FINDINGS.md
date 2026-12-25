@@ -2123,7 +2123,8 @@ refuses "Brigid" alone. Every published story short enough to say, 4,313, in 237
   "Hihernica" → "Hibernica", "Dradshaw" → "Bradshaw", "Llalifax" → "Halifax"), and a few
   of those change the author's spelling ("Sydney" → "Sidney", "Edmondsbury" → "Edmundsbury").
   Refusing a name only where the misread text is a word the dictionary knows would make the
-  96; the model's answers are kept, so the checks can be run again on them without it.
+  96; the model's answers are kept, so the checks can be run again on them without it (mend-v5,
+  below).
 - The refused besides: 80 that changed nothing (the model's way of keeping a word), 70
   changing too many letters, 29 not in the sentences, 23 words neither the dictionary nor the
   book holds.
@@ -2134,9 +2135,28 @@ only for a word nobody vouched for. The phone can say 4,236 of the 5,563 publish
 (76%), against 3,784; one corrected story grew past 60 words. Dowth's flag-signalled Mass
 now says "hoist a flag in the distance" and "Domine non sum Dignus". On the four drives, the
 same 89 tellings in 124 minutes, 72% a good story or set piece; 14 of them with corrections
-and 2 of stories held back before. 501 of the stories it can say have no band yet, those
-said since step 10 ran (by the mending and the dictionary's new forms), and count as worth a
-mention until rated.
+and 2 of stories held back before. The 501 stories said since step 10 ran (by the mending
+and the dictionary's new forms) were then rated under rate-v2, $0.0874 in 13 calls: 5: 59,
+4: 118, 3: 140, 2: 171, 1: 13; 35% a good story or set piece, against 28% of the first 3,736.
+All 4,236 the phone can say have a band: 5: 435, 4: 776, 3: 1,320, 2: 1,475, 1: 230.
+
+**mend-v5**, the checks again on mend-v4's answers, without the model (`pipeline:mend_recheck`,
+a minute, no cost). Most of the names refused were in neither the dictionary nor their book,
+because the scanner misread them each time they came, but other books hold them: "Iona" 6
+books, "Hibernica" 22, "Halifax" 12, "Hussey" 33. So did "Brigid", in 35, so the library
+vouches only for a correction of a garble. And a garble is told from the author's spelling
+by how often the book has it: an author spells a name the same way throughout
+("Clanrickarde" 19 times, "Lausun" 19, "Edmondsbury" 5, "Tickel" 4), a scanner's misreading
+mostly once or twice. The rule: where the misread text is a word the dictionary knows, or
+one its book has three times or more, the correction's words must be in the book, or in the
+dictionary and no name; otherwise in the dictionary or any book. Tried first on the 131
+refused for a name or an unknown word: 58 made. About 5 of them are doubtful, an author's
+spelling seen only twice ("Sydney" → "Sidney", "Miltown" → "Milltown", "Limavaddy" →
+"Limavady") or the model's modern form ("Cilldarra" → "Cill Dara"); the rest sound ("Iona",
+"Bradshaw", "Hibernica", "Hussey", "Tigernach", "Columbkille", "Lebor na hUidre"). It loses
+one book's "lona", which the scanner made 14 times. Run on all 4,313: corrections made
+1,479 → 1,538, stories mended 1,091 → 1,128, still holding a word nobody vouched for 76 → 68;
+the phone can say 4,244.
 
 ## Step by step
 

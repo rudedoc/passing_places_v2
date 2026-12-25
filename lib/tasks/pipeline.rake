@@ -187,6 +187,15 @@ namespace :pipeline do
     puts format("%d stories to read in %d calls  $%.2f to $%.2f   (#{OpenRouter::MODEL})", tellings.size, calls, low, high)
   end
 
+  desc "Step 11's checks again, at its current version, on the model's answers from the last reading: no call, no cost"
+  task :mend_recheck, [ :slug ] => :environment do |_, args|
+    stale = Mending.where(story: Story.where(book_id: books_for(args).select(:id))).where.not(mend_version: MendStories::VERSION)
+    before = stale.where(outcome: "mended").sum { |mending| mending.made.size }
+    mendings = MendStories.recheck(stale.includes(:llm_call, story: %i[passage book]).to_a)
+    made = Mending.where(id: mendings).where(outcome: "mended").sum { |mending| mending.made.size }
+    puts "#{mendings.size} checked again: corrections made #{before} → #{made}; still a word unknown: #{Mending.where(id: mendings).unsure.count}"
+  end
+
   desc "Step 11: correct the scanner's misreadings in what the phone would say (spends money: needs SPEND=yes)"
   task :mend, [ :slug ] => :environment do |_, args|
     abort "Step 11 calls #{OpenRouter::MODEL} and costs money. Check bin/rails pipeline:mend_price, then run with SPEND=yes." unless ENV["SPEND"] == "yes"

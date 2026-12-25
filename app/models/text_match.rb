@@ -27,5 +27,17 @@ module TextMatch
 
   def letters(text) = text.to_s.scan(/[\p{L}\p{N}]/).join
 
+  # Letters to change, add or take away to turn one text into the other, case aside.
+  def distance(from, to)
+    from, to = from.downcase, to.downcase
+    row = (0..to.length).to_a
+    from.each_char.with_index(1) do |char, i|
+      row = to.each_char.with_index(1).each_with_object([ i ]) do |(other, j), next_row|
+        next_row << [ row[j] + 1, next_row[j - 1] + 1, row[j - 1] + (char == other ? 0 : 1) ].min
+      end
+    end
+    row.last
+  end
+
   def words(text) = text.to_s.downcase.gsub(/[^\p{L}\p{N}]+/, " ").strip
 end

@@ -38,6 +38,31 @@ class MendStoriesTest < ActiveSupport::TestCase
     assert_equal [ "unchanged", [ "Brigid, a name, is not in the book" ] ], [ mending.outcome, mending.refused.map { |fix| fix["reason"] } ]
   end
 
+  test "corrects a one-off garble to a name another book holds, but the author's spelling only to the book's" do
+    create_book(text: "Lord Halifax and the Earl of Clanricarde.")
+    @book.update!(text: "#{@book.text} Clanrickarde, Clanrickarde and Clanrickarde.")
+    lord = story("Lord Llalifax met the Earl of Clanrickarde at the ford.", "Lord Llalifax met the Earl")
+    fixes = [ { misread: "Llalifax", correction: "Halifax" }, { misread: "Clanrickarde", correction: "Clanricarde" } ]
+
+    mending = MendStories.call([ lord ], client: FakeModel.new({ passages: [ { id: lord.id.to_s, fixes:, kept: [] } ] })).sole
+
+    assert_equal "Lord Halifax met the Earl of Clanrickarde at the ford.", mending.text
+    assert_equal [ "Clanricarde, a name, is not in the book" ], mending.refused.map { |fix| fix["reason"] }, "the book spells it so three times"
+  end
+
+  test "checks the model's answers again without asking it" do
+    lord = story("Lord Llalifax met the Earl at the ford.", "Lord Llalifax met the Earl")
+    create_book(text: "Lord Halifax.")
+    MendStories.call([ lord ], client: FakeModel.new({ passages: [ { id: lord.id.to_s, fixes: [ { misread: "Llalifax", correction: "Halifax" } ], kept: [] } ] }))
+    lord.mending.update!(mend_version: "mend-v0", outcome: "unchanged", text: lord.mending.original,
+                         fixes: [ { "misread" => "Llalifax", "correction" => "Halifax", "outcome" => "refused", "reason" => "an older rule" } ])
+
+    assert_no_difference -> { LlmCall.count } do
+      MendStories.recheck(Mending.all)
+    end
+    assert_equal [ "mended", "Lord Halifax met the Earl at the ford.", MendStories::VERSION ], lord.reload.mending.values_at(:outcome, :text, :mend_version)
+  end
+
   test "lets a misreading that is no word change half its letters, and a correction's own words need no vouching" do
     @book.update!(text: "#{@book.text} Without the knowinge of the bishop.")
     cross = story("The Iliyh cross stood without the knowingo of the parish.", "The Iliyh cross stood")
