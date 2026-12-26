@@ -2267,6 +2267,70 @@ same. Step 10's calls run away too, but seldom: 1 of its 482, a whitespace loop 
 tokens of thinking ($0.0253). It now asks a call that ran out again at once, in halves, as
 step 11 does.
 
+**Three new counties: Louth, Westmeath and Wexford (25 December).** Their towns are the
+Logainm cache's, less the county town of the county's name; their terms leave out English
+words and places elsewhere (Ferns, Fore, Moate; Louth, in Lincolnshire; Dundalk, in
+Maryland). Step 0 found 286, 92 and 218 books and kept 77, 37 and 101. Ranking them cost
+$0.0408 in 6 calls and shortlisted 8, 6 and 25: it turned away Wexford County, Michigan,
+but shortlisted five editions of Taylor's 1798 history and two of Wheeler's. 14 were
+fetched (9.9 MB): not national histories passing through, a novel, guides, a dialect
+glossary, farming hints or short articles. The gate passed only Woods' two Westmeath books.
+Nine failing it read clean and are read despite it (config/books.yml says why for each);
+three are held back: Hay (25.5% unknown words) and Jackson (19.6%), printed with the long s
+that the scans read as f ("fuch", "fome"), and Cloney, a scan too garbled to say (165 of its
+182 prose passages over 3% unknown words). Four have no death year for their author, so
+their stories stay internal research: the anonymous Carlingford handbook, Taylor, Jackson
+and Griffiths.
+
+Their samples (extract-v3, 25 December): 20 prose passages from each, spread through it, as
+pipeline:extract picks them with PASSAGES=20. 196 read for $1.2822 in 196 calls (GLM 5.2,
+DeepInfra), no errors; the cap stopped it with 4 of Ferns and all 20 of Doyle unread.
+The price task said $0.77 to $1.10 for 220: it allows 1,500 to 2,500 output tokens a
+passage, and these averaged 3,100, from 771 (Macalister) to 5,619 (Woods' Annals), so
+$0.0021 to $0.0114 a passage. The densest books cost most, because they find most.
+
+| Book | Stories | Placed | Placed a passage | At a site, street or landmark | $ a passage |
+|---|---:|---:|---:|---:|---:|
+| Flood, Enniscorthy | 122 | 68 | 3.40 | 16 | 0.0101 |
+| Woods, Annals of Westmeath | 74 | 49 | 2.45 | 7 | 0.0114 |
+| Flood, Ferns (16 read) | 44 | 27 | 1.69 | 8 | 0.0068 |
+| Griffiths, Chronicles (internal) | 59 | 30 | 1.50 | 6 | 0.0104 |
+| Woods, Sketches of Westmeath | 46 | 26 | 1.30 | 7 | 0.0056 |
+| D'Alton, Drogheda | 33 | 23 | 1.15 | 1 | 0.0051 |
+| Taylor, 1798 (internal) | 46 | 19 | 0.95 | 3 | 0.0067 |
+| Leslie, Kilsaran | 14 | 8 | 0.40 | 0 | 0.0024 |
+| Macalister, Muiredach | 10 | 3 | 0.15 | 0 | 0.0021 |
+| Carlingford handbook (internal) | 15 | 1 | 0.05 | 0 | 0.0049 |
+
+463 stories, 254 placed: 1.30 a passage (the fifty sampled on 19 December: 0.78), 198
+published. Flood's Enniscorthy reads as annals, several dated events to a paragraph, and
+one sentence can make two stories (executions at Ballyowen and at Ballygalbert). Leslie's
+passages are mostly will abstracts and succession lists; Carlingford's, its directory of
+officials and the bay's scenery, with Slieve Gullion spelt "Sliev Gullion". Lost: not in
+Logainm 45 (Paris, Sebastopol, Selskar Priory, Wilson's Hospital), only a county 38,
+outside the book's area 32, several places fit 31, no place named 22. A scan's small l
+for a capital I ("KlLBEGGAN", a heading) is not respelt, so a Kilbeggan story went to the
+barony the book gives, Moycashel. Not changed: seen once.
+
+Three read in full (25 December): Flood's Enniscorthy and Ferns and Woods' Sketches, the
+public books placing most a passage that the day's budget could take. 386 passages for
+$2.41 (the samples' cost a passage said $2.88; Ferns ran cheaper than its 16), 2 of them
+past the 32,000-token limit ($0.047 and $0.058 for nothing) and read on a second try. Then
+steps 5 to 9, step 11 ($0.19: 230 corrections in 182 stories; one call past 16,000 tokens,
+asked again in halves; 11 stories with no answer) and step 10 ($0.30, three bands for 636
+of the 653 the phone can say, two for 17). $2.90 in all, under a cap of $3.20.
+
+| Book | Passages | Stories | Placed | Placed a passage (its sample) | Published |
+|---|---:|---:|---:|---:|---:|
+| Flood, Enniscorthy | 125 | 527 | 317 | 2.54 (3.40) | 307 |
+| Flood, Ferns | 217 | 426 | 244 | 1.12 (1.69) | 239 |
+| Woods, Sketches of Westmeath | 100 | 197 | 115 | 1.15 (1.30) | 113 |
+
+Each sample overstated its book, by 13% (Sketches) to 51% (Ferns). Bands of the 653: 85
+set pieces, 112 good stories, 210 worth a mention, 231 dry records, 15 not a story. The
+Sketches, "historical, traditional, and legendary", rate best (34 set pieces of 109);
+Ferns, the diocese parish by parish, worst (108 dry records of 238).
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

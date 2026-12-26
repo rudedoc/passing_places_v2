@@ -18,6 +18,10 @@
 #   of Wicklow (1886), The Earls of Kildare and the Annals of Ballitore have no
 #   subjects saying Ireland, and were never found. RankBooks turns away the rest
 #   (the Kildare Place Society, a Barry Wicklow in a novel).
+#   Louth, Westmeath and Wexford (25 December) take their towns from the Logainm
+#   cache's towns of each county; their terms leave out words that are English or
+#   name places elsewhere (Ferns, Fore, Moate; Louth, a Lincolnshire town; Dundalk,
+#   in Maryland).
 
 meath:
   name: Meath
@@ -56,3 +60,30 @@ wicklow:
           Wicklow, Arklow, Baltinglass, Carnew, Delgany, Dunlavin, Enniskerry, Glenealy, Kilcoole,
           Kilmacanogue, Rathdrum, Rathnew, Tinahely, Dargle, Glencree, Lough Dan, Lough Bray, Bray Head, Kilruddery,
           Russborough, Coollattin, Shelton Abbey, Joseph Holt, Michael Dwyer] # not Seven Churches: of Asia
+
+louth:
+  name: Louth
+  towns: [Ardee, Carlingford, Castlebellingham, Clogherhead, Collon, Drogheda, Dromiskin, Dundalk, Dunleer,
+          Knockbridge, Omeath, Termonfeckin, Tullyallen]
+  terms: [Monasterboice, Mellifont, Cooley, Cuailgne, Cualnge, Muirthemne, Faughart, Proleek, Slieve Foye,
+          Drogheda, Ardee, Carlingford, Termonfeckin, Clogherhead, Dunleer, Castlebellingham, Omeath, Dromiskin,
+          Greenmount, Oriel] # not Dundalk: in Maryland
+
+westmeath:
+  name: Westmeath
+  towns: [Athlone, Ballymore, Ballynacarrigy, Castlepollard, Clonmellon, Collinstown, Delvin, Kilbeggan, Killucan,
+          Kinnegad, Moate, Mullingar, Raharney, Rathwire, Rochfortbridge, Tyrrellspass]
+  terms: [Uisneach, Usnagh, Uisnech, Lough Ree, Lough Ennell, Lough Owel, Lough Derravaragh, Derravaragh, Lough Lene,
+          Multyfarnham, Tullynally, Fore Abbey, Lissoy,
+          Westmeath, Mullingar, Athlone, Kilbeggan, Tyrrellspass, Castlepollard, Rochfortbridge, Ballynacarrigy,
+          Clonmellon, Killucan, Kinnegad] # not Fore, Moate: English words
+
+wexford:
+  name: Wexford
+  towns: [Adamstown, Arthurstown, Ballycanew, Ballyhack, Bridgetown, Bunclody, Camolin, Castlebridge, Coolgreany,
+          Courtown Harbour, Duncannon, Enniscorthy, Ferns, Fethard, Gorey, Kilmore, New Ross, Newbawn, Oulart,
+          Rosslare, Rosslare Harbour, Taghmon]
+  terms: [Vinegar Hill, Boolavogue, Scullabogue, Oulart Hill, Bannow, Baginbun, Hook Head, Dunbrody, Selskar,
+          Forth and Bargy, Saltee, Carnsore, Tacumshane, Lady's Island, Johnstown Castle, Slieve Coilte,
+          Wexford, Enniscorthy, New Ross, Bunclody, Newtownbarry, Gorey, Taghmon, Rosslare, Ballyhack, Duncannon,
+          Courtown, Camolin, Coolgreany, Arthurstown] # not Ferns: the plant

@@ -1326,3 +1326,185 @@
   read_despite_gate: >-
     Fails on broken paragraphs (3.31%): the transcriber's table of corrections at the end;
     the letters read clean (21 December).
+
+# --- Louth, Westmeath and Wexford, 25 December 2026 ---------------------------
+# 14 of the 39 shortlisted for the three new targets (FINDINGS.md): not national histories
+# passing through, a novel (Convict No. 25), guides, a dialect glossary, farming hints,
+# short articles, nor more than one edition of Taylor or Wheeler. Death years not in the
+# catalogue are from The National Archives (Leslie) and Wikipedia (D'Alton, Cloney).
+# Held back, failing the gate: Hay's History of the insurrection (25.5% unknown words)
+# and Jackson's Narrative (19.6%), printed with the long s, which the scans read as f
+# (fuch, fome, moft); and Cloney's Personal Narrative, a Google scan too garbled to say
+# (^ 4,106 times; 165 of its 182 prose passages over 3% unknown words).
+
+- provider: internet_archive
+  provider_id: "historyofkilsara00lesl"
+  slug: leslie-kilsaran
+  title: "History of Kilsaran union of parishes in the County of Louth"
+  author: "James B. Leslie"
+  published_year: 1908
+  counties: [Louth]
+  rights_status: public_release # Leslie died 1952 (The National Archives)
+  text_url: https://archive.org/download/historyofkilsara00lesl/historyofkilsara00lesl_djvu.txt
+  sha256: 1b885272ea32b06554ba1399eaa6fd3ab0c4aea9513d7eb804f6ae1459942b7d
+  read_despite_gate: >-
+    Fails on unknown words (3.44%) and garbled (3.49): the will abstracts' abbreviation wdtl (272), Latin and old spellings in quoted wills, stray marks and years read as i860; the prose reads clean (25 December).
+
+- provider: internet_archive
+  provider_id: "3756163"
+  slug: dalton-drogheda
+  title: "The history of Drogheda, with its environs"
+  author: "John D'Alton"
+  published_year: 1844
+  counties: [Louth, Meath]
+  rights_status: public_release # D'Alton died 1867
+  text_url: https://archive.org/download/3756163/3756163_djvu.txt
+  sha256: bb036e137980a005833052cd5f29a40dc2783dfa853fa8333cf3440a07622f39
+  read_despite_gate: >-
+    Fails on garbled (4.74) and broken paragraphs (3.36%): stray marks (^ 636 times), tlie, and quoted charters; the narrative reads clean (25 December).
+
+- provider: internet_archive
+  provider_id: "muiredachabbotof00macauoft"
+  slug: macalister-muiredach
+  title: "Muiredach, abbot of Monasterboice, 890-923 A.D.: his life and surroundings"
+  author: "R. A. S. Macalister"
+  published_year: 1914
+  counties: [Louth]
+  rights_status: public_release # Macalister died 1950
+  text_url: https://archive.org/download/muiredachabbotof00macauoft/muiredachabbotof00macauoft_djvu.txt
+  sha256: 6a70151bdb7241488230d1790f7a37edb2cfc00b6f087599e567b811a16370ae
+  read_despite_gate: >-
+    Fails on broken paragraphs (3.33%): figure captions and quoted Old English verse; the book reads clean (25 December).
+
+- provider: internet_archive
+  provider_id: "apicturesquehan00unkngoog"
+  slug: carlingford-handbook
+  title: "A Picturesque Handbook to Carlingford Bay, and the Watering Places in Its Vicinity"
+  author: null # anonymous
+  published_year: 1846
+  counties: [Louth, Down]
+  rights_status: internal_research # anonymous: no death year
+  text_url: https://archive.org/download/apicturesquehan00unkngoog/apicturesquehan00unkngoog_djvu.txt
+  sha256: 92fa1ff58891c37fd37a48fae07ea0c6b0393ecba0f68a628a199c0008193bca
+  read_despite_gate: >-
+    Fails on unknown words (5.1%), garbled (9.88) and broken paragraphs (3.21%): stray marks and a scanner's regular errors (tlie, coimty, moimtain), which step 11 corrects, and the directory of officials; the descriptions read (25 December).
+
+- provider: internet_archive
+  provider_id: "annalsofwestmeat00wooduoft"
+  slug: woods-annals-westmeath
+  title: "Annals of Westmeath, ancient and modern"
+  author: "James Woods"
+  published_year: 1907
+  counties: [Westmeath]
+  rights_status: public_release # Woods died 1916
+  text_url: https://archive.org/download/annalsofwestmeat00wooduoft/annalsofwestmeat00wooduoft_djvu.txt
+  sha256: c046c0309fc3405a06b8873294ef42404e7494939c7f359c9862ef1168f5ae81
+
+- provider: internet_archive
+  provider_id: "ancientmodernske00wood_0"
+  slug: woods-sketches-westmeath
+  title: "Ancient and modern sketches of the County Westmeath: historical, traditional, and legendary"
+  author: "James Woods"
+  published_year: 1890
+  counties: [Westmeath]
+  rights_status: public_release # Woods died 1916
+  text_url: https://archive.org/download/ancientmodernske00wood_0/ancientmodernske00wood_0_djvu.txt
+  sha256: dac0869440a038b02a2d7d6552bcfe6a4adf95ae52008cb7584d1c312764ff59
+
+- provider: internet_archive
+  provider_id: "historyofinsurre0000unse"
+  slug: hay-wexford-insurrection
+  title: "History of the insurrection of the County of Wexford, A.D. 1798"
+  author: "Edward Hay"
+  published_year: 1803
+  counties: [Wexford]
+  rights_status: public_release # Hay died 1826
+  text_url: https://archive.org/download/historyofinsurre0000unse/historyofinsurre0000unse_djvu.txt
+  sha256: b2879efdac7a5e80ada603cee179942f1bfd5f3ebb43a41d90fc7bd715ff79d5
+
+- provider: internet_archive
+  provider_id: "historyofrisepro00tayl_0"
+  slug: taylor-wexford-rebellion
+  title: "A history of the rise, progress and suppression of the rebellion in the county of Wexford, in the year 1798"
+  author: "George Taylor"
+  published_year: 1829
+  counties: [Wexford]
+  rights_status: internal_research # George Taylor's death year unknown (fl. 1798-1829)
+  text_url: https://archive.org/download/historyofrisepro00tayl_0/historyofrisepro00tayl_0_djvu.txt
+  sha256: 864675f56fa85dcba8ed3cc0e198c0b779a15cfa5423e34082dc35f493bb6911
+  read_despite_gate: >-
+    Fails on broken paragraphs (3.47%): quoted letters and orders set apart; the narrative reads clean (25 December).
+
+- provider: internet_archive
+  provider_id: "apersonalnarrat01thomgoog"
+  slug: cloney-narrative
+  title: "A Personal Narrative of Those Transactions in the County Wexford, in which the Author was Engaged, during the Awful Period of 1798"
+  author: "Thomas Cloney"
+  published_year: 1832
+  counties: [Wexford]
+  rights_status: public_release # Cloney died 1850
+  text_url: https://archive.org/download/apersonalnarrat01thomgoog/apersonalnarrat01thomgoog_djvu.txt
+  sha256: 8eba358db5fc2d80b128407e2758324e8d9b8b62fd37caf01c4e88964879fe52
+
+- provider: internet_archive
+  provider_id: "narrativeofsuffe00jack"
+  slug: jackson-narrative
+  title: "A narrative of the sufferings and escape of Charles Jackson, late resident at Wexford in Ireland"
+  author: "Charles Jackson"
+  published_year: 1803
+  counties: [Wexford]
+  rights_status: internal_research # Charles Jackson's death year unknown
+  text_url: https://archive.org/download/narrativeofsuffe00jack/narrativeofsuffe00jack_djvu.txt
+  sha256: 0da0f5859bb1bdf6f33e8b702aa0df3ded4dfeb6f06e95e0ee26285b4ec7366d
+
+- provider: internet_archive
+  provider_id: "chroniclesofcoun00grif"
+  slug: griffiths-chronicles-wexford
+  title: "Chronicles of the County Wexford, brought down to the year 1877"
+  author: "George Griffiths"
+  published_year: 1877 # the catalogue says 1890; the title page brings it down to 1877
+  counties: [Wexford]
+  rights_status: internal_research # George Griffiths' death year unknown
+  text_url: https://archive.org/download/chroniclesofcoun00grif/chroniclesofcoun00grif_djvu.txt
+  sha256: e5f0ded3f002263d5e0b1e9a973a3f0c8b55e60a7a4fba13a10a3a1d846273d2
+  read_despite_gate: >-
+    Fails on unknown words (6.0%) and garbled (6.39): old spellings of the documents it quotes (towne, plott, castell, alsoe), stray marks and tlie; the chronicle reads clean (25 December).
+
+- provider: internet_archive
+  provider_id: "historyofennisco00floo"
+  slug: flood-enniscorthy
+  title: "History of Enniscorthy"
+  author: "W. H. Grattan Flood"
+  published_year: 1898
+  counties: [Wexford]
+  rights_status: public_release # Grattan Flood died 1928
+  text_url: https://archive.org/download/historyofennisco00floo/historyofennisco00floo_djvu.txt
+  sha256: dde4180e93894b595735316898b453a72efe1bd2afd75fcca3aab44445ac0639
+  read_despite_gate: >-
+    Fails on garbled (3.54): stray marks (^ 224 times); the book reads clean (25 December).
+
+- provider: internet_archive
+  provider_id: "historyofdiocese00floo"
+  slug: flood-ferns
+  title: "History of the diocese of Ferns"
+  author: "W. H. Grattan Flood"
+  published_year: 1916
+  counties: [Wexford]
+  rights_status: public_release # Grattan Flood died 1928
+  text_url: https://archive.org/download/historyofdiocese00floo/historyofdiocese00floo_djvu.txt
+  sha256: 9036a5fc1c2b2a564e3c106204a20e5bf429beced086d268a39788a22eb7ad5b
+  read_despite_gate: >-
+    Fails on garbled (6.06): years read as i8th, i6th and i860, stray marks, and the lists of clergy; the prose reads clean (25 December).
+
+- provider: internet_archive
+  provider_id: "notesgleaningsre00doyl"
+  slug: doyle-notes-wexford
+  title: "Notes and gleanings relating to the county of Wexford in its past and present conditions"
+  author: "Martin Doyle"
+  published_year: 1868
+  counties: [Wexford]
+  rights_status: public_release # Martin Doyle (William Hickey) died 1875
+  text_url: https://archive.org/download/notesgleaningsre00doyl/notesgleaningsre00doyl_djvu.txt
+  sha256: 628d37f97f7a42842a5eb5199e13b0fe9a7fc34d776e6029d2f93988b28e7075
+  read_despite_gate: >-
+    Fails on broken paragraphs (5.56%): the tables of acreage and stock, and old spellings in quoted documents; the notes read clean (25 December).
