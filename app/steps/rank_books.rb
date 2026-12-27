@@ -7,7 +7,7 @@
 # only orders, and a book is worth reading if a sample of it yields. A book
 # judged before keeps its verdict, so running again pays only for new books.
 class RankBooks
-  VERSION = "rank-v2"
+  VERSION = "rank-v3"
   SHORTLIST = 25
   PER_WORK = 2 # volumes: if they yield, read the rest
   MIN_BYTES = 40_000 # about ten passages: less is an article or a pamphlet
@@ -109,6 +109,8 @@ class RankBooks
     ordered.each_with_index.map do |(candidate, verdict, llm_call_id), index|
       outcome, reason, found = judge(candidate, verdict, kept)
       kept[candidate.copy_key] = candidate.identifier if outcome == "shortlisted"
+      ours = outcome == "shortlisted" ? candidate.maybe_ours(@library ||= Book.pluck(:title, :slug)) : []
+      reason += " We have the same work: #{ours.join(', ')}. Check it is not a copy before fetching." if ours.any?
       row(candidate, verdict, llm_call_id, found.to_h, rank: index + 1, outcome:, reason: "Rank #{index + 1} of #{ordered.size}. #{reason}")
     end
   end

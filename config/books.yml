@@ -4,8 +4,9 @@
 # from text_url if that file is missing, and refused if its SHA-256 differs.
 #
 # rights_status: public_release when every person named died more than 70 years
-# ago; internal_research while a death year is unknown. A book being online does
-# not license it.
+# ago; internal_research while a death year is unknown; blocked for a book kept
+# off the map whatever its rights (a second copy of one we have). A book being
+# online does not license it.
 #
 # counties: the counties the book is about, as Logainm names them. ChoosePlace
 # keeps candidates there when a passage gives no larger place. Leave it empty
@@ -1357,7 +1358,7 @@
   author: "John D'Alton"
   published_year: 1844
   counties: [Louth, Meath]
-  rights_status: public_release # D'Alton died 1867
+  rights_status: blocked # D'Alton died 1867, but this is a second copy of drogheda-1 and drogheda-2, bound as one: off the map (27 December)
   text_url: https://archive.org/download/3756163/3756163_djvu.txt
   sha256: bb036e137980a005833052cd5f29a40dc2783dfa853fa8333cf3440a07622f39
   read_despite_gate: >-

@@ -436,3 +436,5 @@ Holt's second volume, dropped on 21 December (set abroad); and 13 texts of five 
 of Ireland cited in *Irish Historical Studies*, sampled on 21 December. Texts are kept in
 `storage/books` (not in Git) and checked against the SHA-256 in the list. A book whose
 author or editor has no known death year is `internal_research` until checked.
+A second copy of a book we have is `blocked`: kept, off the map. RankBooks says on the shortlist
+when the library has the same work and one of the two gives no volume, to be checked before fetching.

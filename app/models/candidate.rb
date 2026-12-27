@@ -32,5 +32,14 @@ class Candidate < ApplicationRecord
 
   def volume_known? = copy_key.last.present?
 
+  # The library's books of the same work where this record or the book gives no volume:
+  # a volume we lack, or ours bound as one, as D'Alton's Drogheda was (FINDINGS, 27 December).
+  def maybe_ours(library)
+    library.filter_map do |title, slug|
+      work, volume = self.class.copy_key(title)
+      slug if self.class.same_work?(work, work_key) && (volume.blank? || !volume_known?)
+    end
+  end
+
   def kept? = outcome == "kept"
 end

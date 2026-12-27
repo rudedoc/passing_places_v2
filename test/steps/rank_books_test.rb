@@ -91,4 +91,18 @@ class RankBooksTest < ActiveSupport::TestCase
     assert_equal ranked.map(&:outcome), again.map(&:outcome)
     assert_equal ranked.map(&:llm_call_id), again.map(&:llm_call_id)
   end
+
+  test "says when the library has the same work and one of the two gives no volume" do
+    create_book(title: "The history of Drogheda, with its environs, vol. 1", slug: "drogheda-1")
+    create_book(title: "The history of Drogheda, with its environs, vol. 2", slug: "drogheda-2")
+    books = [ kept("bound-as-one", "The history of Drogheda [microform] : with its environs", 1),
+              kept("vol3", "The history of Drogheda, with its environs", 2, volume: "v. 3") ]
+    archive = FakeArchive.new({}, books.to_h { |book| [ book.identifier, TEXT ] })
+
+    by_book = RankBooks.call(MEATH, client: FakeModel.new({ books: books.map { |book| verdict(book) } }), archive:).index_by { |ranking| ranking.candidate.identifier }
+
+    assert_equal %w[shortlisted shortlisted], by_book.values.map(&:outcome), "said, not turned away: it may be a volume we lack"
+    assert_match "We have the same work: drogheda-1, drogheda-2. Check it is not a copy before fetching.", by_book["bound-as-one"].reason
+    assert_no_match "same work", by_book["vol3"].reason, "a numbered volume we lack is another book"
+  end
 end

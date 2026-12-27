@@ -2353,6 +2353,22 @@ mostly. The map has 6,990 published stories; the eleven books gave 1,427 of them
 the phone can say: 194 set pieces, 257 good stories, 440 worth a mention, 437 dry records,
 30 not a story.
 
+**D'Alton's Drogheda was a second copy (rank-v3, 27 December).** The library had it since
+19 December as two volumes, drogheda-1 and drogheda-2 (384 published); dalton-drogheda is
+the same 1844 work bound as one, from another scan, and the worse one (garbled 4.74, against
+3.03 and 2.15). 331 of its 359 published stories were at places the two volumes already
+have a story at. Reading it cost $1.82, sample included, and a share of steps 10 and 11.
+FindBooks missed it: it turns away another copy only by the same title words and the same
+volume, and this record gives no volume. It is now `blocked` (kept, off the map): 6,631
+stories published, Louth's 642 down to 418, the eleven books' 1,427 to 1,068. Turning away a
+record of a work we have whenever one side gives no volume was tried and dropped: over the
+candidates found so far it would also turn away Gilbert's History of the City of Dublin,
+vols. 1 and 2 (we have vol. 3, its title giving no volume), six volumes of the Kildare
+Journal, and two records of Ball's County Dublin with no part given (we have parts 1, 4
+and 6): volumes we may lack. So RankBooks now says it on the
+shortlist instead, "We have the same work: … Check it is not a copy before fetching", and a
+person checks before the download is asked for.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:
