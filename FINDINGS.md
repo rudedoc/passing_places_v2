@@ -2331,6 +2331,28 @@ set pieces, 112 good stories, 210 worth a mention, 231 dry records, 15 not a sto
 Sketches, "historical, traditional, and legendary", rate best (34 set pieces of 109);
 Ferns, the diocese parish by parish, worst (108 dry records of 238).
 
+Two more read in full, and Doyle's sample (26 and 27 December): Woods' Annals of
+Westmeath and D'Alton's Drogheda, 558 passages, and Doyle's 20, for $3.50 (the samples'
+cost a passage said $4.35; the Annals ran at $0.0078 a passage, not its sample's $0.0114).
+One passage ran past 32,000 tokens and was read on a second try. Then steps 5 to 11 on
+every published story of the eleven books not yet proofread or rated: step 11 $0.36 (346
+corrections; 40 stories with no answer, 5% of the 729 sent, against 2% the day before), step
+10 $0.40 (one call past 16,000 tokens, asked again in halves). $4.26 in all, under a cap of
+$5.25.
+
+| Book | Passages | Stories | Placed | Placed a passage (its sample) | Published |
+|---|---:|---:|---:|---:|---:|
+| Woods, Annals of Westmeath | 243 | 742 | 398 | 1.64 (2.45) | 392 |
+| D'Alton, Drogheda | 355 | 710 | 381 | 1.07 (1.15) | 359 |
+| Doyle, Notes and gleanings (sample) | 20 | 11 | 6 | 0.30 | 6 |
+
+The Annals' sample overstated it by 49%, Drogheda's by 7%. Doyle's notes are the
+county's farming, acreage and estates: not read further. Of Drogheda's 359 published, 33
+are too long to say and 16 keep a word the dictionary does not know, its quoted charters
+mostly. The map has 6,990 published stories; the eleven books gave 1,427 of them, 1,358
+the phone can say: 194 set pieces, 257 good stories, 440 worth a mention, 437 dry records,
+30 not a story.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:
