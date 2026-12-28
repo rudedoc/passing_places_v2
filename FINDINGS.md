@@ -2369,6 +2369,203 @@ and 6): volumes we may lack. So RankBooks now says it on the
 shortlist instead, "We have the same work: … Check it is not a copy before fetching", and a
 person checks before the download is asked for.
 
+**Offaly, Laois and Kilkenny (27 December).** Step 0 found 77, 31 and 241 books and kept
+20, 7 and 163; Offaly and Laois are thin, their 1800s books saying King's County and Queen's
+County, and Kilkenny's are crowded with state papers (22 volumes of the Ormonde manuscripts'
+calendar) that ranking turned away. Ranking cost $0.043 in 7 calls and shortlisted 6, 4 and
+25. 15 fetched (9.6 MB). The gate passed only Cooke's Birr; 13 read despite it (their quoted
+Latin and Tudor spellings, dialect in Otway, the scanner's li for h in Carrigan's vol. 4);
+Graves and Prim's St. Canice is held back, its two-column footnotes read across into the
+text. Healy's Kilkenny and Monahan's Ardagh and Clonmacnoise have no death year for their
+authors, so are internal research.
+
+Their samples: 260 passages, 20 from each or all of a short one, for $1.33 (the price task
+said $0.91 to $1.31); two calls came back empty and were asked again.
+
+| Book | Passages read | Stories | Placed | Placed a passage | $ a passage |
+|---|---:|---:|---:|---:|---:|
+| Cooke, Birr | 20 | 54 | 36 | 1.80 | 0.0070 |
+| Prendergast, The clearing of Kilkenny (all) | 14 | 19 | 15 | 1.07 | 0.0044 |
+| Carrigan, Ossory vol. 3 | 20 | 30 | 20 | 1.00 | 0.0049 |
+| Prim, The way-side crosses (all) | 13 | 16 | 11 | 0.85 | 0.0043 |
+| O'Byrne, Queen's County | 20 | 54 | 15 | 0.75 | 0.0077 |
+| Otway, A tour in Connaught | 20 | 28 | 15 | 0.75 | 0.0062 |
+| Graves, Tribes of Ossory (all) | 13 | 18 | 9 | 0.69 | 0.0059 |
+| Monahan, Ardagh and Clonmacnoise (internal) | 20 | 30 | 11 | 0.55 | 0.0050 |
+| Prim, Kilkenny inns | 20 | 33 | 10 | 0.50 | 0.0052 |
+| O'Hanlon, St Aengus | 20 | 20 | 9 | 0.45 | 0.0040 |
+| Prendergast, The three Brennans | 20 | 24 | 8 | 0.40 | 0.0034 |
+| Hore, The map of Leix | 20 | 33 | 7 | 0.35 | 0.0054 |
+| Carrigan, Ossory vol. 4 | 20 | 18 | 7 | 0.35 | 0.0030 |
+| Healy, Kilkenny (internal) | 20 | 20 | 6 | 0.30 | 0.0046 |
+
+397 stories, 179 placed: 0.69 a passage, against 1.30 for Louth, Westmeath and Wexford's,
+157 published. Many stop at a county (59) or a parish (54). Carrigan's vol. 4 finds few
+stories in its scan; Prendergast's Clearing places well, but in Dublin and Youghal, not
+Kilkenny. Lost: not in Logainm 62 (Seir Kieran as "Saygher", "Shyr" and "Seir Kyran", none
+respelt to Seirkieran; "Queen's County" ×8, which LookUpPlace asks for by that name),
+outside the book's area 36, no place named 25, several places fit 23.
+
+Read in full (choose-v18): Cooke's Birr, Carrigan's vol. 3 and O'Byrne, and the rest of four
+short ones, 635 passages for $3.30 ($0.0052 a passage; one ran to the token limit and was
+asked again), then proofreading $0.44 and rating $0.33 for the 14 books' stories: $4.07 in
+all, under the cap of $4.50.
+
+| Book | Passages | Stories | Published | A passage |
+|---|---:|---:|---:|---:|
+| Cooke, Birr | 168 | 494 | 271 | 1.61 |
+| O'Byrne, Queen's County | 115 | 322 | 110 | 0.96 |
+| Carrigan, Ossory vol. 3 | 385 | 444 | 241 | 0.63 |
+| Prim, Kilkenny inns | 22 | 38 | 10 | 0.45 |
+| O'Hanlon, St Aengus | 35 | 29 | 14 | 0.40 |
+| Prendergast, The three Brennans | 28 | 31 | 10 | 0.36 |
+| Hore, The map of Leix | 22 | 38 | 7 | 0.32 |
+
+The 14 books publish 722 (the phone can say 673; bands 1 to 5: 20, 221, 211, 134, 87). On
+the map now by the county of the place: Offaly 382, Kilkenny 297, Laois 106. Not yet judged.
+
+**A bridge in Donegal for one on the Shannon (choose-v18, 27 December).** Story 13430,
+from Carte's Ormond, has Castlehaven leave "Bryan's bridge" on the Shannon (O'Briensbridge,
+by Castleconnell); it was pinned at Bryan's Bridge in Donegal, Logainm's only place of the
+name. A book about all of Ireland whose story gives no larger place sets no bounds, and
+ChoosePlace refused only a lone townland there. Of the 16 published stories from such books
+placed as the only candidate with no larger place, 5 were wrong: that bridge, "St. Thomas's
+Island" at Limerick twice (put in Saint Thomas's parish, Dublin), "St. Patrick's church" in
+Dublin (a church site in Leitrim) and Muskerry, the barony (a street in Cork). The 11 right
+were cities, towns, a village, bays, castles and Mellifont Abbey. Now a street, bridge,
+church site or parish named for a saint is not chosen alone there either. Steps 6 to 8 run
+again on the 13 such books: those 5 unplaced, no other story changed (261 placed, now 256).
+
+**Off the map when judged wrong (27 December).** That bridge had been judged wrong on 24
+December, with St Patrick's and Muskerry; choose-v17 took townlands only, so they stayed on
+the map. They were not alone: 111 stories judged wrong where they stood were published, and
+156 judged doubtful, all judged before today. Their causes are spread: a namesake in the
+book's own counties 25, a wrong landmark 21, a place abroad 12, a town elsewhere 12, other
+12, a street named after a place or an estate 11, a larger place that misses 11, a wrong
+heading 5, a county read as a town 2. By ChoosePlace's first rule: book_area 26 (4.4% of
+592 judged), only_candidate 24 (4.1% of 579), within 16 (2.4% of 664), county 10 (11.6% of
+86), city_elsewhere 10 (2.1% of 475), near 8 (14.3% of 56). A rule for one cause moves 10 to
+25 stories, and each new county brings new kinds: 18 versions of ChoosePlace in 14 days.
+
+One general check was measured against the 3,845 verdicts on current marks: how far a pin
+lies from every other place on the map from its passage and the two either side.
+
+| Nearest other place | Judged | Right | Wrong |
+|---|---:|---:|---:|
+| 0 to 25 km | 3,175 | 94.3% | 64 (2.0%) |
+| 25 to 50 km | 185 | 84.9% | 11 (5.9%) |
+| 50 to 100 km | 108 | 86.1% | 7 (6.5%) |
+| Over 100 km | 90 | 78.9% | 10 (11.1%) |
+| None | 287 | 91.6% | 19 (6.6%) |
+
+A far pin is more often wrong, but a rule at 100 km would take 10 of the 111 and 71 right
+ones with them; not made. Decided instead: a story judged wrong where it stands is left off
+the public pages (`Story.published`; `Story.publishable` is the map before the verdicts),
+until a step moves it and the verdict goes stale. 6,783 publishable, 6,672 published. A
+step's rules change only when one cause is 1% or more of a batch judged blind, measured
+first; books about all of Ireland (72.4% right of 58) are left aside.
+
+**What goes with a wrong place (27 December).** Nothing is stored as a confidence, but what
+the steps record was measured against the 3,845 verdicts on current marks (111 wrong, 156
+doubtful):
+
+| Marker | Least often wrong | Most often wrong |
+|---|---|---|
+| The book's stories at the place | 5 or more: 1.1% of 2,166 | this one only: 7.0% of 799 |
+| The mark | a settlement 1.4% of 1,975, a city 1.2% of 402, an SMR landmark 1.4% of 209 | an OpenStreetMap landmark 11.8% of 170, a feature 7.1% of 113, a townland 6.1% of 344, a parish 5.0% of 360 |
+| ChoosePlace's first rule | not_modern 0.3% of 607, within 2.4% of 663 | near 14.3% of 56, county 11.6% of 86 |
+| The place and the book's counties | in them: 2.5% of 2,979 | outside them: 4.5% of 707 |
+| Logainm's candidates | 2 to 5: 2.7% of 2,326 | one: 4.2% of 601 |
+
+Logainm's approximate points are no worse (1.6% of 1,095 wrong). Three of them, counted: a
+fine mark (a parish, townland, street, feature or OpenStreetMap landmark), a rule of near or
+county, and the book's only story at the place.
+
+| Of the three | Judged | Right | Wrong | Doubtful | Published, no verdict on its mark |
+|---|---:|---:|---:|---:|---:|
+| None (A) | 2,264 | 96.9% | 0.6% | 2.5% | 1,674 of 3,927 |
+| One (B) | 1,083 | 88.5% | 4.7% | 6.8% | 925 of 1,961 |
+| Two or three (C) | 498 | 85.5% | 9.2% | 5.2% | 332 of 784 |
+
+The lines were drawn after looking, so they are to be tested on verdicts not yet made; and
+they go with the errors, not cause them (a town a book returns to is often a large one). At
+these rates about 85 wrong stories are published without a verdict, some 75 of them in B and
+C, so those 1,257 are judged next.
+
+**Judged blind**: all 1,257 (26 fresh reviewers, seed 20261230; files in `tmp/verdicts/tiers_bc/`):
+**85.7% right** (83.6% to 87.5%), 79 wrong (6.3%), 98 doubtful, 3 index or unknown. The tiers
+held on stories they were not drawn from: B 5.1% wrong of 925 (4.7% before), C 9.6% of 332
+(9.2%). The 79 are off the map: 6,672 published, now 6,593; 190 held back in all. Every
+published story with one of the three markers now has a verdict; the 1,674 left unjudged
+are all of tier A (0.6% wrong).
+
+| By mark | Judged | Wrong | | By first rule | Judged | Wrong |
+|---|---:|---:|---|---|---:|---:|
+| parish | 383 | 15 | | only_candidate | 275 | 9 |
+| townland | 327 | 19 | | within | 252 | 15 |
+| settlement | 217 | 19 | | book_area | 133 | 12 |
+| OpenStreetMap landmark | 99 | 17 (17.2%) | | city_elsewhere | 88 | 9 |
+| feature | 79 | 1 | | near | 56 | 10 (17.9%) |
+| street | 54 | 3 | | county | 32 | 7 (21.9%) |
+| SMR landmark | 42 | 2 | | far | 26 | 7 (26.9%) |
+
+The 79 by cause: a namesake in the book's counties 26 (2.1% of the batch), a town elsewhere
+17 (1.4%), a wrong landmark 12, a larger place that misses 10, abroad 7, other 7. The two
+over 1%:
+- **A namesake in the book's counties** (26) has no one shape: a townland of the name
+  elsewhere in the county (Carrick, Blackwater, Lambstown, Ballinlug), a Dublin street or
+  church of the name outside the city (Mary's Lane, King Street, St. Mary's), a place a
+  book about Ossory has in Kilkenny city put in Laois (St. John's, twice).
+- **A town elsewhere** (17) mostly has one: a book about a county whose small place Logainm
+  lacks by that spelling, put at a town of the name in another county. By near, which keeps
+  a town by the book's own name wherever the larger place is (Taghmon ×2 at Wexford's for
+  Delvin's, Moylough at Galway's for Oldcastle's, Donore ×2 at Meath's for Horseleap's, Shee
+  Hospital at Hospital, Limerick), and by city_elsewhere (Baltimore, Cork, ×2 for Ballymore
+  Loughsewdy; Ballinakill, Durrow and Ballyconnell in the wrong county).
+Worst books: Woods' Annals 15 wrong of 220, Flood's Enniscorthy 8 of 136, *The Police
+Magistrate* 7 of 41. All verdicts on current marks: 5,109 judged, 91.1% right, 3.7% wrong.
+
+**A town elsewhere, measured and not changed (choose-v18, 28 December).** 30 verdicts of a
+town elsewhere stand on current marks. By city_elsewhere, 10; by near's own town, 9; by only_candidate
+4; the rest one or two to a rule. city_elsewhere is mostly right: of a town elsewhere with no larger place
+judged, 244 right, 13 wrong, 24 doubtful; of a city, 1 wrong of 225. Dropping it would lose
+some twenty right for each wrong. Near's own town splits by distance from the larger place:
+beyond 50 km 9 of 11 wrong (Taghmon, Moylough, Donore, Charleville, Killeigh, Hospital), within
+35 km 11 of 14 right (Bray for Blackrock, Ballymore Eustace for Wicklow), nothing between. Keeping
+the own town only within 50 km, run on every lookup and rolled back (`tmp/verdicts/change_own_town.txt`):
+43 stories change; 5 wrong leave the map, 4 wrong move to their larger place (Delvin's town
+twice for Taghmon, a cemetery at Oldcastle for Moylagh, Horseleap for Donore: three of them
+still wrong by their notes), 2 right leave (Clones ×2), and 14 unjudged arrive by the far
+path. The 9 wrong were already off the map, so on the map the change removes nothing, loses
+two right, and brings back four that moved, to be judged again. The shape is 9 of 5,109
+judged (0.2%), under 1% alone. Not made: the verdicts keep them off.
+
+**Offaly, Laois and Kilkenny judged blind (28 December).** All 622 published from the 14
+books without a verdict (13 fresh reviewers, seed 20261228; `tmp/verdicts/offaly_laois_kilkenny/`):
+**85.4% right** (82.4% to 87.9%), 16 wrong (2.6%, 1.6% to 4.1%), 65 doubtful, 10 index or
+unknown. The 16 are off the map: 7,348 publishable, 7,142 published, 206 held back in all.
+
+| Book | Judged | Wrong | Doubtful |
+|---|---:|---:|---:|
+| Cooke, Birr | 255 | 3 | 34 |
+| Carrigan, Ossory vol. 3 | 233 | 6 | 8 |
+| O'Byrne, Queen's County | 96 | 3 | 20 |
+| the eight others | 38 | 4 | 3 |
+
+The wrong are scattered: a larger place that misses 5, a town elsewhere 4 (Clonmacnoise at
+Cloyne ×2, Tulla at Clare's for Ballyadams's), a wrong landmark 2, abroad 2 (Whitehall in
+London ×2), a namesake in the book's counties 2, a county as a town 1. None is 1% of the
+batch. The doubtful are mostly one cause, the larger place missing (46 of 65): 41 of them a parish's 3 km
+circle, 23 at Clonmacnoise, whose monastic site lies about 3 km from Logainm's point for the
+parish, on the rim: reviewers called 22 of the 46 there right, 24 doubtful. Doubtful stays on
+the map.
+
+The tiers held less well on books they were not drawn from: A 1.7% wrong of 354 (0.6% on the
+books before), B 4.0% of 224 (5.1%), C 2.3% of 44 (9.6%). They still order A below B, but C,
+only 44 (townlands and parishes), had 42 right. A new book is judged in full, not by tier. All verdicts on current
+marks: 5,731 judged, 90.5% right, 3.6% wrong; 1,617 published never judged, none from these
+books.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

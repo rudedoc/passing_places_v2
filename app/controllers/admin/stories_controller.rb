@@ -6,6 +6,7 @@ class Admin::StoriesController < Admin::BaseController
     @lookup = @story.lookup
     @choice = @lookup&.choice
     @pin = @choice&.pin
+    @verdict = Verdicts.rows[@story.id]
     @candidates = @lookup ? @lookup.candidates.to_a.sort_by { |place| place.logainm_id == @choice&.logainm_id ? 0 : 1 } : []
   end
 end

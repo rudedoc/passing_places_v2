@@ -3,7 +3,9 @@
 # from the passage by the standard in BRIEF (FINDINGS: "Every published story
 # checked"). Each keeps the mark it judged (the place, the precision, the
 # landmark) and its circle. When a step moves the story the verdict is stale, but
-# a right verdict holds when only its circle grew. The steps never read it.
+# a right verdict holds when only its circle grew. The steps never read it; the
+# map leaves out a story judged wrong while it stands where it was judged
+# (Story.published), so no known error waits on the map for a rule to move it.
 class Verdicts
   FILE = Rails.root.join("db/verdicts.tsv")
   HEADER = %w[story_id verdict cause note judge judged_on mark radius].freeze
@@ -45,6 +47,17 @@ class Verdicts
       return {} unless file.exist?
 
       file.readlines.drop(1).to_h { |line| row = Row.new(*line.chomp.split("\t", -1)); [ row.story_id.to_i, row ] }
+    end
+
+    # The stories judged wrong that still stand where they were judged. Kept until the
+    # file or a step's output changes: the steps replace their rows, never update them.
+    def wrong_ids
+      key = [ file.to_s, file.exist? && file.mtime, Choice.maximum(:id), Pin.maximum(:id), Landmark.maximum(:id) ]
+      return @wrong_ids.last if @wrong_ids&.first == key
+
+      wrong = rows.select { |_, row| row.verdict == "wrong" }
+      ids = wrong.empty? ? [] : Story.placed.where(id: wrong.keys).preload(:pin, :landmark, :choice).select { |story| state(story, wrong[story.id]) == :fresh }.map(&:id)
+      (@wrong_ids = [ key, ids ]).last
     end
 
     # :fresh, :stale or :unjudged.

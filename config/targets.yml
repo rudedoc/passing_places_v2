@@ -22,6 +22,9 @@
 #   cache's towns of each county; their terms leave out words that are English or
 #   name places elsewhere (Ferns, Fore, Moate; Louth, a Lincolnshire town; Dundalk,
 #   in Maryland).
+#   Offaly, Laois and Kilkenny (27 December) the same; their old names, King's County,
+#   Queen's County and Maryborough, are towns, guarded: Kings County and Queens County
+#   are in New York, and Maryborough in Australia. Not Kells (Meath's), Clara or Belmont.
 
 meath:
   name: Meath
@@ -87,3 +90,30 @@ wexford:
           Forth and Bargy, Saltee, Carnsore, Tacumshane, Lady's Island, Johnstown Castle, Slieve Coilte,
           Wexford, Enniscorthy, New Ross, Bunclody, Newtownbarry, Gorey, Taghmon, Rosslare, Ballyhack, Duncannon,
           Courtown, Camolin, Coolgreany, Arthurstown] # not Ferns: the plant
+
+offaly:
+  name: Offaly
+  towns: [Ballinagar, Ballycumber, Banagher, Birr, Parsonstown, Cloghan, Clonbulloge, Daingean, Philipstown, Edenderry,
+          Ferbane, Geashill, Kilcormac, Killeigh, Moneygall, Shannonbridge, Shinrone, Tullamore,
+          King's County, Kings County]
+  terms: [Offaly, Clonmacnoise, Clonmacnois, Durrow Abbey, Book of Durrow, Seirkieran, Lemanaghan, Rahan, Kinnitty,
+          Leap Castle, Croghan Hill, Monasteroris, Ely O'Carroll, Slieve Bloom,
+          Parsonstown, Philipstown, Tullamore, Edenderry, Ferbane, Shinrone, Kilcormac, Geashill, Shannonbridge,
+          Moneygall] # not Birr, in Switzerland; Banagher, in Derry too; Clara, a name
+
+laois:
+  name: Laois
+  towns: [Abbeyleix, Ballinakill, Ballylynan, Ballyroan, Borris-in-Ossory, Castletown, Durrow, Emo, Mountmellick,
+          Mountrath, Port Laoise, Portlaoise, Maryborough, Portarlington, Stradbally, Rathdowney,
+          Queen's County, Queens County]
+  terms: [Laois, Leix, Laoighis, Dunamase, Aghaboe, Timahoe, Killeshin, Clonenagh, Ballyfin,
+          Abbeyleix, Mountmellick, Mountrath, Portlaoise, Ballinakill, Ballyroan, Borris-in-Ossory,
+          Rathdowney] # not Portarlington, Stradbally: in Australia, Waterford
+
+kilkenny:
+  name: Kilkenny
+  towns: [Ballyragget, Bennettsbridge, Callan, Castlecomer, Fiddown, Freshford, Goresbridge, Gowran, Graiguenamanagh,
+          Inistioge, Johnstown, Kilmacow, Knocktopher, Mooncoin, Paulstown, Piltown, Thomastown, Urlingford]
+  terms: [Ossory, Jerpoint, St. Canice, Saint Canice, Dunmore Cave, Kells Priory, Kilfane, Tullaherin, Kilree,
+          Kilkenny, Graiguenamanagh, Inistioge, Thomastown, Castlecomer, Ballyragget, Bennettsbridge, Knocktopher,
+          Urlingford, Mooncoin, Goresbridge] # not Callan, Gowran: surnames; Freshford, by Bath

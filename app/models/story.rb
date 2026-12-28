@@ -16,9 +16,13 @@ class Story < ApplicationRecord
   # place Logainm gives only as a county is the only point there is.
   scope :placed, -> { joins(:pin).left_joins(:landmark).where("pins.latitude IS NOT NULL OR landmarks.outcome = 'found'") }
 
-  # What the public pages show: stories on the map whose quote is in the book,
-  # from books cleared for public release (books.rights_status decides).
-  scope :published, -> { placed.joins(:book).where(quote_found: true, books: { rights_status: "public_release" }) }
+  # Stories that may go on the map: placed, their quote in the book, from books
+  # cleared for public release (books.rights_status decides).
+  scope :publishable, -> { placed.joins(:book).where(quote_found: true, books: { rights_status: "public_release" }) }
+
+  # What the public pages show: those, less the stories judged wrong where they are
+  # now (Verdicts), which come back to be judged again when a step moves them.
+  scope :published, -> { publishable.where.not(id: Verdicts.wrong_ids) }
 
   # Where the map puts the story: at the landmark its book names, when FindLandmark found
   # one, else at its pin.

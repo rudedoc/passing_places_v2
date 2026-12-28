@@ -1509,3 +1509,202 @@
   sha256: 628d37f97f7a42842a5eb5199e13b0fe9a7fc34d776e6029d2f93988b28e7075
   read_despite_gate: >-
     Fails on broken paragraphs (5.56%): the tables of acreage and stock, and old spellings in quoted documents; the notes read clean (25 December).
+
+# --- Offaly, Laois and Kilkenny, 27 December 2026 -------------------------------
+# 15 of the 35 shortlisted for the three targets (FINDINGS.md): not the annals of all Ireland,
+# a gravestone catalogue, a controversy, national history, nor the short and narrow pieces.
+# Death years not in the catalogue are from Ask About Ireland (Cooke) and Wikipedia.
+# Held back, failing the gate: Graves and Prim's St. Canice, whose footnotes, set in two
+# columns, are read across the page into the text (12.7% unknown words, 6.35% broken
+# paragraphs); three more copies of it were shortlisted and turned away.
+
+- provider: internet_archive
+  provider_id: "earlyhistoryofto00cookuoft"
+  slug: cooke-birr
+  title: "The early history of the town of Birr, or Parsonstown"
+  author: "Thomas Lalor Cooke"
+  published_year: 1875
+  counties: [Offaly]
+  rights_status: public_release # Cooke died 1869 (Ask About Ireland)
+  text_url: https://archive.org/download/earlyhistoryofto00cookuoft/earlyhistoryofto00cookuoft_djvu.txt
+  sha256: 722c44e8a71c3347d457b3cc4fac2884138ef08afec2cf8c5b4310a6e40e75a5
+
+- provider: internet_archive
+  provider_id: "tourinconnaughtc00otwaiala"
+  slug: otway-tour-connaught
+  title: "A tour in Connaught: comprising sketches of Clonmacnoise, Joyce country, and Achill"
+  author: "Caesar Otway"
+  published_year: 1839
+  counties: [Offaly, Galway, Mayo]
+  rights_status: public_release # Otway died 1842
+  text_url: https://archive.org/download/tourinconnaughtc00otwaiala/tourinconnaughtc00otwaiala_djvu.txt
+  sha256: 0392d5cb11bbfdb39718f0a451e66b160e50cf2c835475e4dc1b1808fb11ead9
+  read_despite_gate: >-
+    Fails on broken paragraphs (4.06%): dialogue set as short lines, and its dialect (crathur, dacent, jist) unknown words; 172 of its 180 prose passages under 3% unknown (27 December).
+
+- provider: internet_archive
+  provider_id: "MN42005ucmf_2"
+  slug: monahan-ardagh-clonmacnoise
+  title: "Records relating to the dioceses of Ardagh and Clonmacnoise"
+  author: "John Monahan"
+  published_year: 1886
+  counties: [Longford, Leitrim, Westmeath, Offaly]
+  rights_status: internal_research # John Monahan's death year unknown
+  text_url: https://archive.org/download/MN42005ucmf_2/MN42005ucmf_2_djvu.txt
+  sha256: d41c77b68a33132556392190e3a599957589ea7dae04d8670f67dc7439578272
+  read_despite_gate: >-
+    Fails on unknown words (10.67%), garbled (3.03) and broken paragraphs: the Latin documents it quotes (etiam, quam, ecclesiae) and stray bullets; 254 of 324 prose passages under 3% unknown (27 December).
+
+- provider: internet_archive
+  provider_id: "daniel-o-byrnes-history-of-the-queens-county-1856"
+  slug: obyrne-queens-county
+  title: "The history of the Queen's County"
+  author: "Daniel O'Byrne"
+  published_year: 1856
+  counties: [Laois]
+  rights_status: public_release # O'Byrne died 1882
+  text_url: https://archive.org/download/daniel-o-byrnes-history-of-the-queens-county-1856/Daniel%20O%27Byrne%27s%20History%20of%20The%20Queen%27s%20County%201856_djvu.txt
+  sha256: b31d20a5723ee6c29f8b41b0d4a60500c85eaebca95df646f6f67c74dbf5711a
+  read_despite_gate: >-
+    Fails on unknown words (4.91%) and broken paragraphs: words run together (ofthe, inthe) and misread (aud, charch), which step 11 corrects; 86 of 115 prose passages under 3% (27 December).
+
+- provider: internet_archive
+  provider_id: "LifeWorksOfStAengussius"
+  slug: ohanlon-st-aengus
+  title: "The life and works of Saint Aengussius Hagiographus, or Saint Aengus the Culdee, bishop and abbot at Clonenagh and Dysartenos, Queen's County"
+  author: "John O'Hanlon"
+  published_year: 1868
+  counties: [Laois]
+  rights_status: public_release # O'Hanlon died 1905
+  text_url: https://archive.org/download/LifeWorksOfStAengussius/LifeWorksOfStAengussius_djvu.txt
+  sha256: 4f616010bd00d751a2c187761d2d3c5ddd95f039e80240444aa5f49982730baa
+  read_despite_gate: >-
+    Fails on broken paragraphs (5.34%): quoted Latin and verse; 29 of 35 prose passages under 3% unknown (27 December).
+
+- provider: internet_archive
+  provider_id: "jstor-25502641"
+  slug: hore-map-of-leix
+  title: "Notes on a fac simile of an ancient map of Leix, Ofaly, Irry, Clanmalier, Iregan, and Slievemargy"
+  author: "Herbert F. Hore"
+  published_year: 1863
+  counties: [Laois, Offaly]
+  rights_status: public_release # Hore died 1865 (Wikipedia)
+  text_url: https://archive.org/download/jstor-25502641/25502641_djvu.txt
+  sha256: a73e03eb7ccfeb60b71c581582ff0a198201ab256594f9b35a7d9152ea33dbc3
+  read_despite_gate: >-
+    Fails on unknown words (8.71%) and split words: the Tudor spellings and Latin of the documents it quotes; 17 of 22 prose passages under 3% (27 December).
+
+- provider: internet_archive
+  provider_id: "historyandantiq01carrgoog"
+  slug: carrigan-ossory-3
+  title: "The history and antiquities of the diocese of Ossory, vol. 3"
+  author: "William Carrigan"
+  published_year: 1905
+  counties: [Kilkenny, Laois]
+  rights_status: public_release # Carrigan died 1924 (Wikipedia)
+  text_url: https://archive.org/download/historyandantiq01carrgoog/historyandantiq01carrgoog_djvu.txt
+  sha256: 7b321b46458eeb0a87ac32f94bac008fe8bc78f80cf71bcce7e325fc439545a9
+  read_despite_gate: >-
+    Fails on unknown words (7.45%) and garbled (6.09): inscriptions (obiit, anno), Fitz names, pedigrees and stray marks; 288 of 388 prose passages under 3% unknown (27 December).
+
+- provider: internet_archive
+  provider_id: "historyantiquiti04carr"
+  slug: carrigan-ossory-4
+  title: "The history and antiquities of the diocese of Ossory, vol. 4"
+  author: "William Carrigan"
+  published_year: 1905
+  counties: [Kilkenny, Laois]
+  rights_status: public_release # Carrigan died 1924 (Wikipedia)
+  text_url: https://archive.org/download/historyantiquiti04carr/historyantiquiti04carr_djvu.txt
+  sha256: 174ad46b9aec370913c2a29c859a25025b65eeecfb1520da8006aad18e284204
+  read_despite_gate: >-
+    Fails on unknown words (15.27%), garbled (25.97) and broken paragraphs: the scanner's li for h (tlie 520 times, cliurch, parisli), which step 11 corrects, and the Latin visitation tables, which read as nonsense but tell no story; the parish prose reads (27 December).
+
+- provider: internet_archive
+  provider_id: "historyarchitec00gravgoog"
+  slug: graves-st-canice
+  title: "The history, architecture, and antiquities of the cathedral church of St. Canice, Kilkenny"
+  author: "James Graves and John G. A. Prim"
+  published_year: 1857
+  counties: [Kilkenny]
+  rights_status: public_release # Graves died 1886, Prim 1875
+  text_url: https://archive.org/download/historyarchitec00gravgoog/historyarchitec00gravgoog_djvu.txt
+  sha256: 0a6abce89c0a9f0d50a68c6fcfbe3d9f0b0a41d1ee9703ac46b4cd5caa10685b
+
+- provider: internet_archive
+  provider_id: "jstor-25502690"
+  slug: prendergast-three-brennans
+  title: "The Tory war of Ulster, with the history of the three Brennans of the county of Kilkenny"
+  author: "John P. Prendergast"
+  published_year: 1867
+  counties: [Kilkenny]
+  rights_status: public_release # Prendergast died 1893 (Wikipedia)
+  text_url: https://archive.org/download/jstor-25502690/25502690_djvu.txt
+  sha256: 25f61f037fc12d0df960b40bbb63dc6d278e83defa3cfd63e74eb2dda59f62bd
+  read_despite_gate: >-
+    Fails on unknown words (3.87%) and broken paragraphs: the old spellings and Latin of the orders it quotes; 25 of 28 prose passages under 3% (27 December).
+
+- provider: internet_archive
+  provider_id: "jstor-25502609"
+  slug: prendergast-clearing-kilkenny
+  title: "The clearing of Kilkenny, anno 1654"
+  author: "John P. Prendergast"
+  published_year: 1861
+  counties: [Kilkenny]
+  rights_status: public_release # Prendergast died 1893 (Wikipedia)
+  text_url: https://archive.org/download/jstor-25502609/25502609_djvu.txt
+  sha256: cd98a5588431947495708ef0cbfc8083a455f451574a4da87bde756da99f85b8
+  read_despite_gate: >-
+    Fails on unknown words (5.5%): the 1650s spellings it quotes (beene, tyme, severall); 11 of 14 prose passages under 3% (27 December).
+
+- provider: internet_archive
+  provider_id: "jstor-25502627"
+  slug: prim-kilkenny-inns
+  title: "Notes on Kilkenny inns and taverns"
+  author: "John G. A. Prim"
+  published_year: 1862
+  counties: [Kilkenny]
+  rights_status: public_release # Prim died 1875 (Wikipedia)
+  text_url: https://archive.org/download/jstor-25502627/25502627_djvu.txt
+  sha256: 0a1239727e9388f966bd6141ccfdfc3cd48472a36894120a39d137a8abc736d3
+  read_despite_gate: >-
+    Fails on split words (1.12) and broken paragraphs: quoted leases and inscriptions; 21 of 22 prose passages under 3% unknown (27 December).
+
+- provider: internet_archive
+  provider_id: "jstor-25554919"
+  slug: prim-wayside-crosses
+  title: "The way-side crosses of Kilkenny"
+  author: "John G. A. Prim"
+  published_year: 1850
+  counties: [Kilkenny]
+  rights_status: public_release # Prim died 1875 (Wikipedia)
+  text_url: https://archive.org/download/jstor-25554919/25554919_djvu.txt
+  sha256: 993f7a4119fcb05f449e327197531aee764c875d2f3639b354053520536b1da9
+  read_despite_gate: >-
+    Fails on unknown words, garbled and broken paragraphs (11.24%): inscriptions on the crosses and quoted wills, set line by line; 11 of 14 prose passages under 3% (27 December).
+
+- provider: internet_archive
+  provider_id: "jstor-25554927"
+  slug: graves-tribes-ossory
+  title: "The ancient tribes and territories of Ossory, No. I"
+  author: "James Graves"
+  published_year: 1850
+  counties: [Kilkenny, Laois]
+  rights_status: public_release # Graves died 1886
+  text_url: https://archive.org/download/jstor-25554927/25554927_djvu.txt
+  sha256: 5c7d7067ca44a7ea52fa21a137f53bbef09101354f0d3eaa3c068900029ab85d
+  read_despite_gate: >-
+    Fails on unknown words (9.62%), garbled and broken paragraphs: the Latin of the inquisitions it quotes; 10 of 14 prose passages under 3% (27 December).
+
+- provider: internet_archive
+  provider_id: "historyandantiq00healgoog"
+  slug: healy-kilkenny
+  title: "History and antiquities of Kilkenny (county and city)"
+  author: "William Healy"
+  published_year: 1893
+  counties: [Kilkenny]
+  rights_status: internal_research # William Healy's death year unknown
+  text_url: https://archive.org/download/historyandantiq00healgoog/historyandantiq00healgoog_djvu.txt
+  sha256: 5efbd9f0899b1a6c87f3db6cf799a4d5cbba43c85061b8448fa930f57bd56bf6
+  read_despite_gate: >-
+    Fails on unknown words (7.23%) and garbled (9.73): the inquisitions, deeds and wills it compiles (saide, shalbe, haeires) and stray marks; 468 of 640 prose passages under 3% unknown (27 December).

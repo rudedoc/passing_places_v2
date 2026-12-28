@@ -11,6 +11,10 @@ Read [README.md](README.md) first: the eleven steps, how to run them, and the pl
 - No new step, table, source or gazetteer until the findings show it is needed. Improve
   only the step that measurement shows is worst.
 - Change a step's behaviour → bump its `VERSION`, so old and new outputs can be told apart.
+- A wrong pin found is judged, not fixed one by one: a story judged wrong (`db/verdicts.tsv`)
+  is off the map until a step moves it. Change a step's rules only when one cause is 1% or
+  more of a batch judged blind, and measure the change first. Read books about counties;
+  books about all of Ireland are left aside: they place worst (decided 27 December).
 - Rake tasks run the steps, in the foreground. No background jobs until they are needed.
 - Two documents: README.md (what and how) and FINDINGS.md (what was measured).
 

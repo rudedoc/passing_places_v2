@@ -313,6 +313,23 @@ class ChoosePlaceTest < ActiveSupport::TestCase
     assert_not_equal "ambiguous", choice.rule, "a parish with a townland of the name is a place"
   end
 
+  test "in a book about all of Ireland with no larger place, chooses no street, bridge, church site or saint's parish alone" do
+    book = create_book(counties: [])
+    choose = ->(name, *places) { ChoosePlace.call(lookup_with(create_story(passage: create_passage(book:), place_name: name), *places)) }
+
+    choice = choose.("Bryan's bridge", logainm(1, "Bryan's Bridge", category: "bridge", county: "Donegal"))
+    assert_equal [ nil, "ambiguous" ], [ choice.logainm_id, choice.rule ]
+    assert_match "is a bridge, and the book, about all of Ireland, gives no larger place", choice.reason
+    assert_nil choose.("St. Patrick's church", logainm(2, "St. Patrick's Church", category: "ecclesiastical site", county: "Leitrim")).logainm_id
+    assert_nil choose.("St. Thomas's Island", logainm(3, "Saint Thomas's", category: "civil parish", county: "Dublin")).logainm_id
+    assert_nil choose.("Muskerry", logainm(4, "Muskerry", category: "street", county: "Cork")).logainm_id
+    assert_equal 5, choose.("Mellifont Abbey", logainm(5, "Mellifont Abbey", category: "monument", county: "Louth")).logainm_id
+    assert_equal 6, choose.("Kilsaran", logainm(6, "Kilsaran", category: "civil parish", county: "Louth")).logainm_id, "a parish not named for a saint"
+
+    in_book = create_story(passage: create_passage(book: create_book(counties: [ "Leitrim" ])), place_name: "St. Patrick's church")
+    assert_equal 7, ChoosePlace.call(lookup_with(in_book, logainm(7, "St. Patrick's Church", category: "ecclesiastical site", county: "Leitrim"))).logainm_id
+  end
+
   test "in a book about all of Ireland with no larger place, chooses no townland alone, and a city or town over a townland not its own" do
     book = create_book(counties: [])
     oxford = create_story(passage: create_passage(book:), place_name: "Oxford")

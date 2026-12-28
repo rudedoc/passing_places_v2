@@ -2,7 +2,7 @@
 # Neither task changes the database: report counts the verdicts and writes the
 # stories left to judge, record keeps a judge's verdicts with each story's mark.
 namespace :verdicts do
-  def published_stories = Story.published.includes(:book, extraction: :passage, lookup: { choice: [ :place, { pin: :landmark } ] })
+  def published_stories = Story.publishable.includes(:book, extraction: :passage, lookup: { choice: [ :place, { pin: :landmark } ] })
 
   desc "Count the verdicts on published stories, by story and by name, and write those left to judge (JUDGE=hand adds that judge's)"
   task report: :environment do
@@ -13,6 +13,7 @@ namespace :verdicts do
     tally = fresh.map { |story| rows[story.id].verdict }.tally
     puts "published #{stories.size}: judged #{fresh.size}, stale #{states.fetch(:stale, []).size}, never judged #{states.fetch(:unjudged, []).size}"
     Verdicts::KINDS.each { |kind| puts format("  %-9s %5d  %5.1f%%", kind, tally[kind].to_i, 100.0 * tally[kind].to_i / [ fresh.size, 1 ].max) }
+    puts "  the map leaves out the #{tally['wrong'].to_i} judged wrong: #{stories.size - tally['wrong'].to_i} published"
     names = fresh.group_by { |story| [ story.place_name.to_s.downcase.squish, Verdicts.mark(story).first ] }
     right = names.count { |_, group| group.all? { |story| rows[story.id].verdict == "right" } }
     puts "  by name: #{names.size} decisions (a name and its mark), #{right} right throughout (#{(100.0 * right / [ names.size, 1 ].max).round(1)}%)"

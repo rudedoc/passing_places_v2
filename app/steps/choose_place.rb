@@ -38,7 +38,10 @@
 #   all Ireland in a book with no counties, about all of Ireland, when the book
 #              gives no larger place: a townland alone is not chosen, for Ireland
 #              has some 60,000 and places abroad share their names (Oxford, a
-#              townland in Mayo; Breda, in Down). Where a city or town of the name
+#              townland in Mayo; Breda, in Down). Nor, for the same reason, a street,
+#              bridge, church site or saint's parish alone: "Bryan's bridge" on the
+#              Shannon is not a bridge of the name in Donegal, nor "St. Patrick's
+#              church" in Dublin a church site in Leitrim. Where a city or town of the name
 #              is a candidate, a townland is kept only in its county and within
 #              SAME_PLACE_KM of it, the town's own (Galway is the city, not a
 #              townland in Limerick; Dromore the town, not a townland 34 km off).
@@ -75,7 +78,7 @@
 # it: a town taken from a heading is not where a story in its hills happened
 # (Mount Venus is 5 km from Tallaght).
 class ChoosePlace
-  VERSION = "choose-v17"
+  VERSION = "choose-v18"
 
   TYPE_CATEGORIES = {
     "town or village" => [ "town", "village", "city", "population centre", "locality" ],
@@ -102,6 +105,7 @@ class ChoosePlace
   NATURAL = /\b(?:rivers?|stream|lough|lake|mountains?|hills?|island|isle|bay)\b/i
   OLD_COUNTIES = { /\bKing[’']?s County\b/i => "Offaly", /\bQueen[’']?s County\b/i => "Laois", /\bLeix\b/i => "Laois" }.freeze
   STREETS = [ "street", "road" ].freeze
+  COMMON = [ *STREETS, "bridge", "ecclesiastical site" ].freeze # small places Ireland has many namesakes of
   MODERN_AREAS = [ "electoral division", "municipal district", "borough district" ].freeze
   UNITS = [ [ "population centre", "town", "village", "city", "locality" ], [ "civil parish" ], [ "townland", "sub-townland" ] ].freeze
   SAME_PLACE_KM = 5
@@ -172,6 +176,10 @@ class ChoosePlace
       if places.all? { |place| UNITS.last.include?(place.category) }
         return none("ambiguous", "Logainm's “#{@story.place_name}” #{places.one? ? 'is a townland' : 'are all townlands'}, and the book, about all of Ireland, " \
                                  "gives no larger place: a townland's name alone does not say which, nor that it is in Ireland.")
+      end
+      if places.all? { |place| common?(place) }
+        return none("ambiguous", "Logainm's “#{@story.place_name}” #{places.one? ? "is a #{places.first.category}" : "are all streets, bridges, church sites or saints' parishes"}, " \
+                                 "and the book, about all of Ireland, gives no larger place: Ireland has many of the kind and name, and the book does not say which.")
       end
 
       places, rules = narrow(places, places - stray_townlands(places), rules, "all_ireland", "a townland of the name, not the town's own, in a book about all of Ireland")
@@ -261,6 +269,8 @@ class ChoosePlace
 
   # Where a city or town of the name is a candidate, the townlands that are not its own: a town's own
   # townland lies in its county, within SAME_PLACE_KM of it.
+  def common?(place) = COMMON.include?(place.category) || (place.category == "civil parish" && place.name.to_s.match?(/\A(?:St\.?|Saint)\s/))
+
   def stray_townlands(places)
     towns = places.select { |place| [ "city", "town" ].include?(place.category) }
     return [] if towns.empty?

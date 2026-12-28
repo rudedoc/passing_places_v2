@@ -3,6 +3,14 @@
 <p class="text-sm"><%= link_to "Books", admin_root_path, class: "text-sign" %> / <%= link_to book.title, stories_admin_book_path(book), class: "text-sign" %> /</p>
 <h1 class="text-2xl font-bold"><%= @story.title %></h1>
 <p class="text-ink-2 mb-6"><%= @story.summary %></p>
+<% if @verdict %>
+  <% state = @pin ? Verdicts.state(@story, @verdict) : :stale %>
+  <p class="text-sm mb-6 <%= "text-rust font-semibold" if state == :fresh && @verdict.verdict == "wrong" %>">
+    Judged <%= @verdict.verdict %><%= " (#{@verdict.cause})" unless @verdict.cause == "-" %> by <%= @verdict.judge %> on <%= @verdict.judged_on %><%= ": #{@verdict.note}" unless @verdict.note == "-" %>.
+    <% if state == :stale %><span class="text-ink-3">The story has moved since: to be judged again.</span>
+    <% elsif @verdict.verdict == "wrong" %>Off the map until a step moves it.<% end %>
+  </p>
+<% end %>
 
 <div class="grid lg:grid-cols-2 gap-6">
   <div>
