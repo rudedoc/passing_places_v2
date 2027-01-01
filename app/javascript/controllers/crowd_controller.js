@@ -7,11 +7,11 @@ import { openMap } from "public_map"
 // panel of their stories beside it. Any point of inner Dublin is in some 26 places' circles
 // at every zoom, so none is drawn here (a story's own map has its circle): a place is
 // solid where the book names the spot and hollow for anything vaguer, and the panel says
-// how vague; places that would
-// touch are one bubble, and with all Ireland in view those of a county are. Choosing a place, or a bubble of a few, leaves the map where it is
-// and tells their stories in the panel; only a bubble of many zooms in. Each mark has its name
-// and best story where there is room: close in, and from further out where marks are few.
-const FEW = 6 // places: a bubble of no more is told, not zoomed in on
+// how vague; places that would touch are one bubble, and with all Ireland in view those of
+// a county are. Choosing a place tells its stories in the panel; choosing a bubble zooms in
+// on it, and tells them too when its places are few. Each mark has its name and best story
+// where there is room: close in, and from further out where marks are few.
+const FEW = 6 // places: a bubble of no more is told
 const CLOSE = 13 // zoom: marks are labelled however crowded, and the panel tells stories
 const FAR = 8 // zoom: further out, with all Ireland in view, a bubble is a county's and has no label
 const FARTHEST = 6 // zoom: further out again, counties are too close for a bubble each
@@ -96,13 +96,16 @@ export default class extends Controller {
     this.light()
   }
 
+  // A place is told where it is. A bubble zooms in, by steps, and one of a few places is told
+  // as well; close in those only are told, for street by street a reader is lost.
   open(marks) {
     const zoom = this.map.getZoom()
-    if (marks.length <= FEW || zoom >= CLOSEST) return this.choose(marks)
+    const few = marks.length <= FEW || zoom >= CLOSEST
+    few ? this.choose(marks) : this.clear()
+    if (marks.length === 1 || zoom >= (few ? CLOSE : CLOSEST)) return
     const bounds = L.latLngBounds(marks)
     const fit = this.map.getBoundsZoom(bounds, false, L.point(60, 60))
-    this.clear()
-    this.map.setView(bounds.getCenter(), Math.min(Math.max(fit, zoom + 1), zoom + 2.5, CLOSEST))
+    this.map.setView(bounds.getCenter(), Math.min(Math.max(fit, zoom + 1), zoom + 2.5, few ? CLOSE + 1 : CLOSEST))
   }
 
   choose(points) {

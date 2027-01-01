@@ -2642,9 +2642,10 @@ for it crossed a dozen places it said nothing of, and the hollow mark and the pa
 A first version zoomed in on every bubble until its marks parted. It lost the reader: the 39
 stories at Finglas and its church, 150 m apart, became two small marks alike at street level,
 37 stories and 2. Stacks are common (482 of 1,094 marks have more than one story, 35 more than
-20) and no zoom parts them, so a mark keeps its number, a bubble of six places or fewer leaves
-the map where it is and tells its stories beside it, and a larger one zooms in by 2.5 levels
-at most and never past 16: four clicks from the 834 stories round Dublin to the Castle's 64.
+20) and no zoom parts them, so a mark keeps its number, and a
+bubble zooms in by 2.5 levels at most and never past 16; one of six places or fewer tells its
+stories beside the map as well, goes no closer than 14, and from zoom 13 leaves the map where it
+is: four clicks from the 834 stories round Dublin to the Castle's 64.
 At 27 zooms, 5 to 18, every mark is in one group, no two touch, and no label covers a mark or
 another label. Labels first came on at zoom 13 everywhere, late for open country; now a mark with
 two others or fewer within 120 pixels has its label from zoom 8. In a desktop view that is 15

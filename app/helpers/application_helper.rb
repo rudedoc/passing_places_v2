@@ -141,7 +141,7 @@ module ApplicationHelper
   # The place a story's mark stands for: "Finglas", or "The castle, Trim" for a landmark in one.
   def mark_name(story)
     spot, place = story.spot, story.choice.place
-    spot.is_a?(Landmark) ? "#{spot.label.upcase_first}, #{place.name}" : place.name
+    [ (spot.label.upcase_first if spot.is_a?(Landmark)), place.name ].compact.uniq.join(", ")
   end
 
   # "37 stories, somewhere in the town".
