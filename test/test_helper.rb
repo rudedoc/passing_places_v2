@@ -103,6 +103,13 @@ module ActiveSupport
                                  quote_found: true, place_type: "other", **attributes)
     end
 
+    # Rated by step 10, which lets a story on the map from "worth a mention" (3) up.
+    def rate(story, band = 3)
+      rating = Rating.find_or_initialize_by(story:)
+      rating.update!(band:, outcome: band ? "rated" : "skipped", reason: "x", rate_version: "test")
+      story
+    end
+
     # A Logainm place hash, shaped as the API answers it.
     def logainm(id, name, category: "townland", county: "Kerry", within: [], lat: 52.0, lng: -9.5, accurate: true)
       containers = [ { "nameEN" => county, "category" => { "id" => "CON", "nameEN" => "county" } } ] +

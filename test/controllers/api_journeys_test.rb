@@ -7,7 +7,7 @@ class ApiJourneysTest < ActionDispatch::IntegrationTest
     book = create_book(title: "Killarney Legends", published_year: 1825, counties: [ "Kerry" ])
     @story = create_story(passage: create_passage(book:), title: "The yew of Muckross", summary: "The friars kept a yew.",
                           quote: "the friars kept a yew tree", place_name: "Muckross", place_name_found: true)
-    PinPlace.call(ChoosePlace.call(lookup_with(@story, logainm(7, "Muckross", lat: 52.0, lng: -9.48))))
+    PinPlace.call(ChoosePlace.call(lookup_with(rate(@story), logainm(7, "Muckross", lat: 52.0, lng: -9.48))))
     @id = SecureRandom.uuid
   end
 
@@ -61,7 +61,7 @@ class ApiJourneysTest < ActionDispatch::IntegrationTest
     @story.book.update!(author: "T. Crofton Croker")
     2.times do |n|
       other = create_story(passage: @story.passage, title: "Another tale #{n}", place_name: "Muckross", place_name_found: true, quote_found: n.zero?)
-      PinPlace.call(ChoosePlace.call(lookup_with(other, logainm(7, "Muckross", lat: 52.0, lng: -9.48))))
+      PinPlace.call(ChoosePlace.call(lookup_with(rate(other), logainm(7, "Muckross", lat: 52.0, lng: -9.48))))
     end
     Place.find_by!(logainm_id: 7).update!(name_ga: "Mucros")
     post api_v1_journeys_path, as: :json, params: { id: @id, started_at: Time.current.iso8601 }

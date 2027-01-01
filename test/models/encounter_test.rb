@@ -18,7 +18,7 @@ class EncounterTest < ActiveSupport::TestCase
     story = create_story(passage:, title:, summary: "Monks guarded an old tree there.", quote: "the friars at #{name} kept a yew",
                          place_name: name, place_name_found: true)
     PinPlace.call(ChoosePlace.call(lookup_with(story, place)))
-    story
+    rate(story)
   end
 
   def at(latitude: 52.0, longitude: -9.5, **options) = Encounter.new(latitude:, longitude:, accuracy: 10, **options)
@@ -34,18 +34,15 @@ class EncounterTest < ActiveSupport::TestCase
     assert_equal [ nil, "behind", nil ], encounter.candidates.map(&:why_not)
   end
 
-  test "tells a good story before a dry record whatever its mark, and one that is not a story only when nothing else is in reach" do
-    rate = ->(story, band) { Rating.create!(story:, band:, outcome: "rated", reason: "x", rate_version: "test") }
-    rate.(@east, 2)
-    rate.(@parish, 4)
-    assert_equal [ @parish, @west, @east ], at(speed: 20, course: 90).candidates.map(&:story), "a good story, then one not yet rated, then a dry record"
+  test "tells a good story before one worth a mention whatever its mark, and never a dry record, even with nothing else in reach" do
+    rate(@parish, 4)
+    assert_equal [ @parish, @east, @west ], at(speed: 20, course: 90).candidates.map(&:story), "a good story, then the tightest mark"
     assert_equal @parish, at(speed: 20, course: 90).decide.story
 
-    @parish.rating.update!(band: 1)
-    @east.rating.update!(band: 1)
-    assert_equal [ @west, @east, @parish ], at.candidates.map(&:story), "not a story last; of those, the tightest mark"
-    journey = Journey.new(client_id: SecureRandom.uuid, started_at: Time.current, story_ids: [ @west.id ])
-    assert_equal @east, at(journey:).decide.story, "told when nothing else is in reach"
+    [ @parish, @west ].each { |story| rate(story, 2) }
+    rate(@east, 1)
+    assert_empty at.candidates
+    assert_equal "nothing_nearby", at.decide.reason
   end
 
   test "has no ahead or behind for a traveller standing still, and is around here inside a mark" do

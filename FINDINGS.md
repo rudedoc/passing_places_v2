@@ -2608,6 +2608,28 @@ in 1862, 36 years after their author died, and Carte's *Ormond* in 1851, 97 year
 title is cut to what a listener can take in (`Book#spoken_title`); all 79 published were read.
 7 words more at the median. Steps 10 and 11 do not read it: nothing went stale.
 
+## Thin stories off the map (encounter-v8, 1 January 2027)
+
+A story step 10 rates a dry record (2) or not a story (1) is now kept off the map and the
+phone (`Rating.on_the_map`), as is one not rated yet; steps 10 and 11 read `Story.trusted`,
+the stage before, so a new book's stories are rated before they are shown and a thin one can
+be rated again. Nothing is deleted. The 235 the phone cannot say are not rated, and stay.
+
+Of 6,714 on the map 2,396 go (2,182 and 214), 4,318 stay: 918 places of 1,138, 78 books of 79,
+every county. The worst hit are the diocese and parish histories: Meath 1,375 → 739, Offaly
+319 → 167, Dublin 2,115 → 1,511. All three bands were under 3 for 1,764; for 632 one of the
+three was not, and the middle one decides. Blind reviewers agreed with the model on this split
+for 87% (rate-v2, above), so some hundreds of stories are on the wrong side of it, one way or
+the other.
+
+Six drives, a position every 5 seconds at 65 km/h (Dublin to Trim, Drogheda to Trim, Ringsend
+to Bray, Bray to Glendalough, Mullingar to Athlone, Gorey to Wexford; 210 minutes):
+
+| | Stories | Good story or set piece | Worth a mention | Thin | Longest quiet |
+|---|---|---|---|---|---|
+| Before | 124 | 88 | 23 | 13 | 7.8 min |
+| After | 114 | 91 | 23 | 0 | 12.3 min (to Athlone, 7.3 before) |
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

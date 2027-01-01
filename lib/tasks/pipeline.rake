@@ -132,10 +132,10 @@ namespace :pipeline do
     puts "#{ids.size} places: #{WikidataEntry.where(logainm_id: ids).group(:status).count.map { |status, count| "#{status} #{count}" }.join(', ')}"
   end
 
-  # The published stories step 10 rates: all of them, or with SAMPLE=n, n of those the phone
+  # The stories step 10 rates, before the map shows them (Story.trusted): all of them, or with SAMPLE=n, n of those the phone
   # can say, drawn at random (SEED=1 unless given), the same n each time.
   def stories_to_rate(args)
-    stories = Story.published.where(book_id: books_for(args).select(:id)).preload(:passage, :book, :mending).order(:id).to_a
+    stories = Story.trusted.where(book_id: books_for(args).select(:id)).preload(:passage, :book, :mending).order(:id).to_a
     count = ENV["SAMPLE"].to_i
     return stories unless count.positive?
 
@@ -155,20 +155,21 @@ namespace :pipeline do
     puts format("%d bands to ask for in about %d calls  $%.2f to $%.2f   (#{OpenRouter::MODEL})", wanted, calls, low, high)
   end
 
-  desc "Step 10: rate how worth telling each published story the phone can say is (spends money: needs SPEND=yes)"
+  desc "Step 10: rate how worth telling each story the phone can say is; a thin one stays off the map (spends money: needs SPEND=yes)"
   task :rate, [ :slug ] => :environment do |_, args|
     abort "Step 10 calls #{OpenRouter::MODEL} and costs money. Check bin/rails pipeline:rate_price, then run with SPEND=yes." unless ENV["SPEND"] == "yes"
 
     ratings = RateStories.call(stories_to_rate(args))
     puts ratings.group(:outcome, :band).count.sort_by { |(outcome, band), _| [ outcome, -band.to_i ] }
                 .map { |(outcome, band), count| "#{band ? "#{band} #{Rating::BANDS[band]}" : outcome} #{count}" }.join(", ")
+    puts "on the map: #{ratings.merge(Rating.on_the_map).count} of #{ratings.count}"
     puts "spent today: $#{LlmCall.spent_today_usd.round(2)}"
   end
 
-  # Every published story, or with SAMPLE=n, n drawn at random (SEED, default 1) of those
+  # Every story step 10 reads, or with SAMPLE=n, n drawn at random (SEED, default 1) of those
   # short enough to say.
   def stories_to_mend(args)
-    stories = Story.published.where(book_id: books_for(args).select(:id)).preload(:passage).order(:id).to_a
+    stories = Story.trusted.where(book_id: books_for(args).select(:id)).preload(:passage).order(:id).to_a
     count = ENV["SAMPLE"].to_i
     return stories unless count.positive?
 

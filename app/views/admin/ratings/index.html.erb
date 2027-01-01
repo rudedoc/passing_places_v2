@@ -4,9 +4,10 @@
   <b>RateStories</b> (<code>app/steps/rate_stories.rb</code>, <%= RateStories::VERSION %>) asks <%= OpenRouter::MODEL %> how worth
   telling each story the phone can say is to someone driving past, by what they would hear: its title, its summary and the
   book's sentences (<code>Telling</code>), not where it is or how near. Five bands, with the model's reason: asked three times, among other stories each time, the middle band is kept (the
-  three are under it). The band only
-  orders what the phone tells; it is never evidence of where or whether anything happened. A story the phone cannot say is
-  skipped.
+  three are under it). The band
+  orders what the phone tells, and a story under <%= Rating::LEAST %> is kept off the map and the phone, as is one not rated yet;
+  it is never evidence of where or whether anything happened. A story the phone cannot say is
+  skipped, and shown on the map.
 </p>
 <%= filter_links(@books, :book, @book) %>
 <p class="text-sm mb-4">

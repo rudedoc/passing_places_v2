@@ -10,7 +10,7 @@ class HomeController < ApplicationController
       about: "A dot, when the book names a castle, a church or a bridge that the records can find." },
     { id: 4197, title: "On the street",
       about: "A circle holding the street, when the book names the street and no more." },
-    { id: 2644, title: "In the townland",
+    { id: 3629, title: "In the townland",
       about: "A circle as wide as the townland, when that is all the book names." },
     { id: 5653, title: "In the town",
       about: "A circle round the town, when nothing the book names in it can be found." },
@@ -20,7 +20,7 @@ class HomeController < ApplicationController
 
   # The story on the phone in the app's section: judged right, at a site the book names, and
   # short enough for its screen. If it is no longer published the phone shows the road quiet.
-  ON_THE_ROAD = 134
+  ON_THE_ROAD = 8685
 
   # Loading every story takes seconds, so the page is kept rendered until they change.
   def show

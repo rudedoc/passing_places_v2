@@ -51,6 +51,9 @@ class Funnel
     on_map = "pins.latitude IS NOT NULL OR landmarks.outcome = 'found'"
     pinned = chosen.where(on_map)
     shown = pinned.where(books: { rights_status: "public_release" })
+    trusted = Story.trusted
+    thin = trusted.joins(:rating).where(ratings: { outcome: "rated", band: ...Rating::LEAST }).group("ratings.band").count
+    told = Story.published.count
     Section.new("story", "The stories", "Something that happened, or is told as having happened, at a place.", [
       Stage.new("Found", "Each story comes with a quote from the passage and the book's own words for where it happened.", all.count, nil, {}),
       Stage.new("Quote in the book", "The quote is looked for, word for word. A model can tidy a sentence; a tidied quote is not the book's.",
@@ -69,13 +72,18 @@ class Funnel
                                                    "not_found" => "no place of that name was left to choose",
                                                    "named_after" => "only a street named after the place was left",
                                                    "larger_unsaid" => "only the larger place is known, a town the book's words for where do not name")),
-      Stage.new("On the map", "A story is placed no more precisely than its place: a castle is a spot, a townland a circle. A building the book names is a spot, even in a county.",
+      Stage.new("Placed", "A story is placed no more precisely than its place: a castle is a spot, a townland a circle. A building the book names is a spot, even in a county.",
                 pinned.count, chosen.count, reasons(chosen.where.not(on_map), "pins.precision",
                                                     "county" => "a county, province or diocese, and no building the book names found in it: one point would claim too much",
                                                     "line" => "a river or canal: one point would claim too much",
                                                     "street" => "Logainm has no point for the street")),
-      Stage.new("Shown here", "Only stories from books free to publish.", shown.count, pinned.count,
-                { "from a book still in copyright" => pinned.count - shown.count })
+      Stage.new("Free to publish", "Only stories from books free to publish.", shown.count, pinned.count,
+                { "from a book still in copyright" => pinned.count - shown.count }),
+      Stage.new("Checked", "Each story is judged, from its passage, for whether it was put in the right place.", trusted.count, shown.count,
+                { "judged in the wrong place, or doubtful" => shown.count - trusted.count }),
+      Stage.new("On the map", "Each story is rated for how worth telling it is to someone driving past. The thin ones are left out.", told, trusted.count,
+                { "a dry record: routine business, and nothing more told" => thin[2].to_i, "not a story: a list line, or a description in which nothing happens" => thin[1].to_i,
+                  "not rated yet" => trusted.count - told - thin.values.sum })
     ])
   end
 

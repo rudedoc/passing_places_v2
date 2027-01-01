@@ -20,14 +20,19 @@ class Story < ApplicationRecord
   # cleared for public release (books.rights_status decides).
   scope :publishable, -> { placed.joins(:book).where(quote_found: true, books: { rights_status: "public_release" }) }
 
-  # What the public pages show: those, less the stories judged wrong or doubtful where
-  # they are now (Verdicts), which come back to be judged again when a step moves them.
-  scope :published, -> { publishable.where.not(id: Verdicts.held_ids) }
+  # Those, less the stories judged wrong or doubtful where they are now (Verdicts), which
+  # come back to be judged again when a step moves them. Steps 10 and 11 read these, so that
+  # a story is rated before it is on the map, and a thin one can be rated again.
+  scope :trusted, -> { publishable.where.not(id: Verdicts.held_ids) }
+
+  # What the public pages show and the phone tells: those step 10 lets on the map (Rating),
+  # not a dry record, a list line, or a story not rated yet.
+  scope :published, -> { trusted.where(id: Rating.on_the_map.select(:story_id)) }
 
   # Changes when anything the public pages show of the stories may have: a step run again,
   # a verdict, or bin/push-data.
   def self.version
-    tables = [ Book, Story, Lookup, Choice, Pin, Landmark, Mending, Place ]
+    tables = [ Book, Story, Lookup, Choice, Pin, Landmark, Rating, Mending, Place ]
     counts = tables.map { |table| table.pick(Arel.sql("count(*)"), Arel.sql("max(#{table.table_name}.updated_at)")).then { |rows, at| [ rows, at&.to_f ] } }
     Digest::SHA256.hexdigest([ counts, Verdicts.file.exist? && Verdicts.file.mtime.to_f ].to_json)
   end

@@ -8,7 +8,7 @@ class VerdictsTest < ActiveSupport::TestCase
     book = create_book(counties: [ data.dig("includedIn", 0, "nameEN") ])
     story = create_story(passage: create_passage(book:), place_name: data.dig("placenames", 0, "wording"))
     PinPlace.call(ChoosePlace.call(lookup_with(story, data)))
-    Story.published.find(story.id)
+    Story.published.find(rate(story).id)
   end
 
   test "keeps a verdict with the mark it judged, and holds it while the mark stands" do

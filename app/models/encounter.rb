@@ -1,7 +1,7 @@
 # What the phone is told at a point: of the published stories whose marks are within
 # reach and not behind a traveller who is moving, the most worth telling by RateStories'
-# band (a good story or set piece, then worth a mention, then a dry record, and one rated
-# not a story only when nothing else is in reach); of those the tightest mark (a site
+# band (a good story or set piece, then worth a mention; a dry record, and one rated not a
+# story, are not published); of those the tightest mark (a site
 # before a street, a townland, a town or a parish), then the nearest. Never one this
 # journey has told, nor one of a place it has told of, nor of a place of the same name
 # near it (Dunboyne the town and Dunboyne the townland), nor one the phone cannot say
@@ -9,7 +9,7 @@
 # misreadings. Or why the road is quiet. The mark it draws is the story's own: a dot or a
 # circle as wide as the doubt.
 class Encounter
-  VERSION = "encounter-v7"
+  VERSION = "encounter-v8"
 
   REACH = 2_000            # metres from the traveller to the edge of a mark
   WIDEST = 9_000           # metres: the widest mark (a barony, approximate), for the search box
@@ -21,8 +21,8 @@ class Encounter
   WORDS_PER_SECOND = 2.5   # how fast the phone speaks, for that time
   NAMESAKE = 10_000        # metres within which a place of a told place's name is the same place
   # The order of RateStories' bands: 5 and 4 together, where the model and blind reviewers
-  # differed most (FINDINGS); a story not yet rated as worth a mention.
-  WORTH = { 5 => 0, 4 => 0, 3 => 1, nil => 1, 2 => 2, 1 => 3 }.freeze
+  # differed most (FINDINGS); then worth a mention. Lower bands are not on the map (Rating).
+  WORTH = { 5 => 0, 4 => 0, 3 => 1, nil => 1 }.freeze
 
   # What a telling starts with, by where the place is from the traveller.
   LEAD_INS = { "here" => "Around here,", "ahead" => "Ahead,", "nearby" => "Nearby," }.freeze

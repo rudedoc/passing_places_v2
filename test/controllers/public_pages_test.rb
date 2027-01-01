@@ -6,7 +6,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
   def pinned_story(book:, **attributes)
     story = create_story(passage: create_passage(book:), place_name: "Muckross", place_name_found: true, summary: "The friars kept a yew tree.", **attributes)
     PinPlace.call(ChoosePlace.call(lookup_with(story, logainm(7, "Muckross"))))
-    story
+    rate(story)
   end
 
   test "the books page counts the books the filters leave, by a county they are about and their decade" do
@@ -15,7 +15,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     research = create_book(title: "A Book Still in Copyright", rights_status: "internal_research", counties: [ "Kerry" ], published_year: 1925)
     [ [ old, 8, "Clontarf", "Dublin" ], [ kerry, 7, "Muckross", "Kerry" ], [ kerry, 9, "Ross", "Kerry" ], [ research, 7, "Muckross", "Kerry" ] ].each do |book, id, name, county|
       story = create_story(passage: create_passage(book:), place_name: name, place_name_found: true)
-      PinPlace.call(ChoosePlace.call(lookup_with(story, logainm(id, name, county:))))
+      PinPlace.call(ChoosePlace.call(lookup_with(rate(story), logainm(id, name, county:))))
     end
     page = lambda do |params|
       get books_path(params)
@@ -118,7 +118,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     text = "The abbey stood by the lake.\n\nLong ago at Muckross the friars kept a yew tree\n\nthat no one dared to cut. So it grew.\n\nThe end."
     passage = create_passage(book:, text:, chapter: "MUCKROSS ABBEY,")
     story = create_story(passage:, title: "The yew of Muckross", quote: "the friars kept a yew tree that no one dared", place_name: "Muckross", place_name_found: true)
-    PinPlace.call(ChoosePlace.call(lookup_with(story, logainm(7, "Muckross"))))
+    PinPlace.call(ChoosePlace.call(lookup_with(rate(story), logainm(7, "Muckross"))))
 
     get story_path(story)
     page = Nokogiri::HTML(response.body)
@@ -169,7 +169,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
   test "a story Logainm places only in a county is shown, on the map, at the building its book names" do
     book = create_book(title: "The Rising", counties: [ "Dublin" ])
     story = create_story(passage: create_passage(book:), title: "The flag on the Post Office", place_name: "G.P.O.", place_name_found: true)
-    pin = PinPlace.call(ChoosePlace.call(lookup_with(story, logainm(9, "Dublin", category: "county", county: nil))))
+    pin = PinPlace.call(ChoosePlace.call(lookup_with(rate(story), logainm(9, "Dublin", category: "county", county: nil))))
     OsmFeature.create!(osm_type: "node", osm_id: 1, kind: "heritage", name: "General Post Office", tags: { "heritage" => "4" },
                        county: "Dublin", latitude: 53.3498, longitude: -6.2603)
     assert_not pin.pinned?
@@ -189,12 +189,15 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     pinned_story(book:, title: "The yew of Muckross")
     pinned_story(book:, title: "A misquoted tale", quote_found: false)
     pinned_story(book: create_book(title: "A Book Still in Copyright", rights_status: "internal_research", counties: [ "Kerry" ]), title: "A tale held back")
+    rate(pinned_story(book:, title: "A confirmation at Muckross"), 2)
+    pinned_story(book:, title: "A tale not rated yet").rating.destroy!
 
     stories = Funnel.new.stories.stages
-    assert_equal [ 3, 2, 2, 2, 2, 2, 1 ], stories.map(&:count)
+    assert_equal [ 5, 4, 4, 4, 4, 4, 3, 3, 1 ], stories.map(&:count)
     assert_equal Story.published.count, stories.last.count
     assert_equal({ "quote not found word for word" => 1 }, stories.second.dropped)
-    assert_equal({ "from a book still in copyright" => 1 }, stories.last.dropped)
+    assert_equal({ "from a book still in copyright" => 1 }, stories[6].dropped)
+    assert_equal [ 1, 0, 1 ], stories.last.dropped.values, "a dry record, no list line, and one not rated yet"
 
     get funnel_path
     assert_response :success

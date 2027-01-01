@@ -110,7 +110,7 @@ class FindLandmarkTest < ActiveSupport::TestCase
     assert_equal [ "found", "name", "building", "General Post Office", "way/30", nil, "site" ], [ gpo.outcome, gpo.rule, gpo.kind, gpo.name, gpo.ref, gpo.metres, gpo.precision ]
     assert_match "the book's “G.P.O.” is its initials", gpo.reason
     assert_equal gpo, Story.last.spot
-    assert_includes Story.published, Story.last
+    assert_includes Story.trusted, Story.last
 
     assert_equal "Royal College of Surgeons in Ireland", FindLandmark.call(in_dublin("College of Surgeons")).name
     exchange = FindLandmark.call(in_dublin("Exchange"))
@@ -121,7 +121,7 @@ class FindLandmarkTest < ActiveSupport::TestCase
     assert_equal "none", FindLandmark.call(in_dublin("Lower Castle Yard")).outcome, "a one-word name counts in a county only for an old record"
     dublin(36, "ruins", "Delville", metres_north: 5_000, tags: { "building" => "ruins" })
     assert_equal "none", FindLandmark.call(in_dublin("Delville")).outcome, "nor is a ruin with a name an old record"
-    assert_not_includes Story.published, Story.last
+    assert_not_includes Story.trusted, Story.last
   end
 
   test "a shop or pub in by its name counts only if old, and a record named only by what it is names nothing" do
