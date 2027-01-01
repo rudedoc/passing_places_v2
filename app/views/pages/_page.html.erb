@@ -1,0 +1,9 @@
+<%# A page of plain writing: a title, a line under it, the date it was last changed, and the text. %>
+<section class="mx-auto max-w-3xl px-4 pt-8 pb-16 sm:px-6">
+  <h1 class="font-display text-3xl font-medium tracking-tight text-ink sm:text-4xl"><%= title %></h1>
+  <p class="mt-4 max-w-prose text-lg tracking-tight text-ink-2"><%= lede %></p>
+  <% if local_assigns[:updated] %><p class="mt-2 text-sm text-ink-3">Last changed <%= updated %></p><% end %>
+  <div class="mt-8 max-w-prose leading-7 text-ink-2 [&_a]:text-sign [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-medium [&_h2]:text-ink [&_li]:mt-3 [&_p]:mt-3 [&_strong]:font-medium [&_strong]:text-ink [&_ul]:list-disc [&_ul]:pl-5">
+    <%= yield %>
+  </div>
+</section>

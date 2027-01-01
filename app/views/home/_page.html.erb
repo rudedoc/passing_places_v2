@@ -1,0 +1,8 @@
+<%# The front page's body, kept rendered until the stories change (HomeController#show). %>
+<%= render "home/hero", stories: @stories.size, books: @books %>
+<%= render "home/map", stories: @stories %>
+<%= render "home/examples", examples: @examples if @examples.any? %>
+<%= render "home/app", story: @on_the_road %>
+<%= render "home/workings" %>
+<%= render "home/numbers", stories: @stories.size, books: @books.size, places: @places, counties: @counties %>
+<%= render "home/faq" %>

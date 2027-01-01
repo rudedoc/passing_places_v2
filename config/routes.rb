@@ -11,6 +11,10 @@ Rails.application.routes.draw do
   resources :stories, only: :show
   resources :places, only: :show, param: :logainm_id
   resources :books, only: %i[index show], param: :slug
+  get "privacy" => "pages#privacy"
+  get "terms" => "pages#terms"
+  get "contact" => "contacts#new"
+  post "contact" => "contacts#create"
   get "how-it-works" => "funnels#show", as: :funnel # from the books to the map, step by step, in figures
 
   # The admin pages: every step's output, for checking the work. One page per
@@ -40,6 +44,7 @@ Rails.application.routes.draw do
     resources :landmarks, only: :index # the monuments and OpenStreetMap features, and those near a place
     resources :ratings, only: :index # step 10, RateStories: /admin/ratings?band=2&book=slug
     resources :mendings, only: :index # step 11, MendStories: /admin/mendings?outcome=mended&book=slug
+    resources :messages, only: %i[index destroy] # what people wrote on the contact page
     resource :encounter, only: :show # what the phone is told at a point, and the journeys it has been on
   end
 

@@ -25,6 +25,11 @@ one no longer published is left out), the phone app with a published story on it
 each step kept, what it let go and why, counted from the tables as they stand. Its last
 figure is always `Story.published`.
 
+The front page is kept rendered until the stories change (`Story.version`), as loading them all
+takes seconds. **Contact** (`/contact`) keeps a note in the `messages` table for a year, to be read
+at `/admin/messages`; it is not mailed. **Privacy** and **Terms** (`/privacy`, `/terms`) say what the
+code does: change them together. Search engines may list the public pages (`public/robots.txt`).
+
 The **admin pages** (`/admin`) are for checking the work: every step's output, with the
 workings. On the server they ask for a password (`ADMIN_PASSWORD`, name `admin`); on the
 laptop they are open.
@@ -236,7 +241,7 @@ bin/kamal app logs                           # or app details, accessory logs db
 
 What is published depends on both `db/verdicts.tsv` (deployed) and the tables (pushed): after a
 step moves stories or stories are judged, do both, one after the other. `bin/push-data`
-replaces every table but `journeys`, so mark reviews on the laptop, not on the server.
+replaces every table but `journeys` and `messages`, so mark reviews on the laptop, not on the server.
 
 **dark_drive**, the first app, was at this address until 1 January 2027. Its containers are
 stopped on the same host, not deleted, and its database and files are as they were, in

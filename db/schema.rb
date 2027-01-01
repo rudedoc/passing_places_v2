@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_25_000003) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_01_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -182,6 +182,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_25_000003) do
     t.index ["llm_call_id"], name: "index_mendings_on_llm_call_id"
     t.index ["story_id"], name: "index_mendings_on_story_id", unique: true
     t.check_constraint "outcome::text = ANY (ARRAY['mended'::character varying, 'unchanged'::character varying, 'failed'::character varying, 'skipped'::character varying]::text[])", name: "mendings_outcome"
+  end
+
+  create_table "messages", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "email", null: false
+    t.text "body", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "monuments", force: :cascade do |t|

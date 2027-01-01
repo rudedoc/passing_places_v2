@@ -4,7 +4,6 @@
     <title><%= content_for(:title) || "Passing Places" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Stories from old Irish books, each placed on the map no more precisely than its book allows.">
-    <meta name="robots" content="noindex,nofollow">
     <meta name="theme-color" content="#ffffff">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -67,10 +66,13 @@
             Passing Places
           <% end %>
           <nav aria-label="Footer" class="mt-10 text-sm">
-            <div class="-my-1 flex justify-center gap-x-6">
+            <div class="-my-1 flex flex-wrap justify-center gap-x-6 gap-y-2">
               <%= link_to "Map", root_path(anchor: "map"), class: "inline-block rounded-lg px-2 py-1 text-ink-2 hover:bg-hairline/60 hover:text-ink" %>
               <%= link_to "Books", books_path, class: "inline-block rounded-lg px-2 py-1 text-ink-2 hover:bg-hairline/60 hover:text-ink" %>
               <%= link_to "How it works", funnel_path, class: "inline-block rounded-lg px-2 py-1 text-ink-2 hover:bg-hairline/60 hover:text-ink" %>
+              <%= link_to "Contact", contact_path, class: "inline-block rounded-lg px-2 py-1 text-ink-2 hover:bg-hairline/60 hover:text-ink" %>
+              <%= link_to "Privacy", privacy_path, class: "inline-block rounded-lg px-2 py-1 text-ink-2 hover:bg-hairline/60 hover:text-ink" %>
+              <%= link_to "Terms", terms_path, class: "inline-block rounded-lg px-2 py-1 text-ink-2 hover:bg-hairline/60 hover:text-ink" %>
             </div>
           </nav>
         </div>

@@ -1,0 +1,40 @@
+<% content_for :title, "Privacy policy · Passing Places" %>
+<%= render layout: "pages/page", locals: { title: "Privacy policy", lede: "We collect as little as the site and the app need, and sell nothing. Where you have been is not kept.", updated: "1 January 2027" } do %>
+  <h2>Who is responsible</h2>
+  <p>The data controller is Mark Finlay, Ireland, who runs Passing Places. Send questions and requests about your data through the <%= link_to "contact page", contact_path %>.</p>
+
+  <h2>The phone app</h2>
+  <ul>
+    <li><strong>Your position.</strong> From Start to End, except while paused, the app sends our server the phone's position, with its accuracy, speed, heading and the time, to choose a story near you. This goes on while the app is in the background. The position is used to choose the story and is then gone: it is not stored, and it is left out of our logs. The logs do show the time, accuracy, speed and heading sent.</li>
+    <li><strong>Your journey.</strong> The phone makes up a random number for each journey. Under that number we keep when the journey started and ended, why it ended, and which stories it was told, so that none is told twice and mistakes can be put right. There is no account, and we keep nothing with it that says who you are.</li>
+    <li><strong>On the phone.</strong> The app keeps the journey you are on, and the stories told on it, so that you can pick it up again. The stories are spoken by the phone's own voices.</li>
+  </ul>
+
+  <h2>The website</h2>
+  <ul>
+    <li><strong>Contact messages.</strong> If you write to us we keep the name, email address and message you typed, to read and answer it. A message is deleted within a year.</li>
+    <li><strong>Server logs.</strong> Like any website, the server records the requests made to it, from the website and the app, with the network address and browser or app that made them, for security and to keep the site running. Old entries are removed as new ones arrive or as the site is updated. They are not used to profile anyone.</li>
+    <li><strong>One cookie.</strong> Every page sets one session cookie, which protects the contact form against forgery. It is gone when you close your browser and is not used to track you. There is no advertising and no analytics.</li>
+  </ul>
+
+  <h2>The first version</h2>
+  <p>Until 1 January 2027 an earlier Passing Places was at this address. It kept the accounts of people invited to test it, a record of their journeys with the routes they took, and messages sent through its contact page. It is switched off. Its records are kept in a private archive and are not in use. If you used it, you may ask to see your records or have them deleted.</p>
+
+  <h2>Why we may</h2>
+  <p>Our lawful basis is our legitimate interest in running the project, telling stories to people who ask for them, and answering those who write to us. The app uses your location only if you allow it, and you can stop it at any time in the phone's settings. A language model reads the old books; nothing about you is ever sent to it.</p>
+
+  <h2>Others who see something</h2>
+  <ul>
+    <li><strong>Hetzner Online GmbH</strong> hosts the site and the app's server in Helsinki, Finland, within the European Union.</li>
+    <li><strong>OpenStreetMap</strong> serves the maps, on the website and in the app. Its servers see your network address and the part of the map you are looking at, which in the app is where you are.</li>
+    <li><strong>Google Fonts</strong> serves the website's typefaces. Your browser asks Google's servers for them, which may be outside the EU and see your network address.</li>
+    <li><strong>Wikimedia Commons</strong> serves the photographs on some places' pages, and its servers see your network address.</li>
+    <li><strong>Apple</strong> handles the app's installation, and its testing if you have it through TestFlight, under its own privacy policy.</li>
+  </ul>
+
+  <h2>Your rights</h2>
+  <p>Under the General Data Protection Regulation you may ask what we hold about you, have it corrected or deleted, object to our use of it, or take it elsewhere. Write to us through the contact page and we will answer within a month. A journey carries no name, so we may not be able to tell which was yours. You may also complain to the Data Protection Commission in Ireland.</p>
+
+  <h2>Changes</h2>
+  <p>We will change this page if what we collect changes. The date above is the current version's.</p>
+<% end %>

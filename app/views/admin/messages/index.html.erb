@@ -1,0 +1,14 @@
+<% content_for :title, "Messages · Passing Places" %>
+<h1 class="font-display text-2xl font-medium">Messages</h1>
+<p class="mt-1 text-sm text-ink-2"><%= pluralize(@messages.size, "message") %> from the contact page. Each is deleted after a year; delete one sooner once it is answered.</p>
+<ul class="mt-4 space-y-4">
+  <% @messages.each do |message| %>
+    <li class="rounded-xl bg-card p-4 ring-1 ring-ink/10">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 text-sm text-ink-2">
+        <span><b class="text-ink"><%= message.name %></b> · <%= mail_to message.email, class: "text-sign hover:underline" %> · <%= message.created_at.to_fs(:long) %></span>
+        <%= button_to "Delete", admin_message_path(message), method: :delete, class: "text-rust hover:underline", form: { data: { turbo_confirm: "Delete this message?" } } %>
+      </div>
+      <div class="mt-2 max-w-prose whitespace-pre-line"><%= message.body %></div>
+    </li>
+  <% end %>
+</ul>

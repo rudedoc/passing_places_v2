@@ -1,0 +1,3 @@
+#!/bin/sh
+# A new container has no front page kept: make it now, so that no reader waits for it.
+curl -fsS -o /dev/null https://passingplaces.app/ || true

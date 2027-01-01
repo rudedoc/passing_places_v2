@@ -1,1 +1,5 @@
-# See https://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file
+# The public pages may be listed. Not the books page's filters, which are the same books over again.
+User-agent: *
+Disallow: /admin
+Disallow: /api/
+Disallow: /books?

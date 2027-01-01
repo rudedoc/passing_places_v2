@@ -22,7 +22,17 @@ class HomeController < ApplicationController
   # short enough for its screen. If it is no longer published the phone shows the road quiet.
   ON_THE_ROAD = 134
 
+  # Loading every story takes seconds, so the page is kept rendered until they change.
   def show
+    @page = Rails.cache.fetch([ "front page", Story.version ], force: !perform_caching) do
+      load_page
+      render_to_string(partial: "home/page", formats: :html)
+    end
+  end
+
+  private
+
+  def load_page
     @stories = Story.published.select(:id, :title, :book_id).preload(:pin, :landmark, choice: :place).order(:id).to_a
     @counts = @stories.map(&:book_id).tally
     @books = Book.where(id: @counts.keys).order(:published_year, :title).to_a

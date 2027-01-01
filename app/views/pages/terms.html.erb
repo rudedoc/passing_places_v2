@@ -1,0 +1,22 @@
+<% content_for :title, "Terms of use · Passing Places" %>
+<%= render layout: "pages/page", locals: { title: "Terms of use", lede: "Passing Places is a research project, made available as it is. These terms say what that means.", updated: "1 January 2027" } do %>
+  <h2>Who we are</h2>
+  <p>Passing Places is run by Mark Finlay in Ireland (“we”). It is a research project, not a commercial service. These terms cover the website at passingplaces.app and the Passing Places phone app.</p>
+
+  <h2>Using it</h2>
+  <p>You may read the website and listen to the app freely. Do not try to get into parts you have not been given access to, disrupt the service, or copy the whole collection by automated means. Search engines are welcome to list the public pages.</p>
+  <p>If you are driving, start the app before you set off and leave the phone alone until you stop. The app is for listening, not for finding your way.</p>
+
+  <h2>The stories and where they come from</h2>
+  <p>The stories are read from books that are out of copyright. A language model writes each title and summary; the quotation beside them is the book's own. The books are of their time: they may hold errors, and views their authors held that we do not. Where a story is put on the map is our best reading of the book and may be wrong. Nothing here is advice, and nothing here should be relied on for navigation, safety or any decision. A place on the map is not an invitation: many are on private land. We do not promise that the site is accurate, complete or always there.</p>
+  <p>The books are from Project Gutenberg and the Internet Archive. Places come from Logainm, the Placenames Database of Ireland; monuments from the National Monuments Service, under the Creative Commons Attribution 4.0 licence; map data from OpenStreetMap contributors, under the Open Database Licence; and notes on places from Wikidata. Photographs are from Wikimedia Commons, each under the licence on its own page.</p>
+
+  <h2>Our material</h2>
+  <p>The name Passing Places, the mark and the design are ours, and so are the titles and summaries. The books' own words belong to everyone. You may quote us briefly if you say where it is from; do not republish the collection or present it as your own.</p>
+
+  <h2>Liability</h2>
+  <p>To the extent the law allows, we are not liable for any loss arising from use of the website or the app, or from relying on what they say. Nothing in these terms limits liability that cannot be limited by law.</p>
+
+  <h2>Changes and law</h2>
+  <p>We may change the website, the app or these terms at any time; the date above is the current version's. These terms are governed by the law of Ireland, and the courts of Ireland have jurisdiction. Send questions about them through the <%= link_to "contact page", contact_path %>. What we collect is in the <%= link_to "privacy policy", privacy_path %>.</p>
+<% end %>

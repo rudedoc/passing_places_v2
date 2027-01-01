@@ -6,7 +6,7 @@
 #   bin/push-data --yes      do not ask
 #
 # One transaction: the server has all of the old or all of the new, and pages wait while
-# it loads. The journeys made on the server are kept. Reviews marked on the server are not:
+# it loads. The journeys made and messages sent on the server are kept. Reviews marked on the server are not:
 # mark them here. Deploy first when the schema or db/verdicts.tsv has changed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 SERVER=${SERVER:-root@2.29.18.196}
 LOCAL=${DATABASE:-passing_places_v2_development}
 REMOTE="docker exec -i passing_places-db psql -v ON_ERROR_STOP=1 -q -tA -U passing_places_v2 -d passing_places_v2_production"
-KEPT=(journeys schema_migrations ar_internal_metadata spatial_ref_sys) # the server's own
+KEPT=(journeys messages schema_migrations ar_internal_metadata spatial_ref_sys) # the server's own
 
 remote() { ssh -o BatchMode=yes "$SERVER" "$REMOTE"; }
 versions="select string_agg(version, ' ' order by version) from schema_migrations"
@@ -44,3 +44,4 @@ ssh -o BatchMode=yes "$SERVER" "set -euo pipefail; f=\$(mktemp); trap 'rm -f \$f
 counts="select 'books ' || (select count(*) from books) || ', stories ' || (select count(*) from stories) || ', places ' || (select count(*) from places) || ', monuments ' || (select count(*) from monuments)"
 echo "here:   $(psql -tA "$LOCAL" -c "$counts")"
 echo "server: $(echo "$counts" | remote)"
+curl -fsS -o /dev/null https://passingplaces.app/ || true # makes the front page again, so that no reader waits for it

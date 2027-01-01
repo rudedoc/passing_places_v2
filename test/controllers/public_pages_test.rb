@@ -55,6 +55,28 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     assert_nil Nokogiri::HTML(response.body).at("#where"), "an example no longer published is left out"
   end
 
+  test "the front page is kept rendered, and made again when a story is no longer published or judged wrong" do
+    kept, caching, file = Rails.cache, ActionController::Base.perform_caching, Verdicts.file
+    Rails.cache, ActionController::Base.perform_caching = ActiveSupport::Cache::MemoryStore.new, true
+    Verdicts.file = Pathname(Dir.mktmpdir).join("verdicts.tsv")
+    book = create_book(title: "Killarney Legends", counties: [ "Kerry" ])
+    pinned_story(book:, title: "The yew of Muckross")
+    misquoted, misplaced = pinned_story(book:, title: "A misquoted tale"), pinned_story(book:, title: "A misplaced tale")
+    titles = -> { get(root_path) && [ "The yew of Muckross", "A misquoted tale", "A misplaced tale" ].select { |title| response.body.include?(title) } }
+
+    assert_equal 3, titles.().size
+    loaded = []
+    ActiveSupport::Notifications.subscribed(->(*, payload) { loaded << payload[:record_count] if payload[:class_name] == "Story" }, "instantiation.active_record") { assert_equal 3, titles.().size }
+    assert_empty loaded, "the second time no story is loaded"
+
+    misquoted.update!(quote_found: false)
+    assert_equal [ "The yew of Muckross", "A misplaced tale" ], titles.()
+    Verdicts.record!({ misplaced => [ "wrong", "other", nil ] }, judge: "test")
+    assert_equal [ "The yew of Muckross" ], titles.()
+  ensure
+    Rails.cache, ActionController::Base.perform_caching, Verdicts.file = kept, caching, file
+  end
+
   test "the map, a story, its place and its book show only published stories" do
     book = create_book(title: "Killarney Legends", counties: [ "Kerry" ])
     story = pinned_story(book:, title: "The yew of Muckross", quote: "the friars kept a yew tree")
