@@ -1,4 +1,6 @@
 <% content_for :title, "Contact · Passing Places" %>
+<% content_for :head, tag.meta(name: "turbo-cache-control", content: "no-cache") # each box is good once %>
+<% captcha = Captcha.new %>
 <% field = "block w-full rounded-md border border-hairline bg-ground px-3 py-3 text-ink focus:border-sign focus:outline-hidden" %>
 <%= render layout: "pages/page", locals: { title: "Contact", lede: "A note about a place, a book or a mistake is always welcome, and so is a question about the project." } do %>
   <% if params[:sent] %>
@@ -13,12 +15,23 @@
         <% @message.errors.full_messages.each do |problem| %><div><%= problem %>.</div><% end %>
       </div>
     <% end %>
-    <%= form_with model: @message, url: contact_path, class: "space-y-6" do |form| %>
+    <%= form_with model: @message, url: contact_path, class: "space-y-6",
+                  data: { controller: "captcha", captcha_salt_value: captcha.salt, captcha_hash_value: captcha.hash, captcha_numbers_value: Captcha::NUMBERS } do |form| %>
       <div><%= form.label :name, "Your name", class: "mb-2 block text-sm font-medium" %><%= form.text_field :name, required: true, maxlength: 100, autocomplete: "name", class: field %></div>
       <div><%= form.label :email, "Email address, for a reply", class: "mb-2 block text-sm font-medium" %><%= form.email_field :email, required: true, maxlength: 200, autocomplete: "email", class: field %></div>
       <div><%= form.label :body, "Message", class: "mb-2 block text-sm font-medium" %><%= form.text_area :body, rows: 7, required: true, minlength: 10, maxlength: 5_000, class: field %></div>
       <div class="hidden" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <%= form.button "Send", type: "submit", class: "pp-button pp-button--solid" %>
+      <div class="rounded-md border border-hairline bg-card-muted px-4 py-3">
+        <label class="flex items-center gap-3 text-ink">
+          <input type="checkbox" required autocomplete="off" class="h-5 w-5 accent-sign" data-captcha-target="box" data-action="captcha#solve">
+          I am not a robot
+          <span role="status" class="ml-auto text-sm text-ink-3" data-captcha-target="status"></span>
+        </label>
+        <%= hidden_field_tag :captcha, captcha.token, id: nil %>
+        <%= hidden_field_tag :captcha_number, nil, id: nil, autocomplete: "off", data: { captcha_target: "number" } %>
+        <noscript><span class="text-sm text-rust">This check needs JavaScript.</span></noscript>
+      </div>
+      <%= form.button "Send", type: "submit", class: "pp-button pp-button--solid disabled:opacity-50", data: { captcha_target: "send" } %>
       <p class="text-sm text-ink-3">What you send is kept only to answer you: see the <%= link_to "privacy policy", privacy_path %>.</p>
     <% end %>
   <% end %>

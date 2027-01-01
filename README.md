@@ -27,7 +27,7 @@ figure is always `Story.published`.
 
 The front page is kept rendered until the stories change (`Story.version`), as loading them all
 takes seconds. **Contact** (`/contact`) keeps a note in the `messages` table for a year, to be read
-at `/admin/messages`; it is not mailed. **Privacy** and **Terms** (`/privacy`, `/terms`) say what the
+at `/admin/messages`; it is not mailed. Its “I am not a robot” is our own (`Captcha`). **Privacy** and **Terms** (`/privacy`, `/terms`) say what the
 code does: change them together. Search engines may list the public pages (`public/robots.txt`).
 
 The **admin pages** (`/admin`) are for checking the work: every step's output, with the
