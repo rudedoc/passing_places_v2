@@ -1,6 +1,6 @@
 # What the phone says of a story (Encounter): where it is, no closer than its mark; then
-# the story's summary, unless the book's own words already say most of it; then the book's
-# words: not the quote as the model cut it, which may start or stop mid-sentence, but the
+# the story's summary, unless the book's own words already say most of it and do not leave
+# out who it is of ("He died at Oldbridge"); then the book's words, as the story's page shows them: not the quote as the model cut it, which may start or stop mid-sentence, but the
 # whole sentences of the book it sits in. Those are mended of the scan's stray marks (spaces
 # before punctuation, carets, bars, footnote stars) and, once MendStories has read them, of
 # the scanner's misreadings ("tlie" for "the"); never reworded.
@@ -17,6 +17,14 @@ class Telling
              bp abp co no nos vol pp viz ibid cf pat wm jas thos chas geo edw robt jno ii iii iv vi vii viii ix xi xii].to_set.freeze
   ENDS = /[.!?]["”’)\]*†‡]*\s+(?=["“‘(\[*†‡]?[\p{Lu}\d])|\n[ \t]*\n\s*/
   STOP = %w[the and was were his her their its she they that this which with for from had has have not but are].to_set.freeze
+
+  STRAY = /[\^|~\\*†‡]/ # the scan's stray marks
+  # A footnote's mark after a stop: a dagger the scanner read as a letter ("no traces.t"), a
+  # section mark, or a number ("Kilkenny.1").
+  NOTE = /(?<=\p{Ll}{2}[.,;:!?]|\p{Ll}{2}[.!?]["”’])(?:(?:\s?[tfJj§])+|(?<=\p{Ll}{3}.|\p{Ll}{3}..)\d{1,2})(?=\s|["”’]|\z)/
+  PRONOUN = /\b(?:he|she|his|her|him|they|their)\b/i
+  OPENING = 7 # words: a pronoun with no more than these before it, and no name, is of someone not named
+  MONTHS = Date::MONTHNAMES.compact.map(&:downcase).freeze
 
   attr_reader :story
 
@@ -43,8 +51,18 @@ class Telling
   def fits? = range.present? && number_of_words <= LONGEST
 
   def text(lead_in)
-    [ "#{lead_in} #{where}.", (summary unless repeats?), "#{said} “#{sentences}”" ].compact.join(" ")
+    [ "#{lead_in} #{where}.", (summary if summary_said?), "#{said} “#{words}”" ].compact.join(" ")
   end
+
+  # The book's words as said and shown: its sentences without the marks of its footnotes.
+  # Taken off here, not in the sentences, so that what MendStories read and RateStories rated stands.
+  def words = sentences&.gsub(NOTE, "")
+
+  # What the story's page quotes: those words, or the model's cut of them when they run too long.
+  def shown = fits? ? words : tidy(story.quote).gsub(NOTE, "")
+
+  # Where in the passage what is shown runs.
+  def shown_range = fits? ? (span.begin..(span.begin + passage[span].rstrip.size - 1)) : range
 
   # What the phone says of the book: its sentences as MendStories corrected them, once it has
   # read them; the book's own until then.
@@ -53,11 +71,7 @@ class Telling
   # The book's whole sentences around the quote, from the end of the sentence before to the
   # end of its own (or a paragraph's start and end), mended of the scan's stray marks.
   def book_sentences
-    @book_sentences ||= range && begin
-      from = ends.select { |at| at <= range.first }.max || 0
-      to = ends.find { |at| at > range.last } || passage.size
-      passage[from...to].gsub(/[\^|~\\*†‡]/, "").gsub(/\s+/, " ").gsub(/\s+(?=[;:,.!?])/, "").strip
-    end
+    @book_sentences ||= range && tidy(passage[span])
   end
 
   def number_of_words = sentences.split.size
@@ -79,10 +93,20 @@ class Telling
 
   def summary = story.summary.to_s.strip.presence
 
+  def summary_said? = summary.present? && (!repeats? || unnamed?)
+
   # Most of the summary's words are in the book's sentences, so it says the same thing.
   def repeats?
     said = content(summary)
     said.any? && (said & content(sentences)).size > said.size * REPEATS
+  end
+
+  # The book's words open with "he" or "they" and no name before it, and the summary has a
+  # name they lack, besides the place's.
+  def unnamed?
+    before, pronoun, = words.to_s.partition(PRONOUN)
+    place = names("#{where} #{story.place_name} #{story.within}")
+    pronoun.present? && before.split.size <= OPENING && (names(before) - place).empty? && (names(summary) - names(words) - place).any?
   end
 
   private
@@ -93,6 +117,18 @@ class Telling
     return @range if defined?(@range)
 
     @range = TextMatch.quote_range(story.quote, passage)
+  end
+
+  # Where the sentences around the quote run in the passage.
+  def span
+    @span ||= (ends.select { |at| at <= range.first }.max || 0)...(ends.find { |at| at > range.last } || passage.size)
+  end
+
+  def tidy(text) = text.to_s.gsub(STRAY, "").gsub(/\s+/, " ").gsub(/\s+(?=[;:,.!?])/, "").strip
+
+  # The words of a text that are only names: a capital, and not a word of the dictionary.
+  def names(text)
+    text.to_s.gsub(/['’]s\b/, "").scan(/\p{Lu}[\p{L}'’]+/).reject { |word| @dictionary.common?(word) }.map(&:downcase).uniq - MONTHS
   end
 
   # Where each sentence of the passage starts, but not after a title or an initial.

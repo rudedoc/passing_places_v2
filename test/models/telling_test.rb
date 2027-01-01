@@ -54,6 +54,28 @@ class TellingTest < ActiveSupport::TestCase
     assert_includes kept.text("Ahead,"), "Newtown. Augustinians settled by the Boyne. As W. R. Wilde wrote"
   end
 
+  test "says a summary the book's words repeat when they open with a he they do not name, and it does" do
+    text = "Long ago he founded here an abbey. They went away."
+    unnamed = told(text, "he founded here an abbey", summary: "Long ago Simon Rochfort founded an abbey here.")
+    assert unnamed.repeats? && unnamed.unnamed?
+    assert_includes unnamed.text("Ahead,"), "Newtown. Long ago Simon Rochfort founded an abbey here. As W. R. Wilde wrote"
+    [ "Long ago the Prelate founded an abbey here.", "Long ago an abbey was founded here at Newtown.", "Founded here in February, an abbey." ].each do |summary|
+      assert_not told(text, "he founded here an abbey", summary:).summary_said?, summary
+    end
+    assert_not told("Long ago Rochfort said he founded here an abbey.", "he founded here an abbey", summary: "Simon Rochfort founded an abbey here.").summary_said?
+  end
+
+  test "leaves out the marks of footnotes, and nothing else, in what is said and shown, not in what is read and rated" do
+    { "He founded here an abbey.t" => "He founded here an abbey.", "The abbey stood here.1 Nothing remains" => "The abbey stood here. Nothing remains",
+      "The river, § and the abbey,f burned." => "The river, and the abbey, burned.", "It burned.”2" => "It burned.”",
+      "It burned in 1206. 40 people went, J. Field and p.5 too" => "It burned in 1206. 40 people went, J. Field and p.5 too" }.each do |scanned, said|
+      assert_equal said, scanned.gsub(Telling::NOTE, "")
+    end
+    telling = told("In 1206 the prelate founded here an abbey.t\n\nNothing remains.", "the prelate founded here")
+    assert_equal [ "In 1206 the prelate founded here an abbey.t", "In 1206 the prelate founded here an abbey." ], [ telling.sentences, telling.words ]
+    assert_includes telling.text("Ahead,"), "“In 1206 the prelate founded here an abbey.”"
+  end
+
   test "names the book when its author is unknown" do
     telling = told("Long ago the canons regular founded here an abbey.", "the canons regular founded here", author: "Anonymous")
     assert_includes telling.text("Nearby,"), "As The Beauties of the Boyne has it: “Long ago"
@@ -62,6 +84,7 @@ class TellingTest < ActiveSupport::TestCase
   test "is not said when its sentences are too long, or hold a word the dictionary does not know" do
     long = told("Long ago #{'the canons regular went away and ' * 25}nothing remains.", "the canons regular went away")
     assert_equal "too long to say (154 words of the book's)", long.why_not
+    assert_equal "the canons regular went away", long.shown, "a page keeps to the quote"
     misread = told("His body was carried from the field and buried by tlie river.", "his body was carried from the field")
     assert_equal "a word the dictionary does not know (tlie)", misread.why_not
     lost = told("Long ago the canons regular founded here an abbey.", "words the book does not have")

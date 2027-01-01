@@ -104,12 +104,11 @@ module ApplicationHelper
   # A long title cut at its first colon or semicolon: "Tours in Ireland", not its subtitle.
   def short_title(book) = book.title.length > 60 ? book.title.sub(/\s*[:;].*\z/m, "").delete_suffix(".") : book.title
 
-  # The passage a story was read from, paragraph by paragraph, the quote marked:
-  # [[html, holds_the_quote]]. A scan's line breaks inside a paragraph read as spaces, and a
+  # The passage a story was read from, paragraph by paragraph, the words
+  # the page quotes of it marked: [[html, holds_them]]. A scan's line breaks inside a paragraph read as spaces, and a
   # paragraph that starts in lowercase goes on the one before (a page break mid-sentence).
-  def passage_paragraphs(story)
-    text = story.passage.text
-    quote = TextMatch.quote_range(story.quote, text)
+  def passage_paragraphs(telling)
+    text, quote = telling.story.passage.text, telling.shown_range
     spans = text.to_enum(:scan, /(?:[^\n]|\n(?!\s*\n))+/).map { Regexp.last_match.offset(0) }.reject { |from, to| text[from...to].blank? }
     spans = spans.each_with_object([]) { |(from, to), joined| joined.any? && text[from...to].lstrip.match?(/\A\p{Ll}/) ? joined.last[1] = to : joined << [ from, to ] }
     spans.map do |from, to|
@@ -119,6 +118,10 @@ module ApplicationHelper
       [ safe_join([ text[from...marked.begin], tag.mark(text[marked], class: "rounded-sm bg-accent-soft px-0.5 text-ink"), text[marked.end...to] ]), true ]
     end
   end
+
+  # Whether the paragraphs a quote sits in say more than the quote does: three words or more
+  # (a correction can join or part a word).
+  def says_more?(paragraphs, quote) = strip_tags(safe_join(paragraphs.map(&:first), " ")).split.size - quote.split.size >= 3
 
   # "Passage 50 of 431, The First Excursion": a chapter in capitals is put in title case.
   def passage_line(passage)

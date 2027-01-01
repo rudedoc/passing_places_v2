@@ -2582,6 +2582,25 @@ Every publishable story now has a verdict on its mark: 7,348, of which 6,693 rig
 the 21. A new book's stories are judged before they are trusted; a story a step moves comes
 back to be judged again.
 
+## The page quotes what the phone says (encounter-v6, 1 January 2027)
+
+A story's page showed the model's cut of the book: of 6,714 published, 2,441 quotes started
+mid-sentence and 1,165 held a misreading the phone already corrected. It now shows the
+phone's words, the whole sentences as step 11 corrected them, and says when they were
+corrected; the 104 whose sentences run past 150 words keep the cut. The paragraph "In the
+book" is left out where it is only the quote (995); the whole passage, as scanned, stays.
+
+Two changes to the words, neither touching what steps 10 and 11 read, so no band or mending
+went stale:
+
+- **Footnote marks** after a stop are left out ("no traces.t", "Kilkenny.1"): 69 in 66
+  stories, each looked at, all footnotes.
+- **The summary is said** though the book's words repeat it, when they open with "he" or
+  "they" and no name, and the summary has a name they lack: 455 of the 6,479 the phone can
+  say, 24 words more at the median. Of 30 looked at, nearly all named who was meant. Another
+  289 open so and the summary adds no name the dictionary does not take for a word (Warren,
+  Logan) or none at all ("The Baron built the Castle of Sligo").
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

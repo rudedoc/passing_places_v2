@@ -97,7 +97,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
 
     get story_path(story)
     assert_includes response.body, "Somewhere in the townland of"
-    assert_includes response.body, "“the friars kept a yew tree”"
+    assert_includes response.body, "“Long ago at Muckross the friars kept a yew tree that no one dared to cut.”"
     assert_includes response.body, "Townland in County Kerry."
     story.lookup.update!(queries: [ { "query" => "Muckross", "count" => 1 } ])
     get story_path(story)
@@ -113,7 +113,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "a story's page shows the paragraph it was read from, the quote marked, and the whole passage" do
+  test "a story's page shows the book's whole sentences, the paragraph they are in, and the whole passage" do
     book = create_book(title: "Killarney Legends", counties: [ "Kerry" ])
     text = "The abbey stood by the lake.\n\nLong ago at Muckross the friars kept a yew tree\n\nthat no one dared to cut. So it grew.\n\nThe end."
     passage = create_passage(book:, text:, chapter: "MUCKROSS ABBEY,")
@@ -124,10 +124,18 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     page = Nokogiri::HTML(response.body)
     assert_includes response.body, "Passage 1 of 1, Muckross Abbey"
     excerpt = page.css("section div.font-book").first
-    assert_equal "the friars kept a yew tree\n\nthat no one dared", excerpt.at("mark").text, "a page break mid-sentence is one paragraph"
+    assert_equal "“Long ago at Muckross the friars kept a yew tree that no one dared to cut.”", page.at("blockquote").text
+    assert_equal "Long ago at Muckross the friars kept a yew tree\n\nthat no one dared to cut.", excerpt.at("mark").text, "a page break mid-sentence is one paragraph"
     assert_match "So it grew.", excerpt.text
     assert_no_match "The abbey stood", excerpt.text
     assert_match "The abbey stood by the lake.", page.at("details").text
+
+    passage.update!(text: "The abbey stood by the lake.\n\nAt Muckross the friars kept a yew tree that no one dared to cut.t\n\nThe end.")
+    get story_path(story)
+    page = Nokogiri::HTML(response.body)
+    assert_equal "“At Muckross the friars kept a yew tree that no one dared to cut.”", page.at("blockquote").text
+    assert_equal 1, page.css("section div.font-book").size, "a paragraph that is only the quote is not shown again"
+    assert_match "no one dared to cut.t", page.at("details mark").text, "the passage stays as scanned"
   end
 
   test "a story whose book names a landmark that was found is shown at it, a dot, with whose point it is" do
