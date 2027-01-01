@@ -2566,6 +2566,22 @@ only 44 (townlands and parishes), had 42 right. A new book is judged in full, no
 marks: 5,731 judged, 90.5% right, 3.6% wrong; 1,617 published never judged, none from these
 books.
 
+**Doubtful off the map, and the rest judged (28 December).** A story judged doubtful now
+leaves the map too, as one judged wrong does, until a step moves it (`Verdicts::HELD`): 319
+on the map were doubtful, 153 for other causes, 82 for a circle that may miss the spot (where
+reviewers split, as at Clonmacnoise, above), 29 for the landmark. Then the 1,617 published stories never judged, all of tier A from the books read
+before Offaly, Laois and Kilkenny (33 fresh reviewers, seed 20270101; `tmp/verdicts/unjudged/`):
+**93.2% right** (91.9% to 94.3%), 33 wrong (2.0%, 1.5% to 2.9%), 76 doubtful, 1 unknown. Tier
+A again ran above the 0.6% its first measure gave. The wrong by cause: a town elsewhere 13
+(0.8%; city_elsewhere 11 of 223 so judged), a larger place that misses 12 (0.7%), a county as a
+town 4, other 4; none 1% of the batch. Worst books: Woods' Annals 10 wrong of 172, Flood's
+Enniscorthy 6 of 171, *Boyne and Aghrim* 4 of 57.
+
+Every publishable story now has a verdict on its mark: 7,348, of which 6,693 right (91.1%),
+239 wrong (3.3%), 395 doubtful (5.4%), 21 index or unknown. The map shows 6,714: the right and
+the 21. A new book's stories are judged before they are trusted; a story a step moves comes
+back to be judged again.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

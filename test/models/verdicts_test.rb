@@ -30,13 +30,16 @@ class VerdictsTest < ActiveSupport::TestCase
     assert_equal :stale, Verdicts.state(story, right.with(mark: "2/townland/-"))
   end
 
-  test "the map leaves out a story judged wrong until a step moves it" do
+  test "the map leaves out a story judged wrong or doubtful until a step moves it" do
     story = placed(logainm(1, "Muckross", lat: 52.01, lng: -9.5))
     other = placed(logainm(2, "Ross", lat: 52.05, lng: -9.53))
-    Verdicts.record!({ story => [ "wrong", "namesake_in_area", "-" ], other => [ "right", "-", "-" ] }, judge: "hand")
+    unsure = placed(logainm(4, "Torc", lat: 52.0, lng: -9.51))
+    Verdicts.record!({ story => [ "wrong", "namesake_in_area", "-" ], other => [ "right", "-", "-" ],
+                       unsure => [ "doubtful", "larger_place_misses", "-" ] }, judge: "hand")
 
-    assert_equal [ other.id ], Story.published.where(id: [ story.id, other.id ]).pluck(:id)
+    assert_equal [ other.id ], Story.published.where(id: [ story.id, other.id, unsure.id ]).pluck(:id)
     assert Story.publishable.exists?(story.id)
+    assert Story.publishable.exists?(unsure.id)
 
     story.lookup.destroy!
     PinPlace.call(ChoosePlace.call(lookup_with(story.reload, logainm(3, "Muckross", lat: 52.02, lng: -9.51))))

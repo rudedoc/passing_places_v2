@@ -11,8 +11,8 @@ that question can always be answered.
 The **public pages** are for reading: a map of every story (`/`), each story with the
 book's own words and where it happened, each place with what Wikidata says of it, and each
 book. They show only published stories (`Story.published`): on the map, with a quote found
-in the book, from a book whose `rights_status` is public release, and not judged wrong where
-it stands (`db/verdicts.tsv`, below). A story's mark says how
+in the book, from a book whose `rights_status` is public release, and not judged wrong or
+doubtful where it stands (`db/verdicts.tsv`, below). A story's mark says how
 sure its place is, as in dark_drive: a dot where the book names the spot, and a circle as
 wide as the townland, town or parish where it names no more. The public pages are laid out
 after Tailwind Plus's Salient template, in the sign green, with dark_drive's contours of
@@ -152,8 +152,9 @@ when, and the mark judged. `bin/rails verdicts:report` counts them, by story and
 writes the stories whose mark has moved since, or never judged, with the judge's brief, to
 `tmp/verdicts/to_judge.txt`; `bin/rails "verdicts:record[file,judge]"` keeps a judge's
 answers. A right verdict holds when only its circle grows. The steps never read it, but the
-public pages leave out a story judged wrong while it stands where it was judged: when a step
-moves it the verdict is stale, and it comes back to be judged again (27 December).
+public pages leave out a story judged wrong while it stands where it was judged (27 December),
+and one judged doubtful (28 December): when a step moves it the verdict is stale, and it comes
+back to be judged again.
 
 A story is what ExtractStories asks for: something that happened, or is told as having
 happened, at a place, where one can say who did what there. A bare record of an event

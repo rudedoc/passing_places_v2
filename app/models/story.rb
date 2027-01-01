@@ -20,9 +20,9 @@ class Story < ApplicationRecord
   # cleared for public release (books.rights_status decides).
   scope :publishable, -> { placed.joins(:book).where(quote_found: true, books: { rights_status: "public_release" }) }
 
-  # What the public pages show: those, less the stories judged wrong where they are
-  # now (Verdicts), which come back to be judged again when a step moves them.
-  scope :published, -> { publishable.where.not(id: Verdicts.wrong_ids) }
+  # What the public pages show: those, less the stories judged wrong or doubtful where
+  # they are now (Verdicts), which come back to be judged again when a step moves them.
+  scope :published, -> { publishable.where.not(id: Verdicts.held_ids) }
 
   # Where the map puts the story: at the landmark its book names, when FindLandmark found
   # one, else at its pin.
