@@ -1,13 +1,15 @@
 import { Controller } from "@hotwired/stimulus"
 import * as L from "leaflet"
-import { openMap, SIGN } from "public_map"
+import { openMap } from "public_map"
 
 // The public map of a story or a place (crowd_controller.js has the map of many places):
 // one mark per place, [{ lat, lng, metres, html }], and the mark is the precision. A spot the book names is a solid dot; anything vaguer
 // is a translucent circle as wide as the doubt, never smaller than a dot, so it
-// still shows with all Ireland in view. A still map (a picture of one story's
+// still shows with all Ireland in view. Daylight sign green, whatever the page,
+// because the map tiles are daylight. A still map (a picture of one story's
 // mark, on the front page) cannot be dragged or zoomed, so it never catches a
 // finger scrolling the page.
+const SIGN = "#1f6f4f"
 const SMALLEST = 6 // pixels
 
 export default class extends Controller {

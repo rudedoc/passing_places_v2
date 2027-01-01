@@ -297,14 +297,15 @@ html .leaflet-container {
   }
 
   /* The map's own marks, and those of its legend: a dot where the book names the spot, a
-     circle as wide as the doubt, and on a map of many places (crowd_controller.js) a hollow mark whose
-     circle shows when it is chosen, and a bubble with a halo for several places; each with
+     circle as wide as the doubt, and on a map of many places (crowd_controller.js) a hollow mark for
+     anything wider than a spot, and a bubble with a halo for several places; each with
      its number of stories, when more than one. Daylight sign green. A ring is where a place's point comes from. */
   .pp-mark { display: inline-block; flex: none; border-radius: 9999px; vertical-align: middle; }
   .pp-mark--dot { width: 0.875rem; height: 0.875rem; background: #1f6f4f; border: 2px solid #fff; box-shadow: 0 0 0 1px rgb(32 30 27 / 0.25); }
   .pp-mark--circle { width: 1.15rem; height: 1.15rem; background: rgb(31 111 79 / 0.18); border: 1.5px solid #1f6f4f; }
   .pp-mark--hollow { width: 0.875rem; height: 0.875rem; background: #fff; border: 3px solid #1f6f4f; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.8); }
   .pp-mark--several { background: #1f6f4f; border: 2px solid #fff; box-shadow: 0 0 0 4px rgb(31 111 79 / 0.35); }
+  .pp-mark--county { background: #1f6f4f; border: 1.5px solid #fff; box-shadow: 0 0 0 2px rgb(31 111 79 / 0.35); font-size: 0.69rem; }
   .pp-target { display: grid; place-items: center; font: 600 0.8rem/1 var(--font-sans); }
   .pp-target .pp-mark { display: grid; place-items: center; color: #fff; }
   .pp-target .pp-mark--hollow { color: #175a40; }

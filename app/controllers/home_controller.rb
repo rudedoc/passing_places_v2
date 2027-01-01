@@ -37,7 +37,7 @@ class HomeController < ApplicationController
     @counts = @stories.map(&:book_id).tally
     @books = Book.where(id: @counts.keys).order(:published_year, :title).to_a
     @places = @stories.map { |story| story.choice.logainm_id }.uniq.size
-    @counties = @stories.map { |story| story.choice.place }.filter_map { |place| place.category == "county" ? place.name : place.county }.uniq.size
+    @counties = @stories.filter_map { |story| story.choice.place.county_name }.uniq.size
     examples = Story.published.where(id: EXAMPLES.pluck(:id)).preload(:book, :pin, :landmark, choice: :place).index_by(&:id)
     @examples = EXAMPLES.filter_map { |example| example.merge(story: examples[example[:id]]) if examples[example[:id]] }
     @on_the_road = Story.published.preload(:book, :pin, :landmark, choice: :place).find_by(id: ON_THE_ROAD)

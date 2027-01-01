@@ -175,8 +175,8 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
       map = Nokogiri::HTML(response.body).at("[data-controller=crowd]")
       assert_equal [ told_path, slug ], [ map["data-crowd-url-value"], map["data-crowd-book-value"].to_s ], path
       mark = JSON.parse(map["data-crowd-points-value"]).sole
-      assert_equal [ "7", "Muckross", 2, 1000, "somewhere in the townland", "The bell of Muckross" ],
-                   mark.values_at("key", "name", "stories", "metres", "doubt", "title"), path
+      assert_equal [ "7", "Muckross", "Kerry", 2, 1000, "somewhere in the townland", "The bell of Muckross" ],
+                   mark.values_at("key", "name", "county", "stories", "metres", "doubt", "title"), path
     end
   end
 

@@ -29,6 +29,35 @@ export function groups(points, project) {
   return all.sort(most)
 }
 
+// The same by county, for a map with all Ireland in view, where a bubble round Dublin would
+// take in Meath, Louth and Kildare: each at the middle of its places, smaller, and moved
+// off a neighbour it touches, as far out as zoom 6 by 15 pixels at most.
+export function counties(points, project, scale) {
+  const byCounty = new Map()
+  for (const point of points) byCounty.set(point.county, [...byCounty.get(point.county) || [], point])
+  const all = [...byCounty].map(([county, marks]) => {
+    const places = marks.map(project), middle = axis => places.reduce((sum, place) => sum + place[axis], 0) / places.length
+    const group = { county, marks, stories: marks.reduce((sum, mark) => sum + mark.stories, 0), at: { x: middle("x"), y: middle("y") } }
+    return { ...group, size: marks.length === 1 ? room(group) : Math.round(scale * Math.min(18 + 2 * Math.log2(group.stories), 36)) }
+  })
+  for (let round = 0, touching = true; touching && round < 30; round++) {
+    touching = false
+    for (const [index, one] of all.entries()) for (const other of all.slice(0, index)) {
+      const x = one.at.x - other.at.x, y = one.at.y - other.at.y, apart = Math.hypot(x, y) || 1
+      const over = ((one.size + other.size) / 2 - apart) / 2
+      if (over <= 0.25) continue
+      touching = true
+      one.at = { x: one.at.x + x / apart * over, y: one.at.y + y / apart * over }
+      other.at = { x: other.at.x - x / apart * over, y: other.at.y - y / apart * over }
+    }
+  }
+  return all.sort((a, b) => b.stories - a.stories)
+}
+
+// Whether the map is sparse round a group: two others or fewer within 120 pixels.
+export const sparse = ({ at }, all) =>
+  all.filter(other => (other.at.x - at.x) ** 2 + (other.at.y - at.y) ** 2 < 120 ** 2).length <= 3 // itself too
+
 // The space each group takes: [left, top, right, bottom].
 export const spaces = all => all.map(({ at, size }) => [at.x - size / 2, at.y - size / 2, at.x + size / 2, at.y + size / 2])
 

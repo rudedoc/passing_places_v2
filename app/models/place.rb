@@ -36,6 +36,9 @@ class Place < ApplicationRecord
     }
   end
 
+  # The county it is in, or is.
+  def county_name = category == "county" ? name : county
+
   # A name a street has: "Abbey-street", "North Strand", "Mount Street Upper".
   def self.street_name?(name) = name.to_s.squish.sub(SIDE, "").match?(/(?:\A|[\s-])(?:#{STREET_WORDS.join('|')})\z/i)
 

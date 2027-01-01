@@ -1,9 +1,6 @@
 import * as L from "leaflet"
 
-// What the public maps share: daylight sign green, whatever the page, because the map tiles
-// are daylight, and a map that opens on all its points and the doubt around them.
-export const SIGN = "#1f6f4f"
-
+// What the public maps share: a map that opens on all its points and the doubt around them.
 export function openMap(element, points, options = {}) {
   element.replaceChildren() // a page gone back to still has its last map's pieces
   const map = L.map(element, { scrollWheelZoom: false, zoomSnap: 0.5, ...options })

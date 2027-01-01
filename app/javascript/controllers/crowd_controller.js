@@ -1,17 +1,20 @@
 import { Controller } from "@hotwired/stimulus"
 import * as L from "leaflet"
-import { groups, sideFor, spaces } from "groups"
-import { openMap, SIGN } from "public_map"
+import { counties, groups, sideFor, spaces, sparse } from "groups"
+import { openMap } from "public_map"
 
-// A map of many places, [{ key, lat, lng, metres, stories, name, doubt, title }], with a
+// A map of many places, [{ key, lat, lng, metres, stories, name, county, doubt, title }], with a
 // panel of their stories beside it. Any point of inner Dublin is in some 26 places' circles
-// at every zoom, so a circle is drawn only for a place chosen or pointed at. A place is
-// solid where the book names the spot and hollow for anything vaguer; places that would
-// touch are one bubble. Choosing a place, or a bubble of a few, leaves the map where it is
-// and tells their stories in the panel; only a bubble of many zooms in. Close in, each mark
-// has its name and best story where there is room, and the panel tells what is in view.
+// at every zoom, so none is drawn here (a story's own map has its circle): a place is
+// solid where the book names the spot and hollow for anything vaguer, and the panel says
+// how vague; places that would
+// touch are one bubble, and with all Ireland in view those of a county are. Choosing a place, or a bubble of a few, leaves the map where it is
+// and tells their stories in the panel; only a bubble of many zooms in. Each mark has its name
+// and best story where there is room: close in, and from further out where marks are few.
 const FEW = 6 // places: a bubble of no more is told, not zoomed in on
-const CLOSE = 13 // zoom: marks are labelled, and the panel tells stories
+const CLOSE = 13 // zoom: marks are labelled however crowded, and the panel tells stories
+const FAR = 8 // zoom: further out, with all Ireland in view, a bubble is a county's and has no label
+const FARTHEST = 6 // zoom: further out again, counties are too close for a bubble each
 const CLOSEST = 16 // zoom: no bubble zooms in further
 const TOLD = 8 // places in view whose stories are told at once
 const LISTED = 60 // places in view listed by name
@@ -35,7 +38,6 @@ export default class extends Controller {
     this.chosen = []
     this.map = openMap(this.mapTarget, this.points)
     this.layer = L.layerGroup().addTo(this.map)
-    this.circles = L.layerGroup().addTo(this.map)
     this.map.on("zoomend", () => this.group()).on("moveend", () => this.moved()).on("click", () => this.clear())
     this.group()
     const last = history.state?.crowd // gone back to: where it was
@@ -53,38 +55,43 @@ export default class extends Controller {
 
   group() {
     this.layer.clearLayers()
-    this.waiting = groups(this.points, point => this.map.project(point))
-    this.taken = spaces(this.waiting)
+    const zoom = this.map.getZoom(), project = point => this.map.project(point)
+    this.all = zoom >= FARTHEST && zoom < FAR ? counties(this.points, project, zoom < 7 ? 1 : 1.25) : groups(this.points, project)
+    for (const group of this.all) group.place = this.map.unproject(group.at)
+    this.waiting = this.all
+    this.taken = spaces(this.all)
     this.drawn = []
-    this.encircle(this.chosen) // not one only pointed at, whose mark is gone
   }
 
   moved() {
     // Only the marks in view or near it: a phone is slow to draw a thousand.
     const near = this.map.getBounds().pad(0.5)
-    this.waiting = this.waiting.filter(group => !near.contains(group.marks[0]) || void this.draw(group))
+    this.waiting = this.waiting.filter(group => !near.contains(group.place) || void this.draw(group))
     this.remember()
     clearTimeout(this.soon)
     if (!this.chosen.length) this.soon = setTimeout(() => this.tellInView(), 150)
   }
 
   draw(group) {
-    const { marks, size } = group
+    const { marks, size, county } = group
     const [point] = marks
-    const kind = marks.length > 1 ? "several" : point.metres > 0 ? "hollow" : "dot"
+    const kind = marks.length > 1 ? county ? "county" : "several" : point.metres > 0 ? "hollow" : "dot"
     const face = element("span", `pp-mark pp-mark--${kind}`, group.stories > 1 ? group.stories : "")
-    if (group.stories > 1) face.style.width = face.style.height = `${size - (marks.length > 1 ? 8 : 0)}px`
-    const name = marks.length > 1 ? `${point.name} and ${marks.length - 1} more` : point.name
+    if (group.stories > 1) face.style.width = face.style.height = `${size - ({ several: 8, county: 4 }[kind] || 0)}px`
+    const name = marks.length === 1 ? point.name : county || `${point.name} and ${marks.length - 1} more`
+    const told = `${name}: ${count(group.stories, "story", "stories")}`
     const html = element("span", "contents", face)
-    const side = this.map.getZoom() >= CLOSE && sideFor(group, LABEL, this.taken)
+    const zoom = this.map.getZoom()
+    const roomy = zoom >= CLOSE || (zoom >= FAR && marks.length <= FEW && sparse(group, this.all))
+    const side = roomy && sideFor(group, LABEL, this.taken)
     if (side) html.append(element("span", `pp-label pp-label--${side}`, element("b", "", name), element("span", "", point.title)))
 
-    const mark = L.marker(point, { riseOnHover: true, icon: L.divIcon({ className: "pp-target", iconSize: [size, size], html }) }).addTo(this.layer)
-    mark.getElement().setAttribute("aria-label", `${name}: ${count(group.stories, "story", "stories")}`)
+    const mark = L.marker(group.place, { riseOnHover: true, icon: L.divIcon({ className: "pp-target", iconSize: [size, size], html }) }).addTo(this.layer)
+    mark.getElement().setAttribute("aria-label", told)
+    if (!side) mark.getElement().title = told
     mark.on("click keypress", ({ type, originalEvent }) => {
       if (type === "click" || originalEvent.key === "Enter") this.open(marks)
     })
-    mark.on("mouseover", () => this.encircle(marks)).on("mouseout", () => this.encircle(this.chosen))
     this.drawn.push([mark.getElement(), marks])
     this.light()
   }
@@ -101,7 +108,6 @@ export default class extends Controller {
   choose(points) {
     this.chosen = [...points].sort((a, b) => b.stories - a.stories)
     this.light()
-    this.encircle(this.chosen)
     this.remember()
     this.tellChosen()
     this.panelTarget.scrollIntoView({ block: "nearest", behavior: "smooth" })
@@ -111,7 +117,6 @@ export default class extends Controller {
     if (!this.chosen.length) return
     this.chosen = []
     this.light()
-    this.encircle([])
     this.remember()
     this.tellInView()
   }
@@ -121,12 +126,13 @@ export default class extends Controller {
     this.choose(this.points.filter(({ key }) => key === String(params.key)))
   }
 
+  // A place pointed at in the panel is lit on the map, with any chosen.
   point({ params }) {
-    this.encircle(this.points.filter(({ key }) => key === String(params.key)))
+    this.light([...this.chosen, ...this.points.filter(({ key }) => key === String(params.key))])
   }
 
   unpoint() {
-    this.encircle(this.chosen)
+    this.light()
   }
 
   zoomTo() {
@@ -135,17 +141,8 @@ export default class extends Controller {
     this.map.fitBounds(bounds, { maxZoom: CLOSEST })
   }
 
-  light() {
-    for (const [mark, marks] of this.drawn) mark.classList.toggle("is-chosen", marks.some(point => this.chosen.includes(point)))
-  }
-
-  // As wide as the doubt; the circles of several only in outline, or they hide the map.
-  encircle(points) {
-    this.circles.clearLayers()
-    if (points.length > FEW) return
-    for (const point of points.filter(({ metres }) => metres > 0)) {
-      L.circle(point, { radius: point.metres, color: SIGN, weight: 2, fillColor: SIGN, fillOpacity: points.length > 1 ? 0 : 0.14, interactive: false }).addTo(this.circles)
-    }
+  light(points = this.chosen) {
+    for (const [mark, marks] of this.drawn) mark.classList.toggle("is-chosen", marks.some(point => points.includes(point)))
   }
 
   remember() {

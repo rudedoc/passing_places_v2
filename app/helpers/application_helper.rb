@@ -161,7 +161,7 @@ module ApplicationHelper
   # they are wanted (ToldController): each with its name and its best story's title.
   def crowd_marks(stories)
     stories.group_by(&:mark_key).map do |key, here|
-      mark_point(here).merge(key:, stories: here.size, name: mark_name(here.first), doubt: doubt_words(here.first.spot), title: here.min_by(&:order_told).title)
+      mark_point(here).merge(key:, stories: here.size, name: mark_name(here.first), county: here.first.choice.place.county_name, doubt: doubt_words(here.first.spot), title: here.min_by(&:order_told).title)
     end
   end
 

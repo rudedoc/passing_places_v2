@@ -2635,7 +2635,9 @@ to Bray, Bray to Glendalough, Mullingar to Athlone, Gorey to Wexford; 210 minute
 Inner Dublin was solid green. Its 178 marks (928 stories) are mostly circles, and a mark's
 centre there is inside a median 26 others, at every zoom from 11 to 17: circles are as wide as
 the doubt, so they grow with the map, and 26 fills of 18% are 99% green. Grouping close marks
-alone left the haze in the city, so a circle is drawn only for a place chosen.
+alone left the haze in the city, so a circle was drawn only for a place chosen; then for none,
+for it crossed a dozen places it said nothing of, and the hollow mark and the panel's
+"somewhere in the parish" already say it. A story's own map still has its circle.
 
 A first version zoomed in on every bubble until its marks parted. It lost the reader: the 39
 stories at Finglas and its church, 150 m apart, became two small marks alike at street level,
@@ -2644,7 +2646,13 @@ stories at Finglas and its church, 150 m apart, became two small marks alike at 
 the map where it is and tells its stories beside it, and a larger one zooms in by 2.5 levels
 at most and never past 16: four clicks from the 834 stories round Dublin to the Castle's 64.
 At 27 zooms, 5 to 18, every mark is in one group, no two touch, and no label covers a mark or
-another label. The front page is 378 KB for 1,047, the stories being asked for as they are
+another label. Labels first came on at zoom 13 everywhere, late for open country; now a mark with
+two others or fewer within 120 pixels has its label from zoom 8. In a desktop view that is 15
+of 17 marks in the fields round Galtrim at zoom 12 and 8 of 45 at 11, 6 of 7 in Connemara at 9,
+and in Dublin 3 of 72, out by the coast, at 12 and none at 11. With all Ireland in view the bubble at Dublin held 3,046 stories, Meath's 739, Louth's
+239 and Kildare's 201 among them, and those counties looked empty: from zoom 6 to 8 each
+county has its own, of 32, moved 5 pixels at most at zoom 6.5 to clear a neighbour and 15 at 6.
+The front page is 378 KB for 1,047, the stories being asked for as they are
 wanted. A redraw takes 34 to 98 ms at a quarter of the laptop's speed, as on a slow phone (18
 to 35 before, when marks were only resized).
 
