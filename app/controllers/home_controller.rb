@@ -33,7 +33,7 @@ class HomeController < ApplicationController
   private
 
   def load_page
-    @stories = Story.published.select(:id, :title, :book_id).preload(:pin, :landmark, choice: :place).order(:id).to_a
+    @stories = Story.published.select(:id, :title, :book_id).preload(:pin, :landmark, :rating, choice: :place).order(:id).to_a
     @counts = @stories.map(&:book_id).tally
     @books = Book.where(id: @counts.keys).order(:published_year, :title).to_a
     @places = @stories.map { |story| story.choice.logainm_id }.uniq.size

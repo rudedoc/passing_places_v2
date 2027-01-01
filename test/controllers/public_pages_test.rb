@@ -62,17 +62,17 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     book = create_book(title: "Killarney Legends", counties: [ "Kerry" ])
     pinned_story(book:, title: "The yew of Muckross")
     misquoted, misplaced = pinned_story(book:, title: "A misquoted tale"), pinned_story(book:, title: "A misplaced tale")
-    titles = -> { get(root_path) && [ "The yew of Muckross", "A misquoted tale", "A misplaced tale" ].select { |title| response.body.include?(title) } }
+    shown = -> { get(root_path) && JSON.parse(Nokogiri::HTML(response.body).at("[data-controller=crowd]")["data-crowd-points-value"]).sole["stories"] }
 
-    assert_equal 3, titles.().size
+    assert_equal 3, shown.()
     loaded = []
-    ActiveSupport::Notifications.subscribed(->(*, payload) { loaded << payload[:record_count] if payload[:class_name] == "Story" }, "instantiation.active_record") { assert_equal 3, titles.().size }
+    ActiveSupport::Notifications.subscribed(->(*, payload) { loaded << payload[:record_count] if payload[:class_name] == "Story" }, "instantiation.active_record") { assert_equal 3, shown.() }
     assert_empty loaded, "the second time no story is loaded"
 
     misquoted.update!(quote_found: false)
-    assert_equal [ "The yew of Muckross", "A misplaced tale" ], titles.()
+    assert_equal 2, shown.()
     Verdicts.record!({ misplaced => [ "wrong", "other", nil ] }, judge: "test")
-    assert_equal [ "The yew of Muckross" ], titles.()
+    assert_equal 1, shown.()
   ensure
     Rails.cache, ActionController::Base.perform_caching, Verdicts.file = kept, caching, file
   end
@@ -162,8 +162,43 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "The dot marks Muckross Friary, which the book names"
     assert_includes response.body, "Sites and Monuments Record, KE071-001---- (CC BY 4.0)"
     get root_path
-    mark = JSON.parse(Nokogiri::HTML(response.body).at("[data-marks-points-value]")["data-marks-points-value"]).sole
+    mark = JSON.parse(Nokogiri::HTML(response.body).at("[data-controller=crowd]")["data-crowd-points-value"]).sole
     assert_equal [ 52.003, 0 ], [ mark["lat"], mark["metres"] ]
+  end
+
+  test "the maps of many places have each place's number of stories, its best one and how wide its doubt is, and ask for the rest" do
+    book = create_book(title: "Killarney Legends", counties: [ "Kerry" ])
+    pinned_story(book:, title: "The yew of Muckross")
+    rate(pinned_story(book:, title: "The bell of Muckross"), 5)
+    { root_path => "", book_path(book) => book.slug }.each do |path, slug|
+      get path
+      map = Nokogiri::HTML(response.body).at("[data-controller=crowd]")
+      assert_equal [ told_path, slug ], [ map["data-crowd-url-value"], map["data-crowd-book-value"].to_s ], path
+      mark = JSON.parse(map["data-crowd-points-value"]).sole
+      assert_equal [ "7", "Muckross", 2, 1000, "somewhere in the townland", "The bell of Muckross" ],
+                   mark.values_at("key", "name", "stories", "metres", "doubt", "title"), path
+    end
+  end
+
+  test "the stories told beside a map are the published ones of the places asked for, best first, the best three or all, of one book or any" do
+    book, other = %w[Killarney\ Legends Old\ Kerry].map { |title| create_book(title:, counties: [ "Kerry" ]) }
+    5.times { |n| rate(pinned_story(book:, title: "Tale #{n}"), [ 3, 4, 3, 5, 3 ][n]) }
+    pinned_story(book: other, title: "A tale of the other book")
+    rate(pinned_story(book:, title: "A dry record"), 2)
+    titles = lambda do |params|
+      get told_path(params)
+      assert_response :success
+      Nokogiri::HTML(response.body).css("li .font-display").map(&:text)
+    end
+
+    assert_equal [ "Tale 3", "Tale 1", "Tale 0" ], titles.(at: [ "7" ])
+    assert_includes response.body, "6 stories, somewhere in the townland"
+    assert_includes response.body, "All 6 stories here"
+    assert_equal "noindex", response.headers["X-Robots-Tag"]
+    assert_equal [ "Tale 3", "Tale 1", "Tale 0", "Tale 2", "Tale 4", "A tale of the other book" ], titles.(at: [ "7" ], whole: 1)
+    assert_equal [ "A tale of the other book" ], titles.(at: [ "7" ], book: other.slug)
+    assert_empty titles.(at: [ "7~way/30", "8", "x" ]), "no such mark"
+    assert_empty titles.({})
   end
 
   test "a story Logainm places only in a county is shown, on the map, at the building its book names" do
@@ -180,7 +215,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "County Dublin"
     assert_includes response.body, "OpenStreetMap, node/1 (© OpenStreetMap contributors, ODbL)"
     get root_path
-    mark = JSON.parse(Nokogiri::HTML(response.body).at("[data-marks-points-value]")["data-marks-points-value"]).sole
+    mark = JSON.parse(Nokogiri::HTML(response.body).at("[data-controller=crowd]")["data-crowd-points-value"]).sole
     assert_equal [ 53.3498, 0 ], [ mark["lat"], mark["metres"] ]
   end
 

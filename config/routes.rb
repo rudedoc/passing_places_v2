@@ -11,6 +11,7 @@ Rails.application.routes.draw do
   resources :stories, only: :show
   resources :places, only: :show, param: :logainm_id
   resources :books, only: %i[index show], param: :slug
+  get "told" => "told#show" # the stories at some places, for the panel beside a map of many
   get "privacy" => "pages#privacy"
   get "terms" => "pages#terms"
   get "contact" => "contacts#new"

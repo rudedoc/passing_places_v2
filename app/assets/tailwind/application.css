@@ -296,11 +296,24 @@ html .leaflet-container {
     color: #fff;
   }
 
-  /* The map's own marks, for its legend: a dot where the book names the spot, a circle as
-     wide as the doubt. Daylight sign green, as on the map (marks_controller.js). A ring is
-     where a place's point comes from. */
+  /* The map's own marks, and those of its legend: a dot where the book names the spot, a
+     circle as wide as the doubt, and on a map of many places (crowd_controller.js) a hollow mark whose
+     circle shows when it is chosen, and a bubble with a halo for several places; each with
+     its number of stories, when more than one. Daylight sign green. A ring is where a place's point comes from. */
   .pp-mark { display: inline-block; flex: none; border-radius: 9999px; vertical-align: middle; }
-  .pp-mark--dot { width: 0.8rem; height: 0.8rem; background: #1f6f4f; border: 2px solid #fff; box-shadow: 0 0 0 1px rgb(32 30 27 / 0.25); }
+  .pp-mark--dot { width: 0.875rem; height: 0.875rem; background: #1f6f4f; border: 2px solid #fff; box-shadow: 0 0 0 1px rgb(32 30 27 / 0.25); }
   .pp-mark--circle { width: 1.15rem; height: 1.15rem; background: rgb(31 111 79 / 0.18); border: 1.5px solid #1f6f4f; }
+  .pp-mark--hollow { width: 0.875rem; height: 0.875rem; background: #fff; border: 3px solid #1f6f4f; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.8); }
+  .pp-mark--several { background: #1f6f4f; border: 2px solid #fff; box-shadow: 0 0 0 4px rgb(31 111 79 / 0.35); }
+  .pp-target { display: grid; place-items: center; font: 600 0.8rem/1 var(--font-sans); }
+  .pp-target .pp-mark { display: grid; place-items: center; color: #fff; }
+  .pp-target .pp-mark--hollow { color: #175a40; }
+  .pp-target.is-chosen .pp-mark { outline: 3px solid #201e1b; outline-offset: 1px; }
+  .pp-target:is(:hover, .is-chosen) { z-index: 1000 !important; }
+  /* Beside a mark, close in: its name and its best story. As wide as crowd_controller.js's LABEL. */
+  .pp-label { position: absolute; top: 50%; display: grid; width: max-content; max-width: 168px; margin-inline: 4px; padding: 3px 7px; border-radius: 0.4rem; translate: 0 -50%; background: rgb(255 255 255 / 0.93); box-shadow: 0 1px 4px rgb(32 30 27 / 0.3); color: #201e1b; font-size: 0.75rem; font-weight: 400; line-height: 1.3; }
+  .pp-label > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pp-label--right { left: 100%; }
+  .pp-label--left { right: 100%; }
   .pp-mark--ring { width: 0.7rem; height: 0.7rem; border: 2px solid currentColor; }
 }

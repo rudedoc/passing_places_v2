@@ -130,15 +130,40 @@ module ApplicationHelper
     [ "Passage #{passage.position} of #{passage.book.passages.count}", chapter.presence ].compact.join(", ")
   end
 
-  # One mark per place, and per landmark in it, [{ lat, lng, metres, html }], for the public map.
+  # How far a place's mark leaves it open where its stories happened; nothing where it is a dot.
+  def doubt_words(spot)
+    return if spot.radius.zero?
+
+    { "site" => "near the spot", "street" => "somewhere on the street", "feature" => "at or near the place" }
+      .fetch(spot.precision) { "somewhere in #{CIRCLE.fetch(spot.precision, 'the place')}" }
+  end
+
+  # The place a story's mark stands for: "Finglas", or "The castle, Trim" for a landmark in one.
+  def mark_name(story)
+    spot, place = story.spot, story.choice.place
+    spot.is_a?(Landmark) ? "#{spot.label.upcase_first}, #{place.name}" : place.name
+  end
+
+  # "37 stories, somewhere in the town".
+  def mark_line(stories) = [ pluralize(stories.size, "story"), doubt_words(stories.first.spot) ].compact.join(", ")
+
+  # One mark per place, and per landmark in it, [{ lat, lng, metres, html }], for a story's or a place's map.
   def story_marks(stories)
-    stories.group_by { |story| [ story.choice.logainm_id, story.spot.try(:ref) ] }.map do |_, here|
-      spot, place = here.first.spot, here.first.choice.place
+    stories.group_by(&:mark_key).values.map do |here|
       links = here.map { |story| tag.li(link_to(story.title, story_path(story))) }
-      title = link_to(spot.is_a?(Landmark) ? "#{spot.label.upcase_first}, #{place.name}" : place.name, place_path(place.logainm_id))
-      html = tag.p(title, class: "font-display text-base font-medium") +
-             tag.p(pluralize(here.size, "story"), class: "text-xs text-ink-3") + tag.ul(safe_join(links), class: "mt-1 space-y-1")
-      { lat: spot.latitude.to_f, lng: spot.longitude.to_f, metres: spot.radius, html: html.to_str }
+      html = tag.p(link_to(mark_name(here.first), place_path(here.first.choice.logainm_id)), class: "font-display text-base font-medium") +
+             tag.p(mark_line(here), class: "text-xs text-ink-3") + tag.ul(safe_join(links), class: "mt-1 space-y-1")
+      mark_point(here).merge(html: html.to_str)
     end
   end
+
+  # The same for a map of many places (crowd_controller.js), which asks for their stories as
+  # they are wanted (ToldController): each with its name and its best story's title.
+  def crowd_marks(stories)
+    stories.group_by(&:mark_key).map do |key, here|
+      mark_point(here).merge(key:, stories: here.size, name: mark_name(here.first), doubt: doubt_words(here.first.spot), title: here.min_by(&:order_told).title)
+    end
+  end
+
+  def mark_point(stories) = stories.first.spot.then { |spot| { lat: spot.latitude.to_f, lng: spot.longitude.to_f, metres: spot.radius.to_f } }
 end

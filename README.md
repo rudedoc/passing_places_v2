@@ -14,7 +14,13 @@ book. They show only published stories (`Story.published`): on the map, with a q
 in the book, from a book whose `rights_status` is public release, and not judged wrong or
 doubtful where it stands (`db/verdicts.tsv`, below). A story's mark says how
 sure its place is, as in dark_drive: a dot where the book names the spot, and a circle as
-wide as the townland, town or parish where it names no more. The public pages are laid out
+wide as the townland, town or parish where it names no more. The front page's map and a
+book's have too many circles to draw at once (`crowd_controller.js`, `groups.js`): there a
+place is a mark with its number of stories, solid for a spot and hollow for anything wider,
+places that would touch are one bubble, and a circle shows only for a place chosen. A panel
+beside the map (under it on a phone) lists the places in view and, close in or for a place
+chosen, tells their stories, best first by step 10's band (`/told`, `ToldController`); close
+in, marks carry their names too. Back from a story, the map is where it was. The public pages are laid out
 after Tailwind Plus's Salient template, in the sign green, with dark_drive's contours of
 Connemara in the green bands and Fraunces for the books' own words. The front page opens on
 dark_drive's map sheet over the contours, then has the map and its legend, five stories that

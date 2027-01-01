@@ -2630,6 +2630,24 @@ to Bray, Bray to Glendalough, Mullingar to Athlone, Gorey to Wexford; 210 minute
 | Before | 124 | 88 | 23 | 13 | 7.8 min |
 | After | 114 | 91 | 23 | 0 | 12.3 min (to Athlone, 7.3 before) |
 
+## The map where it is crowded (1 January 2027)
+
+Inner Dublin was solid green. Its 178 marks (928 stories) are mostly circles, and a mark's
+centre there is inside a median 26 others, at every zoom from 11 to 17: circles are as wide as
+the doubt, so they grow with the map, and 26 fills of 18% are 99% green. Grouping close marks
+alone left the haze in the city, so a circle is drawn only for a place chosen.
+
+A first version zoomed in on every bubble until its marks parted. It lost the reader: the 39
+stories at Finglas and its church, 150 m apart, became two small marks alike at street level,
+37 stories and 2. Stacks are common (482 of 1,094 marks have more than one story, 35 more than
+20) and no zoom parts them, so a mark keeps its number, a bubble of six places or fewer leaves
+the map where it is and tells its stories beside it, and a larger one zooms in by 2.5 levels
+at most and never past 16: four clicks from the 834 stories round Dublin to the Castle's 64.
+At 27 zooms, 5 to 18, every mark is in one group, no two touch, and no label covers a mark or
+another label. The front page is 378 KB for 1,047, the stories being asked for as they are
+wanted. A redraw takes 34 to 98 ms at a quarter of the laptop's speed, as on a slow phone (18
+to 35 before, when marks were only resized).
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

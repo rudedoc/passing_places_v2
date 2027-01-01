@@ -41,6 +41,12 @@ class Story < ApplicationRecord
   # one, else at its pin.
   def spot = landmark&.found? ? landmark : pin
 
+  # The mark it shares with the stories of its place, or of its landmark there: "7", "7~way/30".
+  def mark_key = [ choice.logainm_id, spot.try(:ref) ].compact.join("~")
+
+  # Best first: by step 10's band, one not rated last.
+  def order_told = [ -(rating&.band || 0), id ]
+
   # A line of a register, not a story: a day, a parish and a count, as a bishop's
   # visitation book lists them ("13. Skreen, none."; "Nov. 1. Skreene (Rev. Christopher
   # Byrne), 6."). Over all stories (20 December) every quote of this shape was one, all

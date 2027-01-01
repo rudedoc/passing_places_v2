@@ -1,0 +1,16 @@
+<% @told.each do |key, stories| %>
+  <section class="border-b border-hairline px-5 pt-4 pb-2" data-action="mouseenter->crowd#point mouseleave->crowd#unpoint" data-crowd-key-param="<%= key %>">
+    <h3 class="font-display text-lg font-medium text-ink"><%= link_to mark_name(stories.first), place_path(stories.first.choice.logainm_id), class: "hover:text-sign" %></h3>
+    <p class="text-xs text-ink-3"><%= mark_line(stories) %></p>
+    <ul class="divide-y divide-hairline"><%= render partial: "stories/story", collection: stories.first(@most), locals: { show_book: params[:book].blank?, show_where: false } %></ul>
+    <% if stories.size > @most %>
+      <p class="pt-1 pb-3 text-sm">
+        <% if params[:whole] %>
+          <%= link_to "All the stories told of #{stories.first.choice.place.name}", place_path(stories.first.choice.logainm_id), class: "text-sign" %>
+        <% else %>
+          <button type="button" class="cursor-pointer text-sign" data-action="crowd#pick" data-crowd-key-param="<%= key %>">All <%= stories.size %> stories here</button>
+        <% end %>
+      </p>
+    <% end %>
+  </section>
+<% end %>
