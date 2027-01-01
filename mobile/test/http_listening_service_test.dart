@@ -140,6 +140,7 @@ void main() {
     expect(told.placing!.leadIn, 'Ahead,');
     expect(told.policyVersion, 'encounter-v1');
     expect(told.maximumMovementMeters, 2000);
+    expect(told.about.toJson(), isEmpty, reason: 'an older server sends none');
   });
 
   test('a quiet answer carries its reason, and a story already told is not told again', () async {

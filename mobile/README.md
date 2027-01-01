@@ -50,6 +50,13 @@ narration (“Ahead, at Trim Castle in Trim.”), the
 relative to the heading, distance off the line of travel). That is a snapshot of the
 moment of issue: it matches the words and does not move.
 
+A delivery also carries what is shown and never said (`StoryContext`): the book's author,
+the place's Irish name, as on the road signs, and the website's pages of the story and of
+its place, with how many more stories it has there. The card and the **Stories heard** list
+show the author and the Irish name. The two links, “Read the full passage” and “17 more
+stories here”, open over the app; they are on the list, and on the card only while the
+journey is not running, so there is nothing more to tap while driving. All of it may be missing.
+
 For a direction that does move, `StoryPointer` works out on every fix which way the
 story's mark is from the direction of travel. A place can be pointed at only as
 sharply as it is known: an exact site gives a narrow arrow, a street a wedge as wide

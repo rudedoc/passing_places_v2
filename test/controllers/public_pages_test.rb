@@ -138,6 +138,19 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     assert_match "no one dared to cut.t", page.at("details mark").text, "the passage stays as scanned"
   end
 
+  test "a story's page shows what the phone says of it on this machine, and never on the server" do
+    story = pinned_story(book: create_book(title: "Killarney Legends", counties: [ "Kerry" ]), title: "The yew of Muckross", quote: "the friars kept a yew tree")
+    get story_path(story)
+    assert_equal Telling.new(story).text("Ahead,"), Nokogiri::HTML(response.body).at("#spoken [data-spoken]").text
+
+    Rails.env = "production"
+    get story_path(story)
+    assert_response :success
+    assert_select "#spoken", 0
+  ensure
+    Rails.env = "test"
+  end
+
   test "a story whose book names a landmark that was found is shown at it, a dot, with whose point it is" do
     book = create_book(title: "Killarney Legends", counties: [ "Kerry" ])
     story = pinned_story(book:, title: "The yew of Muckross", quote: "the friars kept a yew tree", place_words: "in the friary of Muckross", place_words_found: true)

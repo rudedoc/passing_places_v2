@@ -13,6 +13,8 @@
     </figcaption>
   </figure>
 
+  <%= render "stories/spoken", telling: @telling if Rails.env.local? %>
+
   <% paragraphs = passage_paragraphs(@telling) %>
   <% holding = paragraphs.select(&:last).presence || paragraphs %>
   <% more = says_more?(holding, @telling.shown) # else the quote is all there is to show of them %>

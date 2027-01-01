@@ -1,6 +1,6 @@
 # What the phone says of a story (Encounter): where it is, no closer than its mark; then
 # the story's summary, unless the book's own words already say most of it and do not leave
-# out who it is of ("He died at Oldbridge"); then the book's words, as the story's page shows them: not the quote as the model cut it, which may start or stop mid-sentence, but the
+# out who it is of ("He died at Oldbridge"); then the book, its author and year; then its words, as the story's page shows them: not the quote as the model cut it, which may start or stop mid-sentence, but the
 # whole sentences of the book it sits in. Those are mended of the scan's stray marks (spaces
 # before punctuation, carets, bars, footnote stars) and, once MendStories has read them, of
 # the scanner's misreadings ("tlie" for "the"); never reworded.
@@ -51,7 +51,7 @@ class Telling
   def fits? = range.present? && number_of_words <= LONGEST
 
   def text(lead_in)
-    [ "#{lead_in} #{where}.", (summary if summary_said?), "#{said} “#{words}”" ].compact.join(" ")
+    [ "#{lead_in} #{where}.", (summary if summary_said?), "#{story.book.spoken_credit} “#{words}”" ].compact.join(" ")
   end
 
   # The book's words as said and shown: its sentences without the marks of its footnotes.
@@ -142,13 +142,6 @@ class Telling
 
   def where
     CGI.unescapeHTML(ApplicationController.helpers.where_words(story, link: false).to_str).sub(/\A\p{Lu}/, &:downcase)
-  end
-
-  def said
-    book = story.book
-    return "As #{book.author} wrote in #{book.published_year}:" if book.author.present? && !book.author.match?(/anonymous/i)
-
-    "As #{ApplicationController.helpers.short_title(book)} has it:"
   end
 
   def content(text) = text.to_s.downcase.scan(/\p{L}+/).reject { |word| word.size < 3 || STOP.include?(word) }.to_set

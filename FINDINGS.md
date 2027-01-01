@@ -2601,6 +2601,13 @@ went stale:
   289 open so and the summary adds no name the dictionary does not take for a word (Warren,
   Logan) or none at all ("The Baron built the Castle of Sligo").
 
+**encounter-v7 names the book** (1 January 2027): "From The battle of the Boyne, by Demetrius
+C. Boulger, published in 1911:", in place of "As Demetrius C. Boulger wrote in 1911:". The
+year is a book's publication, not its writing: *The Leadbeater Papers* (177 stories) came out
+in 1862, 36 years after their author died, and Carte's *Ormond* in 1851, 97 years after. A
+title is cut to what a listener can take in (`Book#spoken_title`); all 79 published were read.
+7 words more at the median. Steps 10 and 11 do not read it: nothing went stale.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

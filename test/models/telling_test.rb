@@ -47,18 +47,18 @@ class TellingTest < ActiveSupport::TestCase
     text = "Long ago the canons regular founded here an abbey. They went away."
     repeated = told(text, "the canons regular founded here", summary: "The canons regular founded an abbey here.")
     assert repeated.repeats?
-    assert_equal "Ahead, somewhere in the townland of Newtown. As W. R. Wilde wrote in 1849: “Long ago the canons regular founded here an abbey.”",
+    assert_equal "Ahead, somewhere in the townland of Newtown. From The Beauties of the Boyne, by W. R. Wilde, published in 1849: “Long ago the canons regular founded here an abbey.”",
                  repeated.text("Ahead,")
     kept = told(text, "the canons regular founded here", summary: "Augustinians settled by the Boyne.")
     assert_not kept.repeats?
-    assert_includes kept.text("Ahead,"), "Newtown. Augustinians settled by the Boyne. As W. R. Wilde wrote"
+    assert_includes kept.text("Ahead,"), "Newtown. Augustinians settled by the Boyne. From The Beauties of the Boyne, by W. R. Wilde,"
   end
 
   test "says a summary the book's words repeat when they open with a he they do not name, and it does" do
     text = "Long ago he founded here an abbey. They went away."
     unnamed = told(text, "he founded here an abbey", summary: "Long ago Simon Rochfort founded an abbey here.")
     assert unnamed.repeats? && unnamed.unnamed?
-    assert_includes unnamed.text("Ahead,"), "Newtown. Long ago Simon Rochfort founded an abbey here. As W. R. Wilde wrote"
+    assert_includes unnamed.text("Ahead,"), "Newtown. Long ago Simon Rochfort founded an abbey here. From The Beauties"
     [ "Long ago the Prelate founded an abbey here.", "Long ago an abbey was founded here at Newtown.", "Founded here in February, an abbey." ].each do |summary|
       assert_not told(text, "he founded here an abbey", summary:).summary_said?, summary
     end
@@ -78,7 +78,7 @@ class TellingTest < ActiveSupport::TestCase
 
   test "names the book when its author is unknown" do
     telling = told("Long ago the canons regular founded here an abbey.", "the canons regular founded here", author: "Anonymous")
-    assert_includes telling.text("Nearby,"), "As The Beauties of the Boyne has it: “Long ago"
+    assert_includes telling.text("Nearby,"), "Newtown. From The Beauties of the Boyne, published in 1849: “Long ago"
   end
 
   test "is not said when its sentences are too long, or hold a word the dictionary does not know" do

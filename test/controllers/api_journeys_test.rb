@@ -33,11 +33,13 @@ class ApiJourneysTest < ActionDispatch::IntegrationTest
     story = told["story"]
     assert_equal [ "#{@id}:#{@story.id}", @story.id, "The yew of Muckross", "Muckross, Kerry", "Killarney Legends", 1825 ],
                  story.values_at("id", "story_id", "title", "place", "source", "year")
-    assert_equal "Ahead, somewhere in the townland of Muckross. As Killarney Legends has it: " \
+    assert_equal "Ahead, somewhere in the townland of Muckross. From Killarney Legends, published in 1825: " \
                  "“Long ago at Muckross the friars kept a yew tree that no one dared to cut.”", story["text"], "the book's whole sentence, the summary it repeats left out"
     assert_equal({ "claim" => "approximate", "latitude" => 52.0, "longitude" => -9.48, "radius_m" => 1_000 }, story["location"])
     assert_equal [ "Ahead,", "ahead", nil ], story["placing"].values_at("lead_in", "relation", "side")
     assert_equal Digest::SHA256.hexdigest(story["text"]), story["text_sha"]
+    assert_equal [ nil, "http://www.example.com/stories/#{@story.id}", "http://www.example.com/places/7", 0 ],
+                 story.values_at("author", "story_url", "place_url", "more_here"), "the book has no author here"
 
     assert_equal [ "wait", "minimum_start_gap" ], observe(2).values_at("action", "reason")
     assert_equal [ "wait", "replayed" ], observe(2).values_at("action", "reason"), "a sequence already answered is not asked again"
@@ -53,6 +55,21 @@ class ApiJourneysTest < ActionDispatch::IntegrationTest
     assert_response :conflict
     post api_v1_journeys_path, as: :json, params: { id: @id, started_at: started.iso8601 }
     assert_equal "finished", json["status"], "a finished journey cannot be picked up"
+  end
+
+  test "a story comes with its author, its place's Irish name and how many more published stories are of the place, and says none of it" do
+    @story.book.update!(author: "T. Crofton Croker")
+    2.times do |n|
+      other = create_story(passage: @story.passage, title: "Another tale #{n}", place_name: "Muckross", place_name_found: true, quote_found: n.zero?)
+      PinPlace.call(ChoosePlace.call(lookup_with(other, logainm(7, "Muckross", lat: 52.0, lng: -9.48))))
+    end
+    Place.find_by!(logainm_id: 7).update!(name_ga: "Mucros")
+    post api_v1_journeys_path, as: :json, params: { id: @id, started_at: Time.current.iso8601 }
+    story = observe(1)["story"]
+    assert_equal [ "T. Crofton Croker", "Mucros", 1 ], story.values_at("author", "place_ga", "more_here"), "the misquoted one is not published"
+    assert_no_match(/Mucros\b/, story["text"])
+    get URI(story["place_url"]).path
+    assert_equal 1 + story["more_here"], Nokogiri::HTML(response.body).css("a[href^='/stories/']").map { |link| link["href"] }.uniq.size
   end
 
   test "an unknown journey is not found, and a bad id or position is refused" do

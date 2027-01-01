@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'listening_controller.dart';
 import 'listening_models.dart';
+import 'story_context.dart';
 
 const _card = Color(0xff1d1b18);
 const _inkSecondary = Color(0xffaaa294);
@@ -73,7 +74,10 @@ class _Telling extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(telling.place, style: theme.textTheme.bodyMedium),
+                child: StoryPlaceLine(
+                  place: telling.place,
+                  about: telling.about,
+                ),
               ),
               const SizedBox(width: 12),
               Text(
@@ -95,7 +99,12 @@ class _Telling extends StatelessWidget {
           const SizedBox(height: 12),
           const Divider(),
           const SizedBox(height: 6),
-          Text(telling.credit, style: theme.textTheme.bodyMedium),
+          StoryCredit(
+            source: telling.source,
+            about: telling.about,
+            year: telling.year,
+          ),
+          StoryLinks(about: telling.about),
         ],
       ),
     );

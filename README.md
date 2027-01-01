@@ -46,7 +46,7 @@ story in reach and why each may or may not be told, and the journeys it has been
 `mobile/` is the Flutter app for a journey, carried over from `../dark_drive/mobile` (24
 December 2026); its own README says how to run it. As the phone moves it asks the API
 (`/api/v1/journeys`, `Api::V1::JourneysController`) for a story, and `Encounter`
-(`encounter-v6`) chooses one: of the published stories whose marks are within 2 km and not
+(`encounter-v7`) chooses one: of the published stories whose marks are within 2 km and not
 behind a moving traveller, the most worth telling by step 10's band (a good story or set
 piece, then worth a mention or not yet rated, then a dry record, and one rated not a story
 only when nothing else is in reach); of those the tightest mark (a site before a street, a
@@ -54,9 +54,12 @@ townland, a town, a parish), then the nearest. Never one the journey has told, n
 told of, nor of a place of the same name within 10 km of one; with quiet for as long as a
 story takes to say and 45 seconds more. The phone speaks where it is, no closer than its
 mark; the summary, unless the book's words already say it and do not leave out who it is of ("He
-died at Oldbridge"); then the book's whole sentences around the quote (`Telling`), mended of
+died at Oldbridge"); then the book's title, cut short, its author and the year it was published;
+then the book's whole sentences around the quote (`Telling`), mended of
 the scan's stray marks and footnote marks and, by step 11, of the scanner's misreadings, never
-reworded. The story's page quotes the same words. A story whose sentences run past 150 words (a minute) or hold a
+reworded. The story's page quotes the same words. With them, to show and not to say, the phone
+is sent the book's fuller title, the place's Irish name, and the public pages of
+the story and the place, with how many more stories are told there. A story whose sentences run past 150 words (a minute) or hold a
 word nobody vouched for (not in the dictionary, nor kept by step 11 as the author's) is not
 said, only shown on the map. It draws the story's own mark. Each story's admin page shows what the
 phone would say of it. Nobody signs in: what it tells is what the public pages

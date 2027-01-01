@@ -25,6 +25,7 @@ void main() {
             source: 'A month in Mayo',
             transcript: 'A traveller once passed it and called it ugly.',
             year: 1876,
+            about: StoryContext(author: 'Sir C. Coote', moreHere: 3),
             at: Duration(minutes: 4, seconds: 20),
           ),
         ],
@@ -42,7 +43,10 @@ void main() {
     expect(journey?.storiesHeard, 3);
     // A journey picked up again keeps what it told, to look back at.
     expect(journey?.told.single.title, 'The Wellington Monument');
-    expect(journey?.told.single.credit, 'A month in Mayo · 1876');
+    expect(journey?.told.single.source, 'A month in Mayo');
+    expect(journey?.told.single.year, 1876);
+    expect(journey?.told.single.about.author, 'Sir C. Coote');
+    expect(journey?.told.single.about.moreHere, 3);
     expect(journey?.told.single.at, const Duration(minutes: 4, seconds: 20));
     expect(journey?.pausedFor, const Duration(minutes: 2));
     expect(journey?.pausedAt, startedAt.add(const Duration(minutes: 9)));

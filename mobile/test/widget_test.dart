@@ -7,6 +7,7 @@ import 'package:passing_places/brand/brand_mark.dart';
 import 'package:passing_places/listening/listening_controller.dart';
 import 'package:passing_places/listening/listening_models.dart';
 import 'package:passing_places/listening/listening_ports.dart';
+import 'package:passing_places/listening/story_context.dart';
 import 'package:passing_places/playback/playback_models.dart';
 
 import 'support/map_tiles.dart';
@@ -1199,6 +1200,12 @@ void main() {
 
     expect(speech.spoken, [testStory.transcript, secondStory.transcript]);
     expect(find.textContaining('· 2 stories'), findsOneWidget);
+    expect(find.text('Weston St. John Joyce · 1921'), findsOneWidget);
+    expect(
+      find.byType(StoryLinks),
+      findsNothing,
+      reason: 'nothing more to tap on the card while the journey runs',
+    );
 
     await tester.tap(find.byKey(const Key('open-stories-told')));
     await tester.pumpAndSettle();
@@ -1207,7 +1214,14 @@ void main() {
     expect(find.text(testStory.title), findsOneWidget);
     expect(find.text(secondStory.title), findsOneWidget);
     expect(find.textContaining(testStory.transcript), findsOneWidget);
-    expect(find.text('The neighborhood of Dublin · 1921'), findsOneWidget);
+    expect(find.text('The neighborhood of Dublin'), findsOneWidget);
+    expect(find.text('Weston St. John Joyce · 1921'), findsOneWidget);
+    expect(find.text('Páirc an Fhionnuisce'), findsOneWidget);
+    expect(
+      find.text('Read the full passage ›'),
+      findsOneWidget,
+      reason: 'off the listening screen, a told story can be followed up',
+    );
     expect(
       tester.getTopLeft(find.text(secondStory.title)).dy,
       lessThan(tester.getTopLeft(find.text(testStory.title)).dy),
@@ -1216,6 +1230,9 @@ void main() {
 
     await tester.pageBack();
     await tester.pumpAndSettle();
+    await controller.pause();
+    await tester.pump();
+    expect(find.text('Read the full passage ›'), findsOneWidget);
     await controller.end();
   });
 
@@ -1292,12 +1309,17 @@ LocationObservation observationAt(DateTime measuredAt) => LocationObservation(
   courseDegrees: 82,
 );
 
-const secondStory = StoryScript(
+final secondStory = StoryScript(
   deliveryId: 'delivery-2',
   title: 'The Magazine Fort',
   place: 'Phoenix Park',
   source: 'The neighborhood of Dublin',
   year: 1921,
+  about: StoryContext(
+    author: 'Weston St. John Joyce',
+    irishName: 'Páirc an Fhionnuisce',
+    storyPage: Uri.parse('https://passingplaces.app/stories/2'),
+  ),
   transcript: 'Behold a proof of Irish sense, here Irish wit is seen.',
 );
 

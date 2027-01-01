@@ -9,7 +9,7 @@
 # misreadings. Or why the road is quiet. The mark it draws is the story's own: a dot or a
 # circle as wide as the doubt.
 class Encounter
-  VERSION = "encounter-v6"
+  VERSION = "encounter-v7"
 
   REACH = 2_000            # metres from the traveller to the edge of a mark
   WIDEST = 9_000           # metres: the widest mark (a barony, approximate), for the search box
@@ -23,6 +23,9 @@ class Encounter
   # The order of RateStories' bands: 5 and 4 together, where the model and blind reviewers
   # differed most (FINDINGS); a story not yet rated as worth a mention.
   WORTH = { 5 => 0, 4 => 0, 3 => 1, nil => 1, 2 => 2, 1 => 3 }.freeze
+
+  # What a telling starts with, by where the place is from the traveller.
+  LEAD_INS = { "here" => "Around here,", "ahead" => "Ahead,", "nearby" => "Nearby," }.freeze
 
   # Why a candidate may not be told is asked only when it is reached: a city has a thousand.
   Candidate = Struct.new(:story, :spot, :metres, :edge, :bearing, :encounter, keyword_init: true) do
@@ -115,10 +118,11 @@ class Encounter
   def inside?(candidate) = candidate.metres <= candidate.spot.radius + @accuracy
 
   def placing(candidate)
-    return [ "Around here,", "here" ] if inside?(candidate)
-    return [ "Ahead,", "ahead" ] if candidate.bearing&.abs&.<=(45)
-
-    [ "Nearby,", "nearby" ]
+    relation = if inside?(candidate) then "here"
+    elsif candidate.bearing&.abs&.<=(45) then "ahead"
+    else "nearby"
+    end
+    [ LEAD_INS[relation], relation ]
   end
 
   def distance(latitude, longitude) = Encounter.metres(@latitude, @longitude, latitude, longitude)

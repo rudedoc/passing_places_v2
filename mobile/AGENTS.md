@@ -58,7 +58,7 @@ update this file and the owning document in the same change.
   tap would end it. A journey is one server session from Start to End, and pausing
   keeps its no-repeat memory, counters and clock. Controls a driver would reach
   for mid-journey should stay few and large; anything else belongs off the listening
-  screen or behind the pause.
+  screen or behind the pause, as the story's links do (`StoryLinks`).
 - **Map.** It renders the controller's fixes rather than starting its own location
   subscription or owning session state. It is kept clear: only the recentre button
   and the attribution sit over it, and live state goes in the header, the story card,

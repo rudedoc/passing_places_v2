@@ -191,6 +191,7 @@ class HttpListeningService extends StoryService {
       place: _string(value, 'place', context: 'story'),
       source: _string(value, 'source', context: 'story'),
       year: _optionalInt(value['year'], key: 'year'),
+      about: StoryContext.parse(value),
       transcript: _string(value, 'text', context: 'story'),
       location: StoryLocation.tryParse(value['location']),
       placing: StoryPlacing.tryParse(value['placing']),

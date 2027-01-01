@@ -29,7 +29,7 @@ class EncounterTest < ActiveSupport::TestCase
     assert_equal @east, decision.story
     assert_equal [ "Ahead,", "ahead" ], [ decision.lead_in, decision.relation ]
     assert_equal "Ahead, somewhere in the townland of Muckross. Monks guarded an old tree there. " \
-                 "As T. Crofton Croker wrote in 1825: “Long ago the friars at Muckross kept a yew that no one dared to cut.”", decision.text
+                 "From Killarney Legends, by T. Crofton Croker, published in 1825: “Long ago the friars at Muckross kept a yew that no one dared to cut.”", decision.text
     assert_equal [ @east, @west, @parish ], encounter.candidates.map(&:story), "a story out of reach is no candidate"
     assert_equal [ nil, "behind", nil ], encounter.candidates.map(&:why_not)
   end

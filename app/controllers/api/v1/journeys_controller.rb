@@ -53,11 +53,19 @@ module Api
         { journey_id: @journey.client_id, sequence:, action: "play", story: told(decision) }
       end
 
+      # What the phone shows and does not say: who wrote the book, the place's Irish name, as on
+      # the road signs, and the public pages, for reading when stopped.
+      def about(story, place)
+        { author: story.book.author.presence, place_ga: (place.name_ga.presence unless place.name_ga == place.name),
+          story_url: story_url(story), place_url: place_url(place.logainm_id), more_here: Story.published.at(place.logainm_id).count - 1 }
+      end
+
       def told(decision)
         story, spot, place, now = decision.story, decision.candidate.spot, decision.story.choice.place, Time.current
         { id: "#{@journey.client_id}:#{story.id}", story_id: story.id, title: story.title,
           place: [ (spot.label.upcase_first if spot.is_a?(Landmark)), place.name, (place.county unless place.category == "county") ].compact.uniq.join(", "),
           source: ApplicationController.helpers.short_title(story.book), year: story.book.published_year, text: decision.text,
+          **about(story, place),
           location: { claim: spot.radius.zero? ? "exact" : "approximate", latitude: spot.latitude.to_f, longitude: spot.longitude.to_f, radius_m: spot.radius },
           placing: { lead_in: decision.lead_in, relation: decision.relation, side: nil,
                      measured: { distance_m: decision.candidate.metres.round, relative_bearing_deg: decision.candidate.bearing&.round(1), lateral_m: nil } },

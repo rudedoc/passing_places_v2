@@ -12,6 +12,25 @@ class Book < ApplicationRecord
 
   def to_param = slug
 
+  TITLE = 7 # words of a title said, past its first part
+
+  # Its title as the phone says it, which a listener can take in: without its volume, its
+  # subtitle, or the parts past TITLE words ("The battle of the Boyne", not "together with an
+  # account based on French and other unpublished records").
+  def spoken_title
+    main = title.sub(/,\s*(?:vol|part|no)\.?\s.*\z/i, "").sub(/\s*[:;(].*\z/m, "").sub(/(?<!\b\p{Lu})\.\z/, "").gsub(/\bCo\. /, "County ")
+    first, *parts = main.split(/(?=, )/)
+    parts.each_with_object(+first) { |part, said| (said.split.size + part.split.size - 1) <= TITLE ? said << part : (break said) }
+  end
+
+  # The book as the phone names it before its words. The year is when it was published, not
+  # written: The Leadbeater Papers came out in 1862, 36 years after Mary Leadbeater died.
+  def spoken_credit
+    editor = author.to_s[/\A(.+) \(ed\.\)\z/, 1]
+    by = editor ? "edited by #{editor}" : ("by #{author}" if author.present? && !author.match?(/anonymous/i))
+    "From #{[ spoken_title, by, ("published in #{published_year}" if published_year) ].compact.join(', ')}:"
+  end
+
   def loaded? = text.present?
 
   # MeasureBook's gate: may this book be read for stories? Yes if its text

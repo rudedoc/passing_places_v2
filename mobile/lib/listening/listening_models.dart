@@ -249,6 +249,58 @@ String quietWords(String? reason) => switch (reason) {
   _ => 'nothing nearby has earned a word',
 };
 
+/// What the server knows of a story beyond what is spoken: shown, never said.
+/// All of it may be missing (an older server, or a place with no Irish name),
+/// and a story is told without it.
+class StoryContext {
+  const StoryContext({
+    this.author,
+    this.irishName,
+    this.storyPage,
+    this.placePage,
+    this.moreHere = 0,
+  });
+
+  factory StoryContext.parse(Map<String, dynamic> json) => StoryContext(
+    author: _words(json['author']),
+    irishName: _words(json['place_ga']),
+    storyPage: _page(json['story_url']),
+    placePage: _page(json['place_url']),
+    moreHere: switch (json['more_here']) {
+      final int count when count > 0 => count,
+      _ => 0,
+    },
+  );
+
+  static String? _words(Object? value) =>
+      value is String && value.trim().isNotEmpty ? value.trim() : null;
+
+  static Uri? _page(Object? value) {
+    final page = value is String ? Uri.tryParse(value) : null;
+    return page != null &&
+            page.hasAuthority &&
+            (page.isScheme('https') || page.isScheme('http'))
+        ? page
+        : null;
+  }
+
+  final String? author;
+  final String? irishName;
+  final Uri? storyPage;
+  final Uri? placePage;
+
+  /// How many other stories the website has of the same place.
+  final int moreHere;
+
+  Map<String, Object?> toJson() => {
+    'author': ?author,
+    'place_ga': ?irishName,
+    'story_url': ?storyPage?.toString(),
+    'place_url': ?placePage?.toString(),
+    if (moreHere > 0) 'more_here': moreHere,
+  };
+}
+
 /// A story the journey has told, kept so the traveller can look back at it.
 /// Only what a person reads again; the server keeps the record of record.
 class Telling {
@@ -259,6 +311,7 @@ class Telling {
     required this.transcript,
     required this.at,
     this.year,
+    this.about = const StoryContext(),
   });
 
   factory Telling.of(StoryScript story, Duration at) => Telling(
@@ -267,6 +320,7 @@ class Telling {
     source: story.source,
     transcript: story.transcript,
     year: story.year,
+    about: story.about,
     at: at,
   );
 
@@ -276,6 +330,7 @@ class Telling {
     source: json['source'] as String,
     transcript: json['transcript'] as String,
     year: json['year'] as int?,
+    about: StoryContext.parse(json),
     at: Duration(milliseconds: json['at_ms'] as int? ?? 0),
   );
 
@@ -284,11 +339,10 @@ class Telling {
   final String source;
   final String transcript;
   final int? year;
+  final StoryContext about;
 
   /// How far into the journey it was told.
   final Duration at;
-
-  String get credit => year == null ? source : '$source · $year';
 
   Map<String, Object?> toJson() => {
     'title': title,
@@ -296,6 +350,7 @@ class Telling {
     'source': source,
     'transcript': transcript,
     if (year != null) 'year': year,
+    ...about.toJson(),
     'at_ms': at.inMilliseconds,
   };
 }
@@ -310,6 +365,7 @@ class StoryScript {
     this.location,
     this.placing,
     this.year,
+    this.about = const StoryContext(),
     this.snapshotId,
     this.textSha,
     this.policyVersion,
@@ -328,6 +384,7 @@ class StoryScript {
   final String place;
   final String source;
   final int? year;
+  final StoryContext about;
   final String transcript;
   final StoryLocation? location;
   final StoryPlacing? placing;

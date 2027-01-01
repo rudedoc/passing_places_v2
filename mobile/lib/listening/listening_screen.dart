@@ -10,6 +10,7 @@ import 'diagnostics_screen.dart';
 import 'listening_controller.dart';
 import 'listening_models.dart';
 import 'stories_told_screen.dart';
+import 'story_context.dart';
 import 'story_direction.dart';
 
 const _card = Color(0xff1d1b18);
@@ -311,9 +312,6 @@ class _Story extends StatelessWidget {
       );
     }
 
-    final source = story.year == null
-        ? story.source
-        : '${story.source} · ${story.year}';
     // Which way the place is from the direction of travel, from the latest
     // fix: null when the server placed nothing or the fix is old.
     final pointer = StoryPointer.toward(
@@ -363,9 +361,9 @@ class _Story extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            story.place,
-                            style: Theme.of(context).textTheme.bodyMedium,
+                          StoryPlaceLine(
+                            place: story.place,
+                            about: story.about,
                           ),
                           const SizedBox(height: 6),
                           Text(
@@ -393,7 +391,13 @@ class _Story extends StatelessWidget {
                 const SizedBox(height: 14),
                 const Divider(),
                 const SizedBox(height: 8),
-                Text(source, style: Theme.of(context).textTheme.bodyMedium),
+                StoryCredit(
+                  source: story.source,
+                  about: story.about,
+                  year: story.year,
+                ),
+                // Nothing more to tap while driving: the links wait for a pause.
+                if (!state.isRunning) StoryLinks(about: story.about),
               ],
             ),
           ),
