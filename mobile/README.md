@@ -166,26 +166,30 @@ xcrun simctl location booted start --speed=15 53.5300,-6.7300 53.5543,-6.7887 53
 
 ### A phone
 
-A phone needs the server over https: an ngrok tunnel to port 3000, as dark_drive used,
-and a release build pointed at it:
+A release build goes straight from the Mac to a paired iPhone, by cable or over the same
+Wi-Fi, with no TestFlight. Unlock the phone first and keep it awake; `flutter devices` gives
+its id.
 
 ```sh
 cd mobile
 flutter run --release -d <device id> \
-  --dart-define=PASSING_PLACES_API_BASE_URL=https://<tunnel host>
+  --dart-define=PASSING_PLACES_API_BASE_URL=https://passingplaces.app
 ```
+
+To try it against the development server instead, give the https address of a tunnel to port
+3000 (ngrok, as dark_drive used).
 
 ### TestFlight
 
-`upload_testflight.sh` builds a release against the server it is given and uploads it to
-App Store Connect for TestFlight:
+`upload_testflight.sh` builds a release against https://passingplaces.app (or the server in
+`PASSING_PLACES_API_BASE_URL`) and uploads it to App Store Connect for TestFlight:
 
 ```sh
-PASSING_PLACES_API_BASE_URL=https://<server> ./mobile/upload_testflight.sh
+./mobile/upload_testflight.sh
 ```
 
-This app has no production server yet, and the app's bundle id is still dark_drive's:
-an upload replaces dark_drive's build for its testers. It signs and uploads as the Apple
+The app's bundle id is dark_drive's: an upload replaces dark_drive's build for its testers,
+which has had no server since 1 January 2027. It signs and uploads as the Apple
 account signed in to Xcode; with `ASC_KEY_ID` and `ASC_ISSUER_ID` set it uses an App
 Store Connect API key instead, kept outside the repository at
 `~/.appstoreconnect/private_keys/AuthKey_<key id>.p8`. Each upload needs a higher build

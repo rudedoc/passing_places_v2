@@ -1,0 +1,24 @@
+# Kept out of the image: history, secrets, book files, the phone app, and what the build makes itself.
+/.git/
+/.gitignore
+/.claude/
+/.bundle
+/.env*
+/config/*.key
+/config/credentials/*.key
+/log/*
+!/log/.keep
+/tmp/*
+!/tmp/.keep
+/storage/*
+!/storage/.keep
+/app/assets/builds/*
+!/app/assets/builds/.keep
+/public/assets
+/mobile/
+/test/
+/config/deploy*.yml
+/.kamal
+/.dockerignore
+/Dockerfile*
+**/.DS_Store

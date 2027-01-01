@@ -1,0 +1,61 @@
+# The server, for Kamal: one web container and its own PostgreSQL. No worker: the steps
+# run on the laptop, and bin/push-data sends what they made. README, "On the server".
+service: passing_places
+image: rudedoc/passing_places
+
+servers:
+  web:
+    - 2.29.18.196
+
+proxy:
+  ssl: true
+  hosts: # www has its own certificate, and is sent to the bare domain by config/routes.rb
+    - passingplaces.app
+    - www.passingplaces.app
+  app_port: 80
+  healthcheck:
+    path: /up
+
+registry:
+  server: ghcr.io
+  username: rudedoc
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+env:
+  clear:
+    DB_HOST: passing_places-db
+    WEB_CONCURRENCY: 2
+  secret:
+    - SECRET_KEY_BASE
+    - DATABASE_PASSWORD
+    - ADMIN_PASSWORD
+
+aliases:
+  console: app exec --interactive --reuse "bin/rails console"
+  logs: app logs -f
+
+asset_path: /rails/public/assets
+
+builder:
+  arch: amd64
+  remote: ssh://root@2.29.18.196
+
+accessories:
+  db:
+    # PostgreSQL 17.11 with PostGIS 3.6.4, built for dark_drive (its docker/postgres/Dockerfile).
+    image: ghcr.io/rudedoc/dark_drive-postgres@sha256:fd9ec3b1aef7723752612932783e39f2d6b73b9480033b2f5f0e4a90e0da1a3a
+    host: 2.29.18.196
+    env:
+      clear:
+        POSTGRES_USER: passing_places_v2
+        POSTGRES_DB: passing_places_v2_production
+        PGDATA: /var/lib/postgresql/data/pgdata
+      secret:
+        - POSTGRES_PASSWORD
+    directories:
+      - /srv/passing_places/postgres:/var/lib/postgresql/data
+    options:
+      memory: 3g
+      shm-size: 512m
+    cmd: postgres -c shared_buffers=768MB -c effective_cache_size=4GB -c maintenance_work_mem=256MB -c max_connections=60

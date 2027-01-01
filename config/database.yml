@@ -81,5 +81,6 @@ test:
 production:
   <<: *default
   database: passing_places_v2_production
+  host: <%= ENV["DB_HOST"] %>
   username: passing_places_v2
-  password: <%= ENV["PASSING_PLACES_V2_DATABASE_PASSWORD"] %>
+  password: <%= ENV["DATABASE_PASSWORD"] %>

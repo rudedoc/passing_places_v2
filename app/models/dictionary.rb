@@ -1,7 +1,8 @@
 # English words, for telling a misread word from a real one. Two lists:
 #
-# - the system's (/usr/share/dict/words: Webster's Second, 235,976 words), which
-#   lacks most inflections and British spellings;
+# - Webster's Second (vendor/words.txt, 235,976 words: macOS's /usr/share/dict/words, out
+#   of copyright, kept here because the server has none), which lacks most inflections
+#   and British spellings;
 # - config/vocabulary.txt: every lowercase word that at least two of the
 #   proofread Gutenberg books use ("feet", "held", "colour", "neighbourhood").
 #   One book's misprints stay out, and so do the scans' misreadings.
@@ -10,7 +11,7 @@
 # "busiest", "pleasantest", "highwaymen", "bivouacked". The comparative forms only for
 # longer words, so that a scan's fragment ("ther", "ver") is not taken for one.
 class Dictionary
-  SYSTEM = "/usr/share/dict/words".freeze
+  SYSTEM = Rails.root.join("vendor/words.txt")
   VOCABULARY = Rails.root.join("config/vocabulary.txt")
   MIN_BOOKS = 2
 

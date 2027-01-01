@@ -1,4 +1,9 @@
 Rails.application.routes.draw do
+  # www has a certificate of its own, and is sent to the bare domain.
+  constraints(host: "www.passingplaces.app") do
+    match "(*path)", to: redirect(status: 301) { |_params, request| "https://passingplaces.app#{request.fullpath}" }, via: :all
+  end
+
   # The public pages, for reading: the map of stories, each story, each place and
   # each book. They show only Story.published: stories on the map, whose quote
   # is in the book, from books cleared for public release.

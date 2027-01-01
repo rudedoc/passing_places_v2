@@ -41,3 +41,8 @@ group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
 end
+
+# The server: Kamal puts the app there (config/deploy.yml), and Thruster stands in front
+# of Puma in the container, compressing and caching.
+gem "kamal", "~> 2.12.0", require: false
+gem "thruster", require: false

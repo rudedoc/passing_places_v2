@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Replace the server's books, stories, places and everything else the steps made with
+# this machine's. The steps run here, so this copy is the true one.
+#
+#   bin/push-data            ask before replacing
+#   bin/push-data --yes      do not ask
+#
+# One transaction: the server has all of the old or all of the new, and pages wait while
+# it loads. The journeys made on the server are kept. Reviews marked on the server are not:
+# mark them here. Deploy first when the schema or db/verdicts.tsv has changed.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+SERVER=${SERVER:-root@2.29.18.196}
+LOCAL=${DATABASE:-passing_places_v2_development}
+REMOTE="docker exec -i passing_places-db psql -v ON_ERROR_STOP=1 -q -tA -U passing_places_v2 -d passing_places_v2_production"
+KEPT=(journeys schema_migrations ar_internal_metadata spatial_ref_sys) # the server's own
+
+remote() { ssh -o BatchMode=yes "$SERVER" "$REMOTE"; }
+versions="select string_agg(version, ' ' order by version) from schema_migrations"
+if [ "$(psql -tA "$LOCAL" -c "$versions")" != "$(echo "$versions" | remote)" ]; then
+  echo "the server's schema is not this machine's: deploy first (bin/kamal deploy)" >&2
+  exit 1
+fi
+
+kept=$(printf "'%s'," "${KEPT[@]}")
+tables=$(psql -tA "$LOCAL" -c "select string_agg(format('%I.%I', schemaname, tablename), ', ') from pg_tables where schemaname = 'public' and tablename not in (${kept%,})")
+if [ "${1:-}" != "--yes" ]; then
+  read -r -p "Replace the server's data with $LOCAL? [y/N] " answer
+  [ "$answer" = "y" ] || exit 1
+fi
+
+file=$(mktemp -t passing_places_data)
+trap 'rm -f "$file"' EXIT
+{
+  echo "begin; truncate $tables;"
+  pg_dump --data-only --no-owner --no-privileges $(printf -- '--exclude-table=public.%s ' "${KEPT[@]}") "$LOCAL"
+  echo "commit; analyze;"
+} | gzip > "$file"
+echo "sending $(du -h "$file" | cut -f1 | tr -d ' ')"
+# Sent whole before it is loaded, so that the pages wait on the load and not on the network.
+ssh -o BatchMode=yes "$SERVER" "set -euo pipefail; f=\$(mktemp); trap 'rm -f \$f' EXIT; cat > \$f; gunzip -t \$f; gunzip -c \$f | $REMOTE > /dev/null" < "$file"
+
+counts="select 'books ' || (select count(*) from books) || ', stories ' || (select count(*) from stories) || ', places ' || (select count(*) from places) || ', monuments ' || (select count(*) from monuments)"
+echo "here:   $(psql -tA "$LOCAL" -c "$counts")"
+echo "server: $(echo "$counts" | remote)"

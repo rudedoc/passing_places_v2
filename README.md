@@ -26,7 +26,8 @@ each step kept, what it let go and why, counted from the tables as they stand. I
 figure is always `Story.published`.
 
 The **admin pages** (`/admin`) are for checking the work: every step's output, with the
-workings. They are not protected: anyone who can reach the server can read them.
+workings. On the server they ask for a password (`ADMIN_PASSWORD`, name `admin`); on the
+laptop they are open.
 **Review** (`/admin/reviews`) shows each placed story in turn, in book order, to mark
 thumbs up or down: was it put in the right place? Skip leaves one unmarked for later.
 Keys: U right, D wrong, S skip, arrows to move. **Landmarks** (`/admin/landmarks`) shows
@@ -213,11 +214,34 @@ Running a step again deletes what the later steps made from its output. Load and
 refuse to delete stories unless given `FORCE=1`. Extraction skips books the gate has not
 cleared, and there is no flag to force it: record the reason in `config/books.yml`.
 
-MeasureBook and LoadScan judge words against a dictionary: the system's word list
-(`/usr/share/dict/words`) and `config/vocabulary.txt`, every lowercase word that at least
-two of the 23 proofread Gutenberg books measured on 13 December use, which adds the
+MeasureBook, LoadScan and the phone's `Telling` judge words against a dictionary: Webster's
+Second (`vendor/words.txt`, macOS's `/usr/share/dict/words`, which the server lacks) and
+`config/vocabulary.txt`, every lowercase word that at least two of the 23 proofread Gutenberg books measured on 13 December use, which adds the
 inflections and British spellings the system list lacks. It was built once; those books
 were dropped 16 December.
+
+## On the server
+
+https://passingplaces.app is this app, on the Hetzner host dark_drive used, put there by
+Kamal (`config/deploy.yml`): one web container and its own PostgreSQL. No step runs there and
+it has no key to the model or Logainm. The steps run on the laptop, and their output is sent up.
+
+```sh
+source ~/.config/passingplaces/deploy.env    # the registry's password
+source ~/.config/passingplaces/v2.env        # the database's and the admin pages' passwords
+bin/kamal deploy                             # the code and db/verdicts.tsv, as last committed
+bin/push-data                                # the books, stories, places and all the steps made
+bin/kamal app logs                           # or app details, accessory logs db, rollback <version>
+```
+
+What is published depends on both `db/verdicts.tsv` (deployed) and the tables (pushed): after a
+step moves stories or stories are judged, do both, one after the other. `bin/push-data`
+replaces every table but `journeys`, so mark reviews on the laptop, not on the server.
+
+**dark_drive**, the first app, was at this address until 1 January 2027. Its containers are
+stopped on the same host, not deleted, and its database and files are as they were, in
+`/srv/dark_drive`; do not delete them. A last copy is in `~/Backups/dark_drive`, with a note
+on restoring it (`production_final_*.md`).
 
 ## Landmarks
 
