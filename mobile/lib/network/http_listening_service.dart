@@ -193,6 +193,10 @@ class HttpListeningService extends StoryService {
       year: _optionalInt(value['year'], key: 'year'),
       about: StoryContext.parse(value),
       transcript: _string(value, 'text', context: 'story'),
+      recording: StoryRecording.tryParse(
+        value['recording'],
+        server: Uri.parse(_baseUrl),
+      ),
       location: StoryLocation.tryParse(value['location']),
       placing: StoryPlacing.tryParse(value['placing']),
       textSha: _string(value, 'text_sha', context: 'story'),

@@ -101,7 +101,7 @@ class DemoSpeechEngine implements SpeechEngine {
   Future<void> prepare() async {}
 
   @override
-  Future<void> speak(String text) async {
+  Future<void> speak(String text, {StoryRecording? recording}) async {
     _playbackEvents.add(
       const SpeechPlaybackEvent(
         type: SpeechPlaybackEventType.started,

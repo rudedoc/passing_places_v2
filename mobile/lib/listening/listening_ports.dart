@@ -64,7 +64,8 @@ abstract interface class SpeechEngine {
 
   Future<void> prepare();
 
-  Future<void> speak(String text);
+  /// Says [text], by the [recording] of it if there is one and it can be had.
+  Future<void> speak(String text, {StoryRecording? recording});
 
   Future<void> stop();
 }

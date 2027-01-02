@@ -64,6 +64,10 @@ update this file and the owning document in the same change.
   and the attribution sit over it, and live state goes in the header, the story card,
   or the form of a mark. `StoryDirection` draws the pointer as a dial in the story
   card.
+- **Voice.** `RecordedSpeechEngine` plays the server's recording of a story and falls back on
+  `SystemSpeechEngine`, the phone's voice, which also sets up the audio session both use. The
+  player answers no interruption itself: the controller alone stops and resumes. A recording
+  comes from the journey's own server only, and a late one is never heard.
 - **Pauses.** A pause the traveller chose, and a headphone disconnection, release
   location. A pause the system imposed (a call, Siri) holds location, which keeps iOS
   from suspending the app before the interruption ends; held location draws the map

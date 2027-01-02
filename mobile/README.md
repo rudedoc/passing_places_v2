@@ -2,7 +2,7 @@
 
 The Flutter app for a journey with Passing Places: it sends where the phone is to the
 Rails app at the repository root, which chooses a published story near the road and
-words it, and speaks those words with the phone's own text to speech. Carried over
+words it, and plays a recording of those words, or says them in the phone's own voice. Carried over
 from `../dark_drive/mobile` on 24 December 2026, and changed to work with this app:
 nobody signs in, and the server keeps no record of where the phone has been.
 
@@ -50,6 +50,12 @@ relative to the heading). That is a snapshot of the moment of issue, and does no
 is not spoken: the words are the same wherever you are, so that a story can be recorded
 once. The app still reads a `lead_in` and a `side`, which the server sends empty; the spoken
 direction they were for is written down in `../FINDINGS.md` (2 January 2027).
+
+A delivery may carry a **recording** (`StoryRecording`): the address and length of a better
+voice's reading of the very words sent. `RecordedSpeechEngine` fetches the whole file, then
+plays it, so a weak signal cannot cut a story off. If there is none, or it has not come in 8
+seconds, or will not play, the phone's own voice says the words (`SystemSpeechEngine`). One
+that breaks off part way is not told over again. The file is deleted once heard.
 
 A delivery also carries what is shown and never said (`StoryContext`): the book's author,
 the place's Irish name, as on the road signs, and the website's pages of the story and of

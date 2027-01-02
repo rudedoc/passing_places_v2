@@ -17,7 +17,9 @@ import 'listening/listening_controller.dart';
 import 'location/geolocator_location_source.dart';
 import 'location/location_lab_screen.dart';
 import 'network/http_listening_service.dart';
+import 'speech/recorded_speech_engine.dart';
 import 'speech/speech_lab_screen.dart';
+import 'speech/system_recording_player.dart';
 import 'speech/system_speech_engine.dart';
 
 Future<void> main() async {
@@ -44,7 +46,11 @@ Future<void> main() async {
   final controller = ListeningController(
     locationSource: locationSource,
     storyService: storyService,
-    speechEngine: speechEngine,
+    speechEngine: RecordedSpeechEngine(
+      phoneVoice: speechEngine,
+      player: SystemRecordingPlayer(),
+      directory: await getTemporaryDirectory(),
+    ),
     audioInterruptionSource: SystemAudioInterruptionSource(),
     listeningControls: listeningControls,
     journeyStore: FileJourneyStore(

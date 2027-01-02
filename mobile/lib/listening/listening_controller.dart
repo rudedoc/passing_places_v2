@@ -646,7 +646,7 @@ class ListeningController extends ChangeNotifier {
       );
       if (!_isCurrent(generation)) return;
 
-      await _speechEngine.speak(story.transcript);
+      await _speechEngine.speak(story.transcript, recording: story.recording);
       if (!_isCurrent(generation)) return;
       _finishPlayback(
         playback,

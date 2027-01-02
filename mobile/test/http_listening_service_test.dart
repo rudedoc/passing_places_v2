@@ -63,6 +63,7 @@ void main() {
         'lateral_m': null,
       },
     },
+    'recording': {'url': '$base/recordings/5f1e.mp3', 'seconds': 26.4},
     'text_sha': 'abc123',
     'version': 'encounter-v1',
     'issued_at': now.toIso8601String(),
@@ -135,12 +136,35 @@ void main() {
       told.transcript,
       'Ahead, at Trim Castle in Trim. A brooch was dug up.',
     );
+    expect(told.recording!.url, Uri.parse('$base/recordings/5f1e.mp3'));
+    expect(told.recording!.length, const Duration(milliseconds: 26400));
     expect(told.location!.isExact, isTrue);
     expect(told.placing!.relation, PlacingRelation.ahead);
     expect(told.placing!.leadIn, 'Ahead,');
     expect(told.policyVersion, 'encounter-v1');
     expect(told.maximumMovementMeters, 2000);
     expect(told.about.toJson(), isEmpty, reason: 'an older server sends none');
+  });
+
+  test('a recording that is not whole, or not on the server, is left out', () {
+    final server = Uri.parse(base);
+    for (final payload in <Object?>[
+      null,
+      'x',
+      {'url': '$base/recordings/a.mp3'},
+      {'url': '$base/recordings/a.mp3', 'seconds': 0},
+      {'url': '$base/recordings/a.mp3', 'seconds': 9000},
+      {'url': '$base/', 'seconds': 20},
+      {'url': '/recordings/a.mp3', 'seconds': 20},
+      {'url': 'https://elsewhere.example/a.mp3', 'seconds': 20},
+      {'url': 'file:///etc/hosts', 'seconds': 20},
+    ]) {
+      expect(
+        StoryRecording.tryParse(payload, server: server),
+        isNull,
+        reason: '$payload',
+      );
+    }
   });
 
   test('a quiet answer carries its reason, and a story already told is not told again', () async {

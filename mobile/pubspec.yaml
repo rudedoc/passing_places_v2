@@ -36,6 +36,7 @@ dependencies:
   flutter_tts: ^4.2.5
   geolocator: ^14.0.3
   http: ^1.6.0
+  just_audio: ^0.10.6
   latlong2: ^0.10.1
   package_info_plus: ^10.2.1
   path_provider: ^2.1.6

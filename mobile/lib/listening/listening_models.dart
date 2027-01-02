@@ -355,6 +355,35 @@ class Telling {
   };
 }
 
+/// A voice's reading of a story's words, to be played in place of saying them.
+class StoryRecording {
+  const StoryRecording({required this.url, required this.length});
+
+  final Uri url;
+  final Duration length;
+
+  /// Returns null unless [payload] is whole and its file is on [server], the
+  /// one the journey is with. Without it the phone says the words itself.
+  static StoryRecording? tryParse(Object? payload, {required Uri server}) {
+    if (payload is! Map) return null;
+    final address = payload['url'];
+    final seconds = payload['seconds'];
+    if (address is! String || seconds is! num) return null;
+    if (!seconds.isFinite || seconds <= 0 || seconds > 600) return null;
+    final url = Uri.tryParse(address);
+    if (url == null ||
+        url.scheme != server.scheme ||
+        url.authority != server.authority) {
+      return null;
+    }
+    if (url.pathSegments.isEmpty || url.pathSegments.last.isEmpty) return null;
+    return StoryRecording(
+      url: url,
+      length: Duration(milliseconds: (seconds * 1000).round()),
+    );
+  }
+}
+
 class StoryScript {
   const StoryScript({
     required this.deliveryId,
@@ -362,6 +391,7 @@ class StoryScript {
     required this.place,
     required this.source,
     required this.transcript,
+    this.recording,
     this.location,
     this.placing,
     this.year,
@@ -386,6 +416,7 @@ class StoryScript {
   final int? year;
   final StoryContext about;
   final String transcript;
+  final StoryRecording? recording;
   final StoryLocation? location;
   final StoryPlacing? placing;
   final int? snapshotId;

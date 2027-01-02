@@ -1335,6 +1335,7 @@ const testStory = StoryScript(
 /// Speaks and finishes at once, so a test can hear several stories in a row.
 class InstantSpeechEngine implements SpeechEngine {
   final spoken = <String>[];
+  final recordings = <StoryRecording?>[];
   final _playbackEvents = StreamController<SpeechPlaybackEvent>.broadcast(
     sync: true,
   );
@@ -1362,8 +1363,9 @@ class InstantSpeechEngine implements SpeechEngine {
   Future<void> prepare() async {}
 
   @override
-  Future<void> speak(String text) async {
+  Future<void> speak(String text, {StoryRecording? recording}) async {
     spoken.add(text);
+    recordings.add(recording);
     _playbackEvents.add(
       const SpeechPlaybackEvent(
         type: SpeechPlaybackEventType.started,
@@ -1574,7 +1576,7 @@ class ControllableSpeechEngine implements SpeechEngine {
   Future<void> prepare() async {}
 
   @override
-  Future<void> speak(String text) {
+  Future<void> speak(String text, {StoryRecording? recording}) {
     spoken.add(text);
     _playbackEvents.add(
       const SpeechPlaybackEvent(

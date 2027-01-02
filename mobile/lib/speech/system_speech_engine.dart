@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
 import '../debug/debug_run_log.dart';
+import '../listening/listening_models.dart';
 import '../listening/listening_ports.dart';
 import '../playback/playback_models.dart';
 
@@ -280,7 +281,7 @@ class SystemSpeechEngine extends ChangeNotifier implements SpeechEngine {
   }
 
   @override
-  Future<void> speak(String text) async {
+  Future<void> speak(String text, {StoryRecording? recording}) async {
     final cleanText = text.trim();
     if (cleanText.isEmpty) throw ArgumentError.value(text, 'text', 'is empty');
 
