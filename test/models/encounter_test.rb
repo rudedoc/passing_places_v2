@@ -63,6 +63,18 @@ class EncounterTest < ActiveSupport::TestCase
     assert_equal @parish, encounter.decide.story
   end
 
+  test "does not read out the same words twice, for two stories of a passage at two places" do
+    friars = create_story(passage: @east.extraction.passage, title: "The friars at Torc", summary: "Friars kept a yew.", quote: "kept a yew that no one dared to cut",
+                          place_name: "Torc", place_name_found: true)
+    stands = create_story(passage: @east.extraction.passage, title: "The yew at Dinis", summary: "The yew is there.", quote: "It stands yet",
+                          place_name: "Dinis", place_name_found: true)
+    { friars => logainm(7, "Torc", lat: 52.0, lng: -9.49), stands => logainm(8, "Dinis", lat: 52.0, lng: -9.49) }.each { |story, place| rate(story) && PinPlace.call(ChoosePlace.call(lookup_with(story, place))) }
+    journey = Journey.new(client_id: SecureRandom.uuid, started_at: Time.current, story_ids: [ @east.id ])
+    why = at(journey:).candidates.to_h { |candidate| [ candidate.story, candidate.why_not ] }
+    assert_equal "its words read out on this journey", why.fetch(friars)
+    assert_not_equal "its words read out on this journey", why.fetch(stands), "the next sentence is not the same words"
+  end
+
   test "a place of a told place's name is another place when it is far from it" do
     cloon = placed("The well of Cloon", logainm(6, "Cloon", lat: 52.0, lng: -9.49))
     journey = Journey.new(client_id: SecureRandom.uuid, started_at: Time.current, story_ids: [ @far.id ])

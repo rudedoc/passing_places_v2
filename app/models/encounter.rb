@@ -4,8 +4,8 @@
 # story, are not published); of those the tightest mark (a site
 # before a street, a townland, a town or a parish), then the nearest. Never one this
 # journey has told, nor one of a place it has told of, nor of a place of the same name
-# near it (Dunboyne the town and Dunboyne the townland), nor one the phone cannot say
-# (Telling), which says the book's sentences as MendStories corrected them of the scanner's
+# near it (Dunboyne the town and Dunboyne the townland), nor one whose words it has read out
+# with another's (ChooseStretch), nor one the phone cannot say (Telling), which says the book's sentences as MendStories corrected them of the scanner's
 # misreadings. Or why the road is quiet. The mark it draws is the story's own: a dot or a
 # circle as wide as the doubt.
 class Encounter
@@ -63,6 +63,7 @@ class Encounter
     return "told on this journey" if told_stories.include?(story.id)
     return "its place told of on this journey" if told.any? { |other| place_of(other) == place_of(story) }
     return "a place of its name told of on this journey" if told.any? { |other| namesakes?(other, story) }
+    return "its words read out on this journey" if told.any? { |other| same_words?(other, story) }
     return "behind" if candidate.bearing && candidate.bearing.abs > AHEAD && !inside?(candidate)
 
     Telling.new(story).why_not
@@ -109,6 +110,13 @@ class Encounter
   def namesakes?(one, other)
     name_of(one) && name_of(one) == name_of(other) &&
       Encounter.metres(one.spot.latitude.to_f, one.spot.longitude.to_f, other.spot.latitude.to_f, other.spot.longitude.to_f) <= NAMESAKE
+  end
+
+  # Two stories of a passage may share sentences: one's end is the other's beginning.
+  def same_words?(one, other)
+    return false unless one.extraction.passage_id == other.extraction.passage_id
+
+    Telling.new(one).shown_range&.overlap?(Telling.new(other).shown_range || (0...0))
   end
 
   def inside?(candidate) = candidate.metres <= candidate.spot.radius + @accuracy
