@@ -1,0 +1,5 @@
+<%# A recording to be heard, and whether the phone plays it: not once the words have changed. Locals: recording, telling. %>
+<% if recording&.recorded? %>
+  <audio controls preload="none" src="<%= recording.path %>" class="h-9 w-full min-w-56"></audio>
+  <% unless recording.says?(telling.text) %><p class="text-xs font-semibold text-rust">Not played: what the phone says has changed since. Record it again.</p><% end %>
+<% end %>

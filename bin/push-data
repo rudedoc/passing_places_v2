@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Replace the server's books, stories, places and everything else the steps made with
-# this machine's. The steps run here, so this copy is the true one.
+# this machine's. The steps run here, so this copy is the true one. The phone's recordings go too.
 #
 #   bin/push-data            ask before replacing
 #   bin/push-data --yes      do not ask
@@ -28,6 +28,13 @@ tables=$(psql -tA "$LOCAL" -c "select string_agg(format('%I.%I', schemaname, tab
 if [ "${1:-}" != "--yes" ]; then
   read -r -p "Replace the server's data with $LOCAL? [y/N] " answer
   [ "$answer" = "y" ] || exit 1
+fi
+
+# The recordings first: a story's row names its file. Each file's name is of its words, so none
+# ever changes, and only new ones are sent.
+if [ -d public/recordings ]; then
+  ssh -o BatchMode=yes "$SERVER" "mkdir -p /srv/passing_places/recordings"
+  rsync -rt --ignore-existing --include='*.mp3' --exclude='*' public/recordings/ "$SERVER:/srv/passing_places/recordings/"
 fi
 
 file=$(mktemp -t passing_places_data)

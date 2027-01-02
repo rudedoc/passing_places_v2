@@ -69,8 +69,8 @@ class Encounter
     Telling.new(story).why_not
   end
 
-  # How long the phone will be speaking, and the quiet after it.
-  def self.quiet_after(text, now: Time.current) = now + (text.split.size / WORDS_PER_SECOND).seconds + GAP
+  # How long the phone will be speaking, by its recording if it plays one, and the quiet after it.
+  def self.quiet_after(text, seconds: nil, now: Time.current) = now + (seconds || text.split.size / WORDS_PER_SECOND).seconds + GAP
 
   # Metres between two points, on the sphere.
   def self.metres(from_latitude, from_longitude, latitude, longitude)

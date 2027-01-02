@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Read [README.md](README.md) first: the twelve steps, how to run them, and the plan.
+Read [README.md](README.md) first: the thirteen steps, how to run them, and the plan.
 
 ## Keep it small
 
@@ -40,8 +40,9 @@ Read [README.md](README.md) first: the twelve steps, how to run them, and the pl
   December).
 - A book being on the web does not license it: `books.rights_status` decides. Dúchas stays out.
 - Name the model, provider and estimated cost before any spend (`bin/rails pipeline:price`).
-  The model is GLM 5.2 via OpenRouter, DeepInfra only, zero retention, no fallback.
-- Tests never call the model, Logainm or Wikidata: stub them (see `test/test_helper.rb`).
+  The model is GLM 5.2 via OpenRouter, DeepInfra only, zero retention, no fallback. The voice
+  is ElevenLabs v4, Beckie (`bin/rails pipeline:record_price`), its key on the laptop only.
+- Tests never call the model, the voice, Logainm or Wikidata: stub them (see `test/test_helper.rb`).
 
 ```sh
 bin/rails test

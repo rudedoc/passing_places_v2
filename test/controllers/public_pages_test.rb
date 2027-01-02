@@ -150,6 +150,18 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     assert_match "Not used: it is 300 words long.", response.body
   end
 
+  test "the recordings page plays each beside its words, and says which the phone no longer plays" do
+    story = pinned_story(book: create_book(title: "Killarney Legends", counties: [ "Kerry" ]), title: "The yew of Muckross", quote: "the friars kept a yew tree")
+    script = Telling.new(story.reload).text
+    recording = Recording.create!(story:, outcome: "recorded", sha: Recording.sha(script), script:, seconds: 30, credits: 90, reason: "x", record_version: "test")
+    get admin_recordings_path(county: "Kerry")
+    assert_select "audio[src=?]", recording.path
+    assert_no_match "Not played", response.body
+    recording.update!(sha: "old")
+    get admin_recordings_path
+    assert_match "Not played", response.body
+  end
+
   test "a story's page shows what the phone says of it on this machine, and never on the server" do
     story = pinned_story(book: create_book(title: "Killarney Legends", counties: [ "Kerry" ]), title: "The yew of Muckross", quote: "the friars kept a yew tree")
     get story_path(story)

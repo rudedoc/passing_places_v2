@@ -57,6 +57,21 @@ class ApiJourneysTest < ActionDispatch::IntegrationTest
     assert_equal "finished", json["status"], "a finished journey cannot be picked up"
   end
 
+  test "a story comes with its recording while that is of the words sent, and the quiet lasts as long as it does" do
+    telling = Telling.new(@story.reload)
+    sha = Recording.sha(Recording.script(telling.text))
+    recording = Recording.create!(story: @story, outcome: "recorded", sha:, script: telling.text, seconds: 30.5, reason: "x", record_version: "test")
+    post api_v1_journeys_path, as: :json, params: { id: @id, started_at: Time.current.iso8601 }
+    freeze_time do
+      assert_equal({ "url" => "http://www.example.com/recordings/#{sha}.mp3", "seconds" => 30.5 }, observe(1)["story"]["recording"])
+      assert_in_delta 30.5 + Encounter::GAP, Journey.sole.quiet_until - Time.current, 0.01
+    end
+
+    recording.update!(sha: Recording.sha("other words"))
+    Journey.sole.update!(story_ids: [], quiet_until: nil)
+    assert_nil observe(2)["story"].fetch("recording"), "the words have changed: the phone says them itself"
+  end
+
   test "a story comes with its author, its place's Irish name and how many more published stories are of the place, and says none of it" do
     @story.book.update!(author: "T. Crofton Croker")
     2.times do |n|

@@ -1,0 +1,30 @@
+<% content_for :title, "Recordings · Passing Places" %>
+<h1 class="text-xl font-bold mb-2">Recordings<%= " of #{@county}" if @county %></h1>
+<p class="text-sm text-ink-2 mb-2 max-w-3xl">
+  <b>RecordStories</b> (<code>app/steps/record_stories.rb</code>, <%= RecordStories::VERSION %>) has <%= ElevenLabs::VOICE[:name] %>
+  (ElevenLabs, <code><%= ElevenLabs::MODEL %></code>) read what the phone says of a story, once. The phone plays the file in place of its
+  own voice, as long as the words are still those it was made from. A name she says wrongly is respelt for her in
+  <code>config/pronunciations.yml</code> (<%= pluralize Recording::PRONUNCIATIONS.size, "name" %> now), and marked here.
+</p>
+<p class="text-sm mb-2"><%= number_with_delimiter @credits %> credits paid, for <%= (@seconds / 60).round %> minutes.</p>
+<%= filter_links(@counties, :county, @county) %>
+<%= filter_links(@outcomes, :outcome, @outcome) %>
+<% if @total > @recordings.size %><p class="text-xs text-ink-3 mb-2">The latest <%= @recordings.size %> of <%= @total %>, any failed first.</p><% end %>
+<table class="w-full text-sm bg-card border border-hairline">
+  <thead class="bg-card-muted text-left">
+    <tr><th class="p-2">Story</th><th class="p-2 w-72">Recording</th><th class="p-2">What she was given to read</th><th class="p-2">Cost</th></tr>
+  </thead>
+  <tbody>
+    <% @recordings.each do |recording| %>
+      <% telling = Telling.new(recording.story) %>
+      <tr class="border-t border-hairline align-top">
+        <td class="p-2"><%= link_to recording.story.title, admin_story_path(recording.story), class: "text-sign" %>
+          <div class="text-xs text-ink-3"><%= where_words(recording.story, link: false) %></div></td>
+        <td class="p-2"><%= render "admin/recordings/player", recording:, telling: %></td>
+        <td class="p-2 text-xs font-book"><%= highlight(recording.script, Recording::PRONUNCIATIONS.values) if recording.recorded? %><%= recording.reason unless recording.recorded? %></td>
+        <td class="p-2 text-xs tabular-nums whitespace-nowrap"><% if recording.recorded? %><%= recording.credits %> credits<br><%= recording.seconds.round %> s<% end %></td>
+      </tr>
+    <% end %>
+    <% if @recordings.empty? %><tr><td colspan="4" class="p-2 text-ink-3">None yet: bin/rails pipeline:record_price, then pipeline:record with SPEND=yes.</td></tr><% end %>
+  </tbody>
+</table>

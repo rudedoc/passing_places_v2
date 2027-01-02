@@ -1,4 +1,4 @@
-# The twelve steps, run in order but for step 12, which goes before 10 and 11. Each task takes an optional book slug, and runs
+# The thirteen steps, run in order but for step 12, which goes before 10 and 11. Each task takes an optional book slug, and runs
 # every book without one: bin/rails "pipeline:split[butler-trim]".
 #
 # A step's output hangs off its input, so running a step again deletes what the
@@ -232,5 +232,33 @@ namespace :pipeline do
     stretches = ChooseStretch.call(stories_to_stretch(args))
     puts stretches.group(:outcome).count.map { |outcome, count| "#{outcome} #{count}" }.join(", ")
     puts "spent today: $#{LlmCall.spent_today_usd.round(2)}"
+  end
+
+  # The published stories step 13 records, the most worth telling first: all of them, or with
+  # COUNTY=Meath a county's, or with FIRST=n the first n.
+  def stories_to_record(args)
+    stories = Story.published.where(book_id: books_for(args).select(:id))
+                   .preload(:book, :rating, :stretch, :mending, :recording, :pin, :landmark, extraction: :passage, choice: :place)
+    stories = in_county(stories)
+    abort "no published stories#{" in #{ENV["COUNTY"]}" if ENV["COUNTY"]}" if stories.empty?
+    stories.sort_by { |story| [ -(story.rating&.band || 0), story.id ] }.first(ENV["FIRST"]&.to_i || stories.size)
+  end
+
+  desc "Estimate what step 13 would cost, without calling the voice (COUNTY=Meath, FIRST=n)"
+  task :record_price, [ :slug ] => :environment do |_, args|
+    stories = stories_to_record(args)
+    characters = RecordStories.wanted(stories).sum(&:length)
+    credits = characters * ElevenLabs::CREDITS_A_CHARACTER
+    puts format("%d stories, %d readings to pay for, %d characters: about %d credits, $%.2f on the Pro plan   (ElevenLabs %s, %s)",
+                stories.size, RecordStories.wanted(stories).size, characters, credits, credits / 1000 * ElevenLabs::USD_A_THOUSAND, ElevenLabs::MODEL, ElevenLabs::VOICE[:name])
+  end
+
+  desc "Step 13: have the voice read what the phone says (spends credits: needs SPEND=yes; COUNTY=Meath, FIRST=n)"
+  task :record, [ :slug ] => :environment do |_, args|
+    abort "Step 13 calls ElevenLabs and spends credits. Check bin/rails pipeline:record_price, then run with SPEND=yes." unless ENV["SPEND"] == "yes"
+
+    recordings = RecordStories.call(stories_to_record(args))
+    puts recordings.group(:outcome).count.map { |outcome, count| "#{outcome} #{count}" }.join(", ")
+    puts "#{recordings.sum(:credits)} credits paid for these, #{(recordings.sum(:seconds) / 60).round} minutes"
   end
 end

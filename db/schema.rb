@@ -326,6 +326,25 @@ ActiveRecord::Schema[8.1].define(version: 2027_01_02_000002) do
     t.check_constraint "outcome::text = ANY (ARRAY['rated'::character varying, 'failed'::character varying, 'skipped'::character varying]::text[])", name: "ratings_outcome"
   end
 
+  create_table "recordings", force: :cascade do |t|
+    t.bigint "story_id", null: false
+    t.string "outcome", null: false
+    t.string "sha", comment: "of the voice, the model and the script: the file's name"
+    t.text "script", comment: "what the voice was given to read"
+    t.string "voice"
+    t.string "model"
+    t.float "seconds"
+    t.integer "bytes"
+    t.integer "credits", default: 0, null: false
+    t.text "reason", null: false
+    t.string "record_version", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["sha"], name: "index_recordings_on_sha"
+    t.index ["story_id"], name: "index_recordings_on_story_id", unique: true
+    t.check_constraint "outcome::text = ANY (ARRAY['recorded'::character varying, 'failed'::character varying, 'skipped'::character varying]::text[])", name: "recordings_outcome"
+  end
+
   create_table "reviews", force: :cascade do |t|
     t.bigint "story_id", null: false
     t.string "verdict", null: false
@@ -417,6 +436,7 @@ ActiveRecord::Schema[8.1].define(version: 2027_01_02_000002) do
   add_foreign_key "rankings", "llm_calls"
   add_foreign_key "ratings", "llm_calls"
   add_foreign_key "ratings", "stories", on_delete: :cascade
+  add_foreign_key "recordings", "stories", on_delete: :cascade
   add_foreign_key "reviews", "stories", on_delete: :cascade
   add_foreign_key "stories", "books", on_delete: :cascade
   add_foreign_key "stories", "extractions", on_delete: :cascade

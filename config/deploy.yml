@@ -37,6 +37,9 @@ aliases:
 
 asset_path: /rails/public/assets
 
+volumes: # the phone's recordings, sent by bin/push-data
+  - /srv/passing_places/recordings:/rails/public/recordings:ro
+
 builder:
   arch: amd64
   remote: ssh://root@2.29.18.196

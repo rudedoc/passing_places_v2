@@ -68,7 +68,9 @@ the scan's stray marks, footnote marks and quotation marks that do not pair (`Pu
 and, by step 11, of the scanner's misreadings, never
 reworded. It says the same wherever the traveller is, so that a story can be recorded once:
 which way the place lies is on the screen, and no longer spoken ("Ahead,"; kept for later in
-FINDINGS, 2 January 2027). The story's page quotes the same words. With them, to show and not to say, the phone
+FINDINGS, 2 January 2027). Where step 13 has recorded those very words, the phone is sent the
+recording's address and plays it; otherwise, or when it does not come within 8 seconds, it says
+them in its own voice. The story's page quotes the same words. With them, to show and not to say, the phone
 is sent the book's fuller title, the place's Irish name, and the public pages of
 the story and the place, with how many more stories are told there. A story whose sentences run past that or hold a
 word nobody vouched for (not in the dictionary, nor kept by step 11 as the author's), or
@@ -77,7 +79,7 @@ phone would say of it. Nobody signs in: what it tells is what the public pages
 show. The `journeys` table keeps which stories each journey told and when it may speak
 again, and nothing of where the phone has been; its position is filtered from the logs.
 
-## The twelve steps
+## The thirteen steps
 
 Each step is one small class in `app/steps`, saves its output in its own table, and has
 its own admin page. Every output row points at the row it was made from.
@@ -96,6 +98,7 @@ its own admin page. Every output row points at the row it was made from.
 | 10 | `RateStories` | a story that may go on the map and the phone can say (`Telling`) | `ratings`: how worth telling the model judges it to someone driving past, by what they would hear (title, summary, the book's sentences; not where): 5 a set piece, 4 a good story, 3 worth a mention, 2 a dry record, 1 not a story, with its reason. Asked three times, among other stories each time (a call that runs out of tokens asked again at once, in halves), the middle band is kept, with all three; a band counts while the phone says the words it was given on; or skipped, with why the phone cannot say it, or failed. Orders what the phone tells, never evidence. A story under 3, or not rated yet, is kept off the map and the phone (`Rating.on_the_map`, decided 1 January 2027); nothing is deleted | Ratings |
 | 11 | `MendStories` | a story that may go on the map, short enough to say (`Telling`) | `mendings`: the book's sentences with what the scanner misread corrected ("tlie" → "the"), never the author's words. The model names each misreading and vouches for each word the dictionary does not know, 20 passages a call (one listing ten such words or more alone; a call that runs out of tokens is asked again at once, in halves); Ruby makes a correction only if the misread text is in the sentences, at most two letters or a third of them change (half, when the misread text is no word), and its words are vouched for: by the book, or the dictionary for a word that is no name, where the misread text is the author's spelling (a word, or one the book has three times or more); by the dictionary or any book, where it is a one-off garble ("lona" → "Iona"). Each correction made or refused, with why; the words kept as the author's; those still unknown; or skipped (too long) or failed | Proofread |
 | 12 | `ChooseStretch` (run before 10 and 11) | a passage, and its stories that may go on the map | `stretches`: the run of the passage's sentences that tells each story whole, from the one that says what stands there or names whom it is of, to what came of it, at most 350 words. It is told which other stories share the place, since the phone tells only one of them: it reads on into those that go on about the same thing. The model is shown the sentences numbered and answers only with numbers, so the phone says nothing but the book's words. A choice that leaves out the quote's own sentences or is too long is refused; one that opens on "This news", a note or a heading, or ends on "is thus described by Archdall:", is asked again once. Where the next story of the passage opens on what came of this one ("Their leader was taken"), it is read on into. Or failed, or skipped, with why: the phone then keeps to the sentences around the quote | Stretches |
+| 13 | `RecordStories` | a published story the phone can say (`Telling`) | `recordings`, and a sound file each in `public/recordings` (not in Git): a voice's reading of the phone's words, made once. The file is named by a fingerprint of the voice, the model and the words read, so words read once are not paid for again, and a reading whose words have changed since is not played. Names the voice says wrongly are respelt for it by `config/pronunciations.yml`; square brackets, which it takes for directions, are sent round. It stops at the first reading refused, or dearer than expected. Or failed, or skipped, with why | Recordings |
 
 ## Finding books (step 0)
 
@@ -216,12 +219,14 @@ bin/rails pipeline:lookup           # steps 5–8 (pipeline:choose re-runs 6–8
 bin/rails pipeline:landmarks        # step 8 alone, from the local landmark tables (a second)
 bin/rails pipeline:describe         # step 9: Wikidata, for every chosen place; no key needed
 COUNTY=Meath bin/rails pipeline:stretch_price   # what step 12 would cost; calls nothing. It goes before steps 10 and 11, which read what it chose
-RAILS_MAX_THREADS=13 SPEND=yes COUNTY=Meath bin/rails pipeline:stretch   # step 12: 12 passages at once (COUNTY also works on steps 10 and 11)
+RAILS_MAX_THREADS=13 SPEND=yes COUNTY=Meath bin/rails pipeline:stretch   # step 12: 12 passages at once (COUNTY also works on steps 10, 11 and 13)
 bin/rails pipeline:rate_price       # what step 10 would cost (SAMPLE=200 for a sample); calls nothing
 SPEND=yes SAMPLE=200 bin/rails pipeline:rate   # step 10 for 200 stories the phone can say, drawn at random (SEED=1); a story is on the map once rated 3 or more
 bin/rails pipeline:mend_price       # what step 11 would cost (SAMPLE=200 for a sample); calls nothing
 SPEND=yes SAMPLE=200 bin/rails pipeline:mend   # step 11 for 200 stories short enough to say, drawn at random (SEED=1)
 bin/rails pipeline:mend_recheck     # step 11's checks again, at its version, on the model's kept answers; no call
+COUNTY=Meath bin/rails pipeline:record_price   # what step 13 would cost (FIRST=100 for the 100 most worth telling); calls nothing
+SPEND=yes COUNTY=Meath bin/rails pipeline:record   # step 13: the voice reads what the phone says of each story, once
 bin/rails verdicts:report           # the checks of published stories (db/verdicts.tsv), and those left to judge
 bin/rails "verdicts:record[tmp/verdicts/judged.tsv,reviewer]"   # keep a judge's verdicts with each story's mark
 bin/rails sources:monuments         # the National Monuments Service's records → monuments (40 s)
@@ -231,7 +236,7 @@ bin/dev                             # http://localhost:3000
 
 Steps 4, 10, 11 and 12 need an OpenRouter key and step 5 a Gaois (Logainm) key, from `OPENROUTER_API_KEY`
 and `GAOIS_API_KEY` or from credentials `openrouter.api_key` and `gaois.api_key`
-(`bin/rails credentials:edit`). Model calls stop at `LLM_DAILY_BUDGET_USD` (default $10).
+(`bin/rails credentials:edit`). Step 13 needs an ElevenLabs key, from `ELEVENLABS_API_KEY`. Model calls stop at `LLM_DAILY_BUDGET_USD` (default $10).
 
 Running a step again deletes what the later steps made from its output. Load and split
 refuse to delete stories unless given `FORCE=1`. Extraction skips books the gate has not
@@ -253,13 +258,16 @@ it has no key to the model or Logainm. The steps run on the laptop, and their ou
 source ~/.config/passingplaces/deploy.env    # the registry's password
 source ~/.config/passingplaces/v2.env        # the database's and the admin pages' passwords
 bin/kamal deploy                             # the code and db/verdicts.tsv, as last committed
-bin/push-data                                # the books, stories, places and all the steps made
+bin/push-data                                # the books, stories, places, recordings and all the steps made
 bin/kamal app logs                           # or app details, accessory logs db, rollback <version>
 ```
 
 What is published depends on both `db/verdicts.tsv` (deployed) and the tables (pushed): after a
 step moves stories or stories are judged, do both, one after the other. `bin/push-data`
 replaces every table but `journeys` and `messages`, so mark reviews on the laptop, not on the server.
+
+The recordings are kept on the host, in `/srv/passing_places/recordings`, which the container reads
+and `bin/push-data` adds to: only files not there yet are sent, and none is deleted.
 
 **dark_drive**, the first app, was at this address until 1 January 2027. Its containers are
 stopped on the same host, not deleted, and its database and files are as they were, in

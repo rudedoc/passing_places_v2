@@ -27,7 +27,7 @@ module Api
         decision = Encounter.new(latitude: Float(observed.require(:latitude)), longitude: Float(observed.require(:longitude)),
                                  accuracy: observed[:accuracy_m].to_f, speed: observed[:speed_mps], course: observed[:course_deg],
                                  measured_at: Time.iso8601(observed.require(:measured_at)), journey: @journey).decide
-        told = decision.story ? { story_ids: @journey.story_ids + [ decision.story.id ], quiet_until: Encounter.quiet_after(decision.text) } : {}
+        told = decision.story ? { story_ids: @journey.story_ids + [ decision.story.id ], quiet_until: Encounter.quiet_after(decision.text, seconds: recording(decision)&.seconds) } : {}
         @journey.update!(last_sequence: sequence, **told)
         render json: answer(sequence, decision:)
       end
@@ -60,6 +60,10 @@ module Api
           story_url: story_url(story), place_url: place_url(place.logainm_id), more_here: Story.published.at(place.logainm_id).count - 1 }
       end
 
+      # The voice's reading of the very words sent, if there is one: the phone plays it in
+      # place of saying them itself, and says them when it cannot get it in time.
+      def recording(decision) = decision.story.recording&.then { |recording| recording if recording.says?(decision.text) }
+
       def told(decision)
         story, spot, place, now = decision.story, decision.candidate.spot, decision.story.choice.place, Time.current
         { id: "#{@journey.client_id}:#{story.id}", story_id: story.id, title: story.title,
@@ -69,6 +73,7 @@ module Api
           location: { claim: spot.radius.zero? ? "exact" : "approximate", latitude: spot.latitude.to_f, longitude: spot.longitude.to_f, radius_m: spot.radius },
           placing: { lead_in: nil, relation: decision.relation, side: nil, # neither is said
                      measured: { distance_m: decision.candidate.metres.round, relative_bearing_deg: decision.candidate.bearing&.round(1), lateral_m: nil } },
+          recording: recording(decision)&.then { |recording| { url: "#{request.base_url}#{recording.path}", seconds: recording.seconds } },
           text_sha: Digest::SHA256.hexdigest(decision.text), version: Encounter::VERSION,
           issued_at: now.iso8601, expires_at: (now + 1.minute).iso8601, maximum_movement_m: Encounter::REACH, distance_m: decision.candidate.metres.round }
       end

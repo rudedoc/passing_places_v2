@@ -12,6 +12,7 @@ class Story < ApplicationRecord
   has_one :rating, dependent: :delete
   has_one :stretch, dependent: :delete
   has_one :mending, dependent: :delete
+  has_one :recording, dependent: :delete
 
   # On the map: at a pin with a point, or at a landmark found in the place, which for a
   # place Logainm gives only as a county is the only point there is.
