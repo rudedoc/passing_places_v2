@@ -17,8 +17,8 @@ sure its place is, as in dark_drive: a dot where the book names the spot, and a 
 wide as the townland, town or parish where it names no more. The front page's map and a
 book's have too many circles to draw (`crowd_controller.js`, `groups.js`): there a place is a
 mark with its number of stories, solid for a spot and hollow for anything wider, and places
-that would touch are one bubble, by county with all Ireland in view. Marks carry their names
-where there is room, from further out where they are few. A panel beside the map (under it on
+that would touch are one bubble, by county with all Ireland in view. Marks carry their names,
+a story's title and its book's year where there is room, from further out where they are few. A panel beside the map (under it on
 a phone) lists the places in view and, close in or for a place chosen, tells their stories,
 best first by step 10's band, each with its book, author and year and the words that placed
 it, which open to every step of the placing (`/told`, `ToldController`). Back from a story, the map is where

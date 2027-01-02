@@ -3,7 +3,7 @@ import * as L from "leaflet"
 import { counties, groups, sideFor, spaces, sparse } from "groups"
 import { openMap } from "public_map"
 
-// A map of many places, [{ key, lat, lng, metres, stories, name, county, doubt, title }], with a
+// A map of many places, [{ key, lat, lng, metres, stories, name, county, doubt, title, year }], with a
 // panel of their stories beside it. Any point of inner Dublin is in some 26 places' circles
 // at every zoom, so none is drawn here (a story's own map has its circle): a place is
 // solid where the book names the spot and hollow for anything vaguer, and the panel says
@@ -19,6 +19,7 @@ const CLOSEST = 16 // zoom: no bubble zooms in further
 const TOLD = 8 // places in view whose stories are told at once
 const LISTED = 60 // places in view listed by name
 const LABEL = [176, 38] // pixels, as .pp-label
+const DATED = [176, 52] // with the year its book was published
 
 const count = (number, one, many) => `${number.toLocaleString("en-IE")} ${number === 1 ? one : many}`
 const stories = points => points.reduce((sum, point) => sum + point.stories, 0)
@@ -83,8 +84,12 @@ export default class extends Controller {
     const html = element("span", "contents", face)
     const zoom = this.map.getZoom()
     const roomy = zoom >= CLOSE || (zoom >= FAR && marks.length <= FEW && sparse(group, this.all))
-    const side = roomy && sideFor(group, LABEL, this.taken)
-    if (side) html.append(element("span", `pp-label pp-label--${side}`, element("b", "", name), element("span", "", point.title)))
+    const dated = roomy && point.year && sideFor(group, DATED, this.taken)
+    const side = dated || (roomy && sideFor(group, LABEL, this.taken))
+    if (side) {
+      const year = dated ? [element("small", "", `Published ${point.year}`)] : []
+      html.append(element("span", `pp-label pp-label--${side}`, element("b", "", name), element("span", "", point.title), ...year))
+    }
 
     const mark = L.marker(group.place, { riseOnHover: true, icon: L.divIcon({ className: "pp-target", iconSize: [size, size], html }) }).addTo(this.layer)
     mark.getElement().setAttribute("aria-label", told)

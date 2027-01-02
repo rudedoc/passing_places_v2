@@ -167,7 +167,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
   end
 
   test "the maps of many places have each place's number of stories, its best one and how wide its doubt is, and ask for the rest" do
-    book = create_book(title: "Killarney Legends", counties: [ "Kerry" ])
+    book = create_book(title: "Killarney Legends", published_year: 1831, counties: [ "Kerry" ])
     pinned_story(book:, title: "The yew of Muckross")
     rate(pinned_story(book:, title: "The bell of Muckross"), 5)
     { root_path => "", book_path(book) => book.slug }.each do |path, slug|
@@ -177,6 +177,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
       mark = JSON.parse(map["data-crowd-points-value"]).sole
       assert_equal [ "7", "Muckross", "Kerry", 2, 1000, "somewhere in the townland", "The bell of Muckross" ],
                    mark.values_at("key", "name", "county", "stories", "metres", "doubt", "title"), path
+      assert_equal [ (1831 if slug.empty?) ], [ mark["year"] ], "the year is left out where all are of one book"
     end
   end
 

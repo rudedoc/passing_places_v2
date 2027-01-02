@@ -169,10 +169,14 @@ module ApplicationHelper
   end
 
   # The same for a map of many places (crowd_controller.js), which asks for their stories as
-  # they are wanted (ToldController): each with its name and its best story's title.
-  def crowd_marks(stories)
+  # they are wanted (ToldController): each with its name and its best story's title, and the
+  # year that story's book was published, unless the page is of one book.
+  def crowd_marks(stories, book: nil)
+    years = book ? {} : Book.where(id: stories.map(&:book_id).uniq).pluck(:id, :published_year).to_h
     stories.group_by(&:mark_key).map do |key, here|
-      mark_point(here).merge(key:, stories: here.size, name: mark_name(here.first), county: here.first.choice.place.county_name, doubt: doubt_words(here.first.spot), title: here.min_by(&:order_told).title)
+      spot, place, best = here.first.spot, here.first.choice.place, here.min_by(&:order_told)
+      mark_point(here).merge(key:, stories: here.size, name: mark_name(here.first), county: place.county_name,
+                             doubt: doubt_words(spot), title: best.title, year: years[best.book_id]).compact
     end
   end
 

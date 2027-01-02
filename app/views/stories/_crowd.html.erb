@@ -1,6 +1,6 @@
 <%# A map of many places and, beside it (under it on a phone), the stories of those in view or chosen. Locals: stories, book, height. %>
 <div data-controller="crowd" data-crowd-url-value="<%= told_path %>" data-crowd-book-value="<%= book&.slug %>"
-     data-crowd-points-value="<%= crowd_marks(stories).to_json %>"
+     data-crowd-points-value="<%= crowd_marks(stories, book:).to_json %>"
      class="overflow-hidden bg-card shadow-xl shadow-ink/10 ring-1 ring-ink/10 sm:rounded-2xl lg:grid lg:grid-cols-[minmax(0,1fr)_23rem] lg:grid-rows-[minmax(0,1fr)] <%= height %>">
   <div data-crowd-target="map" class="h-[48vh] lg:h-auto"></div>
   <div data-crowd-target="panel" tabindex="-1" role="region" aria-label="Stories on the map"
