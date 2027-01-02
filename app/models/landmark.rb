@@ -15,7 +15,8 @@ class Landmark < ApplicationRecord
 
   # "Trim Castle", or "the churchyard" when no record names it.
   # The only one of its kind keeps its record's name off the page: the book does not give it.
-  def label = (name unless rule == "only_one") || "the #{kind}"
+  # A record may add where it is after a comma ("Kilkenny Castle, Kilkenny City").
+  def label = name && rule != "only_one" ? PlaceName.the(PlaceName.plain(name).sub(/,.*\z/, "")) : "the #{kind}"
 
   # Whose point it is, as their licences ask.
   def credit

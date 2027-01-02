@@ -2682,6 +2682,13 @@ footnotes, in brackets, in 52 ("in 1806 (1).").
 
 4,016 are said, in 1,732,061 characters.
 
+**encounter-v10 puts the openings right** (the same day), since they too are to be recorded: 140 of the
+4,318 published are reworded, each kind looked at. A landmark named as its place is, is named
+once ("At Fore in Fore", 19 stories); a name said with "the" has it ("At the Yellow
+Steeple", by its first words or from a list, `PlaceName`); and the records' notes go ("Castleinch
+Castle (site of)", "Kilkenny Castle, Kilkenny City in Kilkenny"). Logainm's double names are
+left ("Birr or Parsonstown", 89 stories).
+
 ### Kept for later: saying which way the place is
 
 What was said, until encounter-v8 (commit `b4dc608`, `Encounter::LEAD_INS` and `#placing`), was one

@@ -45,6 +45,23 @@ class ApplicationHelperTest < ActionView::TestCase
     assert_match "The dot marks the only church recorded here: the book speaks of the church and does not name it", mark_note(only.spot)
   end
 
+  test "a landmark named as its place is, named once; one on a street by its number; and a the where it is said" do
+    story = placed(create_story(place_name: "Trim"), trim)
+    said = lambda do |name, place, radius: 0, category: "town"|
+      story.choice.place.define_singleton_method(:name) { place }
+      story.choice.place.define_singleton_method(:category) { category }
+      landmark = Landmark.new(name:, rule: "name", kind: "castle", radius:)
+      story.define_singleton_method(:spot) { landmark }
+      where_words(story, link: false).to_s
+    end
+    assert_equal "At Athlumney Castle", said["Athlumney Castle", "Athlumney Castle"]
+    assert_equal "At the Hill of Tara in Tara", said["Hill of Tara", "Tara"]
+    assert_equal "At Newtown Abbey in the Ward", said["Newtown Abbey", "The Ward"]
+    assert_equal [ "At 64 Eccles Street in County Dublin", "On the Coombe in County Dublin" ],
+                 [ "64 Eccles Street", "Coombe" ].map { |name| said[name, "Dublin", radius: 90, category: "county"] }
+    assert_match %r{\AAt the Hill of Tara in <a [^>]+>Tara</a>\z}, where_words(story.tap { said["Hill of Tara", "Tara"] })
+  end
+
   test "says where the larger place comes from: the passage, its heading, or the book's title" do
     passage = create_passage(text: "Long ago near Trim the friars kept a yew tree.", chapter: "MEATH")
     assert_equal "It puts the story in Trim.", within_note(create_story(passage:, within: "Trim", within_found: true))

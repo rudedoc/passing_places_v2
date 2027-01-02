@@ -229,7 +229,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     assert FindLandmark.call(pin).found?
 
     get story_path(story)
-    assert_includes response.body, "At General Post Office in"
+    assert_includes response.body, "At the General Post Office in"
     assert_includes response.body, "County Dublin"
     assert_includes response.body, "OpenStreetMap, node/1 (© OpenStreetMap contributors, ODbL)"
     get root_path

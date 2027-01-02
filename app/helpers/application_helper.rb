@@ -30,15 +30,19 @@ module ApplicationHelper
 
   # "Somewhere in the townland of Mellifont", or "At Trim Castle in Trim" where the book
   # names a landmark that was found ("On Sackville Street in County Dublin" for a street),
-  # the place name linked to its page.
+  # the place name linked to its page. A landmark and place of one name are named once.
   def where_words(story, link: true)
     place, spot = story.choice.place, story.spot
-    text = place.category == "county" ? "County #{place.name}" : place.name
-    name = link ? link_to(text, place_path(place.logainm_id), class: "underline decoration-hairline underline-offset-4 hover:text-sign") : text
-    return safe_join([ "#{spot.precision == 'street' ? 'On' : 'At'} #{spot.label} in ", name ]) if spot.is_a?(Landmark)
-
-    before, after = WHERE.fetch(spot.stand_in? ? PinPlace.precision_for(place) : spot.precision, "At %s").split("%s", 2)
-    safe_join([ before, name, after ])
+    name = place.category == "county" ? "County #{place.name}" : PlaceName.plain(place.name)
+    before = if spot.is_a?(Landmark)
+      on = spot.precision == "street" && !spot.label.match?(/\A\d|chapel\z/i)
+      "#{on ? 'On' : 'At'} #{"#{spot.label} in " unless spot.label == PlaceName.the(name)}"
+    else
+      WHERE.fetch(spot.stand_in? ? PinPlace.precision_for(place) : spot.precision, "At %s").delete_suffix("%s")
+    end
+    the, name = (before.end_with?(" of ") ? name.sub(/\AThe /, "the ") : PlaceName.the(name)).match(/\A(the )?(.+)\z/).captures
+    name = link_to(name, place_path(place.logainm_id), class: "underline decoration-hairline underline-offset-4 hover:text-sign") if link
+    safe_join([ before, the, name ].compact)
   end
 
   # What the mark on the map says about how sure the place is, and whose point it is.
