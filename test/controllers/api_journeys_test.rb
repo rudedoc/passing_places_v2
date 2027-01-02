@@ -33,10 +33,10 @@ class ApiJourneysTest < ActionDispatch::IntegrationTest
     story = told["story"]
     assert_equal [ "#{@id}:#{@story.id}", @story.id, "The yew of Muckross", "Muckross, Kerry", "Killarney Legends", 1825 ],
                  story.values_at("id", "story_id", "title", "place", "source", "year")
-    assert_equal "Ahead, somewhere in the townland of Muckross. From Killarney Legends, published in 1825: " \
+    assert_equal "Somewhere in the townland of Muckross. From Killarney Legends, published in 1825: " \
                  "“Long ago at Muckross the friars kept a yew tree that no one dared to cut.”", story["text"], "the book's whole sentence, the summary it repeats left out"
     assert_equal({ "claim" => "approximate", "latitude" => 52.0, "longitude" => -9.48, "radius_m" => 1_000 }, story["location"])
-    assert_equal [ "Ahead,", "ahead", nil ], story["placing"].values_at("lead_in", "relation", "side")
+    assert_equal [ nil, "ahead", nil ], story["placing"].values_at("lead_in", "relation", "side")
     assert_equal Digest::SHA256.hexdigest(story["text"]), story["text_sha"]
     assert_equal [ nil, "http://www.example.com/stories/#{@story.id}", "http://www.example.com/places/7", 0 ],
                  story.values_at("author", "story_url", "place_url", "more_here"), "the book has no author here"

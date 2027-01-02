@@ -9,7 +9,7 @@
 # misreadings. Or why the road is quiet. The mark it draws is the story's own: a dot or a
 # circle as wide as the doubt.
 class Encounter
-  VERSION = "encounter-v8"
+  VERSION = "encounter-v9"
 
   REACH = 2_000            # metres from the traveller to the edge of a mark
   WIDEST = 9_000           # metres: the widest mark (a barony, approximate), for the search box
@@ -24,14 +24,11 @@ class Encounter
   # differed most (FINDINGS); then worth a mention. Lower bands are not on the map (Rating).
   WORTH = { 5 => 0, 4 => 0, 3 => 1, nil => 1 }.freeze
 
-  # What a telling starts with, by where the place is from the traveller.
-  LEAD_INS = { "here" => "Around here,", "ahead" => "Ahead,", "nearby" => "Nearby," }.freeze
-
   # Why a candidate may not be told is asked only when it is reached: a city has a thousand.
   Candidate = Struct.new(:story, :spot, :metres, :edge, :bearing, :encounter, keyword_init: true) do
     def why_not = defined?(@why_not) ? @why_not : (@why_not = encounter.why_not(self))
   end
-  Decision = Struct.new(:candidate, :reason, :lead_in, :relation, :text, keyword_init: true) do
+  Decision = Struct.new(:candidate, :reason, :relation, :text, keyword_init: true) do
     def story = candidate&.story
   end
 
@@ -49,8 +46,7 @@ class Encounter
     chosen = candidates.find { |candidate| candidate.why_not.nil? }
     return Decision.new(reason: "nothing_nearby") unless chosen
 
-    lead_in, relation = placing(chosen)
-    Decision.new(candidate: chosen, lead_in:, relation:, text: Telling.new(chosen.story).text(lead_in))
+    Decision.new(candidate: chosen, relation: relation(chosen), text: Telling.new(chosen.story).text)
   end
 
   # Every published story with a mark within reach, the most worth telling first, then the
@@ -117,12 +113,12 @@ class Encounter
 
   def inside?(candidate) = candidate.metres <= candidate.spot.radius + @accuracy
 
-  def placing(candidate)
-    relation = if inside?(candidate) then "here"
+  # Where the place is from the traveller: sent, and not said.
+  def relation(candidate)
+    if inside?(candidate) then "here"
     elsif candidate.bearing&.abs&.<=(45) then "ahead"
     else "nearby"
     end
-    [ LEAD_INS[relation], relation ]
   end
 
   def distance(latitude, longitude) = Encounter.metres(@latitude, @longitude, latitude, longitude)

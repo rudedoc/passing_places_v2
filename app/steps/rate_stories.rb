@@ -66,7 +66,7 @@ class RateStories
   def initialize(stories, client:)
     @stories, @client = stories, client
     @ratings = Rating.where(story_id: stories.map(&:id)).includes(:llm_call).index_by(&:story_id)
-    @said, @unsaid = stories.map { |story| Telling.new(story) }.partition { |telling| telling.why_not.nil? }
+    @said, @unsaid = stories.map { |story| Telling.new(story) }.partition { |telling| telling.why_unfit.nil? }
     @given = @said.to_h { |telling| [ telling.story.id, given(telling) ] }
     @failures = {}
   end
@@ -75,7 +75,7 @@ class RateStories
 
   # The ratings of the stories given, made now or kept from before.
   def call
-    save(@unsaid.map { |telling| row(telling.story, outcome: "skipped", reason: "The phone does not say it: #{telling.why_not}.") })
+    save(@unsaid.map { |telling| row(telling.story, outcome: "skipped", reason: "The phone does not say it: #{telling.why_unfit}.") })
     TIMES.times do |pass|
       wanting = @said.select { |telling| @given[telling.story.id].size <= pass }
       wanting.shuffle(random: Random.new(pass)).each_slice(BATCH) { |batch| save(rated(batch)) }

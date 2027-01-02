@@ -27,8 +27,8 @@ class EncounterTest < ActiveSupport::TestCase
     encounter = at(speed: 20, course: 90)
     decision = encounter.decide
     assert_equal @east, decision.story
-    assert_equal [ "Ahead,", "ahead" ], [ decision.lead_in, decision.relation ]
-    assert_equal "Ahead, somewhere in the townland of Muckross. Monks guarded an old tree there. " \
+    assert_equal "ahead", decision.relation
+    assert_equal "Somewhere in the townland of Muckross. Monks guarded an old tree there. " \
                  "From Killarney Legends, by T. Crofton Croker, published in 1825: “Long ago the friars at Muckross kept a yew that no one dared to cut.”", decision.text
     assert_equal [ @east, @west, @parish ], encounter.candidates.map(&:story), "a story out of reach is no candidate"
     assert_equal [ nil, "behind", nil ], encounter.candidates.map(&:why_not)
@@ -49,7 +49,7 @@ class EncounterTest < ActiveSupport::TestCase
     assert_equal [ nil, nil, nil ], at.candidates.map(&:why_not)
     decision = at(longitude: -9.48).decide
     assert_equal [ @east, "here" ], [ decision.story, decision.relation ]
-    assert decision.text.start_with?("Around here, somewhere in the townland of Muckross.")
+    assert_equal at(speed: 20, course: 90).decide.text, decision.text, "the same words wherever the traveller is"
   end
 
   test "never tells a story twice on a journey, nor one of a place told of, nor of a place of its name near one" do

@@ -7,7 +7,7 @@
   <% end %>
 
   <figure class="mt-6 rounded-lg border border-hairline bg-card px-5 py-4">
-    <blockquote class="font-book text-lg leading-relaxed">“<%= @telling.shown %>”</blockquote>
+    <blockquote class="font-book text-lg leading-relaxed"><%= @telling.quoted(@telling.shown) %></blockquote>
     <figcaption class="mt-3 text-sm text-ink-3">
       From <%= link_to @story.book.title, book_path(@story.book), class: "text-sign" %><%= ", #{book_line(@story.book)}" if book_line(@story.book).present? %><%= ". Words the scanner misread are corrected." if @telling.fits? && @telling.mending&.made&.any? %>
     </figcaption>

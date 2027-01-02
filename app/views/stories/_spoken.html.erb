@@ -4,10 +4,9 @@
   <% if (why_not = telling.why_not) %>
     <p class="mt-2 text-sm">Nothing: <%= why_not %>.</p>
   <% else %>
-    <% text = telling.text(Encounter::LEAD_INS["ahead"]) %>
+    <% text = telling.text %>
     <p class="mt-2 leading-relaxed" data-spoken><%= text %></p>
     <p class="mt-3 text-xs text-ink-3">
-      It starts “<%= Encounter::LEAD_INS["here"] %>” from inside the mark, and “<%= Encounter::LEAD_INS["nearby"] %>” when the place is not in front or the phone is not moving.
       <%= text.split.size %> words, about <%= (text.split.size / Encounter::WORDS_PER_SECOND).round %> seconds.
       The summary is <%= telling.summary_said? ? "said" : "left out" %>.
       <%= link_to "How the story was made", admin_story_path(telling.story), class: "text-sign" %>

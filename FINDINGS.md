@@ -2662,6 +2662,47 @@ The front page is 378 KB for 1,047, the stories being asked for as they are
 wanted. A redraw takes 34 to 98 ms at a quarter of the laptop's speed, as on a slow phone (18
 to 35 before, when marks were only resized).
 
+## One telling, wherever you are (encounter-v9, 2 January 2027)
+
+The phone's voice is to be replaced by recordings, each paid for once and kept, so what is said
+of a story can no longer depend on where the traveller is: "Ahead, somewhere in Trim." is now
+"Somewhere in Trim." The direction stays on the phone's screen, where it moves with the
+traveller. Anything said is now paid for, so its marks were put right first (`Punctuation`): of
+4,083 tellings 1,025 changed, and no letter or digit of any but the numbers and letters of
+footnotes, in brackets, in 52 ("in 1806 (1).").
+
+- **Quotation marks** were straight in 807, curly in others, with a space on the wrong side, and
+  did not pair in 325. All are now curly and pair. One that runs on past the sentences is closed
+  at their end, one round the whole of them is left out, and where an old newspaper opened every
+  line with one, those inside go. A few that the scan lost or misplaced are paired in the wrong place
+  ("“a” party of rapparees"); single ones, 50 with a stray space, are left as they are.
+- **67 are no longer said**: a sign, or letters that are no word, in the middle of them ("13t>0",
+  "ParUament", "a:::in:ea"), or a footnote's letter alone. They stay on the map. The check is not
+  asked by step 10: a story it does not rate is shown, so a thin one would have come back.
+
+4,016 are said, in 1,732,061 characters.
+
+### Kept for later: saying which way the place is
+
+What was said, until encounter-v8 (commit `b4dc608`, `Encounter::LEAD_INS` and `#placing`), was one
+of three openings before "somewhere in Trim" or "at Trim Castle in Trim":
+
+| Said | When | `relation` |
+|---|---|---|
+| "Around here," | inside the mark, with the phone's own accuracy added to its radius | `here` |
+| "Ahead," | moving (3 m/s or more, with a course), and the mark within 45° of it | `ahead` |
+| "Nearby," | anything else: standing still, or the mark 45° to 100° off; past 100° is behind, not told | `nearby` |
+
+`relation` is still worked out and sent, with the distance and bearing, and the phone still reads
+`lead_in` and `side`, sent empty. dark_drive said more, in `app/services/narration/lead_in.rb`: the
+side ("Coming up on your right."), how far off the road ("a few hundred metres from the road"),
+and what was passed ("Just passed, on your left."), two or three ways of each, taken in turn, and
+none for a place too vague to point at. No drive here has measured whether a side is right.
+
+To bring it back beside recordings, record each opening once, as its own sentence ("Ahead."),
+and have the phone play the one for `relation` before the story: no story need be recorded
+again. Against it: it is true when the story is sent, and may not be by the time it is heard.
+
 ## Step by step
 
 Nothing measured yet. To fill in once the books are read and checked by hand:

@@ -141,7 +141,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
   test "a story's page shows what the phone says of it on this machine, and never on the server" do
     story = pinned_story(book: create_book(title: "Killarney Legends", counties: [ "Kerry" ]), title: "The yew of Muckross", quote: "the friars kept a yew tree")
     get story_path(story)
-    assert_equal Telling.new(story).text("Ahead,"), Nokogiri::HTML(response.body).at("#spoken [data-spoken]").text
+    assert_equal Telling.new(story).text, Nokogiri::HTML(response.body).at("#spoken [data-spoken]").text
 
     Rails.env = "production"
     get story_path(story)

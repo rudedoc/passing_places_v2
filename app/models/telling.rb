@@ -1,13 +1,18 @@
 # What the phone says of a story (Encounter): where it is, no closer than its mark; then
 # the story's summary, unless the book's own words already say most of it and do not leave
-# out who it is of ("He died at Oldbridge"); then the book, its author and year; then its words, as the story's page shows them: not the quote as the model cut it, which may start or stop mid-sentence, but the
-# whole sentences of the book it sits in. Those are mended of the scan's stray marks (spaces
-# before punctuation, carets, bars, footnote stars) and, once MendStories has read them, of
-# the scanner's misreadings ("tlie" for "the"); never reworded.
+# out who it is of ("He died at Oldbridge"); then the book, its author and year; then its
+# words, as the story's page shows them: not the quote as the model cut it, which may start
+# or stop mid-sentence, but the whole sentences of the book it sits in. Those are mended of
+# the scan's stray marks (spaces before punctuation, carets, bars, footnote marks, quotation
+# marks that do not pair: Punctuation) and, once MendStories has read them, of the scanner's
+# misreadings ("tlie" for "the"); never reworded.
 #
-# A story is not spoken when those sentences are too long to listen to, or hold a word the
+# It is the same wherever the traveller is, so that it can be recorded once; which way the
+# place lies is on the phone's screen. What it said of that until encounter-v8 is in FINDINGS.
+#
+# A story is not spoken when those sentences are too long to listen to, hold a word the
 # dictionary does not know: a misreading ("tlie"), an old spelling ("theire") or Irish,
-# which a voice reads badly. It stays on the map.
+# which a voice reads badly; or letters or signs no voice can say. It stays on the map.
 class Telling
   LONGEST = 150   # the most words of the book's the phone will say: a minute's speaking, as v1 allowed
   REPEATS = 0.3   # past this share of the summary's words in the book's, the summary is not said
@@ -20,8 +25,9 @@ class Telling
 
   STRAY = /[\^|~\\*†‡]/ # the scan's stray marks
   # A footnote's mark after a stop: a dagger the scanner read as a letter ("no traces.t"), a
-  # section mark, or a number ("Kilkenny.1").
-  NOTE = /(?<=\p{Ll}{2}[.,;:!?]|\p{Ll}{2}[.!?]["”’])(?:(?:\s?[tfJj§])+|(?<=\p{Ll}{3}.|\p{Ll}{3}..)\d{1,2})(?=\s|["”’]|\z)/
+  # section mark, or a number ("Kilkenny.1"); or one in brackets before a stop ("in 1806
+  # (1).") or opening the note itself ("(2) A headstone").
+  NOTE = /(?<=[\p{L}\p{N}"”’])\s?\((?:\d{1,2}|[a-z]{1,2})\)(?=[.,;:]|\z)|\A\(\d{1,2}\)\s+(?=\p{Lu})|(?<=\p{Ll}{2}[.,;:!?]|\p{Ll}{2}[.!?]["”’])(?:(?:\s?[tfJj§])+|(?<=\p{Ll}{3}.|\p{Ll}{3}..)\d{1,2})(?=\s|["”’]|\z)/
   PRONOUN = /\b(?:he|she|his|her|him|they|their)\b/i
   OPENING = 7 # words: a pronoun with no more than these before it, and no name, is of someone not named
   MONTHS = Date::MONTHNAMES.compact.map(&:downcase).freeze
@@ -41,25 +47,34 @@ class Telling
 
   # Why the phone may not say it; nil when it may.
   def why_not
+    why_unfit || ("letters or signs no voice can say (#{garbled.join(', ')})" if garbled.any?)
+  end
+
+  # Why its sentences are not to be said, nor rated (RateStories), whatever their marks.
+  def why_unfit
     return "the book's words not found in its passage" unless range
     return "too long to say (#{number_of_words} words of the book's)" unless fits?
 
     "a word the dictionary does not know (#{unknown.first(3).join(', ')})" if unknown.any?
   end
 
+  def garbled = @garbled ||= Punctuation.garbled(words)
+
   # The book's sentences are found and short enough to say, whatever their words.
   def fits? = range.present? && number_of_words <= LONGEST
 
-  def text(lead_in)
-    [ "#{lead_in} #{where}.", (summary if summary_said?), "#{story.book.spoken_credit} “#{words}”" ].compact.join(" ")
-  end
+  def text = [ "#{where}.", (summary if summary_said?), "#{story.book.spoken_credit} #{quoted(words)}" ].compact.join(" ")
 
-  # The book's words as said and shown: its sentences without the marks of its footnotes.
-  # Taken off here, not in the sentences, so that what MendStories read and RateStories rated stands.
-  def words = sentences&.gsub(NOTE, "")
+  # Words in quotation marks, those inside them made single.
+  def quoted(words) = "“#{words.tr('“”', '‘’')}”"
+
+  # The book's words as said and shown: its sentences without the marks of its footnotes,
+  # their punctuation put right. Done here, not in the sentences, so that what MendStories
+  # read and RateStories rated stands.
+  def words = sentences && Punctuation.tidy(sentences.gsub(NOTE, ""))
 
   # What the story's page quotes: those words, or the model's cut of them when they run too long.
-  def shown = fits? ? words : tidy(story.quote).gsub(NOTE, "")
+  def shown = fits? ? words : Punctuation.tidy(tidy(story.quote).gsub(NOTE, ""))
 
   # Where in the passage what is shown runs.
   def shown_range = fits? ? (span.begin..(span.begin + passage[span].rstrip.size - 1)) : range
@@ -141,7 +156,7 @@ class Telling
   end
 
   def where
-    CGI.unescapeHTML(ApplicationController.helpers.where_words(story, link: false).to_str).sub(/\A\p{Lu}/, &:downcase)
+    CGI.unescapeHTML(ApplicationController.helpers.where_words(story, link: false).to_str)
   end
 
   def content(text) = text.to_s.downcase.scan(/\p{L}+/).reject { |word| word.size < 3 || STOP.include?(word) }.to_set

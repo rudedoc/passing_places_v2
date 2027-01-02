@@ -67,7 +67,7 @@ module Api
           source: ApplicationController.helpers.short_title(story.book), year: story.book.published_year, text: decision.text,
           **about(story, place),
           location: { claim: spot.radius.zero? ? "exact" : "approximate", latitude: spot.latitude.to_f, longitude: spot.longitude.to_f, radius_m: spot.radius },
-          placing: { lead_in: decision.lead_in, relation: decision.relation, side: nil,
+          placing: { lead_in: nil, relation: decision.relation, side: nil, # neither is said
                      measured: { distance_m: decision.candidate.metres.round, relative_bearing_deg: decision.candidate.bearing&.round(1), lateral_m: nil } },
           text_sha: Digest::SHA256.hexdigest(decision.text), version: Encounter::VERSION,
           issued_at: now.iso8601, expires_at: (now + 1.minute).iso8601, maximum_movement_m: Encounter::REACH, distance_m: decision.candidate.metres.round }

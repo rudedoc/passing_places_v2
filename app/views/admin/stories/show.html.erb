@@ -31,7 +31,7 @@
         <% if (why_not = telling.why_not) %>
           <p class="text-sm text-ink-2">Not said: <%= why_not %>.</p>
         <% else %>
-          <p class="text-sm font-book leading-relaxed"><%= telling.text("Around here,") %></p>
+          <p class="text-sm font-book leading-relaxed"><%= telling.text %></p>
           <% if telling.summary %><p class="text-xs text-ink-3"><%= if !telling.summary_said? then "The summary is left out: the book's words say most of it."
             elsif telling.repeats? then "The summary is said: the book's words do not name who it is of."
             else "The summary is said: the book's words leave most of it out."

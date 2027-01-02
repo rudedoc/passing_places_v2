@@ -44,11 +44,12 @@ hollow grey ring instead of a filled green dot. While it is spoken and the
 map is following, the camera zooms out to keep you and the mark in view. The server
 decides the mark from the story's location evidence; the app only draws it.
 
-Each delivery also carries its **placing**: the lead-in the server spoke before the
-narration (“Ahead, at Trim Castle in Trim.”), the
-`relation` and `side` it named, and what it measured at issue (distance, bearing
-relative to the heading, distance off the line of travel). That is a snapshot of the
-moment of issue: it matches the words and does not move.
+Each delivery also carries its **placing**: the `relation` of the place to the
+traveller (here, ahead or nearby), and what the server measured at issue (distance, bearing
+relative to the heading). That is a snapshot of the moment of issue, and does not move. It
+is not spoken: the words are the same wherever you are, so that a story can be recorded
+once. The app still reads a `lead_in` and a `side`, which the server sends empty; the spoken
+direction they were for is written down in `../FINDINGS.md` (2 January 2027).
 
 A delivery also carries what is shown and never said (`StoryContext`): the book's author,
 the place's Irish name, as on the road signs, and the website's pages of the story and of
@@ -151,7 +152,7 @@ The server is three requests (`Api::V1::JourneysController`, `HttpListeningServi
 | `POST /api/v1/journeys/:id/finish` | ends it; it cannot be picked up again |
 
 The server chooses the story (`Encounter`) and words it: where it is, no closer than its
-mark (“Ahead, somewhere in Trim.”), the story's summary, and then the book's own words
+mark (“Somewhere in Trim.”), the story's summary, and then the book's own words
 with who wrote them and when. It keeps which stories a journey has told, so none is told
 twice, and when it may speak again. It keeps nothing of where the phone has been, and
 nobody signs in: what it tells is what the public site shows. Pauses, resumes and

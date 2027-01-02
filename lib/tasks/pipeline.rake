@@ -139,14 +139,14 @@ namespace :pipeline do
     count = ENV["SAMPLE"].to_i
     return stories unless count.positive?
 
-    stories.select { |story| Telling.new(story).why_not.nil? }.shuffle(random: Random.new(ENV.fetch("SEED", "1").to_i)).first(count)
+    stories.select { |story| Telling.new(story).why_unfit.nil? }.shuffle(random: Random.new(ENV.fetch("SEED", "1").to_i)).first(count)
   end
 
   desc "Estimate what step 10 would cost, without calling the model (SAMPLE=n for a sample)"
   task :rate_price, [ :slug ] => :environment do |_, args|
     stories = stories_to_rate(args)
     wanted = RateStories.wanted(stories) # bands still to ask for, three a story less those it has
-    tellings = stories.map { |story| Telling.new(story) }.select { |telling| telling.why_not.nil? }
+    tellings = stories.map { |story| Telling.new(story) }.select { |telling| telling.why_unfit.nil? }
     calls = (wanted / RateStories::BATCH.to_f).ceil + (wanted.positive? ? RateStories::TIMES - 1 : 0)
     input = (wanted * tellings.sum { |telling| RateStories.entry(telling).length } / [ tellings.size, 1 ].max + calls * RateStories::SYSTEM.length) / 4.3
     # Output per call of 40, thinking included: 1,103 to 3,536 tokens over the first 13 calls

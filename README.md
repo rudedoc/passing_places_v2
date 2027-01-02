@@ -54,7 +54,7 @@ story in reach and why each may or may not be told, and the journeys it has been
 `mobile/` is the Flutter app for a journey, carried over from `../dark_drive/mobile` (24
 December 2026); its own README says how to run it. As the phone moves it asks the API
 (`/api/v1/journeys`, `Api::V1::JourneysController`) for a story, and `Encounter`
-(`encounter-v8`) chooses one: of the published stories whose marks are within 2 km and not
+(`encounter-v9`) chooses one: of the published stories whose marks are within 2 km and not
 behind a moving traveller, the most worth telling by step 10's band (a good story or set
 piece, then worth a mention); of those the tightest mark (a site before a street, a
 townland, a town, a parish), then the nearest. Never one the journey has told, nor one of a place it has
@@ -63,12 +63,15 @@ story takes to say and 45 seconds more. The phone speaks where it is, no closer 
 mark; the summary, unless the book's words already say it and do not leave out who it is of ("He
 died at Oldbridge"); then the book's title, cut short, its author and the year it was published;
 then the book's whole sentences around the quote (`Telling`), mended of
-the scan's stray marks and footnote marks and, by step 11, of the scanner's misreadings, never
-reworded. The story's page quotes the same words. With them, to show and not to say, the phone
+the scan's stray marks, footnote marks and quotation marks that do not pair (`Punctuation`)
+and, by step 11, of the scanner's misreadings, never
+reworded. It says the same wherever the traveller is, so that a story can be recorded once:
+which way the place lies is on the screen, and no longer spoken ("Ahead,"; kept for later in
+FINDINGS, 2 January 2027). The story's page quotes the same words. With them, to show and not to say, the phone
 is sent the book's fuller title, the place's Irish name, and the public pages of
 the story and the place, with how many more stories are told there. A story whose sentences run past 150 words (a minute) or hold a
-word nobody vouched for (not in the dictionary, nor kept by step 11 as the author's) is not
-said, only shown on the map. It draws the story's own mark. Each story's admin page shows what the
+word nobody vouched for (not in the dictionary, nor kept by step 11 as the author's), or
+letters or signs no voice can say, is not said, only shown on the map. It draws the story's own mark. Each story's admin page shows what the
 phone would say of it. Nobody signs in: what it tells is what the public pages
 show. The `journeys` table keeps which stories each journey told and when it may speak
 again, and nothing of where the phone has been; its position is filtered from the logs.

@@ -121,7 +121,10 @@ module ApplicationHelper
 
   # Whether the paragraphs a quote sits in say more than the quote does: three words or more
   # (a correction can join or part a word).
-  def says_more?(paragraphs, quote) = strip_tags(safe_join(paragraphs.map(&:first), " ")).split.size - quote.split.size >= 3
+  def says_more?(paragraphs, quote)
+    passage, quoted = [ strip_tags(safe_join(paragraphs.map(&:first), " ")), quote ].map { |text| text.split.grep(/[\p{L}\p{N}]/).size }
+    passage - quoted >= 3
+  end
 
   # "Passage 50 of 431, The First Excursion": a chapter in capitals is put in title case.
   def passage_line(passage)
