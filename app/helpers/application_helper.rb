@@ -140,8 +140,19 @@ module ApplicationHelper
 
   # The place a story's mark stands for: "Finglas", or "The castle, Trim" for a landmark in one.
   def mark_name(story)
-    spot, place = story.spot, story.choice.place
-    [ (spot.label.upcase_first if spot.is_a?(Landmark)), place.name ].compact.uniq.join(", ")
+    spot, place = story.spot, story.choice.place.name
+    label = spot.label.upcase_first if spot.is_a?(Landmark)
+    return label || place if label.nil? || label == place || label.end_with?(", #{place}")
+
+    "#{label}, #{place}"
+  end
+
+  # The book's words that placed a story, with the name they stand for where they leave it
+  # out: "Placed by “killed at Clonard”", "Placed by “Baltinglass” and “this abbey”".
+  def placed_by(story)
+    name, words = (story.place_name if story.place_name_found), (story.place_words if story.place_words_found)
+    name = nil if name && words.to_s.downcase.include?(name.downcase)
+    "Placed by #{[ name, words ].compact_blank.map { |said| "“#{said.truncate(70, separator: ' ')}”" }.to_sentence}"
   end
 
   # "37 stories, somewhere in the town".

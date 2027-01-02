@@ -1,0 +1,16 @@
+<%# A story told beside the map: what happened, the book it is from, and what placed it, with each step a click away. %>
+<li class="py-4">
+  <%= link_to story_path(story), class: "group block" do %>
+    <span class="block font-display font-medium leading-snug text-ink group-hover:text-sign"><%= story.title %></span>
+    <span class="mt-1 block text-sm text-ink-2"><%= story.summary || story.happened %></span>
+  <% end %>
+  <% if show_book %>
+    <p class="mt-1.5 text-xs text-ink-3">
+      <%= link_to short_title(story.book), book_path(story.book), title: story.book.title, class: "text-ink-2 underline decoration-hairline underline-offset-2 hover:text-sign" %><%= ", #{book_line(story.book)}" if book_line(story.book).present? %>
+    </p>
+  <% end %>
+  <details class="mt-1 text-xs text-ink-3">
+    <summary class="cursor-pointer hover:text-sign"><%= placed_by(story) %></summary>
+    <div class="mt-2 [&_ol]:space-y-2 [&_ol]:text-xs"><%= render "stories/placed", story: %></div>
+  </details>
+</li>

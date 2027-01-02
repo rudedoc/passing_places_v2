@@ -201,6 +201,23 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     assert_empty titles.({})
   end
 
+  test "each story told beside a map names its book, author and year, and the words and steps that placed it" do
+    book = create_book(title: "Killarney Legends: with their Scenery and Traditions, and the Songs of the Lakes", author: "T. Crofton Croker", published_year: 1831, counties: [ "Kerry" ])
+    story = rate(pinned_story(book:, title: "The yew of Muckross"), 4)
+    get told_path(at: [ "7" ])
+    told = Nokogiri::HTML(response.body).at("li")
+    assert_equal "Killarney Legends, T. Crofton Croker, 1831", told.at("p").text.squish
+    assert_equal [ book_path(book), book.title ], %w[href title].map { |name| told.at("p a")[name] }
+    assert_equal "Placed by “#{story.place_name}”", told.at("details summary").text
+    assert_includes told.at("details").text.squish, "The place chosen was Muckross"
+    assert_nil told.at("a details"), "the steps open without leaving the map"
+
+    get told_path(at: [ "7" ], book: book.slug)
+    told = Nokogiri::HTML(response.body).at("li")
+    assert_nil told.at("p"), "a book's own page has named it"
+    assert told.at("details")
+  end
+
   test "a story Logainm places only in a county is shown, on the map, at the building its book names" do
     book = create_book(title: "The Rising", counties: [ "Dublin" ])
     story = create_story(passage: create_passage(book:), title: "The flag on the Post Office", place_name: "G.P.O.", place_name_found: true)

@@ -20,7 +20,8 @@ mark with its number of stories, solid for a spot and hollow for anything wider,
 that would touch are one bubble, by county with all Ireland in view. Marks carry their names
 where there is room, from further out where they are few. A panel beside the map (under it on
 a phone) lists the places in view and, close in or for a place chosen, tells their stories,
-best first by step 10's band (`/told`, `ToldController`). Back from a story, the map is where
+best first by step 10's band, each with its book, author and year and the words that placed
+it, which open to every step of the placing (`/told`, `ToldController`). Back from a story, the map is where
 it was. The public pages are laid out
 after Tailwind Plus's Salient template, in the sign green, with dark_drive's contours of
 Connemara in the green bands and Fraunces for the books' own words. The front page opens on

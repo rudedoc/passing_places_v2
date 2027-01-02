@@ -8,7 +8,7 @@ class ToldController < ApplicationController
 
   def show
     keys = Array(params[:at]).grep(String).first(PLACES)
-    stories = Story.published.at(keys.map(&:to_i).uniq).preload(:book, :pin, :landmark, :rating, choice: :place)
+    stories = Story.published.at(keys.map(&:to_i).uniq).preload(:book, :landmark, :rating, :lookup, extraction: :passage, pin: :landmark, choice: :place)
     stories = stories.where(book: Book.published.find_by!(slug: params[:book])) if params[:book].present?
     @told = stories.group_by(&:mark_key).slice(*keys).transform_values { |here| here.sort_by(&:order_told) }
     @most = params[:whole] ? WHOLE : BEST

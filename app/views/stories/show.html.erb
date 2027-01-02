@@ -40,7 +40,10 @@
        class="mt-6 h-72 rounded-lg border border-hairline"></div>
   <p class="mt-2 text-xs text-ink-3"><%= mark_note(@story.spot) %></p>
 
-  <%= render "stories/placed", story: @story %>
+  <section class="mt-8">
+    <h2 class="mb-3 font-display text-lg font-medium tracking-tight">How it was placed</h2>
+    <%= render "stories/placed", story: @story %>
+  </section>
 
   <%= render "places/about", place: @place %>
 
