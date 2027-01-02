@@ -4,7 +4,8 @@ require "test_helper"
 class PagesTest < ActionDispatch::IntegrationTest
   test "each step's page and the story trace render" do
     book = create_book(counties: [ "Kerry" ])
-    story = create_story(passage: create_passage(book:), place_name: "Muckross", place_name_found: true, quote: "the friars kept a yew tree")
+    tale = "Long ago at Muckross the friars kept a yew tree that no one dared to cut, for one of them had said that whoever took a branch of it home would be dead before the year was out, and his own brother had been one of them."
+    story = create_story(passage: create_passage(book:, text: tale), place_name: "Muckross", place_name_found: true, quote: "the friars kept a yew tree")
     FindLandmark.call(PinPlace.call(ChoosePlace.call(lookup_with(story, logainm(7, "Muckross")))))
     DescribePlace.call(Place.find_by!(logainm_id: 7), client: FakeWikidata.new(7 => [
       wikidata_row("Q1", "Muckross", itemDescription: "townland in Kerry", image: "http://commons.wikimedia.org/wiki/Special:FilePath/M.jpg")
@@ -29,7 +30,7 @@ class PagesTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "townland in Kerry"
     get admin_story_path(story)
     assert_includes response.body, ChoosePlace::VERSION, "the records table gives each record's version"
-    assert_includes response.body, "“Long ago at Muckross the friars kept a yew tree that no one dared to cut.”", "what the phone would say: the book's whole sentence"
+    assert_includes response.body, "“#{tale}”", "what the phone would say: the book's whole sentence"
     get admin_landmarks_path(near: 7, metres: 500)
     assert_includes response.body, "Muckross Friary"
     assert_includes response.body, "Muckross Abbey"

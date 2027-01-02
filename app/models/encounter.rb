@@ -1,15 +1,17 @@
 # What the phone is told at a point: of the published stories whose marks are within
 # reach and not behind a traveller who is moving, the most worth telling by RateStories'
 # band (a good story or set piece, then worth a mention; a dry record, and one rated not a
-# story, are not published); of those the tightest mark (a site
-# before a street, a townland, a town or a parish), then the nearest. Never one this
+# story, are not published); of those the longest, in steps of LENGTHS words, for the driver has
+# time; then the tightest mark (a site before a street, a townland, a town or a parish), then
+# the nearest. Never one over in SHORTEST words, about twenty seconds, which is a headline and
+# keeps the road quiet for a longer one; nor one this
 # journey has told, nor one of a place it has told of, nor of a place of the same name
 # near it (Dunboyne the town and Dunboyne the townland), nor one whose words it has read out
 # with another's (ChooseStretch), nor one the phone cannot say (Telling), which says the book's sentences as MendStories corrected them of the scanner's
 # misreadings. Or why the road is quiet. The mark it draws is the story's own: a dot or a
 # circle as wide as the doubt.
 class Encounter
-  VERSION = "encounter-v11"
+  VERSION = "encounter-v12"
 
   REACH = 2_000            # metres from the traveller to the edge of a mark
   WIDEST = 9_000           # metres: the widest mark (a barony, approximate), for the search box
@@ -19,6 +21,8 @@ class Encounter
   STEADY = 100             # metres: a position less accurate than this is not used
   GAP = 45.seconds         # quiet after a story, beyond the time it takes to say
   WORDS_PER_SECOND = 2.5   # how fast the phone speaks, for that time
+  SHORTEST = 55            # words, all that is said with where it is and the book: 22 seconds
+  LENGTHS = 50             # words: stories are as long as each other within these steps
   NAMESAKE = 10_000        # metres within which a place of a told place's name is the same place
   # The order of RateStories' bands: 5 and 4 together, where the model and blind reviewers
   # differed most (FINDINGS); then worth a mention. Lower bands are not on the map (Rating).
@@ -50,13 +54,20 @@ class Encounter
   end
 
   # Every published story with a mark within reach, the most worth telling first, then the
-  # tightest mark, then the nearest edge.
+  # longest, then the tightest mark, then the nearest edge.
   def candidates
     @candidates ||= nearby.map { |story| candidate(story) }.select { |candidate| candidate.edge <= REACH }
-                          .sort_by { |candidate| [ worth(candidate), candidate.spot.radius, candidate.edge, candidate.story.id ] }
+                          .sort_by { |candidate| [ worth(candidate), -length(candidate), candidate.spot.radius, candidate.edge, candidate.story.id ] }
   end
 
   def worth(candidate) = WORTH.fetch(candidate.story.rating&.then { |rating| rating.band if rating.rated? })
+
+  # How long its words are, in steps: of the sentences chosen for it, or until then of its quote,
+  # which are at hand; its passage is read only for a candidate that is reached.
+  def length(candidate)
+    story = candidate.story
+    (story.stretch&.chosen? ? story.stretch.words : story.quote.to_s.split.size) / LENGTHS
+  end
 
   def why_not(candidate)
     story = candidate.story
@@ -66,7 +77,8 @@ class Encounter
     return "its words read out on this journey" if told.any? { |other| same_words?(other, story) }
     return "behind" if candidate.bearing && candidate.bearing.abs > AHEAD && !inside?(candidate)
 
-    Telling.new(story).why_not
+    telling = Telling.new(story)
+    telling.why_not || ("too short to tell on the road (#{telling.text.split.size} words)" if telling.text.split.size < SHORTEST)
   end
 
   # How long the phone will be speaking, by its recording if it plays one, and the quiet after it.

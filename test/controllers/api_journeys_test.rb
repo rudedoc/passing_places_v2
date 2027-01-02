@@ -3,9 +3,11 @@ require "test_helper"
 # The phone's API: a journey is started or picked up, the phone reports where it is and is
 # told a story or why it is quiet, and the journey is finished. Where it was is not kept.
 class ApiJourneysTest < ActionDispatch::IntegrationTest
+  TALE = "Long ago at Muckross the friars kept a yew tree that no one dared to cut, for one of them had said that whoever took a branch of it home would be dead before the year was out, and his own brother had been."
+
   setup do
     book = create_book(title: "Killarney Legends", published_year: 1825, counties: [ "Kerry" ])
-    @story = create_story(passage: create_passage(book:), title: "The yew of Muckross", summary: "The friars kept a yew.",
+    @story = create_story(passage: create_passage(book:, text: TALE), title: "The yew of Muckross", summary: "The friars kept a yew.",
                           quote: "the friars kept a yew tree", place_name: "Muckross", place_name_found: true)
     PinPlace.call(ChoosePlace.call(lookup_with(rate(@story), logainm(7, "Muckross", lat: 52.0, lng: -9.48))))
     @id = SecureRandom.uuid
@@ -34,7 +36,7 @@ class ApiJourneysTest < ActionDispatch::IntegrationTest
     assert_equal [ "#{@id}:#{@story.id}", @story.id, "The yew of Muckross", "Muckross, Kerry", "Killarney Legends", 1825 ],
                  story.values_at("id", "story_id", "title", "place", "source", "year")
     assert_equal "Somewhere in the townland of Muckross. From Killarney Legends, published in 1825: " \
-                 "“Long ago at Muckross the friars kept a yew tree that no one dared to cut.”", story["text"], "the book's whole sentence, the summary it repeats left out"
+                 "“#{TALE}”", story["text"], "the book's whole sentence, the summary it repeats left out"
     assert_equal({ "claim" => "approximate", "latitude" => 52.0, "longitude" => -9.48, "radius_m" => 1_000 }, story["location"])
     assert_equal [ nil, "ahead", nil ], story["placing"].values_at("lead_in", "relation", "side")
     assert_equal Digest::SHA256.hexdigest(story["text"]), story["text_sha"]

@@ -54,10 +54,11 @@ story in reach and why each may or may not be told, and the journeys it has been
 `mobile/` is the Flutter app for a journey, carried over from `../dark_drive/mobile` (24
 December 2026); its own README says how to run it. As the phone moves it asks the API
 (`/api/v1/journeys`, `Api::V1::JourneysController`) for a story, and `Encounter`
-(`encounter-v10`) chooses one: of the published stories whose marks are within 2 km and not
+(`encounter-v12`) chooses one: of the published stories whose marks are within 2 km and not
 behind a moving traveller, the most worth telling by step 10's band (a good story or set
-piece, then worth a mention); of those the tightest mark (a site before a street, a
-townland, a town, a parish), then the nearest. Never one the journey has told, nor one of a place it has
+piece, then worth a mention); of those the longest, in steps of 50 words, then the tightest
+mark (a site before a street, a townland, a town, a parish), then the nearest. Never one of
+fewer than 55 words in all, about twenty seconds; nor one the journey has told, nor one of a place it has
 told of, nor of a place of the same name within 10 km of one; with quiet for as long as a
 story takes to say and 45 seconds more. The phone speaks where it is, no closer than its
 mark; the summary, unless the story is told whole or the book's words already say it, and they do

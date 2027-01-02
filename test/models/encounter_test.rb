@@ -1,6 +1,6 @@
 require "test_helper"
 
-# What the phone is told at a point: the tightest mark within reach, then the nearest, not
+# What the phone is told at a point: the longest story within reach, the tightest mark, then the nearest, not
 # behind a moving traveller; never a story told on the journey, nor one of a place told of,
 # nor of a place of the same name near it; or why it is quiet.
 class EncounterTest < ActiveSupport::TestCase
@@ -12,9 +12,11 @@ class EncounterTest < ActiveSupport::TestCase
     @parish = placed("The fair of Killarney", logainm(4, "Killarney", category: "civil parish", lat: 52.0, lng: -9.5)) # all around, 3 km wide
   end
 
-  def placed(title, place)
+  WARNING = "for one of them had said that whoever took a branch of it home would be dead before the year was out"
+
+  def placed(title, place, more: ", #{WARNING}")
     name = place["placenames"][0]["wording"]
-    passage = create_passage(book: @book, text: "Long ago the friars at #{name} kept a yew that no one dared to cut. It stands yet.")
+    passage = create_passage(book: @book, text: "Long ago the friars at #{name} kept a yew that no one dared to cut#{more}. It stands yet.")
     story = create_story(passage:, title:, summary: "Monks guarded an old tree there.", quote: "the friars at #{name} kept a yew",
                          place_name: name, place_name_found: true)
     PinPlace.call(ChoosePlace.call(lookup_with(story, place)))
@@ -29,7 +31,7 @@ class EncounterTest < ActiveSupport::TestCase
     assert_equal @east, decision.story
     assert_equal "ahead", decision.relation
     assert_equal "Somewhere in the townland of Muckross. Monks guarded an old tree there. " \
-                 "From Killarney Legends, by T. Crofton Croker, published in 1825: “Long ago the friars at Muckross kept a yew that no one dared to cut.”", decision.text
+                 "From Killarney Legends, by T. Crofton Croker, published in 1825: “Long ago the friars at Muckross kept a yew that no one dared to cut, #{WARNING}.”", decision.text
     assert_equal [ @east, @west, @parish ], encounter.candidates.map(&:story), "a story out of reach is no candidate"
     assert_equal [ nil, "behind", nil ], encounter.candidates.map(&:why_not)
   end
@@ -43,6 +45,17 @@ class EncounterTest < ActiveSupport::TestCase
     rate(@east, 1)
     assert_empty at.candidates
     assert_equal "nothing_nearby", at.decide.reason
+  end
+
+  test "tells a longer story before a shorter one as good, by the sentences chosen for it, and never one over in a few seconds" do
+    Stretch.create!(story: @parish, outcome: "chosen", reason: "x", stretch_version: "test", first_sentence: 1, last_sentence: 2, starts_at: 0, ends_at: @parish.passage.text.size, words: 120, named: true)
+    assert_equal [ @parish, @east, @west ], at(speed: 20, course: 90).candidates.map(&:story), "the longest, then the tightest mark"
+    rate(@east, 4)
+    assert_equal @east, at(speed: 20, course: 90).candidates.first.story, "a good story is still told before a longer one worth a mention"
+
+    short = placed("The yew of Torc", logainm(9, "Torc", lat: 52.0, lng: -9.49), more: "")
+    why = at.candidates.to_h { |candidate| [ candidate.story, candidate.why_not ] }
+    assert_equal [ "too short to tell on the road (37 words)", nil ], [ why.fetch(short), why.fetch(@west) ]
   end
 
   test "has no ahead or behind for a traveller standing still, and is around here inside a mark" do
