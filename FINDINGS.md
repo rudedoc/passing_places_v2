@@ -2689,6 +2689,110 @@ Steeple", by its first words or from a list, `PlaceName`); and the records' note
 Castle (site of)", "Kilkenny Castle, Kilkenny City in Kilkenny"). Logainm's double names are
 left ("Birr or Parsonstown", 89 stories).
 
+## A recorded voice (record-v1, 2 January 2027)
+
+The iPhone's own Irish voice, Moira, is a basic one. ElevenLabs' v4 was chosen over it, with
+the library voice Beckie, heard side by side on five stories. Measured so far:
+
+- **Cost.** 0.4 credits a character on those five and on 107 place names, 1,882 credits in
+  all. Its price list says 1, so the rate may not last: `RecordStories` stops if a reading
+  costs a fifth more. At that rate Meath's 664 readings still to make are 109,000 credits and
+  all 3,977 are 685,000, about $113 on the Pro plan.
+- **Words.** A speech recogniser heard nothing skipped or added in the five. On the place names
+  it differed most at Duleek, Dowth, Knowth, Mellifont, Killeagh, Donore, Ticroghan, Ardbraccan
+  and Tlachtgha; some of that is the recogniser's own doing, so they are to be judged by ear.
+- **Length.** 22 to 43 seconds a story, 2.2 to 2.8 words a second. The quiet after a story now
+  goes by its recording's own length.
+- **On the phone**, in the simulator and from this machine: the recording was heard a quarter of
+  a second after the story was chosen, and ran its full 24.4 seconds; Pause cut another short at
+  once; a story with no recording was said by the phone. Not yet tried: a real iPhone, locked, on
+  the road, over a mobile signal, or with music playing.
+
+## Stories told whole (stretch-v1 to v3, 2 January 2027)
+
+The phone read the sentence or two around a story's quote. Of 4,016 stories it could say, 3,535
+(88%) were only part of their paragraph: 44 of the book's words at the median, from a paragraph
+of 168. Reading out the whole paragraph is no answer: 42% hold another story too, and of 14 read
+it suited about 5. So step 12 has the model choose which sentences tell the story, by number.
+
+- **Trial**, 41 stories, $0.21: of 40 drawn at random 21 grew, from 38 words to 99 at the median,
+  and 19 had nothing more to tell.
+- **Meath**, 739 stories in 472 passages: 735 chosen, 4 failed (two choices broke a rule, two
+  answers ran out of room). 401 grew by 8 words or more, from 44 to 116 at the median; over all
+  735, 44 to 75. 110 of those said are over 150 words, a minute; none is over 250.
+- **What can be said.** Once proofread (step 11), no story that could be said before was lost, and
+  84 that could not be now can: a garbled word beside the quote had stopped them. 57 still cannot.
+  25 stop short of their last sentences, at a word nobody has vouched for.
+- **Cost.** $4.20 to choose, 64 or so passages asked twice over (below), and $0.47 to proofread:
+  more than the $3 first estimated, as the model thinks longer the more stories a passage holds.
+  The other 2,136 passages of the country would be $16 to $19, and $3 or so to proofread and rate.
+- **Where it stops short.** 121 stopped where the next sentence is another of our stories. About a
+  third of 12 read had lost their ending by it. Asked again, and told that what came of a story
+  belongs to it, the model went on in 2 of 87. So `StretchCheck.onward` goes on by rule, where the
+  next story opens by pointing back ("Their reverend leader was taken"): 12 stories, all read. An
+  ending that opens on a name or a date is still missed ("Mass was in the interim celebrated in a barn").
+- **Read through**, by the one who built it and not blind: of 10 drawn at random from those that
+  grew, 8 tell their story better. Two do not: the Synod of Kells is now mostly a list of
+  bishops' sees, and Father O'Reilly's has a footnote run into it.
+- **Not done yet.** Meath's ratings were given on the shorter words; about 1,150 bands are to be
+  asked for again ($0.14 to $0.27). Nobody has heard a long one in a car.
+- **Recording** grows with the words, by half: Meath is 427,000 characters, about 171,000 credits
+  or $28; the whole country would be about $170, not $113, if the rest grows as Meath did.
+
+### A tower's whole story (stretch-v4, 2 January 2027)
+
+The Maiden Tower's story ran from its "old stories" to the maiden's death: 147 words. The book
+first says what the tower is, and after goes on to a recluse who lived on top of it and to its
+name. The recluse is a story of ours too, at the same place; the phone tells one story of a place
+on a journey, the best first, so she would never be heard. 38 of Meath's 735 stop like that.
+
+So step 12 is now told which of the passage's stories share the place, is asked to start where the
+book says what stands there, and may take 350 words. Its prompt had also ended by listing the
+passage's other stories as "not to be told here", against its own instructions: likely why only 2
+of 87 went on when asked again. That is gone.
+
+Tried on 20 stories, $0.16 with proofreading: two asked for, 6 that stopped beside a story of their
+place, 6 at a landmark, 6 at random. Read by the one who built it, not blind.
+
+- 9 grew and 11 stayed. Of the 9, 5 are clearly better: the Maiden Tower (147 to 332 words),
+  Mageoghegan's horses (29 to 231), the Paschal fire at Slane, the de Lacys at Trim, and Fingal's
+  muster at Tara, which now says what became of him.
+- 4 are mixed: Dunmoe Castle and the abbot's monument at Navan stop at a footnote's mark the scanner
+  left ("It was f Transactions"), so Dunmoe opens on a sentence that makes no sense alone; Our Lady
+  of Trim has 190 words of the Reformation before it; Father O'Reilly's is still muddled.
+- Of the 6 that stopped beside a story of their place, 4 went on, and 2 rightly did not: the next
+  entries of Trim's and Duleek's annals are other matters.
+- The higher limit lets one story be said that should not be: the surrender of Bective Abbey, 337
+  words of acres and cottages. It was too long to say, so has no rating. **Step 10 must be run after
+  step 12 and before any of this is pushed.**
+
+### Meath told whole (stretch-v5, 2 January 2027)
+
+The Maiden Tower (2 min 10) and Mageoghegan's horses (1 min 38) were read, and heard in Beckie's
+voice, and judged excellent: they are the standard. All of Meath was then done that way. v5 is
+v4 that also asks again of a run through a sentence a footnote broke (a lone letter before a
+capital, "It was f Transactions": 8 found in 735, all 8 real).
+
+- 719 of 739 stories were chosen for again; 19 keep their earlier choice, the new one having run
+  past 350 words or the model having run out of room; 1 has none. 176 grew on the morning's
+  choice, from 90 words to 208 at the median, 38 shrank, 488 stayed.
+- Of 12 drawn at random from those that grew, 7 are better and 5 only longer (a letter in Tudor
+  spelling, a scholar on his sources), read by the one who built it, not blind.
+- **Rated again on the words now said** (step 10), 54 of 740 left the map: synods, funerals, leases,
+  who built which chapel. In 42 of them it was the longer words that lowered it. Read through, most
+  are right: the quote had named an event, and the book then tells nothing of it.
+- **Thin stories.** 231 of Meath's, off the map, were run by mistake: a script read `Story.trusted`
+  where the task reads `Story.published` (about $0.60). 96 grew; 73 of them say something no story
+  on the map says; rated again, 12 came back, one to the top band, the Battle of the Hill of Tara
+  (5, 5, 5). So 1 in 20 of thin stories is worth having for its longer words. 400 of Meath's are not tried.
+- **Now**: 698 on the map at 141 places (740 at 151 before); 648 the phone can say, 80 words at the
+  median (43 before), 158 over a minute, 55 over 250 words. 139 are in the top band, 147 words at the median.
+- **Still wrong.** Footnotes printed mid-sentence across a page: Father Clarke and the
+  priest-hunters, one of the best, stops before Ludlow's answer because of one. Two stories of Navan
+  Abbey open on 150 words of acres, all one sentence with the quote. Both are the scan's, not step 12's.
+- **Cost**: $5.55 for the round with the mistake in it. Recording Meath as it stands: 475,000
+  characters, 190,000 credits, about $31; the top two bands alone, 314 stories, 114,000 credits, about $19.
+
 ### Kept for later: saying which way the place is
 
 What was said, until encounter-v8 (commit `b4dc608`, `Encounter::LEAD_INS` and `#placing`), was one
