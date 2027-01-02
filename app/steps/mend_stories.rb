@@ -6,7 +6,8 @@
 # run again on the model's answers without it (recheck).
 class MendStories
   VERSION = "mend-v5"
-  BATCH = 20
+  BATCH = 20   # passages a call, and no more words than:
+  WORDS = 1_200 # of 20 long ones 1 call in 10 thought to its ceiling and failed (FINDINGS, 25 December)
   HEAVY = 10 # words not in the dictionary: a passage listing so many is read alone (it can make the model think without end)
 
   STRING = { type: "string" }.freeze
@@ -43,6 +44,25 @@ class MendStories
       ("Not in the dictionary: #{telling.unknown.join(', ')}" if telling.unknown.any?) ].compact.join("\n")
   end
 
+  # Those of the stories short enough to say whose sentences have not been read at this version,
+  # as they now stand: a story's are others once ChooseStretch has chosen them.
+  def self.unread(stories, dictionary: Dictionary.default)
+    read = Mending.where(story_id: stories.map(&:id), outcome: %w[mended unchanged], mend_version: VERSION).pluck(:story_id, :original).to_h
+    stories.map { |story| Telling.new(story, dictionary:, mended: false) }.reject { |telling| read[telling.story.id]&.== telling.sentences }
+  end
+
+  # As many to a call as its limits allow, one with many unknown words alone.
+  def self.batches(tellings)
+    light, heavy = tellings.partition { |telling| telling.unknown.size < HEAVY }
+    words = 0
+    light.slice_when do |telling, following|
+      words += telling.number_of_words
+      full = words + following.number_of_words > WORDS
+      words = 0 if full
+      full
+    end.flat_map { |batch| batch.each_slice(BATCH).to_a } + heavy.map { |telling| [ telling ] }
+  end
+
   def self.recheck(mendings, dictionary: Dictionary.default) = new([], client: nil, dictionary:).recheck(mendings)
 
   def initialize(stories, client:, dictionary:)
@@ -51,11 +71,9 @@ class MendStories
   end
 
   def call
-    done = Mending.where(story_id: @stories.map(&:id), outcome: %w[mended unchanged], mend_version: VERSION).pluck(:story_id).to_set
-    sent, unsent = @stories.reject { |story| done.include?(story.id) }.map { |story| Telling.new(story, dictionary: @dictionary, mended: false) }.partition(&:fits?)
+    sent, unsent = self.class.unread(@stories, dictionary: @dictionary).partition(&:fits?)
     save(unsent.map { |telling| row(telling.story, outcome: "skipped", reason: "Not read: #{telling.why_not}.") })
-    light, heavy = sent.partition { |telling| telling.unknown.size < HEAVY }
-    (light.each_slice(BATCH).to_a + heavy.map { |telling| [ telling ] }).each { |batch| save(mended(batch)) }
+    self.class.batches(sent).each { |batch| save(mended(batch)) }
     Mending.where(story_id: @stories.map(&:id))
   end
 

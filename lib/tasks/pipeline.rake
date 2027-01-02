@@ -1,4 +1,4 @@
-# The eleven steps, run in order. Each task takes an optional book slug, and runs
+# The twelve steps, run in order but for step 12, which goes before 10 and 11. Each task takes an optional book slug, and runs
 # every book without one: bin/rails "pipeline:split[butler-trim]".
 #
 # A step's output hangs off its input, so running a step again deletes what the
@@ -32,6 +32,9 @@ namespace :pipeline do
       FindLandmark.call(PinPlace.call(ChoosePlace.call(lookup))) if lookup
     end
   end
+
+  # With COUNTY=Meath, those of the stories at a place in the county.
+  def in_county(stories) = stories.select { |story| ENV["COUNTY"].nil? || story.choice.place.county_name.to_s.casecmp?(ENV["COUNTY"]) }
 
   desc "Step 1: prepare each book's text: LoadBook for Gutenberg, LoadScan for Internet Archive scans"
   task :load, [ :slug ] => :environment do |_, args|
@@ -135,7 +138,7 @@ namespace :pipeline do
   # The stories step 10 rates, before the map shows them (Story.trusted): all of them, or with SAMPLE=n, n of those the phone
   # can say, drawn at random (SEED=1 unless given), the same n each time.
   def stories_to_rate(args)
-    stories = Story.trusted.where(book_id: books_for(args).select(:id)).preload(:passage, :book, :mending).order(:id).to_a
+    stories = in_county(Story.trusted.where(book_id: books_for(args).select(:id)).preload(:passage, :book, :stretch, :mending, choice: :place).order(:id))
     count = ENV["SAMPLE"].to_i
     return stories unless count.positive?
 
@@ -169,7 +172,7 @@ namespace :pipeline do
   # Every story step 10 reads, or with SAMPLE=n, n drawn at random (SEED, default 1) of those
   # short enough to say.
   def stories_to_mend(args)
-    stories = Story.trusted.where(book_id: books_for(args).select(:id)).preload(:passage).order(:id).to_a
+    stories = in_county(Story.trusted.where(book_id: books_for(args).select(:id)).preload(:passage, :stretch, choice: :place).order(:id))
     count = ENV["SAMPLE"].to_i
     return stories unless count.positive?
 
@@ -178,9 +181,8 @@ namespace :pipeline do
 
   desc "Estimate what step 11 would cost, without calling the model (SAMPLE=n for a sample)"
   task :mend_price, [ :slug ] => :environment do |_, args|
-    done = Mending.where(outcome: %w[mended unchanged], mend_version: MendStories::VERSION).pluck(:story_id).to_set
-    tellings = stories_to_mend(args).reject { |story| done.include?(story.id) }.map { |story| Telling.new(story, mended: false) }.select(&:fits?)
-    calls = (tellings.size / MendStories::BATCH.to_f).ceil
+    tellings = MendStories.unread(stories_to_mend(args)).select(&:fits?)
+    calls = MendStories.batches(tellings).size
     input = (tellings.sum { |telling| MendStories.entry(telling).length } + calls * (MendStories::SYSTEM.length + 1_200)) / 4.3
     # Output per call of 20: about 25 tokens a story, and the thinking, which varies most: on the
     # sample's calls (25 December) 4,465 tokens on average under mend-v1, 1,119 under mend-v2
@@ -206,6 +208,29 @@ namespace :pipeline do
     made = mendings.where(outcome: "mended").sum { |mending| mending.made.size }
     puts mendings.group(:outcome).count.map { |outcome, count| "#{outcome} #{count}" }.join(", ") + "; #{made} corrections made"
     puts "still a word unknown: #{mendings.unsure.count}"
+    puts "spent today: $#{LlmCall.spent_today_usd.round(2)}"
+  end
+
+  # The stories on the map whose stretch step 12 is to choose.
+  def stories_to_stretch(args)
+    in_county(Story.published.where(book_id: books_for(args).select(:id)).preload(:book, :stretch, extraction: %i[passage stories], choice: :place).order(:id))
+  end
+
+  desc "Estimate what step 12 would cost, without calling the model (COUNTY=Meath)"
+  task :stretch_price, [ :slug ] => :environment do |_, args|
+    wanted = ChooseStretch.wanted(stories_to_stretch(args))
+    passages = wanted.group_by { |story| story.extraction.passage_id }.size
+    # Meath's 472 passages cost $0.0074 to $0.0089 each, those asked again included (2 January 2027):
+    # the model thinks for 2,300 tokens a call, and longer the more stories a passage holds.
+    puts format("%d stories in %d passages  $%.2f to $%.2f   (#{OpenRouter::MODEL})", wanted.size, passages, passages * 0.0070, passages * 0.0090)
+  end
+
+  desc "Step 12, before 10 and 11: choose the sentences that tell each story whole (spends money: needs SPEND=yes; COUNTY=Meath)"
+  task :stretch, [ :slug ] => :environment do |_, args|
+    abort "Step 12 calls #{OpenRouter::MODEL} and costs money. Check bin/rails pipeline:stretch_price, then run with SPEND=yes." unless ENV["SPEND"] == "yes"
+
+    stretches = ChooseStretch.call(stories_to_stretch(args))
+    puts stretches.group(:outcome).count.map { |outcome, count| "#{outcome} #{count}" }.join(", ")
     puts "spent today: $#{LlmCall.spent_today_usd.round(2)}"
   end
 end

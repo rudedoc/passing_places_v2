@@ -10,6 +10,7 @@ class Story < ApplicationRecord
   has_one :landmark, through: :pin
   has_one :review, dependent: :delete
   has_one :rating, dependent: :delete
+  has_one :stretch, dependent: :delete
   has_one :mending, dependent: :delete
 
   # On the map: at a pin with a point, or at a landmark found in the place, which for a
@@ -32,7 +33,7 @@ class Story < ApplicationRecord
   # Changes when anything the public pages show of the stories may have: a step run again,
   # a verdict, or bin/push-data.
   def self.version
-    tables = [ Book, Story, Lookup, Choice, Pin, Landmark, Rating, Mending, Place ]
+    tables = [ Book, Story, Lookup, Choice, Pin, Landmark, Rating, Stretch, Mending, Place ]
     counts = tables.map { |table| table.pick(Arel.sql("count(*)"), Arel.sql("max(#{table.table_name}.updated_at)")).then { |rows, at| [ rows, at&.to_f ] } }
     Digest::SHA256.hexdigest([ counts, Verdicts.file.exist? && Verdicts.file.mtime.to_f ].to_json)
   end

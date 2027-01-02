@@ -45,6 +45,7 @@ Rails.application.routes.draw do
     resources :landmarks, only: :index # the monuments and OpenStreetMap features, and those near a place
     resources :ratings, only: :index # step 10, RateStories: /admin/ratings?band=2&book=slug
     resources :mendings, only: :index # step 11, MendStories: /admin/mendings?outcome=mended&book=slug
+    resources :stretches, only: :index # step 12, ChooseStretch: /admin/stretches?county=Meath
     resources :messages, only: %i[index destroy] # what people wrote on the contact page
     resource :encounter, only: :show # what the phone is told at a point, and the journeys it has been on
   end

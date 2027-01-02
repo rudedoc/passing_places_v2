@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2027_01_01_000001) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_02_000002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -361,6 +361,26 @@ ActiveRecord::Schema[8.1].define(version: 2027_01_01_000001) do
     t.index ["extraction_id"], name: "index_stories_on_extraction_id"
   end
 
+  create_table "stretches", force: :cascade do |t|
+    t.bigint "story_id", null: false
+    t.bigint "llm_call_id"
+    t.string "outcome", null: false
+    t.integer "first_sentence", comment: "counted from 1 in the passage"
+    t.integer "last_sentence"
+    t.integer "starts_at", comment: "where it runs in the passage's characters"
+    t.integer "ends_at", comment: "the character after its last"
+    t.integer "words"
+    t.boolean "named", comment: "whom and what it is about is clear from it alone"
+    t.jsonb "faults", default: [], null: false, comment: "what the checks found in the model's choices, and it was asked again"
+    t.text "reason", null: false
+    t.string "stretch_version", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["llm_call_id"], name: "index_stretches_on_llm_call_id"
+    t.index ["story_id"], name: "index_stretches_on_story_id", unique: true
+    t.check_constraint "outcome::text = ANY (ARRAY['chosen'::character varying, 'failed'::character varying, 'skipped'::character varying]::text[])", name: "stretches_outcome"
+  end
+
   create_table "wikidata_entries", force: :cascade do |t|
     t.integer "logainm_id", null: false
     t.string "status", null: false
@@ -400,4 +420,6 @@ ActiveRecord::Schema[8.1].define(version: 2027_01_01_000001) do
   add_foreign_key "reviews", "stories", on_delete: :cascade
   add_foreign_key "stories", "books", on_delete: :cascade
   add_foreign_key "stories", "extractions", on_delete: :cascade
+  add_foreign_key "stretches", "llm_calls"
+  add_foreign_key "stretches", "stories", on_delete: :cascade
 end

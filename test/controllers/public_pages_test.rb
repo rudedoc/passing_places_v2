@@ -138,6 +138,18 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     assert_match "no one dared to cut.t", page.at("details mark").text, "the passage stays as scanned"
   end
 
+  test "the stretches page shows what is read of each story, and why one has none" do
+    story = pinned_story(book: create_book(title: "Killarney Legends", counties: [ "Kerry" ]), title: "The yew of Muckross", quote: "the friars kept a yew tree")
+    size = story.passage.text.size
+    stretch = Stretch.create!(story:, outcome: "chosen", first_sentence: 1, last_sentence: 1, starts_at: 0, ends_at: size, words: 15, named: true, faults: [ "it opens on a scrap" ], reason: "tells it all", stretch_version: "test")
+    get admin_stretches_path(county: "Kerry")
+    assert_select "td", /Long ago at Muckross/
+    assert_match "Asked again: it opens on a scrap", response.body
+    stretch.update!(outcome: "failed", reason: "Not used: it is 300 words long.")
+    get admin_stretches_path(outcome: "failed")
+    assert_match "Not used: it is 300 words long.", response.body
+  end
+
   test "a story's page shows what the phone says of it on this machine, and never on the server" do
     story = pinned_story(book: create_book(title: "Killarney Legends", counties: [ "Kerry" ]), title: "The yew of Muckross", quote: "the friars kept a yew tree")
     get story_path(story)

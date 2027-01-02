@@ -10,8 +10,9 @@
 </p>
 <p class="mb-4 max-w-3xl text-sm text-ink-2">
   It says where, no closer than the mark; the summary, unless more than <%= (Telling::REPEATS * 100).round %>% of its words
-  are the book's; then the book's whole sentences around the quote (<code>Telling</code>), mended only of the scan's stray
-  marks. A story whose sentences run past <%= Telling::LONGEST %> words, or hold a word the dictionary does not know, is not
+  are the book's; then the book's own sentences (<code>Telling</code>): those <%= link_to "ChooseStretch", admin_stretches_path, class: "text-sign" %> chose to
+  tell the story whole, without the summary, or those around the quote; mended only of the scan's stray
+  marks. A story whose sentences run past <%= Stretch::LONGEST %> words (<%= Telling::LONGEST %> around a quote), or hold a word the dictionary does not know, is not
   said. After a story the phone is quiet for as long as it takes to say, and <%= Encounter::GAP.inspect %> more.
 </p>
 

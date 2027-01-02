@@ -1,0 +1,36 @@
+<% content_for :title, "Stretches · Passing Places" %>
+<h1 class="text-xl font-bold mb-2">Stretches<%= " of #{@county}" if @county %></h1>
+<p class="text-sm text-ink-2 mb-2 max-w-3xl">
+  <b>ChooseStretch</b> (<code>app/steps/choose_stretch.rb</code>, <%= ChooseStretch::VERSION %>) asks <%= OpenRouter::MODEL %> which of a
+  passage's sentences, numbered, tell a story whole: from the one that names whom it is of to what came of it, no more than
+  <%= Stretch::LONGEST %> words. It answers only with numbers, so what the phone says is still the book's. A choice that leaves
+  out the story's own sentences or runs too long is refused; one that opens on “This”, a note or a heading, or ends leading on to
+  something else, is asked again once. Shaded below are the sentences around the quote, all the phone said before. Where a
+  sentence further out holds a word nobody vouched for, the phone stops short of it.
+</p>
+<%= filter_links(@counties, :county, @county) %>
+<%= filter_links(@outcomes, :outcome, @outcome) %>
+<% if @total > @stretches.size %><p class="text-xs text-ink-3 mb-2"><%= @stretches.size %> of <%= @total %>: any failed, then the longest.</p><% end %>
+<table class="w-full text-sm bg-card border border-hairline">
+  <thead class="bg-card-muted text-left">
+    <tr><th class="p-2">Story</th><th class="p-2">What the phone says of the book's words</th><th class="p-2">Words</th><th class="p-2 w-64">Why</th></tr>
+  </thead>
+  <tbody>
+    <% @stretches.each do |stretch| %>
+      <% telling, around = Telling.new(stretch.story), Telling.new(stretch.story, whole: false) %>
+      <tr class="border-t border-hairline align-top">
+        <td class="p-2"><%= link_to stretch.story.title, admin_story_path(stretch.story), class: "text-sign" %>
+          <div class="text-xs text-ink-3"><%= where_words(stretch.story, link: false) %></div>
+          <div class="text-xs"><%= stretch.outcome %><% if stretch.chosen? %>, sentences <%= stretch.first_sentence %> to <%= stretch.last_sentence %><% end %></div></td>
+        <td class="p-2 text-xs font-book"><%= highlight(telling.words.to_s, [ around.words ].compact_blank, highlighter: '<mark class="rounded-sm bg-accent-soft px-0.5 text-ink">\1</mark>') %>
+          <% if (why_not = telling.why_not) %><p class="text-rust">Not said: <%= why_not %>.</p><% end %></td>
+        <td class="p-2 text-xs tabular-nums whitespace-nowrap"><%= around.number_of_words %> → <%= telling.number_of_words %><% if stretch.chosen? && telling.number_of_words < stretch.words - 2 %><div class="text-ink-3">of <%= stretch.words %> chosen</div><% end %></td>
+        <td class="p-2 text-xs"><%= stretch.reason %>
+          <% if stretch.named == false %><div class="text-ink-2">Does not name whom it is of: the summary is said first.</div><% end %>
+          <% stretch.faults.each do |fault| %><div class="text-ink-3">Asked again: <%= fault %></div><% end %>
+          <% if stretch.llm_call_id %><div><%= link_to "model call", admin_llm_call_path(stretch.llm_call_id), class: "text-sign" %></div><% end %></td>
+      </tr>
+    <% end %>
+    <% if @stretches.empty? %><tr><td colspan="4" class="p-2 text-ink-3">None yet: bin/rails pipeline:stretch_price, then pipeline:stretch with SPEND=yes.</td></tr><% end %>
+  </tbody>
+</table>

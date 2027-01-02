@@ -11,7 +11,7 @@
 # as skipped, with why; one given no band at all as failed. Each call's bands are saved as they
 # come, so a stopped run resumes without paying twice.
 class RateStories
-  VERSION = "rate-v3"
+  VERSION = "rate-v4"
   BATCH = 40
   TIMES = 3
   BANDS = { "set_piece" => 5, "good_story" => 4, "worth_a_mention" => 3, "dry_record" => 2, "not_a_story" => 1 }.freeze
@@ -54,9 +54,10 @@ class RateStories
 
   def self.call(stories, client: OpenRouter.new(purpose: "rate", effort: "medium")) = new(stories, client:).call
 
-  # What the model is shown of one story: what the phone would say, less where.
+  # What the model is shown of one story: what the phone would say, less where; so no summary
+  # of one told whole (ChooseStretch), which it does not say.
   def self.entry(telling)
-    [ "[#{telling.story.id}] #{telling.story.title}", ("Summary: #{telling.summary}" if telling.summary),
+    [ "[#{telling.story.id}] #{telling.story.title}", ("Summary: #{telling.summary}" if telling.summary && (!telling.whole? || telling.summary_said?)),
       "The book's words: “#{telling.sentences}”" ].compact.join("\n")
   end
 

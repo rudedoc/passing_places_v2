@@ -1,8 +1,9 @@
 # What the phone says of a story (Encounter): where it is, no closer than its mark; then
 # the story's summary, unless the book's own words already say most of it and do not leave
 # out who it is of ("He died at Oldbridge"); then the book, its author and year; then its
-# words, as the story's page shows them: not the quote as the model cut it, which may start
-# or stop mid-sentence, but the whole sentences of the book it sits in. Those are mended of
+# words, as the story's page shows them: the sentences that tell the story whole, where
+# ChooseStretch has chosen them; until then those the quote sits in, whole, not as the model
+# cut it, which may start or stop mid-sentence. Those are mended of
 # the scan's stray marks (spaces before punctuation, carets, bars, footnote marks, quotation
 # marks that do not pair: Punctuation) and, once MendStories has read them, of the scanner's
 # misreadings ("tlie" for "the"); never reworded.
@@ -12,9 +13,11 @@
 #
 # A story is not spoken when those sentences are too long to listen to, hold a word the
 # dictionary does not know: a misreading ("tlie"), an old spelling ("theire") or Irish,
-# which a voice reads badly; or letters or signs no voice can say. It stays on the map.
+# which a voice reads badly; or letters or signs no voice can say. It stays on the map. Where
+# the sentences chosen hold such a word outside the quote's own, only those next to the quote
+# that are free of it are said, so that a longer telling never silences a story.
 class Telling
-  LONGEST = 150   # the most words of the book's the phone will say: a minute's speaking, as v1 allowed
+  LONGEST = 150   # the most words of the book's the phone will say around a quote: a minute's speaking, as v1 allowed (Stretch::LONGEST of a stretch)
   REPEATS = 0.3   # past this share of the summary's words in the book's, the summary is not said
   # Words that end with a full stop inside a sentence, besides a single letter (an initial,
   # "p."): titles, abbreviated names, numerals.
@@ -34,9 +37,10 @@ class Telling
 
   attr_reader :story
 
-  # mended: false for the book's sentences as scanned, which MendStories reads.
-  def initialize(story, dictionary: Dictionary.default, mended: true)
-    @story, @dictionary, @mended = story, dictionary, mended
+  # mended: false for the book's sentences as scanned, which MendStories reads. whole: false
+  # for those around the quote, whatever ChooseStretch chose: what it chooses from.
+  def initialize(story, dictionary: Dictionary.default, mended: true, whole: true)
+    @story, @dictionary, @mended, @whole = story, dictionary, mended, whole
   end
 
   # The words of a text the dictionary does not know, besides names (a capital) and words of
@@ -61,9 +65,12 @@ class Telling
   def garbled = @garbled ||= Punctuation.garbled(words)
 
   # The book's sentences are found and short enough to say, whatever their words.
-  def fits? = range.present? && number_of_words <= LONGEST
+  def fits? = range.present? && number_of_words <= (stretch ? Stretch::LONGEST : LONGEST)
 
-  def text = [ "#{where}.", (summary if summary_said?), "#{story.book.spoken_credit} #{quoted(words)}" ].compact.join(" ")
+  # What is said first: where it is.
+  def opening = "#{where}."
+
+  def text = [ opening, (summary if summary_said?), "#{story.book.spoken_credit} #{quoted(words)}" ].compact.join(" ")
 
   # Words in quotation marks, those inside them made single.
   def quoted(words) = "“#{words.tr('“”', '‘’')}”"
@@ -77,14 +84,40 @@ class Telling
   def shown = fits? ? words : Punctuation.tidy(tidy(story.quote).gsub(NOTE, ""))
 
   # Where in the passage what is shown runs.
-  def shown_range = fits? ? (span.begin..(span.begin + passage[span].rstrip.size - 1)) : range
+  def shown_range
+    return range unless fits?
+
+    from, to = said.first.begin, said.last.end
+    from..(from + passage[from...to].rstrip.size - 1)
+  end
 
   # What the phone says of the book: its sentences as MendStories corrected them, once it has
   # read them; the book's own until then.
-  def sentences = mending ? mending.text : book_sentences
+  def sentences
+    return mending ? mending.text : book_sentences unless said.size < pieces.size
 
-  # The book's whole sentences around the quote, from the end of the sentence before to the
-  # end of its own (or a paragraph's start and end), mended of the scan's stray marks.
+    @sentences ||= said.map { |piece| mended(tidy(passage[piece])) }.join(" ")
+  end
+
+  # The sentences ChooseStretch chose, if they still hold the quote.
+  def stretch
+    return @stretch if defined?(@stretch)
+
+    chosen = story.stretch if @whole && range
+    @stretch = (chosen if chosen&.chosen? && chosen.starts_at <= range.first && range.last < chosen.ends_at && chosen.ends_at <= passage.size)
+  end
+
+  # Whether more is said of it than the sentences the quote sits in.
+  def whole? = stretch.present? && said.size > pieces.count { |piece| own?(piece) }
+
+  # Where each sentence of the passage runs; the numbers, from 1, of those the quote sits in
+  # (nil when it is not found); and each with its number, as ChooseStretch is shown them.
+  def sentence_spans = @sentence_spans ||= [ 0, *ends ].uniq.select { |at| at < passage.size }.sort.then { |starts| starts.zip([ *starts.drop(1), passage.size ]).map { |from, to| from...to } }
+  def heart = range && sentence_spans.each_with_index.filter_map { |piece, index| index + 1 if own?(piece) }
+  def numbered = @numbered ||= sentence_spans.each_with_index.map { |piece, index| [ index + 1, tidy(passage[piece]) ] }
+
+  # The stretch's sentences, or the book's whole sentences around the quote, from the end of the
+  # sentence before to the end of its own (or a paragraph's start and end), mended of the scan's stray marks.
   def book_sentences
     @book_sentences ||= range && tidy(passage[span])
   end
@@ -94,7 +127,7 @@ class Telling
   # The words nobody vouched for: once MendStories has read the sentences, those it left
   # unknown; until then, those the dictionary does not know.
   def unknown
-    @unknown ||= mending ? mending.unknown : self.class.unknown(sentences, @dictionary)
+    @unknown ||= mending ? mending.unknown.select { |word| sentences.include?(word) } : self.class.unknown(sentences, @dictionary)
   end
 
   # MendStories' reading of these very sentences, if it has read them: not one of sentences
@@ -108,7 +141,13 @@ class Telling
 
   def summary = story.summary.to_s.strip.presence
 
-  def summary_said? = summary.present? && (!repeats? || unnamed?)
+  # A story told whole needs no summary, which would give away its end, unless it does not
+  # say whom it is of.
+  def summary_said?
+    return false if summary.blank?
+
+    whole? ? !stretch.named || said.first != pieces.first || unnamed? : !repeats? || unnamed?
+  end
 
   # Most of the summary's words are in the book's sentences, so it says the same thing.
   def repeats?
@@ -134,10 +173,36 @@ class Telling
     @range = TextMatch.quote_range(story.quote, passage)
   end
 
-  # Where the sentences around the quote run in the passage.
+  # Where the sentences run in the passage.
   def span
-    @span ||= (ends.select { |at| at <= range.first }.max || 0)...(ends.find { |at| at > range.last } || passage.size)
+    @span ||= stretch ? stretch.span : (ends.select { |at| at <= range.first }.max || 0)...(ends.find { |at| at > range.last } || passage.size)
   end
+
+  # The sentences of the span, each where it runs; and those said: all, unless one outside the
+  # quote's own holds a word nobody vouched for, or a sign no voice can say. Then those between
+  # such sentences that hold the quote.
+  def pieces = @pieces ||= stretch ? sentence_spans.select { |piece| piece.begin >= span.begin && piece.end <= span.end } : [ span ]
+
+  def said
+    return @said if defined?(@said)
+    return @said = pieces unless @mended && pieces.size > 1
+
+    first, last = pieces.index { |piece| own?(piece) }, pieces.rindex { |piece| own?(piece) }
+    first -= 1 while first.positive? && sayable?(pieces[first - 1])
+    last += 1 while last < pieces.size - 1 && sayable?(pieces[last + 1])
+    @said = pieces[first..last]
+  end
+
+  def own?(piece) = piece.begin <= range.last && piece.end > range.first
+
+  def sayable?(piece)
+    text = mended(tidy(passage[piece]))
+    unvouched = mending ? mending.unknown & text.scan(/\p{L}+/) : self.class.unknown(text, @dictionary)
+    unvouched.empty? && Punctuation.garbled(Punctuation.tidy(text.gsub(NOTE, ""))).empty?
+  end
+
+  # A sentence with the corrections MendStories made.
+  def mended(text) = mending ? mending.made.reduce(text) { |said, fix| said.gsub(Correction.pattern(fix["misread"]), fix["correction"]) } : text
 
   def tidy(text) = text.to_s.gsub(STRAY, "").gsub(/\s+/, " ").gsub(/\s+(?=[;:,.!?])/, "").strip
 

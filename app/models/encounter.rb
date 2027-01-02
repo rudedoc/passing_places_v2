@@ -9,7 +9,7 @@
 # misreadings. Or why the road is quiet. The mark it draws is the story's own: a dot or a
 # circle as wide as the doubt.
 class Encounter
-  VERSION = "encounter-v10"
+  VERSION = "encounter-v11"
 
   REACH = 2_000            # metres from the traveller to the edge of a mark
   WIDEST = 9_000           # metres: the widest mark (a barony, approximate), for the search box
@@ -86,7 +86,7 @@ class Encounter
     east, west = @longitude + degrees(REACH + WIDEST) / Math.cos(radians(@latitude)), @longitude - degrees(REACH + WIDEST) / Math.cos(radians(@latitude))
     box = "BETWEEN :south AND :north AND %s.longitude BETWEEN :west AND :east"
     Story.published.where("(pins.latitude #{box % 'pins'}) OR (landmarks.outcome = 'found' AND landmarks.latitude #{box % 'landmarks'})",
-                          north:, south:, east:, west:).preload(:book, :rating, :mending, :pin, :landmark, choice: :place)
+                          north:, south:, east:, west:).preload(:book, :rating, :stretch, :mending, :pin, :landmark, choice: :place)
   end
 
   def candidate(story)
